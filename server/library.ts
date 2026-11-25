@@ -349,7 +349,8 @@ export function syncStarter(db: DB, bundleFn: () => LibraryBundle): { added: num
     // Sub-domains and the classification are curated content: always follow the starter version.
     applySubdomains(db, bundle);
 
-    // Paths are curated content: always follow the starter version.
+    // Paths are curated content: always follow the starter version, so a path the content dropped goes too.
+    db.prepare('DELETE FROM paths WHERE id NOT IN (SELECT value FROM json_each(?))').run(JSON.stringify(bundle.paths.map((p) => p.id)));
     const assetExists = db.prepare('SELECT 1 FROM assets WHERE id = ?');
     const pathExists = db.prepare('SELECT 1 FROM paths WHERE id = ?');
     bundle.paths.forEach((p, i) => {

@@ -1,10 +1,13 @@
 import type { DomainContent } from '../types.ts';
 
-// DQ Data quality. Batch 1: DQ.DM Quality dimensions and measurement (prompts/ENTITIES.md, 2026-11-25).
+// DQ Data quality. Batch 1: DQ.DM Quality dimensions and measurement (prompts/ENTITIES.md, 2026-11-25),
+// fixed after the independent review (data/pipeline/verify-dqdm-findings.md).
+// Wave 1: DQ.PA Profiling and assessment, DQ.VM Validation and monitoring, DQ.CR Cleansing and remediation (2026-11-25).
 // Placement and why-lines: shared/framework.ts PLACEMENTS. Sources: server/content/sources.ts.
 export const content: DomainContent = {
   domainId: 'data-quality',
   entries: [
+    // DQ.DM Quality dimensions and measurement
     {
       id: 'data-quality',
       title: 'data quality',
@@ -12,22 +15,23 @@ export const content: DomainContent = {
       aliases: [{ term: 'DQ', type: 'abbreviation' }],
       definition: 'The degree to which the characteristics of data meet the requirements of the use they are put to.',
       scopeNote:
-        'Covers the quality of data as a whole. Each separate aspect of it is a data quality dimension. Judging one data set against its requirements is assessment (DQ.PA). Some authors use information quality as a synonym; it is not an alias here, because the sources read do not settle whether it means the same thing.',
+        'Covers the quality of data as a whole. Each separate aspect of it is a data quality dimension. Judging one data set against its requirements is data quality assessment (DQ.PA). Some authors use information quality as a synonym; it is not an alias here, because the sources read do not settle whether it means the same thing.',
       explanation:
-        'Quality is not an absolute property of data. ISO 8000-2 follows ISO 9000 in treating quality as the conformance of characteristics to requirements, so the same data can be good enough for one purpose and not for another. Wang and Strong reach the same view from the consumer side: data are of high quality when they are fit for use by the people who use them. Because requirements differ by use, quality is judged along several dimensions, such as accuracy, completeness, consistency, and timeliness, each against what the use needs.',
+        'Quality is not an absolute property of data. ISO 8000-2 follows ISO 9000 in treating quality as the conformance of characteristics to requirements, so the same data can be good enough for one purpose and not for another. Wang and Strong reach the same view from the consumer side: data are of high quality when they are fit for use by the people who use them. Taleb and colleagues report the same two readings, fitness for use and the capability of data to satisfy stated and implied needs. Because requirements differ by use, quality is judged along several dimensions, such as accuracy, completeness, consistency, and timeliness, each against what the use needs.',
       use: 'Start any quality discussion by naming the use and its requirements. Ask which decision or process the data serve, which dimensions matter for it, and what level is good enough. Then choose measures and thresholds for those dimensions, rather than aiming for perfect data everywhere.',
       example:
         'A customer address list can be fit for a regional sales report that counts customers by city, yet unfit for posting parcels. Posting needs every house number and postcode to be correct; the report needs only the city.',
       watchOut:
         'Fact: the standards and the research define quality relative to requirements, not as a fixed score. Fact: Pipino, Lee, and Wang warn that a single aggregate quality index rests on subjective weights and mixes scale types. Fact: the UK Government framework notes that dimensions trade off against each other, so perfect quality may not be reachable. Inference: an organisation-wide quality score hides which use is failing. Opinion: treat a claim that data are simply good or bad as incomplete until the use is stated.',
-      authority: 'standard',
+      authority: 'established',
       roles: [],
       foundation: true,
       lifecycle: ['cross-cutting'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-8000-2-2022', 'Quality as the conformance of characteristics to requirements; data can be of high quality for one purpose and not another', 'Introduction 0.1'],
         ['wang-strong-1996', 'Defines data quality as data that are fit for use by data consumers', 'Related research'],
+        ['taleb-2021', 'Data quality as fitness for use, or the capability of data to satisfy stated and implied needs, after its references [20] and [21]', 'Data quality, quality dimensions, and metrics'],
+        ['iso-8000-2-2022', 'Quality as the conformance of characteristics to requirements; data can be of high quality for one purpose and not another (the term entry 3.8.1 was not opened)', 'Introduction'],
         ['gov-uk-dqf-2020', 'Data quality as fitness for purpose; dimensions can trade off', 'Why do we need a data quality framework?; User needs and trade-offs'],
         ['pipino-2002', 'Limits of a single aggregate data quality index', 'Assessments in practice'],
       ],
@@ -44,7 +48,7 @@ export const content: DomainContent = {
       scopeNote:
         'A dimension is one aspect of data quality; data quality is the whole. Each dimension is quantified by one or more data quality measures. The quality sense is unrelated to a dimension in a dimensional model (a dimension table) or in a data cube.',
       explanation:
-        'Data quality has many aspects, so it is judged one aspect at a time. Wang and Strong define a dimension as a set of quality attributes that represent a single aspect of data quality, and group dimensions as intrinsic, contextual, representational, and accessibility. ISO/IEC 25012 calls them data quality characteristics and sorts its fifteen by point of view. ISO/IEC 5259-2, which builds on it, lists them as inherent to the data (accuracy, completeness, consistency, credibility, currentness), dependent on the system that holds them (availability, portability, recoverability), or both (accessibility, compliance, efficiency, precision, traceability, understandability), and adds characteristics for analytics and machine learning, such as balance, diversity, relevance, and representativeness. DAMA UK names six core dimensions: completeness, uniqueness, timeliness, validity, accuracy, and consistency. A chosen set of characteristics is a data quality model, the frame an assessment is built on. Characteristics without their own entry, such as credibility (believability) and precision, are covered here.',
+        'Data quality has many aspects, so it is judged one aspect at a time. Wang and Strong define a dimension as a set of quality attributes that represent a single aspect of data quality, and group dimensions as intrinsic, contextual, representational, and accessibility. ISO/IEC 25012 calls them data quality characteristics and sorts its fifteen by point of view. ISO/IEC 5259-2, which builds on it, lists them as inherent to the data (accuracy, completeness, consistency, credibility, currentness), dependent on the system that holds them (availability, portability, recoverability), or both (accessibility, compliance, efficiency, precision, traceability, understandability), and adds characteristics for analytics and machine learning, such as balance, diversity, relevance, and representativeness. DAMA UK names six core dimensions: completeness, uniqueness, timeliness, validity, accuracy, and consistency. A chosen set of characteristics is a data quality model, the frame a data quality assessment is built on. Characteristics without their own entry, such as credibility (believability) and precision, are covered here.',
       use: 'Pick the dimensions that matter for a use before measuring anything. For each one, agree what counts as good, choose a measure, and set a threshold. DAMA UK advises weighting the dimensions, since each contributes differently to fitness for a given purpose, and assessing the data items critical to the business first.',
       example:
         'A school records an emergency contact number for each student. Completeness asks whether every student has one. Validity asks whether each is a well-formed phone number. Accuracy asks whether it reaches the right parent. Timeliness asks whether a change is recorded within the agreed two days.',
@@ -69,7 +73,7 @@ export const content: DomainContent = {
         ['dama-uk-dqd-2013', 'A dimension as a feature of data measured or assessed against defined standards; six core dimensions; weighting; homonym warning', 'pp. 3, 5, 7'],
         ['iso-iec-25012-2008', 'Names them data quality characteristics; conformance needs each addressed or mapped', 'cl. 1, 2'],
         ['iso-iec-5259-2-2024', 'Characteristics grouped by point of view, and additional characteristics for analytics and ML', 'Contents, §6.2 to §6.5'],
-        ['iso25000-25012', 'Inherent and system-dependent points of view, quoting ISO/IEC 25012', 'Inherent and system dependent data quality'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting ISO/IEC 25012 on inherent and system-dependent points of view', 'Inherent and system dependent data quality'],
         ['w3c-dqv-2016', 'A dimension as a quality-related characteristic of a dataset relevant to the consumer, with one or more metrics', '§3, §4.3'],
       ],
     },
@@ -77,18 +81,18 @@ export const content: DomainContent = {
       id: 'accuracy-data-quality',
       title: 'accuracy (data quality)',
       type: 'concept',
-      aliases: [{ term: 'free-of-error', type: 'synonym' }],
+      aliases: [],
       definition: 'A data quality dimension that describes the degree to which data values correctly represent the true value of the real-world object or event they describe.',
       scopeNote:
         'Covers the quality of data only. Accuracy as the share of correct predictions of a classification model is a different concept. Conformance to format, type, and range is validity in DAMA UK terms, although ISO/IEC 25012 counts it as syntactic accuracy.',
       explanation:
-        'Accuracy compares data with the reality they stand for. ISO/IEC 25012 separates syntactic accuracy, the closeness of a value to the set of values defined as syntactically correct in its domain, from semantic accuracy, its closeness to the values that are semantically correct. A misspelt city name is syntactically inaccurate; a well-formed name of the wrong city is semantically inaccurate. DAMA UK notes that most dimensions can be assessed from the data alone, but accuracy only against the real thing or an authoritative reference data set.',
+        'Accuracy compares data with the reality they stand for. ISO/IEC 25012, in the text quoted on the ISO 25000 portal, separates syntactic accuracy, the closeness of a value to the set of values defined as syntactically correct in its domain, from semantic accuracy, its closeness to the values that are semantically correct. Schelter and colleagues draw the same line: a well-formed colour that is the wrong colour is syntactically but not semantically accurate. A misspelt city name is syntactically inaccurate; a well-formed name of the wrong city is semantically inaccurate. DAMA UK notes that most dimensions can be assessed from the data alone, but accuracy only against the real thing or an authoritative reference data set. Pipino, Lee, and Wang measure correctness as a free-of-error dimension.',
       use: 'Measure accuracy where wrong values cause harm even when they look valid: addresses, dates of birth, prices, measurements. Sample records, check them against the real object or a trusted reference, and report the share that pass.',
       example:
         'A European school admits children who are five by 31 August. A parent writes a date of birth month first, the school reads it day first, and a child who is too young is admitted. The value was a valid date, but it was not accurate.',
       watchOut:
-        'Fact: authorities draw the line with validity differently. ISO/IEC 25012 includes syntactic accuracy within accuracy; DAMA UK treats conformance to syntax as validity, and says values must be valid to be accurate. State which reading a measure uses. Fact: the UK Government framework warns not to confuse accuracy with completeness: a field can be filled and wrong. Fact: DAMA UK notes that data can be consistent without being accurate: two systems can agree on the same wrong value. Inference: checks that run only inside the data, such as format or cross-field rules, show validity or consistency, not accuracy. Accuracy also decays as the world changes, which links it to timeliness.',
-      authority: 'standard',
+        'Fact: authorities draw the line with validity differently. ISO/IEC 25012 includes syntactic accuracy within accuracy; DAMA UK treats conformance to syntax as validity, and says values must be valid to be accurate. State which reading a measure uses. Fact: the UK Government framework warns not to confuse accuracy with completeness: a field can be filled and wrong. Fact: DAMA UK notes that data can be consistent without being accurate: two systems can agree on the same wrong value. Inference: checks that run only inside the data, such as format or cross-field rules, show validity or consistency, not accuracy. Fact: DAMA UK notes that accuracy decays with time, which links it to timeliness.',
+      authority: 'established',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -102,12 +106,13 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso25000-25012', 'Quotes the ISO/IEC 25012 definitions of accuracy, syntactic accuracy, and semantic accuracy', 'Accuracy (ISO/IEC 25012 §5.3.1, quoted)'],
-        ['dama-uk-dqd-2013', 'Definition; assessed against the real world or trusted reference data; validity as a related dimension; date of birth example', 'pp. 5, 12, 13'],
         ['wang-strong-1996', 'Accuracy as the extent to which data are correct, reliable, and certified free of error', 'Appendix D1'],
-        ['pipino-2002', 'The free-of-error dimension represents data correctness; simple-ratio metric', 'Functional forms: simple ratio'],
-        ['gov-uk-dqf-2020', 'Accuracy as the degree to which data match reality; completeness not to be confused with accuracy', 'Core data quality dimensions'],
         ['ehrlinger-woss-2022', 'Accuracy as the closeness between an information system and the part of the real world it models, after Batini and Scannapieco', '§2.2.1'],
+        ['schelter-2018', 'Accuracy as the correctness of the data, measured as syntactic and semantic accuracy', '§2'],
+        ['dama-uk-dqd-2013', 'Definition; assessed against the real world or trusted reference data; validity as a related dimension; decays with time; date of birth example', 'pp. 5, 10, 12, 13'],
+        ['gov-uk-dqf-2020', 'Accuracy as the degree to which data match reality; completeness not to be confused with accuracy', 'Core data quality dimensions'],
+        ['pipino-2002', 'The free-of-error dimension represents data correctness; simple-ratio metric', 'Functional forms: simple ratio'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definitions of accuracy, syntactic accuracy, and semantic accuracy', 'Accuracy'],
       ],
     },
     {
@@ -117,13 +122,13 @@ export const content: DomainContent = {
       aliases: [{ term: 'data completeness', type: 'synonym' }],
       definition: 'A data quality dimension that describes the degree to which the records, attributes, and values that a use expects are present.',
       explanation:
-        'Completeness asks whether what should be there is there. Pipino, Lee, and Wang separate three levels: schema completeness (entities and attributes missing from the design), column completeness (missing values in a column), and population completeness (missing members of the population, such as a column that should hold all 50 states but holds 43). ISO/IEC 25012 frames it per entity: values for all expected attributes and related entity instances. Wang and Strong class it as contextual, since what is expected depends on the task.',
+        'Completeness asks whether what should be there is there. Pipino, Lee, and Wang separate three levels: schema completeness (entities and attributes missing from the design), column completeness (missing values in a column), and population completeness (missing members of the population, such as a column that should hold all 50 states but holds 43). Schelter and colleagues define it as the degree to which an entity includes the data required to describe a real-world object. ISO/IEC 25012, in the text quoted on the ISO 25000 portal, frames it per entity: values for all expected attributes and related entity instances. Wang and Strong class it as contextual, since what is expected depends on the task.',
       use: 'Define what complete means before measuring; DAMA UK calls this the business rule for 100% complete. Then measure the share of expected items that are present, critical data first. Compare record counts with an independent count of the real population, not only blank fields within the records you hold.',
       example:
         'A school with 300 students holds a first emergency contact number for 294 of them, so that field is 98% complete. If 20 enrolled students were missing from the table altogether, counting blank fields would not show it; only population completeness would.',
       watchOut:
-        'Fact: completeness is not accuracy. The UK Government framework warns not to confuse them, and DAMA UK notes that a mandatory field can be 100% complete and still wrong. Fact: DAMA UK measures completeness as the absence of blank (null or empty string) values, yet a null in a field that does not apply to a record is not a gap. Inference: a count of nulls understates gaps when missing values are disguised as defaults, and overstates them when nulls mean not applicable. Statistical treatment of missing values, such as imputation, belongs to sampling and study design (ST.SD).',
-      authority: 'standard',
+        'Fact: completeness is not accuracy. The UK Government framework warns not to confuse them, and DAMA UK notes that a mandatory field can be 100% complete and still wrong. Fact: DAMA UK measures completeness as the absence of blank (null or empty string) values. Fact: Schelter and colleagues measure completeness only where an attribute applies: a shoe size missing for a notebook is not a gap. Inference: a count of nulls understates gaps when missing values are disguised as defaults, and overstates them when nulls mean not applicable. Statistical treatment of missing values, such as imputation, belongs to sampling and study design (ST.SD).',
+      authority: 'established',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -137,12 +142,13 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso25000-25012', 'Quotes the ISO/IEC 25012 definition of completeness', 'Completeness (ISO/IEC 25012 §5.3.1, quoted)'],
-        ['dama-uk-dqd-2013', 'Proportion of stored data against 100% complete; absence of blank values; related to validity and accuracy; school example', 'p. 8'],
-        ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Functional forms: simple ratio'],
         ['wang-strong-1996', 'Completeness as sufficient breadth, depth, and scope for the task at hand; a contextual dimension', 'Appendix D1; Summary and conclusions'],
+        ['schelter-2018', 'Completeness as the degree to which an entity includes the data required to describe a real-world object; measured only where an attribute applies', '§2'],
+        ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Functional forms: simple ratio'],
+        ['dama-uk-dqd-2013', 'Proportion of stored data against 100% complete; absence of blank values; related to validity and accuracy; school example', 'p. 8'],
         ['gov-uk-dqf-2020', 'Completeness as the degree to which records are present; not to be confused with accuracy', 'Core data quality dimensions'],
         ['abedjan-2015', 'Explicit missing data as null or default values; disguised missing values', '§3.4'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of completeness', 'Completeness'],
       ],
     },
     {
@@ -154,13 +160,13 @@ export const content: DomainContent = {
       scopeNote:
         'Covers the quality of data only. The guarantees a database gives when data change concurrently or are replicated, such as transaction consistency and consistency models, are different concepts (AS.TC). Presenting data always in the same format is representational consistency, which Wang and Strong treat as a separate dimension.',
       explanation:
-        'Consistency checks data against other data, not against the world. ISO/IEC 25012 applies it among the data about one entity, such as an order that cannot be delivered before it is placed, and across similar data for comparable entities. DAMA UK applies it across representations of the same thing, such as one student’s date of birth held in two systems. Batini and Scannapieco, as cited by Ehrlinger and Wöß, frame it as the violation of semantic rules defined over data items. Pipino, Lee, and Wang measure it as the share of consistency checks passed, and give referential integrity as one instance.',
+        'Consistency checks data against other data, not against the world. ISO/IEC 25012, in the text quoted on the ISO 25000 portal, applies it among the data about one entity and across similar data for comparable entities; an order recorded as delivered before it was placed is an illustration. DAMA UK applies it across representations of the same thing, such as one student’s date of birth held in two systems. Batini and Scannapieco, as cited by Ehrlinger and Wöß, frame it as the violation of semantic rules defined over data items, and Schelter and colleagues define it as the degree to which a set of semantic rules is violated. Pipino, Lee, and Wang measure it as the share of consistency checks passed, and give referential integrity as one instance.',
       use: 'Check consistency wherever the same fact is held in more than one place, after data are integrated, and where fields constrain each other. Write each rule as a testable condition, count the violations, and report the share of checks passed.',
       example:
         'A student’s date of birth is 4 March 2014 in the school register and 3 April 2014 in the student database. The two values contradict each other, so at least one is wrong, but the check alone cannot say which.',
       watchOut:
         'Fact: DAMA UK notes that data can be consistent without being valid or accurate: two systems can agree on the same wrong value. Fact: the word is a homonym; transaction and replica consistency in databases mean something else, so qualify it. Inference: a consistency failure shows that something is wrong but not what; resolving it needs a rule for which source is authoritative, which is a master data question (MS.MR).',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -174,12 +180,13 @@ export const content: DomainContent = {
       lifecycle: ['store', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso25000-25012', 'Quotes the ISO/IEC 25012 definition of consistency, within one entity and across comparable entities', 'Consistency (ISO/IEC 25012 §5.3.1, quoted)'],
-        ['dama-uk-dqd-2013', 'Absence of difference between representations of a thing; consistency possible without validity or accuracy; school example', 'p. 13'],
         ['ehrlinger-woss-2022', 'Consistency as the violation of semantic rules over data items, after Batini and Scannapieco', '§2.2.3'],
+        ['schelter-2018', 'Consistency as the degree to which a set of semantic rules is violated; intra- and inter-relation constraints', '§2'],
+        ['dama-uk-dqd-2013', 'Absence of difference between representations of a thing; consistency possible without validity or accuracy; school example', 'p. 13'],
         ['pipino-2002', 'Consistency as a simple ratio of violations to checks; referential integrity as an instance', 'Functional forms: simple ratio'],
         ['gov-uk-dqf-2020', 'Consistency as values that do not contradict other values for the same entity', 'Core data quality dimensions'],
         ['wang-strong-1996', 'Representational consistency as a separate representational dimension', 'Appendix D1'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of consistency, within one entity and across comparable entities', 'Consistency'],
       ],
     },
     {
@@ -189,14 +196,14 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A data quality dimension that describes the degree to which the age of data suits the task that uses them.',
       scopeNote:
-        'Timeliness is relative to a task. How recently a value was updated, whatever the use, is currency (currentness in ISO/IEC 25012), which is one input to timeliness.',
+        'Timeliness is relative to a task. Currency, the age of the data in the measure of Ballou and colleagues that Pipino, Lee, and Wang report, is one input to timeliness. ISO/IEC 25012 names a related characteristic currentness; its text was not read for this entry, so whether the two are one concept is left open.',
       explanation:
         'Data age from the moment the event they record happens. Timeliness asks whether that age is acceptable for the job: yesterday’s stock levels may suit a monthly report and fail a same-day delivery promise. Pipino, Lee, and Wang give the measure of Ballou and colleagues: the larger of zero and one minus the ratio of currency to volatility, where currency is the age of the data when received plus the time until delivery, and volatility is how long data stay valid. An exponent tunes how fast data lose value for a task. DAMA UK measures it simply as the time between the real-world event and its recording.',
       use: 'Set a timeliness requirement for each use, as a maximum acceptable delay or age, and measure the lag from event to availability against it. Judge volatile data more strictly than static data, since time acts differently on each.',
       example:
         'A parent gives a new emergency contact number on 1 June, and the school enters it on 4 June. The agreed limit for changes is two days, so the three-day delay breaches the timeliness requirement.',
       watchOut:
-        'Fact: authorities differ. Wang and Strong, and Batini and Scannapieco as cited by Ehrlinger and Wöß, make timeliness relative to the task; DAMA UK frames it against a required point in time and measures delay. ISO/IEC 25012 lists currentness as an inherent characteristic, and ISO/IEC 5259-2 adds timeliness as a separate one. Inference: keep the two apart, since data can be fully up to date and still arrive too late for a decision. Fact: DAMA UK relates timeliness to accuracy, because accuracy decays with time.',
+        'Fact: authorities differ. Wang and Strong, and Batini and Scannapieco as cited by Ehrlinger and Wöß, make timeliness relative to the task; DAMA UK frames it against a required point in time and measures delay. Inference: keep timeliness apart from currency, since data can be fully up to date and still arrive too late for a decision. Fact: DAMA UK relates timeliness to accuracy, because accuracy decays with time.',
       authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -216,7 +223,6 @@ export const content: DomainContent = {
         ['pipino-2002', 'Timeliness relative to the task; the currency and volatility measure of Ballou and colleagues', 'Functional forms: min or max operation'],
         ['dama-uk-dqd-2013', 'Data representing reality from the required point in time; measured as a time difference; related to accuracy', 'p. 10'],
         ['gov-uk-dqf-2020', 'Timeliness as an accurate reflection of the period represented; lag suited to the use', 'Core data quality dimensions'],
-        ['iso-iec-5259-2-2024', 'Currentness and timeliness listed as separate characteristics', 'Contents, §6.2.5, §6.5.9'],
       ],
     },
     {
@@ -224,17 +230,18 @@ export const content: DomainContent = {
       title: 'null',
       type: 'concept',
       aliases: [{ term: 'null value', type: 'synonym' }],
-      definition: 'A marker that stands in place of a data value to show that no value is present, whether the value is unknown, does not apply, or it is not known which.',
+      definition:
+        'A condition in which an attribute has no value for an entity instance, because the value does not apply or is not known, shown in a database by a marker in place of the value.',
       scopeNote:
         'A null is how a missing value is represented explicitly. An empty string, a zero, or a default such as 1 January is a value, not a null; when one stands in for a missing value, it is a disguised missing value. The statistical treatment of missing data, such as missingness mechanisms and imputation, is ST.SD.',
       explanation:
-        'A database needs a way to record that a value is missing. SQL marks the absence of a value with a single null that belongs to every data type. Abiteboul, Hull, and Vianu describe several kinds: an unknown null, where a value exists but is not recorded (a phone number nobody collected); a nonexisting null, where no value can exist (the direct manager of a chief executive); and a no-information null, where it is not known which applies. SQL uses one marker for all of them, so the reason a value is missing is lost unless it is recorded elsewhere. Under SQL’s three-valued logic, a comparison with a null is unknown, neither true nor false.',
+        'A database needs a way to record that a value is missing. FIPS 184 (IDEF1X) defines null as a condition where the value of an attribute is not applicable or not known for an entity instance, and gives a window whose colour is null because a clear window has no colour. The SQL-92 draft text marks the absence of a value with a single null that belongs to every data type. Abiteboul, Hull, and Vianu describe several kinds: an unknown null, where a value exists but is not recorded (a phone number nobody collected); a nonexisting null, where no value can exist (the direct manager of a chief executive); and a no-information null, where it is not known which applies. SQL uses one marker for all of them, so the reason a value is missing is lost unless it is recorded elsewhere. Under SQL’s three-valued logic, a comparison with a null is unknown, neither true nor false.',
       use: 'Decide for each field what a null means and whether it is allowed, and declare mandatory fields as not null. Where the reason for a missing value matters, record it in a separate field rather than overloading the value. When querying, test for nulls explicitly and check how each operation treats them.',
       example:
         'An employee table has a column for the date someone left. For current staff it does not apply, and for a few leavers the date was never captured. Both show as null, so a query for staff with no leaving date counts those leavers as current staff.',
       watchOut:
-        'Fact: SQL treats nulls differently in different places. Libkin and Peterfreund show that WHERE keeps only rows whose condition is true, constraints such as UNIQUE hold unless they evaluate to false, and grouping and set operations treat two nulls as equal; queries that look equivalent, such as NOT IN and NOT EXISTS, can then return different rows. Fact: a null is not a zero, an empty string, or a default. Inference: counting nulls is a weak completeness measure, since a null may be correct and a missing value may hide behind a default. Opinion: an explicit reason code for missing values is worth its cost wherever missingness drives decisions.',
-      authority: 'emerging',
+        'Fact: FIPS 184 was withdrawn as a federal standard in 2008, and no later NIST definition of null replacing it was found; it is cited for its definition. Fact: FIPS 184 calls a null a condition and the SQL text a special value or mark; both mean that no value is present. Fact: SQL treats nulls differently in different places. Libkin and Peterfreund show that WHERE keeps only rows whose condition is true, constraints such as UNIQUE hold unless they evaluate to false, and grouping and set operations treat two nulls as equal; queries that look equivalent, such as NOT IN and NOT EXISTS, can then return different rows. Fact: a null is not a zero, an empty string, or a default. Inference: counting nulls is a weak completeness measure, since a null may be correct and a missing value may hide behind a default. Opinion: an explicit reason code for missing values is worth its cost wherever missingness drives decisions.',
+      authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -248,8 +255,9 @@ export const content: DomainContent = {
       lifecycle: ['store', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-9075-1992', 'Null value as a special value, or mark, that indicates the absence of any data value; one null in every data type', '§3.1.3 r); §4.1'],
+        ['fips-184-1993', 'Null as a condition where a value of an attribute is not applicable or not known for an entity instance; the clear-window example', '§2.45; §3.4.1'],
         ['abiteboul-hull-vianu-1995', 'Null values for unknown values; nonexisting and no-information nulls', 'ch. 19, §19.1 and §19.5 (Other nulls in brief)'],
+        ['iso-iec-9075-1992', 'Supporting only (draft text): null value as a special value, or mark, that indicates the absence of any data value; one null in every data type', '§3.1.3 r); §4.1'],
         ['libkin-peterfreund-2023', 'Three-valued logic and the different treatments of nulls in conditions, constraints, and grouping', '§1'],
         ['dama-uk-dqd-2013', 'Completeness measured as the absence of blank (null or empty string) values', 'p. 8'],
       ],
@@ -268,7 +276,7 @@ export const content: DomainContent = {
       example:
         'For an emergency contact field, a completeness measure is one minus the share of blank values: 6 blanks in 300 records gives 0.98. With a threshold of 0.99 for that field, the data fail for this use, although most records are fine.',
       watchOut:
-        'Fact: ISO/IEC 25024 deliberately sets no ranges or grades, because acceptable values depend on the system and its users; thresholds are always local. Fact: Pipino, Lee, and Wang find that objective measures can disagree with users’ subjective assessments, and recommend running both and investigating the gap. Inference: a measure that is easy to compute, such as a count of nulls, can stand in for a dimension it only partly covers. ISO/IEC standards say measure where many authors say metric; here the two mean the same.',
+        'Fact: ISO/IEC 25024 deliberately sets no ranges or grades, because acceptable values depend on the system and its users; thresholds are always local. Fact: Pipino, Lee, and Wang find that objective measures can disagree with users’ subjective assessments, and recommend running both and investigating the gap. Inference: a measure that is easy to compute, such as a count of nulls, can stand in for a dimension it only partly covers. Fact: ISO/IEC 25024 speaks of measures where many authors, such as Ehrlinger and Wöß, speak of metrics. Opinion: the difference is one of wording, so this entry treats the two as one concept.',
       authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
@@ -297,13 +305,13 @@ export const content: DomainContent = {
       definition: 'A missing value that is recorded as an apparently valid data value, such as a default or placeholder, instead of being marked as missing.',
       scopeNote: 'A disguised missing value hides the absence that a null would show. A null is the explicit marker for a missing value.',
       explanation:
-        'Missing values do not always look missing. Hua and Pei describe them as missing values that appear as potentially valid data values. They arise when a form pre-selects a default, such as the first state in a list or a default gender, or when people enter a placeholder, such as 99999 for a zip code or 1 January to get past a required date of birth. Because each disguise is a legal value, format and range checks pass and the record counts as complete. Disguised values tend to gather on a few frequent values, which is how detection heuristics find them.',
+        'Missing values do not always look missing. Pearson, who named the problem, describes disguised missing data as unknown, inapplicable, or otherwise unspecified responses encoded as valid data values. Hua and Pei define it formally: an entry is disguised missing when its true value is missing but the recorded table holds a legal value from the attribute’s domain, the disguise value. Disguises arise when a form pre-selects a default, such as the first state in a list or a default gender, or when people enter a placeholder, such as 99999 for a zip code or 1 January to get past a required date of birth. Because each disguise is a legal value, format and range checks pass and the record counts as complete. Disguised values tend to gather on a few frequent values, which is how detection heuristics find them.',
       use: 'Suspect a disguise when one value is far more frequent than it should be, especially the first option in a list, a default, a round date, or a run of nines. Compare the records that carry it with the rest: if they look like an unbiased sample of the whole table, the value is probably a disguise. Then fix the source: remove pre-filled defaults and allow an explicit unknown.',
       example:
         'A sign-up form pre-fills the date of birth with 1 January. Months later, 9% of customers appear to share that birthday, far above the 0.3% expected, and an age analysis that treats those dates as real is skewed.',
       watchOut:
-        'Fact: Hua and Pei note that disguised missing data can bias statistics, hypothesis tests, correlation analyses, and regressions, and that a data set widely used in machine learning studies was presumed complete though it contains them. Fact: some records that carry the disguise value are true: some people are born on 1 January. Inference: detection gives candidates, not proof, so confirm with the data’s owners before cleaning. The statistical treatment of the missing values afterwards is ST.SD.',
-      authority: 'established',
+        'Fact: Pearson names the lack of standard codes for missing data as one of the leading causes. Fact: Hua and Pei note that disguised missing data can bias statistics, hypothesis tests, correlation analyses, and regressions, and that a data set widely used in machine learning studies was presumed complete though it contains them. Fact: some records that carry the disguise value are true: some people are born on 1 January. Inference: detection gives candidates, not proof, so confirm with the data’s owners before cleaning. The statistical treatment of the missing values afterwards is ST.SD.',
+      authority: 'emerging',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -315,12 +323,406 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['hua-pei-2007', 'Missing values that appear as potentially valid data values; defaults and January 1 examples; effects on analysis; frequent disguise values', 'Abstract; §1'],
+        ['pearson-2006', 'Names disguised missing data: unknown, inapplicable, or unspecified responses encoded as valid data values; lack of standard missing-data codes as a leading cause', 'Abstract'],
+        ['hua-pei-2007', 'Missing values that appear as potentially valid data values; formal definition of a disguised missing entry and disguise value; defaults and January 1 examples; effects on analysis; frequent disguise values', 'Abstract; §1; §2'],
         ['abedjan-2015', 'Disguised missing values from pre-populated form fields and placeholders such as 99999; detection by unbiased-sample heuristic', '§3.4'],
+      ],
+    },
+
+    // DQ.PA Profiling and assessment
+    {
+      id: 'data-profiling',
+      title: 'data profiling',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A technique that examines an existing data set to derive metadata about it, such as data types, value ranges and frequencies, null counts, and dependencies between columns.',
+      scopeNote:
+        'Profiling describes what the data contain; judging that against the requirements of a use is data quality assessment. Exploring data to answer a business question is exploratory data analysis (AB.ED). Profiling of people, in the data protection sense, is a different concept (GV.ET).',
+      explanation:
+        'Profiling answers the question of what is actually in a data set before anyone relies on it. Abedjan, Golab, and Naumann describe it as determining metadata about a given data set, from simple statistics per column (the number of null and distinct values, the data type, the most frequent patterns) to metadata over several columns that is harder to compute, such as correlations, unique column combinations, and functional and inclusion dependencies. Rahm and Do describe it as the instance analysis of individual attributes, deriving data type, length, value range, discrete values and their frequency, uniqueness, null occurrence, and typical string patterns, and they place it in the data analysis that starts data cleaning. Ehrlinger and Wöß, following Abedjan and colleagues, call it an essential task before any measurement or monitoring of quality.',
+      use: 'Profile a data set when you first receive it, before you design checks or transformations, and again when a source changes. Look at each column’s type, range, null share, distinct count, and most frequent values and patterns. Then look across columns for keys and dependencies. Treat surprises, such as one value far more frequent than expected, as questions for the data’s owners.',
+      example:
+        'A team receives a supplier file of 50,000 products. Profiling shows that the weight column holds text, not numbers, that 12% of weights are blank, that the value 0 appears 4,000 times, and that the product code is unique in every row. The team now knows which column can serve as a key and which needs work before use.',
+      watchOut:
+        'Fact: Rahm and Do limit profiling to single attributes and leave relationships among attributes to data mining, while Abedjan and colleagues include dependencies across columns. Fact: Ehrlinger and Wöß report that Abedjan and colleagues see no clearly defined, widely accepted line between profiling and data mining. Fact: a profile is metadata, not a verdict; Ehrlinger and Wöß keep profiling apart from quality measurement. Inference: a profile of a sample can miss rare defects, so profile the full data set where you can. Opinion: keep each profile, so that later profiles show what changed.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['abedjan-2015', 'Profiling as determining metadata about a given data set; single-column statistics and multi-column dependencies', 'Abstract'],
+        ['rahm-do-2000', 'Data profiling as the instance analysis of individual attributes, within the data analysis step of data cleaning', '§3; §3.1'],
+        ['ehrlinger-woss-2022', 'Profiling as collecting metadata about a data set, essential before measurement or monitoring; no sharp line with data mining', '§2.1.1; §3 (requirements catalogue)'],
+      ],
+    },
+    {
+      id: 'data-quality-assessment',
+      title: 'data quality assessment',
+      type: 'technique',
+      aliases: [{ term: 'DQ assessment', type: 'abbreviation' }],
+      definition:
+        'A technique that measures data along chosen quality dimensions and evaluates the results against the requirements of a use, to conclude how fit the data are at that point.',
+      scopeNote:
+        'Assessment judges one data set against the requirements of a use; data quality is the property being judged. Data profiling only describes what the data contain; assessment draws a conclusion from measures against requirements.',
+      explanation:
+        'Assessment turns measurement into a judgement. Ehrlinger and Wöß, after Sebastian-Coleman, note that assessment extends measurement by evaluating the results and drawing a conclusion about the object assessed. Cichy and Raß, after Maydanchik, define its goal as identifying erroneous data elements and measuring their impact on business processes. Pipino, Lee, and Wang combine subjective assessments, such as questionnaires of the people who collect, hold, and use the data, with objective measures computed from the data, and investigate where the two disagree. The UK Government guidance gives a practical sequence: identify the critical data, set data quality rules for it, measure a baseline, document the findings, prioritise and set goals for improvement, and find the root cause of each failure. A chosen set of data quality dimensions, each with its measures, is the frame an assessment uses.',
+      use: 'Assess before a data set is put to a new use, when a problem is reported, or as a baseline before improvement work. Start from the use: name the critical fields, choose the dimensions that matter, and set rules and thresholds with the users. Measure, compare with the thresholds, and record the result with its date, so later assessments can be compared with it.',
+      example:
+        'Before a council uses its property register to bill a new charge, it assesses the address, owner, and floor-area fields. Address completeness is 99.6% against a target of 99.5%, but a sample checked on site shows floor area wrong in 7% of records against a 2% limit. The register is judged fit for sending letters but not yet for billing.',
+      watchOut:
+        'Fact: Ehrlinger and Wöß note that assessment and measurement are often used as synonyms, although the data quality literature distinguishes them. Fact: Pipino, Lee, and Wang find that objective measures and users’ perceptions can disagree, and treat the gap as something to investigate. Fact: the UK Government guidance notes that assessing the same data for different uses gives different results. Inference: an assessment is a snapshot; it says nothing about next month unless it is repeated. Opinion: report the result per use and per critical field, not as one score for the data set.',
+      authority: 'established',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['cross-cutting'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['ehrlinger-woss-2022', 'Assessment extends measurement by evaluating the results and drawing a conclusion, after Sebastian-Coleman; often confused with measurement', '§2.1.2'],
+        ['cichy-rass-2019', 'The goal of data quality assessment as identifying erroneous data elements and measuring their impact, after Maydanchik', '§IV'],
+        ['pipino-2002', 'Subjective and objective assessments, and investigating where they disagree', 'Introduction; Assessments in practice'],
+        ['gov-uk-dqf-guidance-2020', 'Steps from critical data and data quality rules to a baseline measurement, findings, improvement goals, and root causes; different uses give different results', 'Data quality action planning, steps 1 to 7'],
+      ],
+    },
+    {
+      id: 'root-cause-analysis',
+      title: 'root cause analysis',
+      type: 'technique',
+      aliases: [{ term: 'RCA', type: 'abbreviation' }],
+      definition:
+        'A technique that traces a problem back to the underlying causes that produced it, so that it can be corrected where it arises rather than where it shows.',
+      scopeNote:
+        'Covers the general method as data quality work uses it. The written record of an operational incident and the practice around it, the postmortem, is IP.DO.',
+      explanation:
+        'A defect found in data is usually a symptom. The same wrong value can come from a form that pre-selects a default, a faulty transformation, or a bug in a source system, and each needs a different fix. NIST SP 800-30 defines root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks. The UK Government guidance applies it to data: log quality problems, understand the data’s journey through systems, estimate the cost of fixing and of not fixing, fix as close to the source as possible, check that the data still suit their original purpose, and keep watching for degradation. It also asks whether a cause is systemic or a one-off event, such as an incorrect migration, and notes that there may be more than one cause.',
+      use: 'Run it when a data quality rule fails repeatedly, when the same correction is applied again and again, or when a defect has caused harm. Follow the data back along their path, stage by stage, until you find the step where the defect first appears, then fix that step. Record the cause with the issue, so that a recurrence can be recognised.',
+      example:
+        'A retailer corrects negative stock levels in its warehouse report every Monday. Tracing the records back shows that returns entered at weekends are posted twice by a batch job that reruns after a timeout. Fixing the job’s rerun logic ends the weekly correction.',
+      watchOut:
+        'Fact: NIST frames root cause analysis around risks, while the UK Government guidance applies it to data quality problems; the method is the same, the object differs. Fact: a maturity model quoted in the guidance, from the Environment Agency, places cleansing data rather than focusing on root causes at its second of five levels. Inference: a cause found in another team’s system is fixed only when that team agrees to change it, so the analysis often ends in a question of accountability (GV.OA). Opinion: stop at a cause you can act on; tracing further rarely changes the fix.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['cross-cutting'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['nist-sp-800-30r1-2012', 'Root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks', 'Appendix B, Glossary'],
+        ['gov-uk-dqf-guidance-2020', 'Root cause analysis applied to data quality: its steps, systemic versus one-off causes, fixing at source; maturity level 2 cleanses rather than fixing root causes', 'Data quality action planning, step 7; Data quality root cause analysis; Data maturity models and quality'],
+      ],
+    },
+
+    // DQ.VM Validation and monitoring
+    {
+      id: 'data-validation',
+      title: 'data validation',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A technique that checks whether data, or the process that collects them, are acceptable according to a predefined set of tests, so that data that fail can be rejected, flagged, or corrected before use.',
+      scopeNote:
+        'Validation applies tests at a point in the data’s flow and gives a pass or fail. Measuring quality repeatedly over time is data quality monitoring. Checking input to software to resist attack, in the security sense, is not covered here.',
+      explanation:
+        'Validation applies tests to data and decides whether they are acceptable. NIST SP 800-55 defines it as determining that data, or a process for collecting data, is acceptable according to a predefined set of tests and their results. The operational definition of the European Statistical System, quoted by van der Loo and de Jonge, says the same in other words: it verifies whether a combination of values is a member of a set of acceptable value combinations. Tests range from one field (type, format, range, allowed values) to rules across fields, records, and data sets, and to statistical tests on a whole batch. Schelter and colleagues build validation from declarative checks, such as completeness, uniqueness, and value ranges, that act as unit tests for data and raise errors or warnings. Breck and colleagues validate the data fed to machine learning against a schema that codifies the expectations for correct data.',
+      use: 'Validate where data enter a system and before they are published or used, so defects stop early. Write each test as a rule with a clear pass condition and a severity: block the load, set the record aside, or warn. Keep the rules under version control with the pipeline, and review them when the data or their use changes.',
+      example:
+        'An insurer validates each daily claims file before loading it. Claim date must be a real date no later than today, amount must be positive, and policy number must exist in the policy table. A file with 3% of rows failing the policy check is held back, and the supplier is asked to correct it.',
+      watchOut:
+        'Fact: Breck and colleagues report a bug that pinned one feature to -1, an acceptable value, so the data passed their checks and still harmed the model. Fact: they report that on-call engineers ignore alerts that are spammy or not actionable, and that standard statistical tests were too sensitive for their scale. Inference: validation finds only the defects its rules describe, so a clean result shows conformance to the rules, not accuracy. Opinion: tune severities so that every failure leads to an action.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['nist-sp-800-55v1-2024', 'Data validation as the process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and their results', 'Appendix A, Glossary; §3.1.5, Table 3'],
+        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', '§2'],
+        ['schelter-2018', 'Declarative quality checks as unit tests for data, raising errors or warnings', 'Abstract; §1; §3.1'],
+        ['breck-2019', 'Validation against a schema of expectations; the -1 example; ignored alerts; statistical tests too sensitive', '§1'],
+      ],
+    },
+    {
+      id: 'data-quality-monitoring',
+      title: 'data quality monitoring',
+      type: 'technique',
+      aliases: [{ term: 'DQ monitoring', type: 'abbreviation' }],
+      definition:
+        'A technique that measures the quality of data repeatedly over time and compares each result with thresholds and with earlier results, so that a deterioration is noticed as it happens.',
+      scopeNote:
+        'Monitoring measures quality on and on; data validation tests data at one point in their flow and passes or fails them. Watching pipeline jobs run is job monitoring (IP.DO), and watching a deployed model’s performance is model monitoring (ML.OP).',
+      explanation:
+        'Data that were fit last month may not be fit today, because sources, systems, and the world change. Ehrlinger and Wöß define data quality monitoring as the ongoing measurement of data quality, and separate it from data monitoring, the continuous checking of rules. Taleb and colleagues describe quality monitoring as a continuous quality control process that closes the loop of their quality management framework. In practice the same data quality measures are computed on each new batch or at fixed intervals, stored as a time series, and compared with thresholds or with their own history. Schelter and colleagues detect anomalies in the time series of quality metrics, for example warning when the size of a new batch is more than three standard deviations from the previous mean.',
+      use: 'Monitor data that change and that something important depends on. Choose a few measures for each critical data set, such as row count, the null share of key fields, distinct counts, and age, and record them on every load. Alert on breaches of fixed thresholds and on sudden changes from history, and send each alert to a named owner.',
+      example:
+        'An online shop records, for every hourly orders load, the row count and the share of orders without a delivery postcode. One evening the postcode share jumps from 0.2% to 31%. The alert reaches the team within the hour, and a faulty checkout form release is rolled back before the next day’s dispatch.',
+      watchOut:
+        'Fact: Ehrlinger and Wöß note that the term is mostly used without an established definition, so tools that claim monitoring differ in what they do. Fact: they also note that fully automated monitoring is limited to syntactic and semantic aspects of quality, since judging fitness for a purpose needs the users. Inference: a monitored measure shows that something changed, not why, so an alert starts a diagnosis rather than ending one. Opinion: start with a few measures that have owners; hundreds of unowned measures protect nothing.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['store', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['ehrlinger-woss-2022', 'Data quality monitoring as the ongoing measurement of data quality, separate from data monitoring; no established definition; automation limited to syntactic and semantic aspects', '§2.1.4'],
+        ['taleb-2021', 'Quality monitoring as a continuous quality control process that closes the quality management loop', 'Big data quality management framework: Quality monitoring (p. 31)'],
+        ['schelter-2018', 'Anomaly detection on the time series of data quality metrics; the three standard deviations example', 'Abstract; §3.1'],
+        ['gov-uk-dqf-2020', 'Data subject to change should be regularly monitored to ensure it stays fit for purpose', 'The data lifecycle'],
+      ],
+    },
+    {
+      id: 'data-drift',
+      title: 'data drift',
+      type: 'concept',
+      aliases: [
+        { term: 'covariate drift', type: 'synonym' },
+        { term: 'distribution drift', type: 'synonym' },
+      ],
+      definition: 'A change over time in the statistical distribution of the values of a data set’s attributes, such as the inputs to a model.',
+      scopeNote:
+        'Covers change in the distribution of the data themselves. A change in the relation between the inputs and the target a model predicts is concept drift (ML.OP). A difference between the data a model was trained on and the data it is served is training-serving skew (ML.FR).',
+      explanation:
+        'Data that arrive over time rarely keep the same distribution: customers, sensors, and upstream systems change. Webb and colleagues define covariate drift as a change over time in the distribution of the non-class attributes, P(X), and note that the literature commonly calls it virtual concept drift. Lu and colleagues treat a change in P(X) with an unchanged relation P(y|X) as one of three sources of concept drift, also called virtual drift. Breck and colleagues check for drift between consecutive batches of the same data by computing a distance between their feature distributions and alerting when it exceeds a limit. Drift can be a real change in the world or the effect of a defect, such as a broken upstream feed, and the data alone often cannot tell which.',
+      use: 'Watch for drift in any data set that is refreshed regularly and feeds models, reports, or decisions calibrated on past data. Choose a reference window, compare each new batch with it on the key attributes using a distance or a test, and investigate changes above a limit. Decide with the data’s users whether a confirmed drift needs a fix upstream or a retrained model.',
+      example:
+        'A bank’s loan model was trained when 20% of applications came through a mobile app. After a new app launch the share rises to 70% in a month, and applicants are younger on average. The inputs have drifted although nothing in the pipeline is broken, so the model is checked before it is trusted again.',
+      watchOut:
+        'Fact: terms differ. Webb and colleagues say covariate drift and Lu and colleagues virtual drift, and Lu and colleagues define concept drift broadly as any change in the joint distribution of inputs and target, which includes this case; this reference keeps data drift and concept drift apart. Fact: Breck and colleagues expect some drift between any two days of data, and found a chi-squared test flagged trivial changes at their scale. Inference: drift is a signal to investigate, not a defect in itself. Opinion: set limits per attribute from its own past variation, not one limit for all.',
+      authority: 'established',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['webb-2016', 'Covariate drift, commonly called virtual concept drift, as a change over time in the distribution of the non-class attributes P(X)', '§4.2.2'],
+        ['lu-2020', 'A change in P(X) with P(y|X) unchanged as one source of concept drift (virtual drift); concept drift as any change in the joint distribution', '§2.1'],
+        ['breck-2019', 'Drift between consecutive batches checked with distribution distances; some drift always expected; chi-squared test too sensitive', '§1; §4; Appendix B'],
+      ],
+    },
+
+    // DQ.CR Cleansing and remediation
+    {
+      id: 'data-cleansing',
+      title: 'data cleansing',
+      type: 'technique',
+      aliases: [
+        { term: 'data cleaning', type: 'synonym' },
+        { term: 'data scrubbing', type: 'synonym' },
+      ],
+      definition: 'A technique that detects and removes or corrects errors and inconsistencies in data in order to improve their quality.',
+      scopeNote:
+        'Covers correcting defects in data. Reshaping data for a use is transformation (IP.TR), and the statistical treatment of missing values, such as imputation, is ST.SD.',
+      explanation:
+        'Rahm and Do define data cleaning, also called cleansing or scrubbing, as detecting and removing errors and inconsistencies from data to improve their quality. Ehrlinger and Wöß, after Dasu and Johnson, describe it as correcting erroneous data or data glitches. Rahm and Do classify the problems by source (one source or several) and level (schema or instance), and set out the phases: analyse the data to find the problems, define the transformation workflow and mapping rules, verify them on a sample or copy, run them, and feed the cleaned data back to the sources. Typical steps are splitting free-form fields, correcting entry errors against dictionaries, standardising values into uniform formats, and removing duplicates once matching records have been found.',
+      use: 'Cleanse when data must be used before their source can be fixed, or when combining sources that represent the same things differently. Profile the data first, so that the rules address real problems. Keep the original values, log every change with the rule that made it, and push recurring corrections back to the source so that the same fix is not applied for ever.',
+      example:
+        'Before moving to a new customer system, a utility cleanses 2 million customer records. It splits full names into parts, corrects postcodes against the national address file, writes phone numbers in one format, and merges 40,000 duplicate customers, keeping a log that maps every old record to its new one.',
+      watchOut:
+        'Fact: Ehrlinger and Wöß, citing Maydanchik, warn that automated cleansing can insert new errors that are rarely well understood. Fact: a maturity model quoted in the UK Government guidance treats cleansing data rather than focusing on root causes as a low level of maturity. Fact: Christen and Winkler note that record linkage is also called data cleaning or cleansing; here the two are separate entries. Inference: cleansing downstream treats the symptom, so the same defects return with each new load. Opinion: fix at the source where you can, and cleanse what you cannot yet fix there.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['rahm-do-2000', 'Data cleaning, cleansing, or scrubbing as detecting and removing errors and inconsistencies to improve quality; problem classes; phases; cleaning transformations', '§1; §2; §3; §3.3'],
+        ['ehrlinger-woss-2022', 'Cleansing as correcting erroneous data or data glitches, after Dasu and Johnson; automated cleansing can insert new errors', '§2.1.3'],
+        ['gov-uk-dqf-guidance-2020', 'Cleansing rather than fixing root causes at maturity level 2 of a quoted model', 'Data maturity models and quality'],
+        ['christen-2012-tkde', 'Data cleaning and data cleansing listed as names used for record linkage', '§1'],
+        ['winkler-2006', 'Record linkage also referred to as data cleaning', 'Abstract; §2'],
+      ],
+    },
+    {
+      id: 'data-standardisation',
+      title: 'data standardisation',
+      type: 'technique',
+      aliases: [{ term: 'data standardization', type: 'variant' }],
+      definition:
+        'A data cleansing technique that converts the values of a field into one uniform format, so that the same information is always represented in the same way.',
+      scopeNote:
+        'Covers making representations uniform. Normalisation in the relational model, which removes redundancy from a schema, is a different concept (DM.RD), although NIST SP 800-55 uses normalization for this idea. Agreeing the code lists themselves is reference data management (MS.MR).',
+      explanation:
+        'The same fact can be written in many ways: “44 West Fourth Street” and “44 W. 4th St.”, or dates day first and month first. Elmagarmid, Ipeirotis, and Verykios define data standardisation as standardising the information in certain fields to a specific content format, and place it, with parsing and data transformation, in the data preparation that comes before duplicate detection. Parsing first locates, identifies, and isolates the individual elements of a field, such as the house number and street of an address, so that each can be standardised. Rahm and Do list standardisation among cleaning transformations: converting values to a consistent and uniform format, such as one date format or one letter case. Winkler describes name and address standardisation as replacing the various spellings of a word with a single spelling.',
+      use: 'Standardise before matching records, before comparing values across sources, and before counting categories. Parse compound fields into parts, map variants to one form with a maintained table of synonyms and abbreviations, and use reference data such as postal address files where they exist. Keep the original value next to the converted one.',
+      example:
+        'A charity holds donor addresses typed by hand. Standardisation parses each address into number, street, town, and postcode, expands “Rd” and “Rd.” to “Road”, and writes postcodes in upper case with one space. Two records for the same donor now agree exactly and can be matched.',
+      watchOut:
+        'Fact: Elmagarmid and colleagues note that without standardisation many duplicates are missed, because common identifying information cannot be compared. Fact: Rahm and Do note that standardisation may also condense text, by stemming and by removing prefixes, suffixes, and stop words. Inference: aggressive rules can merge values that really differ, such as two street names that abbreviate alike. Opinion: convert to an external reference format where one exists, not to a private convention.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['elmagarmid-2007', 'Data standardisation as standardising field values to a specific content format; parsing; part of data preparation before duplicate detection', '§2'],
+        ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', '§3.3'],
+        ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '§3.2'],
+        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '§3.1.5, Table 3; Appendix A'],
+      ],
+    },
+    {
+      id: 'entity-resolution',
+      title: 'entity resolution',
+      type: 'technique',
+      aliases: [
+        { term: 'record linkage', type: 'synonym' },
+        { term: 'record matching', type: 'synonym' },
+        { term: 'data matching', type: 'synonym' },
+        { term: 'duplicate record detection', type: 'synonym' },
+        { term: 'merge-purge', type: 'synonym' },
+      ],
+      definition:
+        'A technique that determines which records, within one data set or across several, refer to the same real-world entity, even when the records are not identical.',
+      scopeNote:
+        'Covers deciding which records refer to the same entity. Merging those records into one agreed version, with survivorship rules, is master data management (MS.MR). Matching the columns of two schemas is schema matching (IP.TR).',
+      explanation:
+        'The same customer, patient, or product is often recorded several times, with typing errors, abbreviations, and missing fields, and without a shared key. Elmagarmid, Ipeirotis, and Verykios describe the task as identifying different records that refer to one real-world entity, and list its names by community: record linkage and record matching in statistics, merge-purge and data deduplication in databases, and others. Getoor and Machanavajjhala call it entity resolution and add co-reference resolution and reference reconciliation. Christen gives the usual process: clean and standardise the fields, generate candidate pairs by blocking or other indexing, compare the fields of each pair with similarity functions, classify the pairs as matches, non-matches, or possible matches for clerical review, and evaluate the result. Classification can use rules, the probabilistic Fellegi-Sunter model, or machine learning.',
+      use: 'Use it whenever records about the same things come from several sources, or one source lacks a reliable key: customer lists, patient registers, supplier files. Standardise the fields first, choose comparison functions that suit each field, and measure precision and recall on a hand-labelled sample before trusting the result. Send uncertain pairs to people who know the data.',
+      example:
+        'A hospital group combines the patient indexes of three hospitals. Exact agreement on name and date of birth finds 61,000 shared patients. Comparing names and addresses by similarity, with agreement on date of birth, finds 9,000 more, such as “Jon Smyth, 4 Hill Rd” and “John Smith, 4 Hill Road”, and sends 1,200 uncertain pairs to records staff.',
+      watchOut:
+        'Fact: Christen treats record linkage across databases and deduplication within one database as two forms of the task, while Elmagarmid and colleagues use the names for one problem. Fact: Christen and Winkler note that the task is also called data cleaning or cleansing, which is a broader idea in this reference. Inference: errors run both ways; a false match merges two people’s records, which in health or finance can do more harm than a missed match. Opinion: keep the decision for every pair with its evidence, so that a wrong merge can be undone.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', '§1; §2'],
+        ['getoor-2012', 'Entity resolution as extracting, matching, and resolving entity mentions; its other names', '§1'],
+        ['christen-2012-tkde', 'The record linkage process from cleaning and standardisation to indexing, comparison, classification, clerical review, and evaluation; linkage versus deduplication; names including data cleansing', '§1; §1.1, Fig. 1'],
+        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', 'Abstract; §2'],
+      ],
+    },
+    {
+      id: 'blocking-record-linkage',
+      title: 'blocking (record linkage)',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A technique that divides the records to be compared in entity resolution into groups that share the value of a key, so that only records within the same group are compared.',
+      scopeNote:
+        'Covers the record linkage technique. Blocking in the design of experiments, grouping similar experimental units, is a different concept (ST.EC). Blocking is the traditional form of indexing for record linkage; other indexing methods, such as the sorted neighbourhood method, form candidate pairs differently.',
+      explanation:
+        'Comparing every record with every other grows with the square of the number of records: two files of one million records each give a trillion pairs, almost all of them non-matches. Blocking cuts this down. Christen describes it as the traditional indexing technique of record linkage, which splits the databases into non-overlapping blocks so that only records within each block are compared. The criterion, the blocking key, is one field or a combination of fields, often encoded, for example with a phonetic code, so that similar values fall into the same block. Elmagarmid and colleagues describe it the same way, as subdividing files into mutually exclusive subsets under the assumption that no matches occur across blocks.',
+      use: 'Use it whenever there are too many record pairs to compare them all. Choose blocking keys from fields that are rarely wrong and that spread records evenly, such as postcode or year of birth. Run several passes with different keys, and check on a labelled sample how many true matches the blocking loses.',
+      example:
+        'A statistics office links a survey of 300,000 people to a census of 60 million. Blocking on postcode district and the first letter of the surname cuts the comparisons from 18 trillion to about 40 million, which can run overnight.',
+      watchOut:
+        'Fact: Elmagarmid and colleagues note that blocking can increase false mismatches, because records that disagree on the blocking field are never compared. Fact: Christen uses indexing as the general term and blocking as its traditional form. Inference: an error in a key field hides that record’s match completely, so several passes on independent keys reduce the risk. Opinion: report both how far blocking reduced the comparisons and how many known matches it kept.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['christen-2012-tkde', 'Blocking as the traditional indexing technique that splits databases into non-overlapping blocks; blocking keys; quadratic number of pairs', '§1.1'],
+        ['elmagarmid-2007', 'Blocking as subdividing files into mutually exclusive blocks under the assumption that no matches cross blocks; increased false mismatches', '§5.1.1'],
+        ['sadinle-fienberg-2013', 'Partitioning data files into a common set of blocks so that records in different blocks need not be compared', '§2.1'],
+      ],
+    },
+    {
+      id: 'probabilistic-record-linkage',
+      title: 'probabilistic record linkage',
+      type: 'technique',
+      aliases: [{ term: 'probabilistic matching', type: 'synonym' }],
+      definition:
+        'An entity resolution technique that classifies each pair of records as a match, a non-match, or a possible match for clerical review, from how much more likely their pattern of field agreements is among true matches than among non-matches.',
+      explanation:
+        'Newcombe and colleagues first treated record linkage as a problem of inference, and Fellegi and Sunter gave it a formal model in 1969, as Elmagarmid and colleagues and Winkler recount. Each pair of records gets a comparison vector saying which fields agree. The model compares two probabilities: of that agreement pattern among true matches (M) and among true non-matches (U). Their ratio, or its logarithm, is the matching weight. Pairs above an upper threshold are matches, pairs below a lower threshold are non-matches, and pairs in between go to clerical review, where people decide. Agreement on a rare value, such as an unusual surname, can be given more weight than agreement on a common one. The probabilities are often estimated from the data themselves with the EM algorithm.',
+      use: 'Use it when records share no reliable key and several fields each give partial evidence, such as names, dates of birth, and addresses. Set the two thresholds from the cost of each kind of error and from the staff time available for review. Check the error rates on a hand-checked sample before relying on the links.',
+      example:
+        'A health registry links cancer records to death records. A pair that agrees on surname, date of birth, and postcode scores a weight of 18; a pair that agrees only on surname and year of birth scores 4. With thresholds of 12 and 6, the first is accepted, the second rejected, and pairs scoring between 6 and 12 go to a registrar.',
+      watchOut:
+        'Fact: Elmagarmid and colleagues note that the Fellegi-Sunter approach dominated the field for more than two decades before supervised and other learning methods spread. Fact: they also describe the common assumption that field agreements are conditionally independent, and Winkler’s use of the EM algorithm when it does not hold. Fact: the model decides each pair on its own; Sadinle and Fienberg generalise it to link several files at once while keeping the links consistent across them. Inference: correlated fields, such as town and postcode, count twice under the independence assumption and inflate weights. Opinion: review a sample of automatic matches, not only the possible matches.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['elmagarmid-2007', 'Probabilistic matching models after Newcombe and Fellegi-Sunter; the reject region and clerical review; conditional independence; dominance for two decades', '§4.2; §4.2.1; §4.2.3; §4.3'],
+        ['sadinle-fienberg-2013', 'Fellegi-Sunter likelihood ratios as weights to assign record pairs as matched or unmatched; generalisation to several files; EM estimation', 'Abstract; §1; §6'],
+        ['winkler-2006', 'The Fellegi-Sunter model: M and U, the likelihood ratio as matching weight, the decision rule with clerical review, frequency-based weights', '§3.1'],
       ],
     },
   ],
   relations: [
+    // DQ.DM
     ['data-quality-dimension', 'part_of', 'data-quality', 'Each dimension is one aspect of data quality, which is judged dimension by dimension.'],
     ['accuracy-data-quality', 'kind_of', 'data-quality-dimension', 'Accuracy is the dimension that compares data with the reality they describe.'],
     ['completeness', 'kind_of', 'data-quality-dimension', 'Completeness is the dimension that asks whether expected data are present.'],
@@ -345,11 +747,54 @@ export const content: DomainContent = {
       'completeness',
       'A null marks one missing value; completeness is the degree to which expected values are present, so a null in a field that does not apply is not a gap.',
     ],
+    ['disguised-missing-value', 'related_to', 'null', 'Both record a missing value: a null shows it explicitly, a disguised missing value hides it in a valid-looking value, so only nulls can be counted directly.'],
+    ['disguised-missing-value', 'related_to', 'completeness', 'Disguised values make records look complete, so a completeness measure that counts blanks overstates completeness.'],
+    ['timeliness', 'related_to', 'accuracy-data-quality', 'Accuracy decays as data age, so a timeliness limit also protects accuracy.'],
+    // DQ.PA
     [
-      'disguised-missing-value',
-      'contrasts_with',
-      'null',
-      'Both record a missing value: a null marks it explicitly, a disguised missing value hides it in a valid-looking value, so only nulls can be counted directly.',
+      'data-profiling',
+      'confused_with',
+      'data-quality-assessment',
+      'Profiling derives metadata that describe what the data contain; assessment evaluates measures against the requirements of a use and draws a conclusion.',
     ],
+    ['data-quality-assessment', 'requires', 'data-quality', 'An assessment judges data against the requirements of a use, which is what data quality means.'],
+    ['data-quality-assessment', 'requires', 'data-quality-dimension', 'An assessment is built on a chosen set of dimensions, the aspects it judges.'],
+    ['data-quality-assessment', 'requires', 'data-quality-measure', 'An assessment needs a measure for each dimension before it can compare results with thresholds.'],
+    [
+      'root-cause-analysis',
+      'contrasts_with',
+      'data-cleansing',
+      'Two answers to a recurring defect: root cause analysis fixes the step that produces it, cleansing corrects the data after the fact.',
+    ],
+    // DQ.VM
+    [
+      'data-validation',
+      'confused_with',
+      'data-quality-monitoring',
+      'Validation tests data against rules at one point and passes or fails them; monitoring measures quality repeatedly over time to notice deterioration.',
+    ],
+    ['data-quality-monitoring', 'requires', 'data-quality-measure', 'Monitoring computes the same measures on every load, so the measures must be defined first.'],
+    ['data-drift', 'related_to', 'data-quality-monitoring', 'Drift is found by monitoring the distribution of attributes over time and comparing each batch with a reference.'],
+    // DQ.CR
+    ['data-cleansing', 'requires', 'data-profiling', 'Cleansing starts from an analysis of the data, so that its rules address the problems actually present.'],
+    ['data-standardisation', 'kind_of', 'data-cleansing', 'Standardisation is the cleansing step that makes representations of the same information uniform.'],
+    [
+      'entity-resolution',
+      'confused_with',
+      'data-cleansing',
+      'Some authors call record linkage data cleaning, but entity resolution decides which records describe the same entity, while cleansing corrects erroneous values.',
+    ],
+    ['entity-resolution', 'requires', 'data-standardisation', 'Fields must be in uniform formats before records can be compared reliably.'],
+    ['blocking-record-linkage', 'part_of', 'entity-resolution', 'Blocking is the indexing step that forms the candidate pairs entity resolution compares.'],
+    ['probabilistic-record-linkage', 'kind_of', 'entity-resolution', 'Probabilistic record linkage decides matches from likelihood ratios of field agreement patterns.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-validation', 'related_to', 'integrity-constraint', 'An integrity constraint is a rule declared in the schema and enforced by the database; validation applies such rules, and others, as tests on data in flow.'],
+    ['data-cleansing', 'related_to', 'imputation', 'Imputation, the statistical replacement of missing values, is often run alongside cleansing but is a statistical method, not a defect correction.'],
+    ['entity-resolution', 'related_to', 'golden-record', 'Entity resolution finds the records of one entity; the golden record merges them into one agreed version. The lead may store this as golden record requires entity resolution.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-profiling', 'confused_with', 'exploratory-data-analysis', 'Profiling derives metadata about a data set\'s content and structure; exploratory analysis explores the content to answer a question.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-quality-monitoring', 'related_to', 'anomaly-detection', 'Anomaly detection is the method monitoring often applies to the time series of quality measures.'],
+    ['data-drift', 'confused_with', 'concept-drift', 'Data drift is a change in the distribution of the inputs; concept drift is a change in their relation to the target, which is what degrades a model directly.'],
   ],
 };

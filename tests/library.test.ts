@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import Database from 'better-sqlite3';
 import { completeRecordCodes, migrate, openDatabase, type DB } from '../server/db.ts';
 import { checkIntegrity, ensureSeeded, exportLibrary, importLibrary, syncStarter, type LibraryBundle } from '../server/library.ts';
-import { starterBundle } from '../server/content/index.ts';
+import { assets as starterAssets, starterBundle } from '../server/content/index.ts';
 import * as assets from '../server/assets.ts';
 import * as relations from '../server/relations.ts';
 import * as catalog from '../server/catalog.ts';
@@ -10,15 +10,23 @@ import * as paths from '../server/paths.ts';
 import { getModel } from '../server/catalog.ts';
 import { assetInputSchema, type AssetInput } from '../shared/schema.ts';
 import { AppError } from '../server/errors.ts';
-import { DOMAINS } from '../shared/framework.ts';
+import { DOMAINS, PLACEMENT, RETIRED_ENTRIES } from '../shared/framework.ts';
 
-// Engine tests, run on the placeholder content (server/content/). Fixture names, kept in one place:
-const DOMAIN = 'governance'; // the placeholder entries' home (GV.SM) until Phase 5
-const DOMAIN_NAME = 'Data governance and strategy';
-const CONCEPT = 'placeholder-concept'; // carries alias "stand-in idea" and the content words "lantern", "scaffold"
-const TECHNIQUE = 'placeholder-technique'; // carries alias "dummy procedure"; requires CONCEPT
-const SOURCE = 'placeholder-source';
-const PATH = 'placeholder-path';
+// Engine tests, run on the real starter content (server/content/). Fixtures, kept in one place:
+const DOMAIN = 'data-quality';
+const DOMAIN_NAME = 'Data quality';
+const CONCEPT = 'data-quality'; // a concept with a typed alias; the first step of PATH
+const CONCEPT_TITLE = 'data quality';
+const TECHNIQUE = 'data-quality-assessment'; // a technique that requires CONCEPT, with no other link between the two
+const TECHNIQUE_TITLE = 'data quality assessment';
+const TECHNIQUE_ALIAS = 'DQ assessment';
+const CONTENT_WORD = 'reachable'; // in CONCEPT's body only: no other entry has a word that starts with it
+const INFLECTED = 'purposes'; // CONCEPT's body says "purpose"
+const PREFIX = 'qualit';
+const SOURCE = 'wang-strong-1996'; // CONCEPT's first source
+const PATH = 'judging-data-quality'; // the seed path, which starts at CONCEPT
+const PHASE0_FIXTURES = ['placeholder-concept', 'placeholder-technique']; // retired by the first real batch
+const starterEntry = (id: string) => starterAssets.find((a) => a.id === id)!;
 
 let db: DB;
 beforeEach(() => {
@@ -76,12 +84,16 @@ describe('starter library', () => {
 
   it('keeps typed aliases, facets, and source sections', () => {
     const a = assets.getAsset(db, CONCEPT);
-    expect(a.aliases).toEqual([{ term: 'stand-in idea', type: 'synonym' }]);
-    expect([a.authority, a.lifecycle, a.foundation]).toEqual(['established', ['cross-cutting'], false]);
-    expect(a.roles).toEqual([{ role: 'data-governance-lead', level: 'core' }]);
-    expect(a.sources[0]?.section).toBe('ch. 1');
-    expect(a.sourceDetails[0]?.edition).toBe('1st ed.');
-    expect(a.subdomain?.id).toBe('strategy-maturity');
+    const want = starterEntry(CONCEPT);
+    expect(a.aliases.length).toBeGreaterThan(0);
+    expect(a.aliases).toEqual(want.aliases);
+    expect([a.authority, a.lifecycle, a.foundation]).toEqual([want.authority, want.lifecycle, want.foundation ?? false]);
+    expect(a.roles).toEqual(want.roles);
+    expect(a.sources[0]?.sourceId).toBe(SOURCE);
+    expect(a.sources[0]?.section).toBeTruthy();
+    expect(a.sources[0]?.section).toBe(want.sources[0]?.[2]);
+    expect(a.sourceDetails[0]?.edition).toBe(starterBundle().sources.find((s) => s.id === SOURCE)?.edition);
+    expect(a.subdomain?.id).toBe(PLACEMENT.get(CONCEPT)?.subdomainId);
   });
 
   it('uses no em dashes in starter content', () => {
@@ -125,12 +137,12 @@ describe('search', () => {
   const ids = (q: string, extra = {}) => assets.listAssets(db, { q, ...extra }).map((r) => r.id);
 
   it('ranks an exact title first', () => {
-    expect(ids('Placeholder Technique')[0]).toBe(TECHNIQUE);
-    expect(ids('placeholder concept')[0]).toBe(CONCEPT);
+    expect(ids(TECHNIQUE_TITLE.toUpperCase())[0]).toBe(TECHNIQUE);
+    expect(ids(CONCEPT_TITLE)[0]).toBe(CONCEPT);
   });
 
   it('matches aliases and explains why', () => {
-    const [hit] = assets.listAssets(db, { q: 'dummy procedure' });
+    const [hit] = assets.listAssets(db, { q: TECHNIQUE_ALIAS });
     expect(hit?.id).toBe(TECHNIQUE);
     expect(hit?.match?.field).toBe('alias');
     expect(hit?.match?.excerpt).toContain('\u0002');
@@ -143,15 +155,15 @@ describe('search', () => {
   });
 
   it('matches prefixes and inflections', () => {
-    expect(ids('placehol')).toContain(CONCEPT);
-    expect(ids('scaffolds')).toContain(CONCEPT);
+    expect(ids(PREFIX)).toContain(CONCEPT);
+    expect(ids(INFLECTED)).toContain(CONCEPT);
   });
 
   it('finds content matches with an excerpt', () => {
-    const hit = assets.listAssets(db, { q: 'lantern' }).find((r) => r.id === CONCEPT);
-    expect(hit).toBeDefined();
-    expect(hit?.match?.field).toBe('content');
-    expect(hit?.match?.excerpt?.toLowerCase()).toContain('\u0002lantern\u0003');
+    const hits = assets.listAssets(db, { q: CONTENT_WORD });
+    expect(hits.map((r) => r.id)).toEqual([CONCEPT]);
+    expect(hits[0]?.match?.field).toBe('content');
+    expect(hits[0]?.match?.excerpt?.toLowerCase()).toContain(`\u0002${CONTENT_WORD}\u0003`);
   });
 
   it('is safe against FTS syntax in user input', () => {
@@ -161,7 +173,7 @@ describe('search', () => {
   });
 
   it('combines filters with search', () => {
-    const r = assets.listAssets(db, { q: 'placeholder', type: 'technique' });
+    const r = assets.listAssets(db, { q: 'quality', type: 'technique' });
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((x) => x.type === 'technique')).toBe(true);
     // One concept, one home: a domain filter finds the entries whose home it is.
@@ -183,7 +195,7 @@ describe('asset lifecycle', () => {
   });
 
   it('rejects duplicate titles and unknown references', () => {
-    expect(() => assets.insertAsset(db, draft({ title: 'placeholder concept' }))).toThrow(/already exists/);
+    expect(() => assets.insertAsset(db, draft({ title: CONCEPT_TITLE.toUpperCase() }))).toThrow(/already exists/);
     expect(() => assets.insertAsset(db, draft({ domainId: 'nope' }))).toThrow(/Unknown domain/);
     expect(() => assets.insertAsset(db, draft({ sources: [{ sourceId: 'nope' }] }))).toThrow(/Unknown source/);
   });
@@ -205,7 +217,7 @@ describe('asset lifecycle', () => {
     const links = db.prepare('SELECT count(*) FROM relations WHERE from_id = ? OR to_id = ?').pluck();
     const kept = links.get(TECHNIQUE, TECHNIQUE);
     assets.deleteAsset(db, TECHNIQUE);
-    expect(assets.listAssets(db, { q: 'placeholder technique' }).map((r) => r.id)).not.toContain(TECHNIQUE);
+    expect(assets.listAssets(db, { q: TECHNIQUE_TITLE }).map((r) => r.id)).not.toContain(TECHNIQUE);
     expect(assets.getAsset(db, CONCEPT).related.map((r) => r.asset.id)).not.toContain(TECHNIQUE);
     expect(() => assets.getAsset(db, TECHNIQUE)).toThrow(/not found/);
     expect(links.get(TECHNIQUE, TECHNIQUE)).toBe(kept);
@@ -294,7 +306,7 @@ describe('starter sync', () => {
     ensureSeeded(old, olderBundle([TECHNIQUE]));
     const r = syncStarter(old, starterBundle);
     expect(r.added).toBeGreaterThan(0);
-    expect(assets.getAsset(old, TECHNIQUE).title).toBe('Placeholder Technique');
+    expect(assets.getAsset(old, TECHNIQUE).title).toBe(TECHNIQUE_TITLE);
     expect(assets.getAsset(old, CONCEPT).definition).not.toBe('Old definition of a stand-in.');
     expect(assets.getAsset(old, CONCEPT).updatedAt).toBe(assets.getAsset(old, CONCEPT).createdAt);
     expect(checkIntegrity(old).ok).toBe(true);
@@ -314,6 +326,24 @@ describe('starter sync', () => {
     expect(checkIntegrity(old).ok).toBe(true);
     // A second sync has nothing left to do.
     expect(syncStarter(old, starterBundle)).toEqual({ added: 0, refreshed: 0 });
+  });
+
+  it('retires the Phase 0 fixtures and their path from a library that still holds them', () => {
+    const old = openDatabase(':memory:');
+    ensureSeeded(old, starterBundle);
+    const at = '2026-01-01T00:00:00.000Z';
+    for (const id of PHASE0_FIXTURES) {
+      expect(RETIRED_ENTRIES[id]).toBeNull();
+      assets.insertAsset(old, draft({ title: id.replace('-', ' ') }), { id, origin: 'starter', createdAt: at, updatedAt: at });
+    }
+    paths.upsertPath(old, { id: 'placeholder-path', title: 'Placeholder path', summary: 'Phase 0.', steps: PHASE0_FIXTURES.map((assetId) => ({ assetId, note: 'Phase 0 step.' })) }, 9);
+    old.prepare("INSERT INTO meta (key, value) VALUES ('framework', '2') ON CONFLICT(key) DO UPDATE SET value = '2'").run();
+
+    syncStarter(old, starterBundle);
+    const live = old.prepare('SELECT id FROM assets WHERE deleted_at IS NULL').pluck().all();
+    expect(PHASE0_FIXTURES.filter((id) => live.includes(id))).toEqual([]);
+    expect(paths.listPaths(old).map((p) => p.id)).toEqual(starterBundle().paths!.map((p) => p.id));
+    expect(checkIntegrity(old).ok).toBe(true);
   });
 });
 
@@ -508,7 +538,7 @@ describe('lifecycle facet', () => {
   it('gives every starter entry a lifecycle, and keeps it through export and import', () => {
     const m = getModel(db);
     expect(m.entries.every((e) => e.lifecycle.length >= 1)).toBe(true);
-    expect(assets.listAssets(db, {}).find((x) => x.id === TECHNIQUE)?.lifecycle).toEqual(['plan']);
+    expect(assets.listAssets(db, {}).find((x) => x.id === TECHNIQUE)?.lifecycle).toEqual(starterEntry(TECHNIQUE).lifecycle);
     const before = exportLibrary(db);
     importLibrary(db, JSON.parse(JSON.stringify(before)));
     expect(exportLibrary(db)).toEqual(before);

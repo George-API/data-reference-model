@@ -1,17 +1,15 @@
 // Assembles the starter library into the same bundle format used for import/export,
 // so seeding and restoring share one validated code path.
-import { assets as placeholders } from './assets.ts';
 import { domains, sources } from './sources.ts';
-import { relations as placeholderRelations } from './relations.ts';
 import { DOMAIN_CONTENT } from './entries/index.ts';
 import { paths } from './paths.ts';
 import { subdomains } from './subdomains.ts';
 import type { LibraryBundle } from '../library.ts';
 import { PLACEMENT } from '../../shared/framework.ts';
 
-/** Every starter entry and relation: the placeholder fixtures, then each domain's real content in framework order. */
-export const assets = [...placeholders, ...DOMAIN_CONTENT.flatMap((c) => c.entries)];
-export const relations = [...placeholderRelations, ...DOMAIN_CONTENT.flatMap((c) => c.relations)];
+/** Every starter entry and relation: each domain's content, in framework domain order. */
+export const assets = DOMAIN_CONTENT.flatMap((c) => c.entries);
+export const relations = DOMAIN_CONTENT.flatMap((c) => c.relations);
 
 /** Fixed timestamp keeps the starter library byte-for-byte deterministic. */
 export const STARTER_DATE = '2026-01-01T00:00:00.000Z';

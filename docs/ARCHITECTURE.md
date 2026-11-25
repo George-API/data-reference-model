@@ -9,7 +9,7 @@ server/   db.ts (connection, versioned migrations, daily backup) · assets.ts (C
           library.ts (import/export/seed/sync/integrity)
           app.ts (Hono routes + request guard) · main.ts (entry) · cli.ts (reset/check/export)
           content/ (starter library, typed, validated on load: entries/<domain-id>.ts holds each domain's entries
-          and their side-A relations; sources.ts is the source registry; assets.ts and relations.ts the placeholders)
+          and their side-A relations; sources.ts is the source registry; paths.ts the learning paths)
 shared/   framework.ts: the hierarchy, facets, placements, references, and retirements (the information model's code form)
           identifiers.ts: persistent identifiers (DRM-NNNN) and the rules for them and the references
 src/      lib/ (router, api cache, actions, toast, prefs) · components/ (AssetCard, Connections, RelationMap, ui) · views/ (Library, Inspector, AssetPage, Reference, FrameworkReference, Redirect, KnowledgeMap, DataModel, Explorer, Paths, About, Approach, Help, Manage)

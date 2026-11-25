@@ -6,7 +6,7 @@
  *   sub-domain and never reused; people cite it. A move issues a new code and retires the old one (RETIRED_REFS).
  *
  * Never number by hand: `npm run mint -- <sub-domain> <slug> [slug ...]` prints the next free identifiers.
- * The engine's placeholder fixtures (ids starting `placeholder-`) carry neither. Gate C1c checks these maps.
+ * The retired Phase 0 fixtures (ids starting `placeholder-`) never carry either. Gate C1c checks these maps.
  */
 
 /** Entry slug to persistent identifier, in minting order. Append only; a retired identifier moves to RETIRED_IDS. */
@@ -20,7 +20,7 @@ export const RETIRED_IDS: Record<string, string | null> = {};
 
 export const PID_PATTERN = /^DRM-(\d{4})$/;
 export const REF_PATTERN = /^([A-Z]{2}\.[A-Z]{2})-(\d{2})$/;
-/** Fixtures that keep the engine's tests running until real entries replace them; they carry no identifiers. */
+/** The Phase 0 engine fixtures, now retired (RETIRED_ENTRIES); they never take identifiers. */
 export const isPlaceholder = (id: string) => id.startsWith('placeholder-');
 
 const pidNumber = (pid: string) => Number(PID_PATTERN.exec(pid)?.[1] ?? NaN);

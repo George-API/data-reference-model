@@ -12,6 +12,13 @@ const base = (): Content & Required<Pick<Content, 'sources'>> => ({
 });
 const gate = (content: Content, id: string) => measure(content).metrics.find((m) => m.id === id)!;
 
+// Fixtures: real starter entries (server/content/).
+const CONCEPT = 'data-quality'; // owns the alias "DQ"
+const TECHNIQUE = 'data-quality-assessment'; // its one starter link to CONCEPT: TECHNIQUE requires CONCEPT
+const KIND = 'completeness'; // defined as "A data quality dimension that ...", with a kind of link to GENUS
+const GENUS = 'data-quality-dimension';
+const entry = (c: Content, id: string) => c.entries.find((e) => e.id === id)!;
+
 describe('the standard', () => {
   const { metrics } = measure();
 
@@ -26,21 +33,22 @@ describe('the standard', () => {
 
   it('fails E4 on an unsourced entry, and E8 on an alias owned twice', () => {
     const c = base();
-    c.entries[0]!.sources = [];
+    entry(c, CONCEPT).sources = [];
     expect(gate(c, 'E4').pass).toBe(false);
     const d = base();
-    d.entries[1]!.aliases = [{ term: 'Stand-in idea', type: 'synonym' }];
+    const owned = entry(d, CONCEPT).aliases[0]!.term;
+    entry(d, TECHNIQUE).aliases = [{ term: owned.toLowerCase(), type: 'abbreviation' }];
     expect(gate(d, 'E8').pass).toBe(false);
   });
 
   it('fails E14 outside the facet limits', () => {
     const c = base();
-    c.entries[0]!.lifecycle = ['cross-cutting', 'use'];
+    entry(c, CONCEPT).lifecycle = ['cross-cutting', 'use'];
     expect(gate(c, 'E14').pass).toBe(false);
   });
 
   it('fails R3 on a cycle, R4 on an isolated entry, and R5 and R6 on mixed pairs', () => {
-    const [a, b] = base().entries.map((e) => e.id) as [string, string];
+    const [a, b] = [CONCEPT, TECHNIQUE];
     const cyc = base();
     cyc.relations.push({ fromId: a, toId: b, type: 'requires' }); // the starter link already runs b → a
     expect(gate(cyc, 'R3').pass).toBe(false);
@@ -59,7 +67,7 @@ describe('the standard', () => {
   });
 
   it('fails R7 when an often-confused link states no difference', () => {
-    const [a, b] = base().entries.map((e) => e.id) as [string, string];
+    const [a, b] = [CONCEPT, TECHNIQUE];
     const c = base();
     c.relations = [{ fromId: a, toId: b, type: 'confused_with', note: 'Similar.' }];
     expect(gate(c, 'R7').pass).toBe(false);
@@ -69,10 +77,11 @@ describe('the standard', () => {
 
   it('fails E15 when a definition names an entry as its genus without a kind of link, and passes with one', () => {
     const c = base();
-    const [concept, technique] = c.entries as [Content['entries'][number], Content['entries'][number]];
-    technique.aliases = [...technique.aliases, { term: 'stand-in entry', type: 'synonym' }];
-    expect(gate(c, 'E15').pass).toBe(false); // concept: "Stand-in entry that occupies ..."
-    c.relations.push({ fromId: concept.id, toId: technique.id, type: 'kind_of' });
+    const isLink = (r: Content['relations'][number]) => r.fromId === KIND && r.toId === GENUS && r.type === 'kind_of';
+    expect(c.relations.filter(isLink)).toHaveLength(1);
+    c.relations = c.relations.filter((r) => !isLink(r));
+    expect(gate(c, 'E15').pass).toBe(false);
+    c.relations.push({ fromId: KIND, toId: GENUS, type: 'kind_of' });
     expect(gate(c, 'E15').pass).toBe(true);
   });
 
@@ -93,22 +102,22 @@ describe('the standard', () => {
 
   it('fails S3 on a citation without a section, or a source without an edition', () => {
     const c = base();
-    c.entries[0]!.sources = [{ sourceId: c.entries[0]!.sources[0]!.sourceId }];
+    entry(c, CONCEPT).sources = [{ sourceId: entry(c, CONCEPT).sources[0]!.sourceId }];
     expect(gate(c, 'S3').pass).toBe(false);
     const d = base();
     d.sources[0]!.edition = '';
     expect(gate(d, 'S3').pass).toBe(false);
     const e = base();
-    e.entries[0]!.sources = [{ sourceId: 'unknown-source', section: 'ch. 1' }];
+    entry(e, CONCEPT).sources = [{ sourceId: 'unknown-source', section: 'ch. 1' }];
     expect(gate(e, 'S3').pass).toBe(false);
   });
 
-  it('fails M4c when a written sub-domain holds fewer than 3 real entries, and ignores placeholders and empty ones', () => {
+  it('fails M4c when a written sub-domain holds fewer than 3 real entries, and ignores empty ones', () => {
     const c = base();
     expect(gate(c, 'M4c').pass).toBe(true);
     const placed = new Set([...PLACEMENT.values()].map((p) => p.subdomainId));
     const empty = DOMAINS.flatMap((d) => d.subdomains.map((s) => ({ domainId: d.id, subdomainId: s.id }))).find((s) => !placed.has(s.subdomainId))!;
-    c.entries.push({ ...c.entries[0]!, id: 'real-entry', title: 'Real entry', aliases: [] });
+    c.entries.push({ ...entry(c, CONCEPT), id: 'real-entry', title: 'Real entry', aliases: [] });
     c.placement = new Map([...PLACEMENT, ['real-entry', empty]]);
     expect(gate(c, 'M4c').pass).toBe(false);
   });

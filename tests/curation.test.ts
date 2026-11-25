@@ -1,18 +1,31 @@
 // Engine tests for permanent references and curation (retired references, entries, and domains).
-// The frozen hierarchy gives real domain and sub-domain references; entry references and retirements stay empty
-// until Phase 5 admits entries, so this file adds fixture ones for the placeholder entries (in GV.SM).
+// The frozen hierarchy gives real domain and sub-domain references. Entry references are NOT minted yet: they are
+// issued after independent review (prompts/ENTITIES.md), so this file mints fixture ones for the real entries, numbered
+// in placement order within each sub-domain. The real maps are gate C1c's (tests/records.test.ts), which fails until
+// minting.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+// Fixtures: real starter entries, and the fixture references the mock below gives them.
+const F = vi.hoisted(() => ({
+  CONCEPT: 'data-quality', // first in DQ.DM
+  CONCEPT_REF: 'DQ.DM-01',
+  TECHNIQUE: 'data-quality-assessment', // second in DQ.PA
+  TECHNIQUE_REF: 'DQ.PA-02',
+  MOVED_REF: 'DQ.DM-10', // a fixture retirement: an entry that moved from DQ.DM to DQ.PA (DQ.DM holds 9)
+}));
 
 vi.mock('../shared/framework.ts', async (importOriginal) => {
   const real = await importOriginal<typeof import('../shared/framework.ts')>();
-  const { DOMAIN_REFS, SUBDOMAIN_REFS } = real;
-  const ENTRY_REFS: Record<string, string> = { 'placeholder-concept': 'GV.SM-01', 'placeholder-technique': 'GV.SM-03' };
+  const { DOMAINS, DOMAIN_REFS, SUBDOMAIN_REFS } = real;
+  const ENTRY_REFS: Record<string, string> = Object.fromEntries(
+    DOMAINS.flatMap((d) => d.subdomains.flatMap((s) => s.entries.map(([id], i) => [id, `${DOMAIN_REFS[d.id]}.${SUBDOMAIN_REFS[s.id]}-${String(i + 1).padStart(2, '0')}`]))),
+  );
   return {
     ...real,
     ENTRY_REFS,
-    // GV.SM-02 was merged into GV.SM-03; the dissolved sub-domain GV.OL has no successor.
-    RETIRED_REFS: { 'GV.SM-02': 'GV.SM-03', 'GV.OL': null },
-    RETIRED_ENTRIES: { 'old-placeholder': 'placeholder-concept', 'kept-placeholder': null },
+    // The moved entry's old reference resolves to its new one; the dissolved sub-domain GV.OL has no successor.
+    RETIRED_REFS: { [F.MOVED_REF]: F.TECHNIQUE_REF, 'GV.OL': null },
+    RETIRED_ENTRIES: { 'retired-starter': F.CONCEPT, 'edited-starter': null },
     RETIRED_DOMAINS: { legacy: 'governance' },
     refOf(kind: 'domain' | 'sub' | 'entry', id: string, domainId?: string) {
       if (kind === 'entry') return ENTRY_REFS[id];
@@ -30,11 +43,10 @@ const assets = await import('../server/assets.ts');
 const catalog = await import('../server/catalog.ts');
 const { getModel } = catalog;
 const { assetInputSchema } = await import('../shared/schema.ts');
-const { DOMAINS, DOMAIN_REFS, ENTRY_REFS, RETIRED_ENTRIES, RETIRED_REFS, SUBDOMAIN_REFS } = await import('../shared/framework.ts');
+const { DOMAINS, DOMAIN_REFS, ENTRY_REFS, PLACEMENT, RETIRED_ENTRIES, RETIRED_REFS, SUBDOMAIN_REFS } = await import('../shared/framework.ts');
 const { treeText } = await import('../scripts/blind.ts');
 
-const CONCEPT = 'placeholder-concept';
-const TECHNIQUE = 'placeholder-technique';
+const { CONCEPT, CONCEPT_REF, TECHNIQUE, TECHNIQUE_REF, MOVED_REF } = F;
 
 let db: ReturnType<typeof openDatabase>;
 beforeEach(() => {
@@ -60,10 +72,12 @@ const draft = (over: Record<string, unknown> = {}) =>
 
 describe('permanent references', () => {
   it('finds an entry by its permanent reference, in any case, and follows retired references', () => {
-    expect(assets.listAssets(db, { q: 'GV.SM-01' }).map((a) => a.id)).toEqual([CONCEPT]);
-    expect(assets.listAssets(db, { q: ' gv.sm-01 ' }).map((a) => a.id)).toEqual([CONCEPT]);
-    expect(assets.listAssets(db, { q: 'GV.SM-1' }).map((a) => a.id)).toEqual([CONCEPT]);
-    expect(assets.listAssets(db, { q: 'GV.SM-02' }).map((a) => a.id)).toEqual([TECHNIQUE]);
+    expect(ENTRY_REFS[CONCEPT]).toBe(CONCEPT_REF);
+    expect(ENTRY_REFS[TECHNIQUE]).toBe(TECHNIQUE_REF);
+    expect(assets.listAssets(db, { q: CONCEPT_REF }).map((a) => a.id)).toEqual([CONCEPT]);
+    expect(assets.listAssets(db, { q: ` ${CONCEPT_REF.toLowerCase()} ` }).map((a) => a.id)).toEqual([CONCEPT]);
+    expect(assets.listAssets(db, { q: CONCEPT_REF.replace(/-0(\d)$/, '-$1') }).map((a) => a.id)).toEqual([CONCEPT]);
+    expect(assets.listAssets(db, { q: MOVED_REF }).map((a) => a.id)).toEqual([TECHNIQUE]);
     expect(assets.listAssets(db, { q: 'ZZ.ZZ-99' })).toEqual([]);
   });
 
@@ -107,27 +121,28 @@ describe('curation', () => {
 
     // Framework domains first, then user-created ones; the retired domain is gone.
     expect(catalog.listDomains(db).map((d) => d.id)).toEqual([...DOMAINS.map((d) => d.id), other]);
+    // A starter entry returns to its framework home; a person's entry follows the retired domain's successor.
     const concept = assets.getAsset(db, CONCEPT);
-    expect(concept.domainId).toBe('governance');
-    expect(concept.subdomain?.id).toBe('strategy-maturity');
+    expect(concept.domainId).toBe(PLACEMENT.get(CONCEPT)?.domainId);
+    expect(concept.subdomain?.id).toBe(PLACEMENT.get(CONCEPT)?.subdomainId);
     expect(concept.saved).toBe(true);
     expect(assets.getAsset(db, mine).domainId).toBe('governance');
-    expect(getModel(db).subdomains.find((x) => x.id === 'strategy-maturity')?.code).toBe('SUB-001');
+    expect(getModel(db).subdomains.find((x) => x.id === DOMAINS[0]!.subdomains[0]!.id)?.code).toBe('SUB-001');
     expect(catalog.listDomains(db).map((d) => d.code)[0]).toBe('DOM-001');
     expect(checkIntegrity(db).ok).toBe(true);
   });
 
   it('retires curated-out starter entries once, keeping any a person has edited', () => {
     const at = '2026-01-01T00:00:00.000Z';
-    assets.insertAsset(db, draft({ title: 'Old Placeholder' }), { id: 'old-placeholder', origin: 'starter', createdAt: at, updatedAt: at });
-    assets.insertAsset(db, draft({ title: 'Kept Placeholder' }), { id: 'kept-placeholder', origin: 'starter', createdAt: at, updatedAt: '2026-03-01T00:00:00.000Z' });
+    assets.insertAsset(db, draft({ title: 'Retired Starter' }), { id: 'retired-starter', origin: 'starter', createdAt: at, updatedAt: at });
+    assets.insertAsset(db, draft({ title: 'Edited Starter' }), { id: 'edited-starter', origin: 'starter', createdAt: at, updatedAt: '2026-03-01T00:00:00.000Z' });
     db.prepare("UPDATE meta SET value = '1' WHERE key = 'framework'").run();
 
     syncStarter(db, starterBundle);
 
     const live = (id: string) => db.prepare('SELECT deleted_at IS NULL FROM assets WHERE id = ?').pluck().get(id);
-    expect(live('old-placeholder')).toBe(0);
-    expect(live('kept-placeholder')).toBe(1);
+    expect(live('retired-starter')).toBe(0);
+    expect(live('edited-starter')).toBe(1);
     // Retirement happens once: a later sync leaves everything as it is.
     expect(syncStarter(db, starterBundle)).toEqual({ added: 0, refreshed: 0 });
   });

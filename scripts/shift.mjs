@@ -17,10 +17,10 @@ if (!executablePath) throw new Error('No Chrome/Edge found; set CHROME_PATH');
 
 /** Cold loads: every public route and each tabbed view addressable by URL. */
 const ROUTES = [
-  '/', '/?sort=name', '/?domain=placeholder', '/?sel=placeholder-technique', '/?q=placeholder',
-  '/asset/placeholder-technique', '/explore', '/explore?focus=placeholder-technique',
-  '/reference', '/reference?node=e:placeholder-concept',
-  '/paths', '/paths/placeholder-path', '/about', '/about?view=information', '/about?view=data', '/help', '/manage', '/new',
+  '/', '/?sort=name', '/?domain=data-quality', '/?sel=data-cleansing', '/?q=quality',
+  '/asset/data-cleansing', '/explore', '/explore?focus=data-cleansing',
+  '/reference', '/reference?node=e:data-profiling',
+  '/paths', '/paths/judging-data-quality', '/about', '/about?view=information', '/about?view=data', '/help', '/manage', '/new',
 ];
 /** In-app swaps: click a control and watch everything that was already on screen. */
 const SWAPS = [

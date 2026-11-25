@@ -7,6 +7,10 @@ import { AppError, parse } from '../server/errors.ts';
 import { assetInputSchema } from '../shared/schema.ts';
 import { DOMAINS } from '../shared/framework.ts';
 
+// Fixtures: real starter entries (server/content/).
+const ENTRY = 'data-quality';
+const SEARCHED = { q: 'data quality assessment', id: 'data-quality-assessment' }; // an exact title ranks first
+
 const db = openDatabase(':memory:');
 ensureSeeded(db, starterBundle);
 const api = createApi(db);
@@ -17,8 +21,8 @@ describe('HTTP API', () => {
   it('serves meta and search', async () => {
     const meta = await (await req('/meta')).json();
     expect(meta.domains).toHaveLength(DOMAINS.length);
-    const hits = await (await req('/assets?q=placeholder%20technique')).json();
-    expect(hits[0].id).toBe('placeholder-technique');
+    const hits = await (await req(`/assets?q=${encodeURIComponent(SEARCHED.q)}`)).json();
+    expect(hits[0].id).toBe(SEARCHED.id);
   });
 
   it('turns validation failures into field-level 400 errors', () => {
@@ -35,9 +39,9 @@ describe('HTTP API', () => {
   it('serves no editing routes: the catalogue is read-only', async () => {
     const json = { 'content-type': 'application/json' };
     expect((await req('/assets', { method: 'POST', body: '{}', headers: json })).status).toBe(404);
-    expect((await req('/assets/placeholder-concept', { method: 'DELETE' })).status).toBe(404);
+    expect((await req(`/assets/${ENTRY}`, { method: 'DELETE' })).status).toBe(404);
     expect((await req('/import', { method: 'POST', body: '{}', headers: json })).status).toBe(404);
-    expect((await req('/assets/placeholder-concept')).status).toBe(200);
+    expect((await req(`/assets/${ENTRY}`)).status).toBe(200);
   });
 
   it('serves the library model graph with consistent counts', async () => {
@@ -60,9 +64,9 @@ describe('HTTP API', () => {
 
   it('rejects cross-site writes: non-JSON bodies, foreign origins, and foreign hosts', async () => {
     const before = (await (await req('/meta')).json()).counts.saved;
-    const simple = await req('/assets/placeholder-technique/saved', { method: 'PUT', body: '{}', headers: { 'content-type': 'text/plain' } });
+    const simple = await req(`/assets/${ENTRY}/saved`, { method: 'PUT', body: '{}', headers: { 'content-type': 'text/plain' } });
     expect(simple.status).toBe(400);
-    const foreign = await req('/assets/placeholder-technique/saved', { method: 'PUT', body: '{}', headers: { origin: 'https://evil.example', 'content-type': 'application/json' } });
+    const foreign = await req(`/assets/${ENTRY}/saved`, { method: 'PUT', body: '{}', headers: { origin: 'https://evil.example', 'content-type': 'application/json' } });
     expect(foreign.status).toBe(400);
     const rebound = await req('/meta', { host: 'evil.example:4317' });
     expect(rebound.status).toBe(400);
@@ -70,12 +74,12 @@ describe('HTTP API', () => {
   });
 
   it('allows loopback origins, including the dev server port', async () => {
-    const r = await req('/assets/placeholder-concept/saved', { method: 'PUT', body: '{}', headers: { origin: 'http://localhost:5173', 'content-type': 'application/json' } });
+    const r = await req(`/assets/${ENTRY}/saved`, { method: 'PUT', body: '{}', headers: { origin: 'http://localhost:5173', 'content-type': 'application/json' } });
     expect(r.status).toBe(200);
   });
 
   it('allows same-origin writes', async () => {
-    const r = await req('/assets/placeholder-concept/saved', { method: 'PUT', body: '{}', headers: { origin: 'http://localhost:4317', 'content-type': 'application/json' } });
+    const r = await req(`/assets/${ENTRY}/saved`, { method: 'PUT', body: '{}', headers: { origin: 'http://localhost:4317', 'content-type': 'application/json' } });
     expect(r.status).toBe(200);
   });
 });

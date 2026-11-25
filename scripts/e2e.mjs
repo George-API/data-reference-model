@@ -9,10 +9,14 @@ import puppeteer from 'puppeteer-core';
 
 const PORT = Number(process.env.E2E_PORT ?? 4399); // override to run two suites side by side
 const BASE = `http://127.0.0.1:${PORT}`;
-// Journeys run on the placeholder content (server/content/): two entries, one link, one path, both entries in GV.SM of the
-// frozen hierarchy (ten domains, so only the governance domain holds entries until Phase 5).
-const C = { id: 'placeholder-concept', title: 'Placeholder Concept' };
-const T = { id: 'placeholder-technique', title: 'Placeholder Technique' };
+// Journeys run on the real starter content (server/content/). Fixtures: two linked entries whose titles are not part of
+// any other title, the entry Help uses as its example (FRAMEWORK.exampleEntry), and the seed path.
+// Entry references (DQ.DM-01) are not minted yet: they are issued after independent review, so rows, cards, and
+// citations still show the record code or slug. Those checks stay loosened until minting (marked below).
+const C = { id: 'data-profiling', title: 'data profiling', domain: 'Data quality' };
+const T = { id: 'data-cleansing', title: 'data cleansing' }; // requires C
+const EXAMPLE = { title: 'data quality' };
+const P = { id: 'judging-data-quality', title: 'Judging data quality', steps: 8, first: 'data quality', firstWhy: 'Start here', second: 'data quality dimension' };
 const outDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'drm-e2e-'));
 const BROWSERS = [
@@ -88,12 +92,12 @@ try {
 
   await check('library search ranks exact title first, with match context', async () => {
     await page.click('#global-search');
-    await page.keyboard.type('placeholder concept');
+    await page.keyboard.type(C.title);
     // Wait for the search to land: the expected first row may already be first before it does.
-    await page.waitForFunction(() => new URL(location.href).searchParams.get('q') === 'placeholder concept', { timeout: 5000 });
+    await page.waitForFunction((q) => new URL(location.href).searchParams.get('q') === q, { timeout: 5000 }, C.title);
     await waitText('[data-row] .lt-title', C.title);
-    assert((await text('[data-row] .lt-title')).startsWith(C.title), `first result is not ${C.title}`);
-    assert(url().searchParams.get('q') === 'placeholder concept', 'query not in URL');
+    assert((await text('[data-row] .lt-title')) === C.title, `first result is not ${C.title}`);
+    assert(url().searchParams.get('q') === C.title, 'query not in URL');
   });
 
   await check('Enter from search opens the inspector on the first result', async () => {
@@ -107,21 +111,21 @@ try {
     await clickText('.inspector [role="tab"]', 'Connections');
     await clickText('.inspector .rel-title', T.title);
     await waitText('.inspector .card-title', T.title);
-    assert(url().searchParams.get('q') === 'placeholder concept', 'lost query');
-    assert(await page.$eval('#global-search', (el) => el.value) === 'placeholder concept', 'search box cleared');
-    // Connections read from the viewed entry's side: the technique requires the concept.
+    assert(url().searchParams.get('q') === C.title, 'lost query');
+    assert(await page.$eval('#global-search', (el) => el.value) === C.title, 'search box cleared');
+    // Connections read from the viewed entry's side: T requires C.
     const typed = await page.$$eval('.inspector .rel-label', (els) => els.some((e) => e.textContent.includes('Requires')));
     assert(typed, 'typed connection label not rendered');
   });
 
   await check('focus view and back restore the library state', async () => {
     await clickText('.inspector button', 'Focus view');
-    await page.waitForFunction(() => location.pathname === '/asset/placeholder-technique');
+    await page.waitForFunction((id) => location.pathname === `/asset/${id}`, {}, T.id);
     await waitText('h1.card-title', T.title);
     await shot('03-focus');
     await clickText('.page-bar button', 'Back');
     await page.waitForFunction(() => location.pathname === '/');
-    assert(url().searchParams.get('sel') === T.id && url().searchParams.get('q') === 'placeholder concept', `state lost: ${page.url()}`);
+    assert(url().searchParams.get('sel') === T.id && url().searchParams.get('q') === C.title, `state lost: ${page.url()}`);
     await waitText('.inspector .card-title', T.title);
   });
 
@@ -134,7 +138,7 @@ try {
   await check('each entry shows its code, location, and details', async () => {
     await page.goto(`${BASE}/?sel=${T.id}`, { waitUntil: 'networkidle0' });
     await waitText('.inspector .id-chip .id', 'ENT-');
-    await waitText('.inspector .crumbs', 'Data governance and strategy');
+    await waitText('.inspector .crumbs', C.domain);
     await clickText('.inspector [role="tab"]', 'Details');
     await waitText('.inspector .kv', 'Primary domain');
     // The facets of the model's entry shape (docs/MODEL.md §3).
@@ -173,11 +177,17 @@ try {
   await check('the library table groups entries by lifecycle stage as labels, with no fold toggles', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.lt-l1');
+    // One group per lifecycle stage that some entry acts on first, in life order, and one row per entry.
+    const want = await page.evaluate(async () => {
+      const { entries } = await (await fetch('/api/model')).json();
+      const life = ['plan', 'acquire', 'store', 'transform', 'use', 'retire', 'cross-cutting'];
+      return { stages: life.filter((s) => entries.some((e) => e.lifecycle[0] === s)).length, rows: entries.length };
+    });
     const shape = await page.$$eval('.lt-l1', (d) => [d.length, document.querySelectorAll('.lt-l2').length, document.querySelectorAll('[data-row]').length]);
-    assert(shape.join('/') === '2/0/2', `expected 2 stages / no second level / 2 rows, got ${shape.join('/')}`);
-    // Stages read in life order: the technique plans, the concept cuts across.
-    const groups = await page.$$eval('.lt-l1 .lt-group-name', (n) => n.map((x) => x.textContent).join('|'));
-    assert(groups === 'Plan and design|Cross-cutting', `expected stages in life order, got ${groups}`);
+    assert(shape.join('/') === `${want.stages}/0/${want.rows}`, `expected ${want.stages} stages / no second level / ${want.rows} rows, got ${shape.join('/')}`);
+    const groups = await page.$$eval('.lt-l1 .lt-group-name', (n) => n.map((x) => x.textContent));
+    const order = ['Plan and design', 'Create and acquire', 'Store', 'Prepare and transform', 'Use', 'Retain and retire', 'Cross-cutting'];
+    assert(groups.every((g, i) => order.includes(g) && (i === 0 || order.indexOf(groups[i - 1]) < order.indexOf(g))), `expected stages in life order, got ${groups.join('|')}`);
     const rowH = await page.$eval('[data-row]', (r) => r.getBoundingClientRect().height);
     assert(rowH <= 34, `rows should be compact, got ${rowH}px`);
     assert(!(await page.$('.lt-group button, .lt-fold')), 'groups are labels: no fold toggles');
@@ -202,7 +212,7 @@ try {
     await page.goto(`${BASE}/model?view=guide`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => location.pathname === '/help');
     await waitText('.kinds', 'Techniques');
-    await waitText('.anatomy-example', C.title);
+    await waitText('.anatomy-example', EXAMPLE.title);
     await page.goto(`${BASE}/model?view=data`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('view') === 'data');
     await waitText('.dm-entry .dm-rows', 'rows');
@@ -223,11 +233,13 @@ try {
 
   await check('explorer draws the graph, finds an entry, and narrows to its neighbourhood', async () => {
     await page.goto(`${BASE}/explore`, { waitUntil: 'networkidle0' });
-    await page.waitForFunction(() => document.querySelectorAll('.ex-node').length >= 2);
+    const model = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.map((e) => ({ domainId: e.domainId, lifecycle: e.lifecycle })));
+    await page.waitForFunction((n) => document.querySelectorAll('.ex-node').length === n, {}, model.length);
     const all = await page.$$eval('.ex-node', (n) => n.length);
-    // Entries sit in one labelled, colour-coded region per domain; a region label narrows to that domain.
+    // Entries sit in one labelled, colour-coded region per domain that holds entries; a region label narrows to that domain.
     const regions = await page.$$eval('.ex-region', (n) => n.length);
-    assert(regions === 1, `expected 1 domain region, got ${regions}`);
+    const homes = new Set(model.map((e) => e.domainId)).size;
+    assert(regions === homes, `expected ${homes} domain regions, got ${regions}`);
     await clickText('.ex-region-label', 'Data governance and strategy');
     await page.waitForFunction(() => new URL(location.href).searchParams.get('lens') === 'governance');
     await clickText('.ex-region-label', 'Data governance and strategy');
@@ -236,8 +248,7 @@ try {
     await page.goto(`${BASE}/explore?focus=${T.id}`, { waitUntil: 'networkidle0' });
     await waitText('.ex-panel-title', T.title);
     await clickText('.ex-panel .seg button', '1 hop');
-    // The placeholders are one linked pair, so 1 hop keeps both; real content (Phase 5) restores the strict "fewer than all" check.
-    await page.waitForFunction((all) => document.querySelectorAll('.ex-node').length <= all && document.querySelectorAll('.ex-node').length > 1, {}, all);
+    await page.waitForFunction((all) => document.querySelectorAll('.ex-node').length < all && document.querySelectorAll('.ex-node').length > 1, {}, all);
     await shot('16-explorer-focus');
     await clickText('.ex-panel .ex-neighbours button', C.title);
     await waitText('.ex-panel-title', C.title);
@@ -253,10 +264,13 @@ try {
     await page.goto(`${BASE}/explore?lens=governance`, { waitUntil: 'networkidle0' });
     await waitText('.ex-lens', 'Data governance and strategy');
     // The lifecycle facet lights the entries that act at one stage, wherever they live, and dims the rest.
+    const planning = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.filter((e) => e.lifecycle.includes('plan')).length);
+    const total = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.length);
+    assert(planning > 0 && planning < total, `expected some but not all entries to plan, got ${planning} of ${total}`);
     await page.goto(`${BASE}/explore?stage=plan`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.ex-node');
     const lit = await page.$$eval('.ex-node', (n) => [n.filter((x) => !x.classList.contains('dim')).length, n.filter((x) => x.classList.contains('dim')).length]);
-    assert(lit.join('/') === '1/1', `expected the planning entry lit and the other dimmed, got ${lit.join('/')}`);
+    assert(lit.join('/') === `${planning}/${total - planning}`, `expected the ${planning} planning entries lit and the rest dimmed, got ${lit.join('/')}`);
     await shot('18-explorer-lens');
     // Native tooltips are replaced by one site tooltip.
     await page.goto(`${BASE}/reference`, { waitUntil: 'networkidle0' });
@@ -279,7 +293,8 @@ try {
     await waitText('.page-head h1', 'Reference');
     await page.waitForSelector('.rf-chip');
     const chips = await page.$$eval('.rf-chip', (n) => n.length);
-    assert(chips === 2, `expected every entry as one icon, got ${chips}`);
+    const entries = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.length);
+    assert(chips === entries, `expected every entry (${entries}) as one icon, got ${chips}`);
     // Rows are the field tree; columns are the lifecycle stages, in life order (kind is a tag, not a column).
     const stages = await page.$$eval('.rf-head b', (h) => h.map((x) => x.textContent).join('|'));
     assert(stages === 'Plan and design|Create and acquire|Store|Prepare and transform|Use|Retain and retire|Cross-cutting', `expected the lifecycle stages, got ${stages}`);
@@ -288,9 +303,10 @@ try {
     assert(tops === 1, `expected the column headers on one row, got ${tops} rows`);
     await waitText('.fw-detail h2', 'entries, one screen');
     // Pointing reads the entry and lights its connections; selecting pins it in the URL.
-    await page.hover('.rf-chip[aria-label*="Placeholder Concept"]');
+    const chipOf = `.rf-chip[aria-label$=" ${C.title}"]`;
+    await page.hover(chipOf);
     await waitText('.fw-detail h2', C.title);
-    // Entry references are issued in Phase 5, so until then cards show the record code.
+    // LOOSENED until minting: entry references are issued after independent review, so cards show the record code.
     await waitText('.rf-card', 'ENT-');
     await waitText('.rf-card b', C.title);
     assert((await page.$$eval('.rf-chip.lit', (n) => n.length)) > 0, 'expected connected entries lit');
@@ -316,23 +332,24 @@ try {
       assert(fit.text === longest.definition, `expected the full definition in the card, got "${fit.text}"`);
       assert(fit.inside, 'expected the card fully on screen');
     }
-    await page.hover('.rf-chip[aria-label*="Placeholder Concept"]');
-    await page.click('.rf-chip[aria-label*="Placeholder Concept"]');
-    await page.waitForFunction(() => new URL(location.href).searchParams.get('node') === 'e:placeholder-concept');
+    await page.hover(chipOf);
+    await page.click(chipOf);
+    await page.waitForFunction((id) => new URL(location.href).searchParams.get('node') === `e:${id}`, {}, C.id);
     await page.mouse.move(2, 2);
     await page.waitForFunction(() => !document.querySelector('.rf-card'));
     await waitText('.fw-detail h2', C.title);
+    // LOOSENED until minting: the citation names the slug where it will name the entry reference.
     await waitText('.rf-cite', `Data Reference Model 1.0, ${C.id}: ${C.title}.`);
     await page.click('.rf-links button');
-    await page.waitForFunction(() => new URL(location.href).searchParams.get('node') !== 'e:placeholder-concept');
+    await page.waitForFunction((id) => new URL(location.href).searchParams.get('node') !== `e:${id}`, {}, C.id);
   });
 
   await check('archived pages (Catalogue, Discover, Experimental) redirect, and the header no longer offers them', async () => {
     const cases = [
       ['/catalogue', '/reference', null],
-      ['/catalogue?node=e:placeholder-concept', '/reference', 'e:placeholder-concept'],
+      [`/catalogue?node=e:${C.id}`, '/reference', `e:${C.id}`],
       ['/framework?as=rings', '/reference', null],
-      ['/experimental?view=rings&node=e:placeholder-technique', '/reference', 'e:placeholder-technique'],
+      [`/experimental?view=rings&node=e:${T.id}`, '/reference', `e:${T.id}`],
       ['/discover', '/', null],
     ];
     for (const [from, to, node] of cases) {
@@ -345,27 +362,28 @@ try {
 
   await check('learning path teaches step by step', async () => {
     await page.goto(`${BASE}/paths`, { waitUntil: 'networkidle0' });
-    await clickText('.path-card', 'Placeholder path');
-    await waitText('.step-heading', C.title);
-    await waitText('.step-why', 'foundation');
+    await clickText('.path-card', P.title);
+    await waitText('.step-heading', P.first);
+    await waitText('.step-why', P.firstWhy);
     assert(!(await page.$('.step-understanding')), 'paths no longer track understanding');
     await clickText('.step-nav button', 'Next step');
-    await waitText('.step-heading', T.title);
+    await waitText('.step-heading', P.second);
     await shot('19-path');
   });
 
   await check('explorer shows a path route', async () => {
-    await page.goto(`${BASE}/explore?path=placeholder-path`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/explore?path=${P.id}`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.ex-path');
     const steps = await page.$$eval('.ex-step', (n) => n.length);
-    assert(steps === 2, `expected 2 numbered steps, got ${steps}`);
+    assert(steps === P.steps, `expected ${P.steps} numbered steps, got ${steps}`);
     await shot('21-path-route');
   });
 
   await check('codes identify records and lead straight to them', async () => {
     await page.goto(`${BASE}/?q=ENT-001`, { waitUntil: 'networkidle0' });
     const rows = await page.$$eval('[data-row] .chip-id', (n) => n.map((x) => x.textContent));
-    // Until Phase 5 issues entry references a row shows its record code; Phase 5 restores the GV.SM-01 reference check.
+    // LOOSENED until minting: entry references are issued after independent review, so a row shows its record code.
+    // Minting restores the check that ENT-001 finds the entry and its row shows its reference (DQ.DM-01 style).
     assert(rows.length === 1 && rows[0] === 'ENT-001', `expected one row showing its code, got ${rows}`);
     await page.goto(`${BASE}/?domain=governance`, { waitUntil: 'networkidle0' });
     await waitText('.dt-note', 'Who decides about data');
@@ -402,6 +420,7 @@ try {
   await check('domain filter narrows results; the library has no view presets, type filters, or new-entry button', async () => {
     await page.goto(`${BASE}/?domain=governance`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
+    // LOOSENED until minting: rows show record codes where they will show entry references.
     const refs = await page.$$eval('[data-row] .chip-id', (n) => n.slice(0, 20).map((x) => x.textContent));
     assert(refs.length > 0 && refs.every((x) => x.startsWith('ENT-')), `expected the domain's entries, got ${refs.slice(0, 3)}`);
     assert(!(await page.$('.dt-presets')), 'no Saved or Recent views');
