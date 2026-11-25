@@ -426,6 +426,13 @@ INSERT INTO assets_fts (asset_id, title, aliases, summary, body)
 DELETE FROM meta WHERE key IN ('framework', 'starter');
 `,
   },
+  {
+    version: 12,
+    name: 'source editions',
+    // STANDARD.md S3: a source records the edition read; the section stays on the citation.
+    sql: `ALTER TABLE sources ADD COLUMN edition TEXT;
+DELETE FROM meta WHERE key = 'starter';`,
+  },
 ];
 
 /** Apply every pending migration, or only those up to `upTo` (tests rebuild old libraries this way). */

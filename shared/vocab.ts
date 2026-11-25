@@ -181,6 +181,8 @@ export interface Source {
   title: string;
   authors: string;
   year?: number;
+  /** The edition or version read (STANDARD.md S3). */
+  edition?: string;
   publisher?: string;
   url?: string;
   usageCount: number;

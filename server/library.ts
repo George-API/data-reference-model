@@ -62,6 +62,7 @@ export function exportLibrary(db: DB): LibraryBundle {
     title: s.title as string,
     authors: s.authors as string,
     ...(s.year != null && { year: s.year as number }),
+    ...(s.edition != null && { edition: s.edition as string }),
     ...(s.publisher != null && { publisher: s.publisher as string }),
     ...(s.url != null && { url: s.url as string }),
   }));
@@ -284,14 +285,14 @@ export function syncStarter(db: DB, bundleFn: () => LibraryBundle): { added: num
     }
     const restructured = adoptFramework(db, bundle);
 
-    const sourceRow = db.prepare('SELECT created_at, updated_at, title, authors, year, publisher, url FROM sources WHERE id = ?');
+    const sourceRow = db.prepare('SELECT created_at, updated_at, title, authors, year, edition, publisher, url FROM sources WHERE id = ?');
     const sourceUntouched = db.prepare('UPDATE sources SET updated_at = created_at WHERE id = ?');
     for (const s of bundle.sources) {
       const row = sourceRow.get(s.id) as Record<string, unknown> | undefined;
       if (!row) {
         createSource(db, s, { id: s.id, at: STARTER_DATE });
         added++;
-      } else if (row.updated_at === row.created_at && (row.title !== s.title || row.authors !== s.authors || (row.year ?? undefined) !== s.year || (row.publisher ?? undefined) !== s.publisher)) {
+      } else if (row.updated_at === row.created_at && (row.title !== s.title || row.authors !== s.authors || (row.year ?? undefined) !== s.year || (row.edition ?? undefined) !== s.edition || (row.publisher ?? undefined) !== s.publisher || (row.url ?? undefined) !== s.url)) {
         updateSource(db, s.id, s);
         sourceUntouched.run(s.id);
         refreshed++;

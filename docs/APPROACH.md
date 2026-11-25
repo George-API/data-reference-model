@@ -77,5 +77,6 @@ Changes to the model (domains, facets, the entry shape) need the maintainer and 
 | `research/FRAMEWORKS.md` | The evidence the model is built on (Phase 1 output) |
 | `prompts/SETUP.md` | Phase 0 |
 | `prompts/STRUCTURE.md` | Phases 1 to 3, with review; rerun on any model change |
+| `prompts/ENTITIES.md` | Phase 5: one sub-domain batch of entries, with independent verify; later changes to entries |
 
 Phase 5 adds one prompt, for entries (adapt `../Atlas/docs/prompts/ENTITIES.md`, `CHANGE.md`, and `VERIFY.md` into one).

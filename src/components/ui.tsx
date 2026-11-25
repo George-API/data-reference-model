@@ -367,6 +367,6 @@ export function IdChip({ id }: { id: string }) {
   );
 }
 
-export function formatSource(s: { authors: string; year?: number; title: string; publisher?: string }) {
-  return { lead: `${s.authors}${s.year ? ` (${s.year})` : ''}. `, title: s.title, tail: s.publisher ? `. ${s.publisher}.` : '.' };
+export function formatSource(s: { authors: string; year?: number; title: string; edition?: string; publisher?: string }) {
+  return { lead: `${s.authors}${s.year ? ` (${s.year})` : ''}. `, title: s.title, tail: `${s.edition ? `, ${s.edition.replace(/\.$/, '')}` : ''}${s.publisher ? `. ${s.publisher}` : ''}.` };
 }

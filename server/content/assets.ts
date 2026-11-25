@@ -34,6 +34,6 @@ export const assets: StarterAsset[] = [
     roles: [{ role: 'data-governance-lead', level: 'core' }, { role: 'data-steward', level: 'adjacent' }],
     lifecycle: ['plan'],
     reviewed: '2026-11-25',
-    sources: [['placeholder-source', 'Placeholder citation']],
+    sources: [['placeholder-source', 'Placeholder citation', 'ch. 2']],
   },
 ];

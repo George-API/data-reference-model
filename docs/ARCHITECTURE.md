@@ -8,13 +8,17 @@ server/   db.ts (connection, versioned migrations, daily backup) · assets.ts (C
           relations.ts · catalog.ts (domains, sources, meta, model) · paths.ts (learning paths)
           library.ts (import/export/seed/sync/integrity)
           app.ts (Hono routes + request guard) · main.ts (entry) · cli.ts (reset/check/export)
-          content/ (starter library: sources, assets, relations, paths; typed, validated on load)
-shared/   framework.ts: the hierarchy, facets, references, and retirements (the information model's code form)
+          content/ (starter library, typed, validated on load: entries/<domain-id>.ts holds each domain's entries
+          and their side-A relations; sources.ts is the source registry; assets.ts and relations.ts the placeholders)
+shared/   framework.ts: the hierarchy, facets, placements, references, and retirements (the information model's code form)
+          identifiers.ts: persistent identifiers (DRM-NNNN) and the rules for them and the references
 src/      lib/ (router, api cache, actions, toast, prefs) · components/ (AssetCard, Connections, RelationMap, ui) · views/ (Library, Inspector, AssetPage, Reference, FrameworkReference, Redirect, KnowledgeMap, DataModel, Explorer, Paths, About, Approach, Help, Manage)
 tests/    library.test.ts (data invariants, search) · curation.test.ts (references, retirement; fixture framework)
-          api.test.ts (HTTP + request guard) · icons · design · blind
+          api.test.ts (HTTP + request guard) · icons · design · blind · standard and model (the STANDARD.md gates)
+          records.test.ts (identifiers on the real maps, mint, content layout, docs/records/)
 scripts/  dev.mjs (API + Vite) · e2e.mjs (browser journeys on a throwaway DB) · shift.mjs (layout-shift audit)
           shoot.mjs (screenshots) · metrics.ts (model and entry metrics) · blind.ts (blind-placement inputs)
+          mint.ts (next identifiers for admitted or moved entries)
 ```
 
 ## Data model

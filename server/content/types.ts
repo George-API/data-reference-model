@@ -1,7 +1,8 @@
-import type { Alias, AssetType, Authority, LifecycleStage, RoleTag } from '../../shared/schema.ts';
+import type { Alias, AssetType, Authority, LifecycleStage, RelationType, RoleTag } from '../../shared/schema.ts';
 
 /** A starter entry in the shape of docs/MODEL.md §4. Its home comes from the framework's placement. */
 export interface StarterAsset {
+  /** Slug: the display key (MODEL.md §6). Its persistent identifier and reference live in shared/identifiers.ts and shared/framework.ts. */
   id: string;
   /** Preferred term. */
   title: string;
@@ -18,6 +19,20 @@ export interface StarterAsset {
   foundation?: boolean;
   lifecycle: LifecycleStage[];
   reviewed?: string;
-  /** [sourceId, what the source supports, section] */
+  history?: string;
+  /** [sourceId from sources.ts, what the source supports, section (STANDARD.md S3)] */
   sources: Array<[string, string?, string?]>;
+}
+
+/** [from, type, to, why this connection matters]. Stored once, on side A (docs/MODEL.md §5). */
+export type StarterRelation = [string, RelationType, string, string];
+
+/**
+ * One domain's real entries, and the relations whose side A is one of them (docs/MODEL.md §5).
+ * One file per domain in server/content/entries/, listed in entries/index.ts.
+ */
+export interface DomainContent {
+  domainId: string;
+  entries: StarterAsset[];
+  relations: StarterRelation[];
 }

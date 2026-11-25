@@ -1,9 +1,7 @@
-import type { RelationType } from '../../shared/schema.ts';
+import type { StarterRelation } from './types.ts';
 
-/** [from, type, to, why this connection matters]. Stored once, on side A (docs/MODEL.md §5). */
-export type StarterRelation = [string, RelationType, string, string];
-
-// PLACEHOLDER: one directed link, so the connection views and their journeys have something to draw.
+// PLACEHOLDER: one directed link between the two fixtures, so the connection views and their journeys have
+// something to draw. Real relations live with their side A entry, in server/content/entries/<domain-id>.ts.
 export const relations: StarterRelation[] = [
   ['placeholder-technique', 'requires', 'placeholder-concept', 'Placeholder link: shows how a connection and its reason appear.'],
 ];

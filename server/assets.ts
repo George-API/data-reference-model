@@ -398,7 +398,7 @@ export function getAsset(db: DB, id: string): AssetDetail {
     .prepare(
       `SELECT s.*, x.note, x.section FROM asset_sources x JOIN sources s ON s.id = x.source_id WHERE x.asset_id = ? ORDER BY x.position`,
     )
-    .all(id) as Array<{ id: string; code: string; title: string; authors: string; year: number | null; publisher: string | null; url: string | null; note: string | null; section: string | null }>;
+    .all(id) as Array<{ id: string; code: string; title: string; authors: string; year: number | null; edition: string | null; publisher: string | null; url: string | null; note: string | null; section: string | null }>;
 
   const relRows = db
     .prepare(
@@ -471,6 +471,7 @@ export function getAsset(db: DB, id: string): AssetDetail {
       title: s.title,
       authors: s.authors,
       year: s.year ?? undefined,
+      edition: s.edition ?? undefined,
       publisher: s.publisher ?? undefined,
       url: s.url ?? undefined,
       note: s.note ?? undefined,

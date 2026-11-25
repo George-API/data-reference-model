@@ -85,6 +85,7 @@ export const sourceInputSchema = z.object({
   title: text('Title', 200),
   authors: text('Authors', 200),
   year: z.number().int().min(1500).max(2100).optional(),
+  edition: optionalText(80),
   publisher: optionalText(160),
   url: z
     .string()

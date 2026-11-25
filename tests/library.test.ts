@@ -66,10 +66,11 @@ describe('starter library', () => {
     expect(unsourced).toEqual([]);
   });
 
-  it('every source is cited and has no invented URL', () => {
+  it('every source is cited, records its edition and year (S3), and links only over https', () => {
     for (const s of catalog.listSources(db)) {
       expect(s.usageCount, s.id).toBeGreaterThan(0);
-      expect(s.url).toBeUndefined();
+      expect([s.edition, s.year].every(Boolean), s.id).toBe(true);
+      if (s.url) expect(s.url, s.id).toMatch(/^https:\/\//);
     }
   });
 
@@ -79,6 +80,7 @@ describe('starter library', () => {
     expect([a.authority, a.lifecycle, a.foundation]).toEqual(['established', ['cross-cutting'], false]);
     expect(a.roles).toEqual([{ role: 'data-governance-lead', level: 'core' }]);
     expect(a.sources[0]?.section).toBe('ch. 1');
+    expect(a.sourceDetails[0]?.edition).toBe('1st ed.');
     expect(a.subdomain?.id).toBe('strategy-maturity');
   });
 

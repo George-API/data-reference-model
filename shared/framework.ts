@@ -39,8 +39,10 @@ export interface FrameworkDomain extends HierarchyNode {
 }
 
 /**
- * Where each starter entry lives, by sub-domain id, foundational first.
- * PLACEHOLDER: the two engine fixtures (server/content/assets.ts) sit in GV.SM until Phase 5 writes real entries.
+ * Where each starter entry lives, by sub-domain id, foundational first, each with why it belongs here. This order is
+ * framework order, which the ledger follows (docs/records/LEDGER.md). Content: server/content/entries/<domain-id>.ts.
+ * PLACEHOLDER: the two engine fixtures (server/content/assets.ts) sit in GV.SM until the first real batch retires
+ * them (prompts/ENTITIES.md §7).
  */
 const PLACEMENTS: Record<string, Array<[id: string, why: string]>> = {
   'strategy-maturity': [
@@ -90,11 +92,14 @@ export const LIFECYCLE: Array<{ id: LifecycleStage; name: string; question: stri
  * Permanent reference identifiers, in the style of a published standard: domain . sub-domain - number
  * (for example GV.SM-01). An identifier is never reused: an entry that moves gets a new one, and a
  * retired entry's identifier is retired with it. New entries take the next free number.
- * Domain and sub-domain references come from the frozen hierarchy's codes. Entry references are issued
- * as Phase 5 admits entries; until then views fall back to record codes (ENT-001).
+ * Domain and sub-domain references come from the frozen hierarchy's codes. Entry references are issued as Phase 5
+ * admits entries, numbered in order of admission inside the sub-domain; views fall back to record codes (ENT-001)
+ * for entries without one. Never number by hand: `npm run mint` prints the next free reference and persistent
+ * identifier (shared/identifiers.ts). Gate C1c checks both maps against placement.
  */
 export const DOMAIN_REFS: Record<string, string> = Object.fromEntries(HIERARCHY.map((d) => [d.id, d.code]));
 export const SUBDOMAIN_REFS: Record<string, string> = Object.fromEntries(HIERARCHY.flatMap((d) => d.subdomains.map((s) => [s.id, s.code])));
+/** Entry slug to reference code (DD.SS-NN). Append only; a moved or retired entry's old code goes to RETIRED_REFS. */
 export const ENTRY_REFS: Record<string, string> = {};
 
 /** The full reference of a domain, sub-domain, or entry; undefined for parts created outside the framework. */

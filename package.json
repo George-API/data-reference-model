@@ -18,7 +18,8 @@
     "db:reset": "tsx server/cli.ts reset",
     "db:check": "tsx server/cli.ts check",
     "db:export": "tsx server/cli.ts export",
-    "metrics": "tsx scripts/metrics.ts"
+    "metrics": "tsx scripts/metrics.ts",
+    "mint": "tsx scripts/mint.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

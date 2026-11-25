@@ -102,11 +102,12 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 | Where | Gated now | Reported until the content exists |
 |---|---|---|
 | Model (`tests/model.test.ts`) | M3, M4 (domains; sub-domains per domain), M10, C1 (unique codes and ids; boundary notes name real nodes) | |
-| Entries (`tests/standard.test.ts`) | E4, E8, E14, R2, R3, R4, R5, R6 | E13; M4 (entries per sub-domain, gated from Phase 5); M7 and M8 (gated from Phase 4) |
+| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, R2, R3, R4, R5, R6, R7, S3, M4 (entries per written sub-domain) | E13; M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4) |
+| Records and identifiers (`tests/records.test.ts`) | C1 (persistent identifiers and entry references: format, sequence, never reused, retirements resolve, every real entry has both, each reference matches its placement); C2 (the ledger has one row per live real entry in framework order, agreeing with the content, and cites only findings in a well-formed register) | |
 | Input (`shared/schema.ts`) | E7 (the definition never uses the term or an alias), E8 (aliases distinct from the term), E14 (facet limits), the seven relation types | |
 | Library integrity (`server/library.ts`) | R5, R6 on every import and sync | |
 
-M5 is measured by the structure review from `scripts/blind.ts <label> hierarchy`. E15 (definition genus and `kind of` agree) and R7 (each often-confused-with link states the difference; its note carries it) are checked by the verifier until definitions are parsed.
+M5 is measured by the structure review from `scripts/blind.ts <label> hierarchy`. E15 is gated on the definition's leading noun phrase (the words after its article, up to the first relative pronoun, preposition, or comma): when that phrase is another entry's term or alias, a `kind of` link to it must exist; a genus phrased otherwise is checked by the verifier. R7 is gated on the link's note stating the difference (at least 20 characters); that both entries state it is checked by the verifier. The two-source minimum for *established* (`MODEL.md` §3.4) and the value score's anchors (`prompts/ENTITIES.md` §1) are checked by the verifier.
 
 ## 8. Why these thresholds
 

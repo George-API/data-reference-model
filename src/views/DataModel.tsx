@@ -101,6 +101,7 @@ const ENTITIES: Entity[] = [
       ['title', 'text', '', 'Title of the work'],
       ['authors', 'text', '', 'Author list'],
       ['year', 'integer', '', 'Publication year'],
+      ['edition', 'text', '', 'Edition or version read, e.g. 3rd ed.'],
       ['publisher', 'text', '', 'Publisher or journal'],
       ['url', 'text', '', 'Optional link'],
     ],

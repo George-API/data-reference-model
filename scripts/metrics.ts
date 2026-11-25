@@ -3,9 +3,12 @@
 // Gated metrics fail `npm run check` (tests/standard.test.ts); reported metrics wait for real entries (Phases 4 and 5).
 // Usage: npm run metrics            (markdown report)
 //        npm run metrics -- --json  (machine-readable)
+import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import {
   DOMAINS,
+  DOMAIN_REFS,
+  ENTRY_REFS,
   FRAMEWORK,
   HIERARCHY,
   HIERARCHY_VERSION,
@@ -13,8 +16,11 @@ import {
   MATCH_TYPES,
   NAMED_OVERLAPS,
   PLACEMENT,
+  RETIRED_REFS,
+  SUBDOMAIN_REFS,
   type HierarchyDomain,
 } from '../shared/framework.ts';
+import { PERSISTENT_IDS, RETIRED_IDS, identifierProblems, isPlaceholder, type IdentifierMaps } from '../shared/identifiers.ts';
 import { HIERARCHICAL_RELATIONS, ROLES, SYMMETRIC_RELATIONS, type AssetData, type RelationType } from '../shared/schema.ts';
 import { starterBundle } from '../server/content/index.ts';
 
@@ -87,14 +93,59 @@ export function findCycle(edges: Array<[string, string]>): string[] | null {
 }
 
 type Entry = AssetData & { id: string };
-type Link = { fromId: string; toId: string; type: RelationType };
+type Link = { fromId: string; toId: string; type: RelationType; note?: string };
+type Placement = ReadonlyMap<string, { domainId: string; subdomainId: string }>;
+type SourceRecord = { id: string; year?: number; edition?: string };
+export interface Content {
+  entries: Entry[];
+  relations: Link[];
+  /** Where each entry lives; defaults to the framework's placement. */
+  placement?: Placement;
+  /** The source registry; defaults to the starter sources. */
+  sources?: SourceRecord[];
+}
 
-/** The entry gates (E, R, and the content-dependent M rules), on the starter content unless given other content. */
-export function measure(content?: { entries: Entry[]; relations: Link[] }, today = new Date()) {
+/** Words that end a definition's leading noun phrase: the genus stops where its delimiting characteristic starts. */
+const GENUS_END = new Set(
+  'that which who whose whom where when whereby in of for with by used from to on at between across within over under into through as and or about against without per'.split(' '),
+);
+/** Lead-ins that put the genus one step later: "a kind of X" has genus X. */
+const GENUS_LEAD = /^(?:kind|type|form|class|category|variety) of /;
+
+/**
+ * The entry a definition names as its genus (E15), or undefined. The genus is the noun phrase after the leading
+ * article. It names an entry when that phrase, or its longest leading part that ends at a word boundary (a relative
+ * pronoun, a preposition, a comma, or the end), is another entry's preferred term or alias, variants included.
+ * So "A metadata repository that ..." can name "metadata repository", never "metadata".
+ */
+export function genusOf(definition: string, self: string, labels: ReadonlyMap<string, string>): string | undefined {
+  const words = definition
+    .toLowerCase()
+    .replace(/[’']/g, '')
+    .replace(/[,;:()]/g, ' , ')
+    .replace(/[^a-z0-9,]+/g, ' ')
+    .trim()
+    .replace(/^(?:a|an|the) /, '')
+    .replace(GENUS_LEAD, '')
+    .split(' ');
+  for (let k = Math.min(words.length, 8); k >= 1; k--) {
+    const head = words.slice(0, k);
+    const next = words[k];
+    if (head.includes(',') || (next !== undefined && next !== ',' && !GENUS_END.has(next))) continue;
+    const owner = labels.get(head.join(' '));
+    if (owner && owner !== self) return owner;
+  }
+  return undefined;
+}
+
+/** The entry gates (E, R, S, and the content-dependent M rules), on the starter content unless given other content. */
+export function measure(content?: Content, today = new Date()) {
   const b = starterBundle();
   const entries = content?.entries ?? (b.assets as unknown as Entry[]);
   const relations = content?.relations ?? (b.relations as Link[]);
-  const domainOf = (id: string) => PLACEMENT.get(id)?.domainId ?? entries.find((e) => e.id === id)?.domainId;
+  const placement: Placement = content?.placement ?? PLACEMENT;
+  const sources: SourceRecord[] = content?.sources ?? b.sources;
+  const domainOf = (id: string) => placement.get(id)?.domainId ?? entries.find((e) => e.id === id)?.domainId;
   const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
 
   // E4: every entry cites at least one source.
@@ -132,10 +183,35 @@ export function measure(content?: { entries: Entry[]; relations: Link[] }, today
   for (const r of relations) typesByPair.set(pairKey(r.fromId, r.toId), new Set([...(typesByPair.get(pairKey(r.fromId, r.toId)) ?? []), r.type]));
   const r5 = [...typesByPair].filter(([, t]) => [...t].some((x) => HIERARCHICAL_RELATIONS.has(x)) && [...t].some((x) => !HIERARCHICAL_RELATIONS.has(x))).map(([k]) => k);
   const r6 = [...typesByPair].filter(([, t]) => t.has('contrasts_with') && t.has('confused_with')).map(([k]) => k);
+  // R7: every often-confused-with link states the difference. Its note carries it, so the note must say something.
+  const r7 = relations.filter((r) => r.type === 'confused_with' && (r.note ?? '').trim().length < 20).map((r) => `${r.fromId} ~ ${r.toId}`);
+  // E15: a definition whose genus is another entry has a kind of link to it (MODEL.md §4, consistency rule).
+  const labels = new Map<string, string>();
+  for (const e of entries) for (const t of [e.title, ...e.aliases.map((a) => a.term)]) labels.set(labelKey(t), e.id);
+  const kindOf = new Set(relations.filter((r) => r.type === 'kind_of').map((r) => `${r.fromId}|${r.toId}`));
+  const e15 = entries.flatMap((e) => {
+    const g = genusOf(e.definition, e.id, labels);
+    return g && !kindOf.has(`${e.id}|${g}`) ? [`${e.id} (genus ${g})`] : [];
+  });
+  // S3: every cited source records its edition and year, and every citation names its section.
+  const registry = new Map(sources.map((s) => [s.id, s]));
+  const s3 = entries.flatMap((e) =>
+    e.sources.flatMap((c) => {
+      const src = registry.get(c.sourceId);
+      if (!src) return [`${e.id} cites unknown ${c.sourceId}`];
+      return [...(!src.edition || !src.year ? [`${c.sourceId} has no edition or year`] : []), ...(!c.section ? [`${e.id} cites ${c.sourceId} without a section`] : [])];
+    }),
+  );
 
-  // M4c (reported until Phase 5): entries per sub-domain, 3 to 15.
-  const subSizes = DOMAINS.flatMap((d) => d.subdomains.map((s) => ({ ref: `${d.code}.${s.code}`, n: s.entries.length })));
-  const offSize = subSizes.filter((s) => s.n < 3 || s.n > 15);
+  // M4c (gated from Phase 5): a written sub-domain, one that holds any real entry, has 3 to 15. M4d reports the rest.
+  const perSub = new Map<string, number>();
+  for (const e of entries) {
+    const sub = placement.get(e.id)?.subdomainId;
+    if (sub && !isPlaceholder(e.id)) perSub.set(sub, (perSub.get(sub) ?? 0) + 1);
+  }
+  const subSizes = DOMAINS.flatMap((d) => d.subdomains.map((s) => ({ ref: `${d.code}.${s.code}`, n: perSub.get(s.id) ?? 0 })));
+  const offSize = subSizes.filter((s) => s.n > 0 && (s.n < 3 || s.n > 15));
+  const unwritten = subSizes.filter((s) => s.n === 0);
   // M7 (reported until Phase 4): role span, sole-core share, and named overlaps. Foundation entries are excluded.
   const tagged = entries.filter((e) => !e.foundation);
   const span = ROLES.map((role) => ({ role, n: new Set(tagged.filter((e) => e.roles.some((r) => r.role === role && r.level === 'core')).map((e) => domainOf(e.id))).size }));
@@ -162,14 +238,143 @@ export function measure(content?: { entries: Entry[]; relations: Link[] }, today
     { id: 'R4', name: 'Entries with no link inside their own domain', value: String(isolated.length), threshold: '0', pass: !isolated.length, gate: true, detail: list(isolated) },
     { id: 'R5', name: 'Hierarchical pairs that also carry an associative link', value: String(r5.length), threshold: '0', pass: !r5.length, gate: true, detail: list(r5) },
     { id: 'R6', name: 'Pairs both contrasting and often confused', value: String(r6.length), threshold: '0', pass: !r6.length, gate: true, detail: list(r6) },
+    { id: 'R7', name: 'Often-confused links whose note states no difference (under 20 characters)', value: String(r7.length), threshold: '0', pass: !r7.length, gate: true, detail: list(r7) },
+    { id: 'E15', name: 'Definitions whose genus is an entry, with no kind of link to it', value: String(e15.length), threshold: '0', pass: !e15.length, gate: true, detail: list(e15) },
+    { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, detail: list(s3) },
+    { id: 'M4c', name: 'Written sub-domains outside 3 to 15 entries', value: String(offSize.length), threshold: '0', pass: !offSize.length, gate: true, detail: list(offSize.map((s) => `${s.ref} ${s.n}`)) },
+    measureIdentifiers(),
+    measureRecords(),
     { id: 'E13', name: 'Entries reviewed within 12 months (6 if emerging)', value: `${entries.length - stale.length} of ${entries.length}`, threshold: '100%', pass: !stale.length, gate: false, detail: list(stale.map((e) => e.id)) },
-    { id: 'M4c', name: 'Sub-domains outside 3 to 15 entries', value: `${offSize.length} of ${subSizes.length}`, threshold: '0', pass: !offSize.length, gate: false, detail: 'Gated from Phase 5, when each sub-domain is written' },
+    { id: 'M4d', name: 'Sub-domains with no real entries yet', value: `${unwritten.length} of ${subSizes.length}`, threshold: '0', pass: !unwritten.length, gate: false, detail: 'Phase 5 writes one sub-domain batch at a time (prompts/ENTITIES.md)' },
     { id: 'M7a', name: 'Roles whose core entries span fewer than 3 domains', value: `${narrow.length} of ${ROLES.length}`, threshold: '0', pass: !narrow.length, gate: false, detail: 'Gated from Phase 4 (roles and paths)' },
     { id: 'M7b', name: 'Domains over 80% sole-core to one role', value: String(dominated.length), threshold: '0', pass: !dominated.length, gate: false, detail: list(dominated) },
     { id: 'M7c', name: 'Named overlaps sharing fewer than 5 entries', value: `${thinOverlaps.length} of ${NAMED_OVERLAPS.length}`, threshold: '0', pass: !thinOverlaps.length, gate: false },
     { id: 'M8', name: 'Roles with a path through their core entries', value: `0 of ${ROLES.length}`, threshold: '100%', pass: false, gate: false, detail: 'Phase 4 writes one path per role' },
   ];
   return { metrics, counts: { entries: entries.length, subdomains: subSizes.length, domains: DOMAINS.length, links: relations.length, sources: b.sources.length } };
+}
+
+/** The real entries (placeholder fixtures excluded), in framework order, with their sub-domain reference. */
+export function realEntries(): Array<Entry & { sub: string }> {
+  const byId = new Map((starterBundle().assets as unknown as Entry[]).map((e) => [e.id, e]));
+  return DOMAINS.flatMap((d) =>
+    d.subdomains.flatMap((s) =>
+      s.entries.flatMap(([id]) => {
+        const e = byId.get(id);
+        return e && !isPlaceholder(id) ? [{ ...e, sub: `${DOMAIN_REFS[d.id]}.${SUBDOMAIN_REFS[s.id]}` }] : [];
+      }),
+    ),
+  );
+}
+
+/** The real identifier maps (shared/identifiers.ts and shared/framework.ts), as the C1c gate reads them. */
+export const identifierMaps = (): IdentifierMaps => ({
+  entries: realEntries().map((e) => ({ id: e.id, sub: e.sub })),
+  pids: PERSISTENT_IDS,
+  retiredIds: RETIRED_IDS,
+  refs: ENTRY_REFS,
+  retiredRefs: RETIRED_REFS,
+});
+
+/** C1c: persistent identifiers and references (MODEL.md §6): formats, sequence, reuse, coverage, placement. */
+export function measureIdentifiers(maps: IdentifierMaps = identifierMaps()): Metric {
+  const problems = identifierProblems(maps);
+  return { id: 'C1c', name: 'Identifier problems (persistent identifiers and references)', value: String(problems.length), threshold: '0', pass: !problems.length, gate: true, detail: problems.slice(0, 8).join('; ') || undefined };
+}
+
+/** A ledger row as the content determines it; the value score, verdict, and findings are the records' own. */
+export interface LedgerRow {
+  ref: string;
+  pid: string;
+  title: string;
+  kind: string;
+  authority: string;
+  reviewed: string;
+}
+
+export const expectedLedger = (): LedgerRow[] =>
+  realEntries().map((e) => ({ ref: ENTRY_REFS[e.id] ?? '?', pid: PERSISTENT_IDS[e.id] ?? '?', title: e.title, kind: e.type, authority: e.authority, reviewed: e.reviewed ?? '?' }));
+
+const readDoc = (rel: string) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+
+/** The body rows of every markdown table in a document, as trimmed cells. Cells never contain a pipe. */
+export function tableRows(md: string): string[][] {
+  const rows: string[][] = [];
+  let inTable = false;
+  for (const line of md.split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t.startsWith('|')) {
+      inTable = false;
+      continue;
+    }
+    if (/^\|[\s|:-]+\|$/.test(t)) continue;
+    if (inTable) rows.push(t.slice(1, -1).split('|').map((c) => c.trim()));
+    inTable = true; // the first row of a table is its header
+  }
+  return rows;
+}
+
+export const FINDING_SEVERITIES = ['major', 'minor', 'note'] as const;
+export const FINDING_STATUSES = ['open', 'accepted', 'rejected', 'fixed', 'verified', 'deferred'] as const;
+export const LEDGER_VERDICTS = ['pass', 'notes'] as const;
+/** Rule IDs a finding may cite: every ID in STANDARD.md, plus the value score and the process itself. */
+export const ruleIds = (standard: string) => new Set([...standard.matchAll(/^\| ([A-Z]\d+) \|/gm), ...standard.matchAll(/\*\*([A-Z]\d+)\.\*\*/g)].map((m) => m[1]!).concat(['Value', 'Process']));
+
+/**
+ * Everything wrong with the records (docs/records/): the findings register is well formed (prompts/ENTITIES.md §5),
+ * and the ledger has exactly one row per live real entry, in framework order, agreeing with the content, with a
+ * valid value score and verdict, citing only findings that exist, and with no open major finding on a live entry.
+ */
+export function recordProblems(ledger: string, findings: string, expected: LedgerRow[], rules: ReadonlySet<string>): string[] {
+  const problems: string[] = [];
+  const found = new Map<string, { severity: string; status: string }>();
+  tableRows(findings).forEach((c, i) => {
+    const [id = '', date = '', , , rule = '', severity = '', , , , status = ''] = c;
+    const at = id || `row ${i + 1}`;
+    if (c.length !== 10) problems.push(`FINDINGS ${at}: ${c.length} columns, needs 10`);
+    if (id !== `F-${String(i + 1).padStart(3, '0')}`) problems.push(`FINDINGS ${at}: IDs run F-001 upwards in order, never reused`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) problems.push(`FINDINGS ${at}: date "${date}" is not YYYY-MM-DD`);
+    const unknown = rule.split(/,\s*/).filter((r) => !rules.has(r));
+    if (unknown.length) problems.push(`FINDINGS ${at}: rule ${unknown.join(', ')} is not in STANDARD.md`);
+    if (!(FINDING_SEVERITIES as readonly string[]).includes(severity)) problems.push(`FINDINGS ${at}: severity "${severity}" is not ${FINDING_SEVERITIES.join(', ')}`);
+    const word = status.split(/[\s(]/)[0] ?? '';
+    if (!(FINDING_STATUSES as readonly string[]).includes(word)) problems.push(`FINDINGS ${at}: status "${status}" does not start with ${FINDING_STATUSES.join(', ')}`);
+    found.set(id, { severity, status: word });
+  });
+
+  const rows = tableRows(ledger);
+  const key = (r: LedgerRow) => [r.ref, r.pid, r.title, r.kind, r.authority, r.reviewed].join(' | ');
+  const actual = rows.map((c) => key({ ref: c[0] ?? '', pid: c[1] ?? '', title: c[2] ?? '', kind: c[3] ?? '', authority: c[4] ?? '', reviewed: c[6] ?? '' }));
+  const want = expected.map(key);
+  if (actual.length !== want.length) problems.push(`LEDGER has ${actual.length} rows for ${want.length} live real entries`);
+  const firstDiff = want.findIndex((w, i) => actual[i] !== w);
+  if (firstDiff >= 0) problems.push(`LEDGER row ${firstDiff + 1} should read "${want[firstDiff]}", found "${actual[firstDiff] ?? 'nothing'}"`);
+  else if (actual.length > want.length) problems.push(`LEDGER row ${want.length + 1} "${actual[want.length]}" is not a live real entry`);
+  for (const c of rows) {
+    const [ref = '?', , , , , value = '', , verdict = '', cited = ''] = c;
+    if (c.length !== 9) problems.push(`LEDGER ${ref}: ${c.length} columns, needs 9`);
+    const v = /^(\d+) \(([1-3]) ([1-3]) ([1-3]) ([1-3]) ([1-3])\)$/.exec(value);
+    const scores = v ? v.slice(2).map(Number) : [];
+    if (!v || scores.reduce((a, b) => a + b, 0) !== Number(v[1])) problems.push(`LEDGER ${ref}: value "${value}" is not "total (breadth consequence frequency authority distinctness)"`);
+    else if (Number(v[1]) < 10 || scores[4] === 1) problems.push(`LEDGER ${ref}: value ${value} is below admission (10 of 15, distinctness above 1)`);
+    if (!(LEDGER_VERDICTS as readonly string[]).includes(verdict)) problems.push(`LEDGER ${ref}: verdict "${verdict}" is not ${LEDGER_VERDICTS.join(' or ')}`);
+    const ids = cited ? cited.split(/,\s*/) : [];
+    for (const f of ids) {
+      const x = found.get(f);
+      if (!x) problems.push(`LEDGER ${ref}: finding ${f} is not in FINDINGS.md`);
+      else if (x.status === 'open' || x.status === 'accepted') {
+        if (x.severity === 'major') problems.push(`LEDGER ${ref}: live entry with open major finding ${f}`);
+        else if (verdict === 'pass') problems.push(`LEDGER ${ref}: verdict pass with finding ${f} still ${x.status}; use notes`);
+      }
+    }
+  }
+  return problems;
+}
+
+/** C2: the records agree with the content (one ledger row per live real entry; a well-formed findings register). */
+export function measureRecords(ledger = readDoc('docs/records/LEDGER.md'), findings = readDoc('docs/records/FINDINGS.md'), expected = expectedLedger()): Metric {
+  const problems = recordProblems(ledger, findings, expected, ruleIds(readDoc('docs/STANDARD.md')));
+  return { id: 'C2', name: 'Record problems (ledger and findings)', value: String(problems.length), threshold: '0', pass: !problems.length, gate: true, detail: problems.slice(0, 8).join('; ') || undefined };
 }
 
 function report() {
