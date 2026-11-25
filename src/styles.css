@@ -1,0 +1,2130 @@
+/* Design system: a calm data-catalog aesthetic. Cool neutral base, one blue for action and
+   selection, a single warm brand mark, monospace for identifiers, typography-led hierarchy. */
+
+:root {
+  --font: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-reading: 'Charter', 'Iowan Old Style', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --surface-3: #eceff2;
+  --rail-bg: #f6f7f9;
+  --border: #e3e7eb;
+  --border-strong: #cbd3da;
+  --text: #11171c;
+  --text-2: #3f4f5c;
+  --text-3: #5f7281;
+  --accent: #2272b4;
+  --accent-hover: #0e538b;
+  --accent-soft: #edf4fa;
+  --accent-text: #1d65a3;
+  --on-accent: #ffffff;
+  --brand: #ff3621;
+  --good: #1f7a4a;
+  --good-soft: #e9f5ee;
+  --warn: #8a5a00;
+  --warn-soft: #fbf4e4;
+  --bad: #b42335;
+  --bad-soft: #fcedef;
+  --focus: #2272b4;
+  --mark: #fff0b3;
+  --shadow: 0 1px 2px rgb(16 24 32 / 0.05), 0 8px 24px rgb(16 24 32 / 0.08);
+  --scrim: rgb(17 23 28 / 0.32);
+
+  /* Domain identity: validated categorical palette (CVD-safe; always paired with a text label). */
+  --d1: #2a78d6; --d2: #eb6834; --d3: #1baf7a; --d4: #eda100; --d5: #e87ba4; --d6: #008300; --d7: #6250d6;
+
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --topbar-h: 52px;
+  --rail-w: 264px;
+  --inspector-w: 460px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161b20;
+    --surface: #1b2127;
+    --surface-2: #222a31;
+    --surface-3: #2c353e;
+    --rail-bg: #131819;
+    --border: #2d3740;
+    --border-strong: #42505c;
+    --text: #e8ecf0;
+    --text-2: #c0cdd8;
+    --text-3: #92a4b3;
+    --accent: #4299e0;
+    --accent-hover: #6aaee8;
+    --accent-soft: #19293a;
+    --accent-text: #7ab8ec;
+    --on-accent: #0b1620;
+    --brand: #ff5f46;
+    --good: #5fcf92;
+    --good-soft: #15291d;
+    --warn: #e5b35a;
+    --warn-soft: #2f2610;
+    --bad: #f2808f;
+    --bad-soft: #36191e;
+    --focus: #6aaee8;
+    --mark: #5a4a10;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 32px rgb(0 0 0 / 0.45);
+    --scrim: rgb(0 0 0 / 0.5);
+    --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #0ca30c; --d7: #9085e9;
+    --rail-bg: #12171b;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+/* Scrollbars: a thin thumb on a clear track, quiet until the area is in use. Standard properties
+   only, so every engine draws its own native thin bar with no arrow buttons. */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--border-strong) 70%, transparent) transparent; }
+*:hover { scrollbar-color: var(--border-strong) transparent; }
+html { scrollbar-color: var(--border-strong) transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+/* Headings and panels receive focus programmatically (for screen readers); no ring needed. */
+[tabindex='-1']:focus { outline: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 8px; top: -80px; z-index: 100; background: var(--surface); padding: 8px 12px; border-radius: var(--r-sm); box-shadow: var(--shadow); }
+.skip-link:focus { top: 8px; }
+
+/* ---------- Buttons & controls ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text);
+  font-size: 14px; font-weight: 500; line-height: 1; white-space: nowrap;
+  cursor: pointer; transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.btn:hover { background: var(--surface-2); text-decoration: none; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--text-2); }
+.btn-quiet:hover { background: var(--surface-2); color: var(--text); }
+
+.btn-sm { min-height: 28px; padding: 0 8px; font-size: 13px; }
+.btn[aria-pressed='true'] { background: var(--accent-soft); border-color: transparent; color: var(--accent-text); }
+.icon { width: 16px; height: 16px; flex: none; }
+
+.input, .select, .textarea {
+  width: 100%; min-height: 36px; padding: 7px 10px;
+  border: 1px solid var(--border-strong); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--text); font-size: 14px;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input[aria-invalid='true'], .textarea[aria-invalid='true'], .select[aria-invalid='true'] { border-color: var(--bad); }
+.select { appearance: none; padding-right: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2375757d' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 28px; padding: 0 10px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-2); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.chip:hover { border-color: var(--border-strong); color: var(--text); }
+.chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-3); white-space: nowrap; }
+.dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--text-3); }
+.badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border-radius: var(--r-sm);
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.01em; line-height: 18px;
+  background: var(--surface-3); color: var(--text-2);
+}
+
+.badge-warn { background: var(--warn-soft); color: var(--warn); }
+.badge-good { background: var(--good-soft); color: var(--good); }
+
+/* ---------- App shell ---------- */
+.app { min-height: 100dvh; display: grid; grid-template-rows: var(--topbar-h) 1fr; }
+
+.search { position: relative; flex: 1; max-width: 640px; }
+.search .icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+.search input {
+  width: 100%; height: 38px; padding: 0 64px 0 36px;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--surface-2); font-size: 14.5px;
+  transition: background var(--t-fast), border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.search input::placeholder { color: var(--text-3); }
+.search input:focus { outline: none; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search .search-end { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; align-items: center; }
+.search input::-webkit-search-cancel-button { display: none; }
+
+.main { min-width: 0; }
+
+/* ---------- Library ---------- */
+.library { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100dvh - var(--topbar-h)); }
+.library.has-inspector { grid-template-columns: minmax(0, 1fr) var(--inspector-w); }
+/* The results column is a size container so rows adapt to the space they actually have
+   (narrower when the inspector is open), not just to the viewport. */
+.results { min-width: 0; padding: 22px 28px 48px; container-type: inline-size; }
+/* Cap the reading width so the table's columns sit close to the titles they describe. */
+.results > * { max-width: 1040px; }
+.results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.results-head h1 { font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+.results-head .meta { color: var(--text-3); font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+.filters .sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+
+.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+/* Table rows: [title | type | domain] on the first line, summary across the full width below.
+   The title column is sized to the longest title (22rem) so tags sit right beside the titles,
+   and fixed meta columns give every tag the same left edge on every row (96px fits "Technique",
+   236px the longest domain name). The type column is dropped when a type filter makes it redundant. */
+.row {
+  --title-col: minmax(0, 22rem);
+  --type-col: 96px;
+  --domain-col: 236px;
+  position: relative; display: grid; grid-template-columns: var(--title-col) var(--type-col) var(--domain-col) 1fr;
+  column-gap: 16px; row-gap: 1px; align-items: center;
+  padding: 7px 12px; margin: 0 -12px; border-radius: var(--r-sm);
+  cursor: pointer; outline: none;
+  transition: background var(--t-fast);
+}
+
+.list > li + li .row::before { content: ''; position: absolute; top: 0; left: 12px; right: 12px; border-top: 1px solid var(--border); }
+/* Hide the dividers touching a highlighted row so the highlight reads as one clean shape. */
+.list > li:has(> .row:is(:hover, [aria-selected='true'])) .row::before,
+.list > li:has(> .row:is(:hover, [aria-selected='true'])) + li .row::before { border-color: transparent; }
+.row:hover { background: var(--surface-2); }
+.row[aria-selected='true'] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+.row:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); }
+
+/* When the list is narrow, stack: title, then type and domain on one line, then summary. */
+@container (max-width: 600px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+
+.saved-mark { color: var(--accent); }
+
+.empty { text-align: center; padding: 56px 20px; color: var(--text-2); max-width: 420px; margin: 0 auto; }
+.empty h2 { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.empty p { font-size: 14px; margin-bottom: 16px; }
+.empty .actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+.skeleton { display: grid; gap: 18px; padding-top: 14px; }
+.skeleton div { height: 40px; border-radius: var(--r-sm); background: linear-gradient(90deg, var(--surface-2), var(--surface-3), var(--surface-2)); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+.notice { padding: 12px 14px; border-radius: var(--r); background: var(--bad-soft); color: var(--bad); font-size: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+
+/* ---------- Inspector ---------- */
+.inspector {
+  position: sticky; top: var(--topbar-h); height: calc(100dvh - var(--topbar-h));
+  overflow-y: auto; border-left: 1px solid var(--border); background: var(--surface);
+  animation: slide-in var(--t) var(--ease);
+}
+.inspector-bar {
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 10px 12px;
+  background: var(--surface);
+}
+.inspector-bar .spacer { flex: 1; }
+.inspector-body { padding: 4px 24px 40px; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.scrim { display: none; }
+
+/* ---------- Asset card ---------- */
+.card-head { margin-bottom: 18px; }
+.card-kicker { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 8px; }
+.card-title { font-size: 23px; line-height: 1.25; font-weight: 680; letter-spacing: -0.015em; margin-bottom: 8px; }
+.card-summary { font-size: 16px; color: var(--text-2); line-height: 1.5; }
+.card-aliases { margin-top: 8px; font-size: 13px; color: var(--text-3); }
+.evidence { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); cursor: help; }
+.evidence .bar { display: inline-flex; gap: 2px; }
+.evidence .bar i { width: 4px; height: 10px; border-radius: 1px; background: var(--border-strong); }
+.evidence .bar i.on { background: var(--text-2); }
+
+.sections { display: grid; gap: 18px; }
+.section h3 { font-size: 12px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 4px; }
+.section p { font-size: 15px; white-space: pre-line; }
+
+.disclosure { margin-top: 18px; }
+.disclosure > summary { cursor: pointer; font-weight: 550; font-size: 14px; color: var(--text-2); list-style: none; display: inline-flex; gap: 6px; align-items: center; min-height: 32px; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary .icon { transition: transform var(--t-fast); }
+.disclosure[open] > summary .icon { transform: rotate(90deg); }
+.disclosure p { white-space: pre-line; margin-top: 6px; }
+
+.block { margin-top: 26px; }
+.block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.block-head h2 { font-size: 15px; font-weight: 650; }
+.block-head .muted { font-weight: 400; color: var(--text-3); }
+
+.related { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.related li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; padding: 6px 10px; margin: 0 -10px; border-radius: var(--r-sm); }
+.related li:hover { background: var(--surface-2); }
+.related .rel-label, .related .rel-title, .related .rel-note { grid-column: 1; justify-self: start; }
+.related .rel-label { font-size: 12px; color: var(--text-3); display: flex; gap: 8px; align-items: center; }
+.related .rel-title { font-weight: 580; font-size: 14.5px; }
+.related .rel-note { font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+
+.related-group + .related-group { margin-top: 10px; }
+
+.sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; color: var(--text-2); }
+.sources cite { font-style: italic; color: var(--text); }
+.sources .note { display: block; color: var(--text-3); font-size: 13px; }
+
+/* ---------- Focus view ---------- */
+.page { max-width: 760px; margin: 0 auto; padding: 22px 28px 80px; }
+.page-wide { max-width: 980px; }
+.page.model-full { max-width: 1440px; }
+.page-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 22px; flex-wrap: wrap; }
+.page-bar .spacer { flex: 1; }
+.focus .card-title { font-size: 34px; letter-spacing: -0.02em; }
+.focus .card-summary { font-size: 19px; }
+.focus .section p, .focus .disclosure p { font-family: var(--font-reading); font-size: 18px; line-height: 1.65; }
+.focus .sections { gap: 26px; }
+.focus .section h3 { margin-bottom: 6px; }
+.page h1 { font-size: 26px; font-weight: 680; letter-spacing: -0.015em; }
+.page .lede { color: var(--text-2); margin-top: 6px; max-width: 62ch; }
+
+/* ---------- Forms ---------- */
+.form { display: grid; gap: 22px; }
+.field { display: grid; gap: 6px; }
+.field > label, .field > .label, fieldset > legend { font-size: 13.5px; font-weight: 600; color: var(--text); padding: 0; }
+.field .hint { font-size: 12.5px; color: var(--text-3); margin-top: -2px; }
+.field .error { font-size: 12.5px; color: var(--bad); }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+
+.choice {
+  position: relative; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--r);
+  cursor: pointer; background: var(--surface); transition: border-color var(--t-fast), background var(--t-fast);
+}
+.choice:hover { border-color: var(--text-3); }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice strong { font-size: 14px; font-weight: 600; }
+.choice span { font-size: 12.5px; color: var(--text-3); }
+.choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.choice:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.checks { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.toggle { display: inline-flex; gap: 10px; align-items: center; font-size: 14px; cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--primary); }
+
+/* Combobox */
+
+/* ---------- Practice ---------- */
+
+.scenario { font-family: var(--font-reading); font-size: 18px; line-height: 1.65; margin: 18px 0 22px; }
+.question { font-size: 16px; font-weight: 620; margin-bottom: 12px; }
+
+/* ---------- Manage ---------- */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin: 22px 0 20px; overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 10px 12px; font-size: 14px; font-weight: 500; color: var(--text-3); cursor: pointer; border-bottom: 1px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs button[aria-selected='true'] { color: var(--text); border-bottom-color: var(--primary); }
+.tabs button:hover { color: var(--text); }
+
+.data-grid { display: grid; gap: 10px; }
+.data-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.data-card h2 { font-size: 15px; font-weight: 620; }
+.data-card p { grid-column: 1; font-size: 13.5px; color: var(--text-2); }
+.data-card .actions { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 6px; }
+.integrity { margin-top: 10px; font-size: 13.5px; grid-column: 1 / -1; }
+.integrity ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* ---------- Dialog & toasts ---------- */
+dialog.confirm { border: 0; padding: 0; border-radius: var(--r-lg); background: var(--surface); color: var(--text); box-shadow: var(--shadow); width: min(420px, calc(100vw - 32px)); }
+dialog.confirm::backdrop { background: var(--scrim); }
+dialog.confirm .inner { padding: 22px 22px 18px; display: grid; gap: 10px; }
+dialog.confirm h2 { font-size: 17px; font-weight: 650; }
+dialog.confirm p { color: var(--text-2); font-size: 14px; }
+dialog.confirm .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+
+.toasts { position: fixed; z-index: 60; bottom: 20px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 32px); }
+.toast { display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 16px; border-radius: var(--r); background: var(--text); color: var(--bg); box-shadow: var(--shadow); font-size: 14px; animation: rise var(--t) var(--ease); }
+.toast.error { background: var(--bad); color: var(--bg); }
+.toast button { border: 0; background: transparent; color: inherit; font-weight: 650; cursor: pointer; padding: 6px 8px; border-radius: var(--r-sm); }
+.toast button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.toast .close { opacity: 0.7; font-weight: 400; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1180px) {
+  .library.has-inspector { grid-template-columns: minmax(0, 1fr); }
+  .inspector {
+    position: fixed; z-index: 40; top: 0; right: 0; bottom: 0; height: auto;
+    width: min(var(--inspector-w), 100vw); box-shadow: var(--shadow); border-left: 1px solid var(--border);
+  }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 39; background: var(--scrim); animation: fade var(--t) var(--ease); }
+  @keyframes fade { from { opacity: 0; } }
+}
+@media (max-width: 860px) {
+  :root { --topbar-h: 56px; }
+
+  .results { padding: 16px 16px 48px; }
+  .page { padding: 16px 16px 80px; }
+  .focus .card-title { font-size: 28px; }
+}
+@media (max-width: 560px) {
+  .inspector { width: 100vw; border-left: 0; }
+  .inspector-body { padding: 4px 16px 40px; }
+  .focus .section p, .focus .disclosure p, .scenario { font-size: 17px; }
+  .data-card { grid-template-columns: 1fr; }
+  .data-card .actions { grid-column: 1; grid-row: auto; }
+}
+@media (pointer: coarse) {
+  .btn { min-height: 40px; }
+  .btn-sm { min-height: 36px; }
+  .chip { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ================= Catalog layer: identifiers, hierarchy, tables, details, map ================= */
+
+/* Identifiers: every entry has a stable, copyable ID shown in monospace. */
+.id { font-family: var(--mono); font-size: 12px; color: var(--text-3); letter-spacing: -0.01em; }
+.id-chip {
+  display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+  padding: 1px 4px 1px 7px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface-2);
+}
+.id-chip .id { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.id-chip button { border: 0; background: none; padding: 2px; border-radius: 3px; color: var(--text-3); cursor: pointer; display: inline-flex; }
+.id-chip button:hover { color: var(--text); background: var(--surface-3); }
+.id-chip .icon { width: 13px; height: 13px; }
+
+/* Breadcrumb path: Catalogue / Domain / Type */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12.5px; color: var(--text-3); margin-bottom: 6px; }
+.crumbs a { color: var(--text-3); }
+.crumbs a:hover { color: var(--accent-text); }
+.crumbs .sep { color: var(--border-strong); }
+
+/* Library table header, aligned to the row grid. */
+
+.list { border-top: 0; }
+
+/* Catalog tree in the sidebar: catalogue > domain > type > entry. Disclosure buttons, not a widget to learn. */
+.tree { list-style: none; margin: 0; padding: 0; }
+.tree ul { list-style: none; margin: 0; padding: 0 0 0 14px; }
+
+/* Entry detail tabs. */
+.entry-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin: 16px 0 18px; }
+.entry-tabs button {
+  border: 0; background: none; padding: 8px 10px; margin-bottom: -1px; font-size: 13.5px; font-weight: 550;
+  color: var(--text-3); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+}
+.entry-tabs button:hover { color: var(--text); }
+.entry-tabs button[aria-selected='true'] { color: var(--text); border-bottom-color: var(--accent); }
+.entry-tabs .count { font-weight: 400; color: var(--text-3); margin-left: 4px; font-variant-numeric: tabular-nums; }
+
+/* Details: a key/value schema table. */
+.kv { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.kv th, .kv td { text-align: left; vertical-align: top; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.kv th { width: 34%; padding-right: 12px; font-weight: 500; color: var(--text-3); }
+.kv td { color: var(--text); overflow-wrap: anywhere; }
+.kv td .muted { color: var(--text-3); }
+.focus .kv { font-size: 14px; }
+
+/* Connections: list/map switch. */
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--r-sm); overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 3px 10px; font-size: 12.5px; font-weight: 550; color: var(--text-2); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border-strong); }
+.seg button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-text); }
+
+/* Connection map: lineage-style. Foundations left, what it enables right, related ideas below. */
+.map { position: relative; container-type: inline-size; padding: 4px 0 8px; }
+.map svg.edges { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.map .edges path { fill: none; stroke: var(--border-strong); stroke-width: 1.25; transition: stroke var(--t-fast); }
+.map .edges path.analogy { stroke-dasharray: 4 4; }
+.map .edges path.hot { stroke: var(--accent); stroke-width: 1.75; }
+.map-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 1fr) minmax(0, 1fr); gap: 14px 36px; align-items: center; }
+.map-col { display: grid; gap: 8px; align-content: center; min-width: 0; }
+.map h4 { margin: 0 0 2px; font-size: 11.5px; font-weight: 600; color: var(--text-3); }
+.map-related { position: relative; margin-top: 26px; }
+.map-related .nodes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 18px; }
+.map-node {
+  display: grid; gap: 1px; align-content: start; width: 100%; min-width: 0; text-align: left; padding: 6px 9px; font: inherit;
+  border: 1px solid var(--border-strong); border-radius: var(--r); background: var(--surface); color: inherit; cursor: pointer;
+  transition: border-color var(--t-fast), background var(--t-fast);
+}
+.map-node:hover, .map-node:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.map-node .rel { font-size: 11px; color: var(--text-3); }
+.map-node .name { font-size: 13px; line-height: 1.3; font-weight: 580; color: var(--text); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.map-node.analogy { border-style: dashed; }
+.map-center { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r); background: var(--accent); color: var(--on-accent); text-align: center; min-width: 0; }
+.map-center .name { font-weight: 650; font-size: 14px; }
+.map-center .id { color: inherit; opacity: 0.85; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.map-empty { font-size: 12.5px; color: var(--text-3); padding: 6px 0; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 11.5px; color: var(--text-3); }
+.map-legend i { display: inline-block; width: 22px; height: 0; border-top: 1.5px solid var(--border-strong); vertical-align: middle; margin-right: 6px; }
+.map-legend i.dash { border-top-style: dashed; }
+/* Narrow map: an indented tree hanging from the entry. One trunk, short ticks, nothing crosses. */
+.map.narrow .map-center { text-align: left; }
+.map-trunk { margin-left: 14px; padding-top: 6px; border-left: 1.5px solid var(--border-strong); }
+.map-branch { display: grid; gap: 6px; padding: 8px 0 4px 18px; }
+.map-branch h4 { position: relative; }
+.map-branch h4::before {
+  content: ''; position: absolute; left: -19px; top: 50%; width: 12px; border-top: 1.5px solid var(--border-strong);
+}
+.map-branch .map-node { position: relative; }
+.map-branch .map-node::before {
+  content: ''; position: absolute; left: -19px; top: 50%; width: 18px; border-top: 1.5px solid var(--border-strong);
+}
+.map-branch .map-node.analogy::before { border-top-style: dashed; }
+
+/* Domain views: entries that live here first, then related entries from other domains. */
+.list-group { margin: 14px 0 2px; padding: 6px 0 4px; font-size: 12px; font-weight: 600; color: var(--text-3); border-bottom: 1px solid var(--border); }
+.list > li.group-start .row::before { border-color: transparent; }
+
+/* ================= Model view ================= */
+.model .lede { margin-bottom: 8px; }
+.model-section { margin-top: 36px; }
+.model-head { margin-bottom: 14px; }
+.model-head h2 { font-size: 16px; font-weight: 650; }
+.model-head p { font-size: 13.5px; color: var(--text-2); margin-top: 2px; max-width: 70ch; }
+
+/* Matrices: counts always visible; one-hue sequential shading carries magnitude, never alone. */
+.matrix-wrap { overflow-x: auto; }
+.matrix { border-collapse: separate; border-spacing: 3px; font-size: 13px; min-width: 520px; }
+.matrix th { font-weight: 550; color: var(--text-2); font-size: 12.5px; text-align: left; white-space: nowrap; padding: 4px 8px; }
+.matrix thead th { text-align: center; }
+.matrix th .dot { display: inline-block; margin-right: 6px; vertical-align: middle; }
+.matrix td { padding: 0; }
+.heat {
+  --heat-max: 78%;
+  display: flex; align-items: center; justify-content: center; width: 100%; min-width: 64px; height: 38px;
+  border: 1px solid transparent; border-radius: var(--r-sm); font: inherit; font-variant-numeric: tabular-nums; font-weight: 560;
+  color: var(--text); text-decoration: none; cursor: pointer;
+  background: color-mix(in oklab, var(--accent) calc(var(--heat-max) * var(--t, 0)), var(--surface-2));
+}
+.heat:hover { border-color: var(--text-2); text-decoration: none; }
+.heat[aria-pressed='true'] { border-color: var(--text); box-shadow: 0 0 0 1px var(--text); }
+.heat.zero { background: var(--surface); border: 1px dashed var(--border); color: var(--text-3); font-weight: 400; cursor: default; }
+@media (prefers-color-scheme: dark) { .heat { --heat-max: 55%; } }
+
+/* Drill-down from a matrix cell to the actual links. */
+.drill { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.drill h3 { font-size: 14px; font-weight: 620; margin-bottom: 8px; }
+.drill .muted { color: var(--text-3); font-weight: 400; }
+.drill-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.drill-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13.5px; align-items: baseline; }
+.drill-list li:first-child { border-top: 0; }
+.drill-rel { color: var(--text-3); font-size: 12.5px; display: inline-flex; gap: 6px; align-items: center; }
+.drill-note { grid-column: 1 / -1; color: var(--text-2); font-size: 13px; }
+@media (max-width: 640px) {
+  .drill-list li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Thin single-hue bars with direct labels. */
+.bar { display: block; height: 10px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--accent); }
+
+/* ================= Data table and chips =================
+   One rounded card per table; a quiet header band; inset hairlines; three chip families that each
+   do one job: type (neutral, squared, glyph), domain (tinted pill: the only colour that carries
+   meaning), ID (monospace key). Later rules here intentionally refine the earlier row styles. */
+
+.table {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden;
+  box-shadow: 0 1px 2px rgb(16 24 32 / 0.04), 0 1px 0 rgb(16 24 32 / 0.02);
+}
+
+.table .row {
+  --type-col: 116px; --domain-col: 252px;
+  margin: 0; padding: 9px 16px; border-radius: 0; row-gap: 2px;
+  transition: background var(--t-fast);
+}
+.table .list > li + li .row::before { left: 16px; right: 16px; }
+.table .row:hover { background: color-mix(in oklab, var(--surface-2) 70%, var(--surface)); }
+.table .row[aria-selected='true'] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+
+.table .list-group {
+  margin: 0; padding: 7px 16px; background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3);
+}
+.table .list > li.group-start .row::before { border-color: transparent; }
+
+/* Shared chip anatomy: 22px tall, 12px text, quiet 1px edge. */
+.chip-type, .chip-domain, .chip-id {
+  display: inline-flex; align-items: center; height: 22px; max-width: 100%; min-width: 0;
+  font-size: 12px; line-height: 1; white-space: nowrap; vertical-align: middle;
+}
+/* A real line box so descenders (g, y, p) are never clipped by the ellipsis overflow. */
+.chip-text { overflow: hidden; text-overflow: ellipsis; line-height: 16px; padding-bottom: 1px; }
+
+.chip-type {
+  gap: 5px; padding: 0 8px 0 6px; border-radius: 6px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text-2); font-weight: 560;
+}
+.chip-type .icon { width: 12px; height: 12px; color: var(--text-3); stroke-width: 2; }
+
+.chip-domain {
+  gap: 6px; padding: 0 10px 0 8px; border-radius: 999px; color: var(--text); font-weight: 500;
+  background: color-mix(in oklab, var(--dc) 10%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--dc) 30%, var(--surface));
+}
+.chip-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--dc); box-shadow: 0 0 0 2px color-mix(in oklab, var(--dc) 22%, transparent); }
+
+.chip-id {
+  gap: 1px; padding: 0 8px 0 6px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; letter-spacing: -0.01em;
+  color: var(--text-2); background: var(--surface); border: 1px solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  .table { box-shadow: none; }
+  .chip-domain { background: color-mix(in oklab, var(--dc) 16%, var(--surface)); border-color: color-mix(in oklab, var(--dc) 38%, var(--surface)); }
+}
+
+/* Narrow lists: chips flow on one line under the title. */
+@container (max-width: 600px) {
+  .table .row { padding: 11px 14px; }
+}
+
+/* ================= Table layout: wide, proportional, one shared column definition =================
+   Header and rows read the same --cols, so they cannot drift. Columns grow with the window;
+   when space runs short, the ID column drops first, then chips stack under the title. */
+.results { padding: 28px 40px 56px; }
+.results > * { max-width: 1320px; }
+.table {
+  --cols: minmax(240px, 2fr) 140px minmax(260px, 1.3fr) minmax(180px, 1fr);
+  --cols-nt: minmax(240px, 2fr) minmax(260px, 1.3fr) minmax(180px, 1fr);
+  --col-gap: 32px;
+  --pad-x: 20px;
+}
+.table .row { grid-template-columns: var(--cols); column-gap: var(--col-gap); }
+
+.table .row { padding: 10px var(--pad-x); }
+.table .list > li + li .row::before { left: var(--pad-x); right: var(--pad-x); }
+.table .list-group { padding: 8px var(--pad-x); }
+
+/* Medium: drop the ID column before anything gets squeezed. */
+@container (max-width: 1000px) {
+  .table { --cols: minmax(200px, 2fr) 140px minmax(240px, 1.4fr); --cols-nt: minmax(200px, 2fr) minmax(240px, 1.4fr); --col-gap: 24px; }
+}
+/* Narrow (including with the inspector open): stack chips under the title instead of cramping columns. */
+@container (max-width: 760px) {
+  .table { --pad-x: 16px; }
+
+  .table .row { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+}
+@media (max-width: 860px) {
+  .results { padding: 16px 16px 48px; }
+}
+
+/* ================= Explorer ================= */
+.explorer { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(100dvh - var(--topbar-h)); }
+.ex-body { position: relative; min-height: 0; display: grid; }
+.ex-body > .ex-stage { grid-area: 1 / 1; }
+.ex-toolbar { display: grid; gap: 10px; padding: 14px 20px 12px; background: var(--bg); }
+.ex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+
+.ex-hint { font-size: 13px; color: var(--text-2); max-width: 70ch; }
+
+.ex-lens { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+
+/* The stage: a faint dot grid gives spatial reference without competing with the data. */
+.ex-stage {
+  position: relative; overflow: hidden; touch-action: none; cursor: grab;
+  background-color: var(--bg);
+  background-image: radial-gradient(color-mix(in oklab, var(--border-strong) 55%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.ex-stage:active { cursor: grabbing; }
+.ex-svg { display: block; width: 100%; height: 100%; user-select: none; }
+.ex-edges line { stroke: var(--border-strong); stroke-opacity: 0.75; }
+.ex-edges line.analogy { stroke-dasharray: 3 3; }
+.ex-edges line.faint { stroke-opacity: 0.12; }
+.ex-edges line.hot { stroke: var(--accent); stroke-opacity: 1; }
+.ex-node { cursor: pointer; transition: opacity var(--t-fast); }
+.ex-node circle:not(.ex-hit) { stroke: var(--bg); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.ex-node .ex-hit { fill: transparent; stroke: none; }
+.ex-node.dim { opacity: 0.16; }
+.ex-node.outside circle:not(.ex-hit) { opacity: 0.55; }
+.ex-node.focus circle:not(.ex-hit) { stroke: var(--text); stroke-width: 2.5px; }
+.ex-node text, .ex-labels text {
+  text-anchor: middle; fill: var(--text); font-weight: 550; pointer-events: none;
+  paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+}
+/* Explorer hover tips: placement only; the look is the shared tooltip rule (CONTROLS AND STATES). */
+.ex-tip { position: absolute; z-index: 3; pointer-events: none; display: grid; gap: 2px; max-width: 260px; }
+.ex-status {
+  position: absolute; left: 16px; bottom: 14px; display: flex; gap: 14px; align-items: center; padding: 6px 10px;
+  background: color-mix(in oklab, var(--surface) 92%, transparent); border: 1px solid var(--border); border-radius: var(--r);
+  font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.ex-key { display: inline-flex; align-items: center; gap: 6px; color: var(--text-3); }
+.ex-key i { display: inline-block; width: 18px; border-top: 1.5px solid var(--border-strong); }
+.ex-key i.dash { border-top-style: dashed; margin-left: 6px; }
+.ex-zoom { position: absolute; left: 16px; top: 14px; display: flex; gap: 4px; }
+.ex-zoom .btn { background: var(--bg); }
+
+/* Selected entry: a floating card over the canvas. */
+.ex-panel {
+  position: absolute; z-index: 4; top: 14px; right: 14px; bottom: 14px; width: 320px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 10px; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+}
+.ex-panel-head { display: flex; justify-content: space-between; align-items: center; }
+.ex-panel-title { font-size: 18px; font-weight: 680; letter-spacing: -0.01em; }
+.ex-panel-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-panel-summary { font-size: 13.5px; color: var(--text-2); }
+.ex-panel-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.ex-panel-sub { font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-top: 6px; }
+.ex-neighbours { list-style: none; margin: 0 -6px; padding: 0; display: grid; gap: 1px; }
+.ex-neighbours button {
+  display: grid; width: 100%; gap: 1px; padding: 6px; text-align: left; font: inherit; color: inherit;
+  border: 0; background: none; border-radius: var(--r-sm); cursor: pointer;
+}
+.ex-neighbours button:hover, .ex-neighbours button:focus-visible { background: var(--surface-2); }
+.ex-neighbours .rel { font-size: 11px; color: var(--text-3); }
+.ex-neighbours .name { font-size: 13.5px; font-weight: 560; color: var(--accent-text); }
+
+/* Domains mode */
+
+@media (max-width: 860px) {
+  .explorer { height: calc(100dvh - var(--topbar-h)); }
+  .ex-toolbar { padding: 10px 12px; }
+  .ex-panel { top: auto; left: 10px; right: 10px; bottom: 10px; width: auto; max-height: 52%; }
+  .ex-status { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-node { transition: none; }
+}
+
+/* Library header: table / explorer view switch. */
+
+/* ================= Conceptual model (guide) ================= */
+
+.kinds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.kind { display: grid; align-content: start; gap: 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.kind-head { display: flex; align-items: center; gap: 8px; position: relative; }
+.kind-step { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-size: 11.5px; font-weight: 700; }
+.kind-arrow { position: absolute; right: -22px; color: var(--border-strong); }
+.kind-type { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 650; color: var(--text); }
+.kind-type .icon { color: var(--text-3); }
+.kind-count { font-size: 12.5px; font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.kind-q { font-size: 14px; font-style: italic; color: var(--text); }
+.kind-meaning { font-size: 13px; color: var(--text-2); }
+.kind-eg { font-size: 12.5px; color: var(--text-3); }
+
+.anatomy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.anatomy-steps { list-style: none; margin: 0; padding: 0; display: grid; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.anatomy-steps li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 2px 12px; padding: 10px 14px; border-top: 1px solid var(--border); }
+.anatomy-steps li:first-child { border-top: 0; }
+.anatomy-steps li.watch { background: var(--warn-soft); }
+.anatomy-label { grid-row: span 2; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); padding-top: 2px; }
+.anatomy-steps li.watch .anatomy-label { color: var(--warn); }
+.anatomy-q { font-size: 14px; font-weight: 600; }
+.anatomy-do { font-size: 13px; color: var(--text-2); }
+.anatomy-example { display: grid; gap: 8px; padding: 14px 16px; border: 1px dashed var(--border-strong); border-radius: 12px; font-family: var(--font-reading); font-size: 14.5px; line-height: 1.55; }
+.anatomy-example b { font-family: var(--font); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); margin-right: 4px; }
+.anatomy-example p.watch b { color: var(--warn); }
+.anatomy-eg-head { font-family: var(--font); font-size: 12.5px; color: var(--text-3); }
+
+.trust { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.trust li { display: grid; grid-template-columns: 190px minmax(120px, 1fr) 90px; gap: 2px 16px; align-items: center; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.trust-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
+.evidence-bars { display: inline-flex; gap: 2px; }
+.evidence-bars i { width: 4px; height: 11px; border-radius: 1px; background: var(--border-strong); }
+.evidence-bars i.on { background: var(--text-2); }
+.trust-bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.trust-bar span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+.trust-count { font-size: 12.5px; color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; }
+.trust-use { grid-column: 1 / -1; font-size: 13px; color: var(--text-2); }
+
+.linkkinds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.linkkinds li { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); align-content: start; }
+.lk-head { display: flex; align-items: baseline; justify-content: space-between; }
+.lk-head h3 { font-size: 15px; font-weight: 650; }
+.lk-count { font-size: 12.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.lk-meaning { font-size: 13.5px; color: var(--text-2); }
+.lk-eg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); font-size: 13.5px; }
+.lk-verb { font-size: 12px; color: var(--text-3); padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
+.lk-read { font-size: 13px; color: var(--text); font-weight: 550; }
+.lk-analogy { display: flex; gap: 12px; align-items: center; margin-top: 12px; font-size: 13.5px; color: var(--text-2); }
+.lk-dash { flex: none; width: 34px; border-top: 2px dashed var(--border-strong); }
+
+.lenses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.lens {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 12px 14px; border-radius: 12px;
+  color: var(--text); background: color-mix(in oklab, var(--dc) 7%, var(--surface)); border: 1px solid color-mix(in oklab, var(--dc) 26%, var(--surface));
+  transition: border-color var(--t-fast);
+}
+.lens:hover { text-decoration: none; border-color: var(--dc); }
+.lens .chip-dot { grid-row: span 2; }
+.lens-name { font-weight: 600; font-size: 14px; }
+.lens-meta { grid-column: 2; font-size: 12.5px; color: var(--text-3); }
+.lens-go { grid-column: 3; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 2px; font-size: 12.5px; color: var(--accent-text); }
+
+@media (max-width: 1100px) {
+  .kinds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kind-arrow { display: none; }
+  .lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .kinds, .linkkinds, .lenses, .anatomy { grid-template-columns: minmax(0, 1fr); }
+  .trust li { grid-template-columns: minmax(0, 1fr) 80px; }
+  .trust-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ================= Learning layer ================= */
+
+.ex-hint-inline { color: var(--text-3); }
+.ex-edges .ex-edge-hit { stroke: transparent; stroke-opacity: 1; cursor: help; }
+.ex-tip-edge { max-width: 340px; }
+.ex-tip-rel { font-weight: 400; color: var(--text-3); }
+.ex-path { fill: none; stroke: var(--accent); stroke-linejoin: round; stroke-linecap: round; stroke-opacity: 0.85; pointer-events: none; }
+.ex-step circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2px; }
+.ex-step text { fill: var(--on-accent); font-size: 10px; font-weight: 700; text-anchor: middle; stroke: none; }
+.ex-control { display: inline-flex; align-items: center; gap: 8px; }
+.ex-control-label { font-size: 12px; font-weight: 600; color: var(--text-3); }
+
+/* Paths list */
+.path-cards { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.path-card { display: grid; gap: 8px; height: 100%; padding: 16px 18px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); transition: border-color var(--t-fast), box-shadow var(--t-fast); }
+.path-card:hover { text-decoration: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.path-card-title { font-size: 16px; font-weight: 650; }
+.path-card-summary { font-size: 13.5px; color: var(--text-2); }
+
+.path-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-3); }
+
+/* Path view */
+.path-page .lede { margin-bottom: 8px; }
+.path-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 32px; margin-top: 22px; align-items: start; }
+.stepper { list-style: none; margin: 0; padding: 0; position: sticky; top: calc(var(--topbar-h) + 16px); }
+.stepper li { position: relative; }
+
+.stepper button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 8px; margin-bottom: 6px; border: 0; background: none; border-radius: var(--r); text-align: left; font: inherit; color: var(--text-2); cursor: pointer; }
+.stepper button:hover { background: var(--surface-2); color: var(--text); }
+.stepper li.current button { background: var(--accent-soft); color: var(--text); font-weight: 600; }
+.step-num { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); font-size: 11.5px; font-weight: 700; color: var(--text-2); position: relative; z-index: 1; }
+.step-num .icon { width: 12px; height: 12px; }
+
+.stepper li.current .step-num { border-color: var(--text-3); color: var(--text); }
+.step-title { font-size: 13.5px; line-height: 1.3; }
+
+.path-step { display: grid; gap: 10px; padding: 22px 26px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface); }
+.step-why { font-size: 15px; color: var(--text-2); }
+.step-heading { font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
+.step-sections { margin-top: 6px; }
+.step-sections .section p { font-family: var(--font-reading); font-size: 16px; line-height: 1.6; }
+.step-bridge { font-size: 13.5px; color: var(--text-3); }
+
+.step-nav { display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--border); }
+@media (max-width: 900px) {
+  .path-layout { grid-template-columns: minmax(0, 1fr); }
+  .stepper { position: static; display: flex; overflow-x: auto; gap: 4px; }
+  .stepper li::after { display: none; }
+  .stepper button { white-space: nowrap; }
+
+  .path-step { padding: 16px; }
+}
+.ex-labels text.dim { opacity: 0.16; }
+
+.ex-labels text.quiet { opacity: 0.45; font-weight: 450; }
+
+/* ================= Record codes, environments, system model ================= */
+/* ================= Data-chip rows =================
+   Each record is its own full-width chip: a crisp edge, a faint top highlight, and a contact strip
+   in its domain colour on the left. Rows float on the page with a small gap, like modules on a bus. */
+.table { border: 0; background: none; box-shadow: none; overflow: visible; border-radius: 0; }
+
+.table .list { display: grid; gap: 6px; }
+.table .list > li + li .row::before { display: none; }
+.table .row {
+  position: relative; padding: 10px 18px 10px 22px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), background var(--t-fast);
+}
+/* Contact strip: the record's domain, read at a glance down the column. */
+.table .row::after {
+  content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px;
+  background: var(--dc); opacity: 0.85;
+}
+.table .row:hover {
+  background: var(--surface);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 2px 10px rgb(16 24 32 / 0.07);
+}
+.table .row[aria-selected='true'] {
+  background: color-mix(in oklab, var(--accent) 6%, var(--surface));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 2px 12px color-mix(in oklab, var(--accent) 18%, transparent);
+}
+.table .row:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+
+.table .list-group { margin: 14px 0 4px; padding: 0 4px; background: none; border: 0; }
+.table .list > li.group-start { margin-top: 6px; }
+@media (prefers-color-scheme: dark) {
+  .table .row { background: var(--surface); box-shadow: none; }
+  .table .row:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 2px 12px rgb(0 0 0 / 0.35); }
+}
+
+/* ================= Enterprise tone =================
+   Grayscale surfaces, one accent for interaction and state. Domain hue survives only as a small,
+   muted marker; full categorical colour is reserved for charts and graphs, where it encodes data. */
+:root { --mark: color-mix(in oklab, var(--accent) 16%, var(--surface)); }
+.chip-domain { background: var(--surface-2); border-color: var(--border); color: var(--text-2); font-weight: 520; }
+.chip-dot { width: 6px; height: 6px; background: color-mix(in oklab, var(--dc) 65%, var(--text-3)); box-shadow: none; }
+.table .row::after { display: none; }
+.table .row { padding-left: 18px; }
+
+.table .row[aria-selected='true']::after { display: block; left: 0; top: -1px; bottom: -1px; width: 3px; border-radius: 10px 0 0 10px; background: var(--accent); opacity: 1; }
+
+@media (prefers-color-scheme: dark) {
+  .chip-domain { background: var(--surface-2); border-color: var(--border); }
+}
+
+/* ================= Data grid (authoritative table layer) =================
+   An enterprise grid: the code is the primary-key column on the left; name and summary carry the
+   reading; type and domain are plain text cells, not pills. Each record is one flat, full-width bar.
+   Selectors are scoped under .results so they settle every earlier table rule in one place. */
+.results .table {
+  --cols: 96px minmax(260px, 2.2fr) 140px minmax(150px, 0.9fr);
+  --cols-nt: 96px minmax(260px, 2.2fr) minmax(150px, 0.9fr);
+  --col-gap: 24px;
+  --pad-x: 16px;
+}
+.results .table .row { grid-template-columns: var(--cols); column-gap: var(--col-gap); }
+
+.results .table .list { gap: 4px; }
+.results .table .row {
+  padding: 9px var(--pad-x); row-gap: 2px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); box-shadow: none;
+}
+.results .table .row:hover { background: var(--surface-2); border-color: var(--border-strong); box-shadow: none; }
+.results .table .row[aria-selected='true'] {
+  background: color-mix(in oklab, var(--accent) 5%, var(--surface)); border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.results .table .row::after { display: none; }
+.results .table .row:focus-visible { box-shadow: 0 0 0 2px var(--focus); }
+
+/* Cells, not pills. */
+.results .table .chip-id { height: auto; padding: 0; border: 0; background: none; font-size: 12px; color: var(--text-3); letter-spacing: 0.01em; }
+.results .table .chip-type,
+.results .table .chip-domain { height: auto; padding: 0; border: 0; background: none; border-radius: 0; font-size: 13px; font-weight: 450; color: var(--text-2); }
+.results .table .chip-type .icon { color: var(--text-3); }
+.results .table .chip-dot { width: 7px; height: 7px; border-radius: 2px; }
+
+/* Narrow (inspector open, small screens): one column; the code joins the type and domain line. */
+@container (max-width: 760px) {
+  .results .table .row { grid-template-columns: minmax(0, 1fr); }
+}
+/* The rail never scrolls sideways (long entry titles truncate instead). */
+
+.results-head h1 { white-space: nowrap; }
+@media (max-width: 480px) {
+  .results-head { flex-wrap: wrap; row-gap: 10px; }
+  .results-head h1 { font-size: 22px; }
+}
+
+/* Entry header: one metadata row. */
+.card-meta-row { margin: 10px 0 0; row-gap: 8px; }
+
+/* ================= HUD layer =================
+   A calm instrument panel: faint grid backdrop, monospace micro-labels and readouts, hairline
+   panels, and corner brackets that mark the active record. Grayscale plus the one accent. */
+:root { --grid-line: color-mix(in oklab, var(--text-3) 7%, transparent); --hud-label: 10.5px; }
+.main {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px;
+}
+
+/* Telemetry in the top bar */
+
+/* Sidebar section labels: monospace, with a hairline running to the edge */
+
+/* Readout strip under the title */
+.readout { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: -4px 0 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--text-3); }
+.readout b { font-weight: 600; color: var(--text-2); letter-spacing: 0.01em; }
+
+/* ---- Data grid: header as its own instrument strip, wider name column, roomier rows ---- */
+.results .table {
+  --cols: 92px minmax(0, 1fr) 132px 156px;
+  --cols-nt: 92px minmax(0, 1fr) 156px;
+  --col-gap: 20px;
+}
+
+.results .table .list { gap: 8px; }
+.results .table .row { padding: 11px var(--pad-x); }
+
+/* Corner brackets: a quiet frame on hover, an accent frame on the selected record */
+.results .table .row {
+  --bk: transparent;
+  background-image:
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk)),
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk)),
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk)),
+    linear-gradient(var(--bk), var(--bk)), linear-gradient(var(--bk), var(--bk));
+  background-size: 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px, 12px 2px, 2px 12px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.results .table .row:hover { --bk: var(--text-3); }
+.results .table .row[aria-selected='true'] { --bk: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 22px -6px color-mix(in oklab, var(--accent) 45%, transparent); }
+
+/* Meta chips breathe a little more wherever they sit in a row */
+
+/* Panels share the hairline language */
+.inspector { border-left-color: var(--border-strong); }
+
+/* ================= Discover =================
+   Apple-like: typography and whitespace carry the page. One card, no icons or labels-in-boxes;
+   sections are rows divided by hairlines; controls live in one floating pill dock. */
+
+/* The dock: one floating pill of controls, centred under the card. */
+
+/* =====================================================================================
+   DESIGN PACKAGE
+   The single source for colour, material, shape, and depth. Everything visual after the
+   layout rules above reads these tokens; nothing below should introduce a one-off value.
+
+   Colour   Monochrome UI. Accent = graphite (light) / near-white (dark). One tint: mint glass.
+            Hue appears only where it encodes data (graphs, charts) or meaning (correct/wrong).
+   Material Mint glass: a tinted fill, a clean 1px outer border, and a thin inner rim that reads
+            as edge thickness. No gradients, no sheen, no top highlights.
+   Depth    Cards: rim + bottom ledge + soft ambient drop; lift 1px on hover.
+            Controls: rim + 1px ledge. Panels: frosted (blur) + ambient drop.
+   Shape    control 8 · card 12 · panel 16 · hero 24 · pill 999.
+   ===================================================================================== */
+:root {
+  /* Neutrals */
+  --bg: #f1f3f4;
+  --surface: #ffffff;
+  --surface-2: #f5f7f7;
+  --surface-3: #eaeeee;
+  --rail-bg: var(--bg);
+  --border: #dde3e2;
+  --border-strong: #c2cccb;
+  --text: #121616;
+  --text-2: #3d4a4a;
+  --text-3: #5f6e6d;
+
+  /* The one accent */
+  --accent: #141a1a;
+  --accent-hover: #000000;
+  --accent-soft: #e8eded;
+  --accent-text: #141a1a;
+  --on-accent: #ffffff;
+  --focus: #141a1a;
+  --neon: #141a1a;
+  --glow: rgb(16 24 24 / 0.2);
+  --mark: hsl(160 40% 88%);
+
+  /* Mint glass */
+  --chip-tint: 162 45% 38%;
+  --glass: hsl(158 46% 97.2% / 0.97);
+  --glass-strong: hsl(158 50% 98.6% / 0.99);
+  --glass-border: hsl(166 24% 32% / 0.24);
+  --glass-rim: rgb(255 255 255 / 0.85);
+  --chip-ledge: hsl(166 20% 74% / 0.8);
+  --chip-ambient: hsl(170 30% 16% / 0.11);
+
+  /* Shape */
+  --r-control: 8px;
+  --r-card: 12px;
+  --r-panel: 16px;
+  --r-hero: 24px;
+
+  /* Depth */
+  --elev-card: inset 0 0 0 1px var(--glass-rim), 0 2px 0 var(--chip-ledge), 0 8px 18px -12px var(--chip-ambient);
+  --elev-card-hover: inset 0 0 0 1px var(--glass-rim), 0 3px 0 var(--chip-ledge), 0 14px 26px -14px var(--chip-ambient);
+  --elev-control: inset 0 0 0 1px var(--glass-rim), 0 1px 0 var(--chip-ledge);
+  --elev-panel: 0 12px 32px -16px var(--chip-ambient);
+  --elev-selected: inset 0 0 0 1px var(--glass-rim), 0 2px 0 var(--chip-ledge), 0 0 0 1px var(--neon), 0 0 22px -6px var(--glow);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #090c0c;
+    --surface: #0f1313;
+    --surface-2: #141a1a;
+    --surface-3: #1b2222;
+    --rail-bg: var(--bg);
+    --border: #212a29;
+    --border-strong: #34403f;
+    --text: #edf2f1;
+    --text-2: #bcc8c6;
+    --text-3: #8b9a98;
+    --accent: #eef4f3;
+    --accent-hover: #ffffff;
+    --accent-soft: #1a2221;
+    --accent-text: #f1f6f5;
+    --on-accent: #090c0c;
+    --focus: #eef4f3;
+    --neon: #ffffff;
+    --glow: rgb(255 255 255 / 0.24);
+    --mark: hsl(160 30% 22%);
+    --glass: hsl(160 38% 64% / 0.1);
+    --glass-strong: hsl(160 40% 68% / 0.15);
+    --glass-border: hsl(160 36% 80% / 0.2);
+    --glass-rim: rgb(255 255 255 / 0.05);
+    --chip-ledge: rgb(0 0 0 / 0.55);
+    --chip-ambient: rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}
+
+/* ---- Page ---- */
+.main { background-color: var(--bg); background-image: none; }
+.chip-dot { background: var(--text-3); box-shadow: none; }
+:focus-visible { outline-color: var(--focus); }
+
+/* ---- Top bar, status, sidebar ---- */
+
+ .readout b { color: var(--text); }
+
+/* ---- Tier 1: cards ---- */
+.results .table .row, .path-card, .kind, .linkkinds li, .lens, .path-step, .ex-panel {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-card);
+  box-shadow: var(--elev-card);
+}
+.results .table .row, .path-card, .kind, .linkkinds li, .lens {
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast), border-color var(--t-fast), background-color var(--t-fast);
+}
+.results .table .row:hover, .path-card:hover, .lens:hover {
+  transform: translateY(-1px);
+  background: var(--glass-strong);
+  border-color: color-mix(in oklab, var(--neon) 30%, var(--glass-border));
+  box-shadow: var(--elev-card-hover);
+}
+.results .table .row[aria-selected='true'] {
+  background: var(--glass-strong); border-color: var(--neon); box-shadow: var(--elev-selected);
+}
+
+/* Data grid specifics: compact chips with a keyed code tag and a lit edge when active. */
+.results .table .list { gap: 6px; }
+.results .table .row { padding: 8px var(--pad-x); row-gap: 1px; backdrop-filter: blur(6px) saturate(1.1); }
+
+.results .table .row::after {
+  content: ''; display: block; position: absolute; left: -1px; top: 10px; bottom: 10px; width: 2px; border-radius: 2px;
+  background: var(--neon); box-shadow: 0 0 8px var(--glow); opacity: 0; transition: opacity var(--t-fast);
+}
+.results .table .row:hover::after, .results .table .row[aria-selected='true']::after { opacity: 1; }
+
+/* Insets inside cards and pages: a faint mint wash, no border. */
+ .notice { background: hsl(var(--chip-tint) / 0.06); }
+
+/* ---- Tier 2: controls ---- */
+.btn:not(.btn-primary):not(.btn-quiet), .chip, .select, .input, .textarea, .seg, .search input {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-control);
+  box-shadow: var(--elev-control);
+}
+.seg { overflow: hidden; }
+.seg button { background: transparent; }
+.seg button + button { border-left-color: var(--glass-border); }
+.btn:not(.btn-primary):not(.btn-quiet):hover, .chip:hover, .select:hover {
+  background-color: var(--glass-strong); border-color: color-mix(in oklab, var(--neon) 35%, var(--glass-border));
+}
+.chip[aria-pressed='true'], .seg button[aria-pressed='true'] {
+  background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: none;
+}
+.btn-primary { border-radius: var(--r-control); box-shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 4px 12px -6px var(--glow); }
+.input:focus, .select:focus, .textarea:focus, .search input:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px hsl(var(--chip-tint) / 0.18);
+}
+
+/* ---- Tier 3: floating panels ---- */
+.inspector, .ex-status, .ex-zoom {
+  background: var(--glass-strong);
+  backdrop-filter: blur(14px) saturate(1.15);
+  border-color: var(--glass-border);
+}
+
+/* ---- Navigation states ---- */
+.entry-tabs [role='tab'][aria-selected='true'] { border-bottom-color: var(--accent); }
+.stepper li.current button { background: hsl(var(--chip-tint) / 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  .results .table .row:hover, .path-card:hover, .lens:hover { transform: none; }
+}
+
+/* ---------------------------------------------------------------------------------------
+   CALM PASS (part of the design package)
+   Apple-like restraint: one type voice (monospace only for codes), sentence-case labels,
+   soft shadows instead of ledges, pill controls, and no ornaments (no lit edge bars, no
+   readouts, no icons or dots inside table cells). Selection = a quiet graphite outline.
+   --------------------------------------------------------------------------------------- */
+:root {
+  --elev-card: inset 0 0 0 1px var(--glass-rim), 0 1px 1px var(--chip-ambient);
+  --elev-card-hover: inset 0 0 0 1px var(--glass-rim), 0 1px 2px var(--chip-ambient), 0 4px 10px -8px var(--chip-ambient);
+  --elev-control: none;
+  --elev-selected: inset 0 0 0 1px var(--glass-rim), 0 0 0 1px var(--accent), 0 8px 20px -14px var(--chip-ambient);
+  --chip-ambient: hsl(170 25% 14% / 0.09);
+}
+@media (prefers-color-scheme: dark) { :root { --chip-ambient: rgb(0 0 0 / 0.5); } }
+
+/* Table: plain header labels on a hairline, calm cells. */
+
+.results .table .row { backdrop-filter: none; }
+.results .table .row::after { display: none; }
+.results .table .row:hover { transform: none; }
+
+.results .table .chip-type .icon, .results .table .chip-dot { display: none; }
+.results .table .chip-type, .results .table .chip-domain { gap: 0; color: var(--text-2); }
+
+/* Controls: pills, no ledges. */
+.chip, .seg, .search input { border-radius: 999px; }
+.seg button:first-child { border-top-left-radius: 999px; border-bottom-left-radius: 999px; }
+.seg button:last-child { border-top-right-radius: 999px; border-bottom-right-radius: 999px; }
+.btn-primary { box-shadow: none; }
+.chip[aria-pressed='true'], .seg button[aria-pressed='true'] { box-shadow: none; }
+
+/* Fewer competing voices: monospace stays only on codes. */
+
+ .ex-panel-sub { font-family: var(--font); letter-spacing: 0.02em; }
+
+/* One label voice across the app: small, semibold, sentence case. No shouting caps. */
+.section h3, .list-group, .table .list-group, .ex-panel-sub, .anatomy-label, .anatomy-example b, .entry-tabs + * h3 {
+  text-transform: none; letter-spacing: 0; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text-3);
+}
+.section h3 { color: var(--text-2); }
+
+/* ================= Architecture map (Explorer mode) =================
+   Zones are mint-glass regions (design package tier: card). Interfaces sit beneath zones so they
+   read only in the gutters. Nodes are graphite on glass; hue stays out. */
+
+/* Discover, compact: the whole card fits a laptop screen without scrolling. */
+
+/* ---------------------------------------------------------------------------------------
+   REFERENCE GRADE (part of the design package)
+   Type: IBM Plex, one family in three voices. Sans for the interface, Mono for codes and
+   figures, Serif for long reading. Shape: tight, exact corners; no pills. Colour: the mint
+   glass cools toward sage. Figures are tabular so counts and codes align.
+   --------------------------------------------------------------------------------------- */
+:root {
+  --font: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-reading: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --r-control: 4px;
+  --r-card: 6px;
+  --r-panel: 8px;
+  --r-hero: 10px;
+  --r-sm: 3px;
+  --r: 4px;
+  --r-lg: 6px;
+  --chip-tint: 168 22% 36%;
+  --glass: hsl(165 22% 97% / 0.97);
+  --glass-strong: hsl(165 24% 98.6% / 0.99);
+  --glass-border: hsl(170 14% 30% / 0.24);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass: hsl(165 18% 64% / 0.09);
+    --glass-strong: hsl(165 18% 68% / 0.13);
+    --glass-border: hsl(165 16% 80% / 0.18);
+  }
+}
+body { font-family: var(--font); font-feature-settings: 'tnum' 1; letter-spacing: -0.003em; }
+h1, h2, .card-title, .step-heading { letter-spacing: -0.015em; }
+code, .id, .chip-id, kbd { font-family: var(--mono); }
+
+/* No pills: exact rectangles for every control, card, and panel. */
+.chip, .seg, .search input, .btn, .btn-primary, .select, .input, .textarea { border-radius: var(--r-control); }
+.seg button:first-child { border-top-left-radius: var(--r-control); border-bottom-left-radius: var(--r-control); }
+.seg button:last-child { border-top-right-radius: var(--r-control); border-bottom-right-radius: var(--r-control); }
+
+.results .table .row, .path-card, .kind, .linkkinds li, .lens, .path-step, .ex-panel, .dm-entity { border-radius: var(--r-card); }
+.dm-inspector { border-radius: var(--r-hero); }
+.inspector, .ex-panel { border-radius: var(--r-panel); }
+.stepper button { border-radius: var(--r-control); }
+
+/* ================= Data model (Model → Data model) ================= */
+
+.dm-lede { margin: 6px 0 18px; font-size: 14.5px; color: var(--text-2); max-width: 72ch; }
+.dm-diagram { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 120px; row-gap: 18px; align-items: start; }
+.dm-col { display: grid; gap: 18px; align-content: start; }
+.dm-hub { align-self: stretch; display: grid; }
+.dm-hub .dm-entity { height: 100%; }
+.dm-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.dm-lines path { fill: none; stroke: var(--glass-border); stroke-width: 1.5; }
+.dm-lines path.hot { stroke: var(--accent); }
+.dm-rel {
+  position: absolute; z-index: 2; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  padding: 2px 7px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--glass-border);
+  font-size: 11.5px; color: var(--text-2);
+}
+.dm-rel em { font-style: normal; font-family: var(--mono); color: var(--text-3); margin-left: 4px; }
+.dm-rel.hot { border-color: var(--accent); color: var(--text); }
+.dm-entity {
+  position: relative; z-index: 1; display: grid; gap: 6px; padding: 12px 14px; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--elev-card);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.dm-entity:hover { border-color: color-mix(in oklab, var(--neon) 30%, var(--glass-border)); box-shadow: var(--elev-card-hover); }
+.dm-entity.selected { border-color: var(--accent); box-shadow: var(--elev-selected); }
+.dm-entity-head { display: flex; align-items: center; gap: 8px; }
+.dm-entity-name { font-size: 15px; font-weight: 650; }
+.dm-prefix { font-family: var(--mono); font-size: 11px; font-weight: 500; padding: 1px 6px; border-radius: var(--r-sm); background: hsl(var(--chip-tint) / 0.12); color: var(--text-2); letter-spacing: 0.04em; }
+.dm-table { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+.dm-keys { display: grid; gap: 2px; font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+.dm-keys b { display: inline-block; min-width: 22px; font-weight: 500; color: var(--text-3); }
+.dm-more { color: var(--text-3); }
+.dm-rows { margin-top: 2px; font-family: var(--mono); font-size: 13px; font-weight: 500; }
+.dm-rows small { font-family: var(--font); font-size: 11.5px; color: var(--text-3); font-weight: 400; }
+.dm-personal { grid-column: 1 / -1; margin-top: 10px; padding-top: 14px; border-top: 1px dashed var(--glass-border); }
+.dm-group-label { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--text-3); }
+.dm-personal-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+.dm-inspector { margin-top: 26px; padding: 20px 24px; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--elev-card); }
+.dm-ins-head { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: start; padding-bottom: 14px; border-bottom: 1px solid var(--glass-border); }
+.dm-ins-head h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+.dm-ins-head p { margin-top: 4px; font-size: 14px; color: var(--text-2); max-width: 70ch; }
+.dm-ins-count { font-size: 13px; color: var(--text-3); }
+.dm-ins-count b { font-family: var(--mono); font-size: 18px; color: var(--text); font-weight: 500; }
+.dm-ins-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; margin-top: 14px; }
+.dm-ins-grid h3 { margin: 4px 0 8px; font-size: 13px; font-weight: 600; color: var(--text-3); }
+.dm-ins-grid h3 + table, .dm-ins-grid h3 + ul { margin-bottom: 18px; }
+.dm-fields, .dm-samples { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dm-fields th, .dm-samples th { text-align: left; font-weight: 600; font-size: 12px; color: var(--text-3); padding: 6px 8px; border-bottom: 1px solid var(--glass-border); }
+.dm-fields td, .dm-samples td { padding: 7px 8px; border-bottom: 1px solid color-mix(in oklab, var(--glass-border) 55%, transparent); vertical-align: top; color: var(--text-2); }
+.dm-fields td:first-child code { font-size: 12px; color: var(--text); }
+.dm-key { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: var(--r-sm); background: var(--accent); color: var(--on-accent); }
+.dm-code { font-family: var(--mono); font-size: 12px; color: var(--text-3); white-space: nowrap; }
+.dm-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.dm-links li { display: grid; gap: 1px; }
+.dm-links li span { font-size: 12.5px; color: var(--text-3); }
+.dm-links code { font-size: 12px; color: var(--text-3); }
+.dm-jump { justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; text-decoration: underline; text-decoration-color: var(--glass-border); text-underline-offset: 3px; }
+.dm-jump:hover { text-decoration-color: var(--text); }
+.dm-empty { font-size: 13.5px; color: var(--text-3); }
+@media (max-width: 1100px) {
+  .dm-diagram { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .dm-hub .dm-entity { height: auto; }
+  .dm-personal-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dm-ins-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.dm-hub { align-content: stretch; }
+
+.dm-hub .dm-entity { align-content: start; }
+
+/* ================= Integrated data table toolbar =================
+   One table, every filter in one place: view presets, domains, and types. */
+
+.dt-note { margin: 2px 0 0 68px; font-size: 13px; color: var(--text-3); }
+@media (max-width: 760px) {
+  .dt-note { margin-left: 0; }
+}
+
+/* ---------------------------------------------------------------------------------------
+   MINT NEON GLASS (part of the design package)
+   The glass leans into mint, and interaction glows mint: hover edges, selection, the active
+   nav item. Text and pressed controls stay graphite for contrast.
+   --------------------------------------------------------------------------------------- */
+:root {
+  --bg: hsl(165 22% 95.5%);
+  --rail-bg: var(--bg);
+  --border: hsl(165 18% 86%);
+  --chip-tint: 162 55% 36%;
+  --glass: hsl(160 48% 97.4% / 0.97);
+  --glass-strong: hsl(160 52% 98.8% / 0.99);
+  --glass-border: hsl(162 34% 34% / 0.26);
+  --mint: hsl(160 72% 38%);
+  --neon: var(--mint);
+  --glow: hsl(160 80% 42% / 0.32);
+  --mark: hsl(158 60% 86%);
+  --elev-selected: inset 0 0 0 1px var(--glass-rim), 0 0 0 1px var(--mint), 0 0 18px -4px var(--glow);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: hsl(170 18% 5%);
+    --border: hsl(165 14% 15%);
+    --glass: hsl(160 55% 58% / 0.09);
+    --glass-strong: hsl(160 55% 62% / 0.14);
+    --glass-border: hsl(160 50% 70% / 0.22);
+    --mint: hsl(158 78% 56%);
+    --glow: hsl(158 85% 55% / 0.35);
+    --mark: hsl(160 45% 22%);
+  }
+}
+
+.results .table .row:hover { border-color: color-mix(in oklab, var(--mint) 45%, var(--glass-border)); box-shadow: var(--elev-card-hover), 0 0 14px -8px var(--glow); }
+
+.chip:hover, .btn:not(.btn-primary):not(.btn-quiet):hover { border-color: color-mix(in oklab, var(--mint) 45%, var(--glass-border)); }
+.input:focus, .select:focus, .textarea:focus, .search input:focus { border-color: var(--mint); box-shadow: 0 0 0 3px hsl(var(--chip-tint) / 0.2), 0 0 14px -6px var(--glow); }
+
+.dm-entity.selected { border-color: var(--mint); }
+
+/* Entry icon: the environment glyph on a mint glass tile, at the start of every row. */
+.entry-icon {
+  flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: var(--r-card);
+  background: hsl(var(--chip-tint) / 0.12); border: 1px solid hsl(var(--chip-tint) / 0.22); color: var(--mint);
+}
+.entry-icon .icon { width: 15px; height: 15px; }
+
+.results .table .row[aria-selected='true'] .entry-icon { background: var(--mint); color: var(--on-accent); border-color: var(--mint); box-shadow: 0 0 12px -2px var(--glow); }
+/* Type glyphs return in the Type column. */
+.results .table .chip-type .icon { display: inline-block; color: var(--mint); }
+.results .table .chip-type { gap: 6px; }
+
+/* Data table chips: a slightly heavier, crisp edge. */
+.results .table .row { border-width: 1.5px; }
+
+/* Discover: the entry's environment icon leads the card. */
+
+/* Large tile: Discover card and entry headers. */
+.entry-icon-lg { width: 40px; height: 40px; border-radius: var(--r-panel); box-shadow: 0 0 16px -6px var(--glow); }
+.entry-icon-lg .icon { width: 21px; height: 21px; }
+.card-title-row { display: flex; align-items: center; gap: 12px; }
+.card-title-row .card-title { margin: 0; }
+
+/* Entry icons, minimal: a soft mint square, no border, glyph optically centred. */
+.entry-icon { border: 0; background: hsl(var(--chip-tint) / 0.1); color: var(--mint); }
+.entry-icon .icon { display: block; }
+/* Table: the icon owns a column and centres across the row's two lines. */
+.results .table {
+  --cols: 84px 40px minmax(0, 1fr) 132px 156px;
+  --cols-nt: 84px 40px minmax(0, 1fr) 156px;
+}
+
+.results .table .row[aria-selected='true'] .entry-icon { background: var(--mint); color: var(--on-accent); box-shadow: none; }
+@container (max-width: 760px) {
+  .results .table .row { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
+}
+/* Discover: icon centred against label and title. */
+
+.card-title-row .entry-icon-lg { box-shadow: none; }
+
+/* ================= Entry card, concise =================
+   What leads; When / How / Where / Watch out sit as quiet rows (a 2×2 grid when there is room). */
+article:has(.card-practical) { container-type: inline-size; }
+.card-aliases { margin: -4px 0 10px; font-size: 13px; color: var(--text-3); }
+.card-what { font-family: var(--font-reading); font-size: 16px; line-height: 1.6; color: var(--text); }
+.card-practical { margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 28px; border-top: 1px solid var(--glass-border); }
+.card-practical > div { padding: 12px 0; border-bottom: 1px solid var(--glass-border); }
+.card-practical dt { font-size: 13px; font-weight: 600; color: var(--text-3); margin-bottom: 3px; }
+.card-practical dd { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+@container (min-width: 640px) {
+  .card-practical { grid-template-columns: 1fr 1fr; }
+}
+.card-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; font-size: 13.5px; color: var(--text-2); }
+.card-line .icon { width: 15px; height: 15px; color: var(--mint); }
+.card-line.muted { color: var(--text-3); }
+.card-sources { margin-top: 10px; }
+.card-sources .sources { margin-top: 8px; }
+
+/* ================= Knowledge map ================= */
+.km { max-width: 1320px; margin: 0 auto; padding: 28px 32px 64px; }
+
+.km-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; margin-top: 20px; align-items: start; }
+.km-layers { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.km-layer { display: grid; gap: 10px; padding: 16px; border-radius: var(--r-hero); background: hsl(var(--chip-tint) / 0.05); border: 1px solid var(--glass-border); }
+.km-layer-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.km-layer-head b { font-size: 16px; }
+.km-layer-head span:last-child { font-size: 13.5px; color: var(--text-3); }
+.km-step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 700; }
+.km-row { display: flex; align-items: stretch; gap: 0; }
+.km-lenses { gap: 12px; padding-top: 10px; border-top: 1px dashed var(--glass-border); align-items: center; }
+.km-row-note { flex: none; width: 92px; font-size: 12px; color: var(--text-3); }
+.km-cell { flex: 1 1 0; min-width: 0; display: flex; align-items: center; }
+.km-arrow { flex: none; width: 26px; display: grid; place-items: center; color: var(--text-3); }
+.km-arrow .icon { width: 16px; height: 16px; }
+.km-down { justify-self: center; margin: 6px 0; padding: 4px 12px; border-left: 2px dashed var(--glass-border); font-size: 12.5px; color: var(--text-3); }
+.km-layer + .km-layer, .km-down + .km-layer { margin-top: 0; }
+
+.km-part {
+  flex: 1; min-width: 0; align-self: stretch; display: grid; align-content: start; gap: 10px; padding: 12px 14px; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--r-card); box-shadow: var(--elev-card);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast);
+}
+.km-part:hover { border-color: color-mix(in oklab, var(--mint) 45%, var(--glass-border)); box-shadow: var(--elev-card-hover); }
+.km-part.selected { border-color: var(--mint); box-shadow: var(--elev-selected); }
+.km-part-top { display: flex; align-items: center; gap: 8px; }
+.km-part-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--r-card); background: hsl(var(--chip-tint) / 0.12); color: var(--mint); }
+.km-part-icon .icon { width: 15px; height: 15px; }
+.km-part-name { font-size: 14px; font-weight: 650; }
+.km-part-count { margin-left: auto; font-family: var(--mono); font-size: 14px; font-weight: 500; }
+.km-viz { display: block; min-width: 0; }
+.km-bars { display: grid; gap: 4px; }
+.km-bar { display: grid; grid-template-columns: minmax(0, 92px) minmax(0, 1fr) 26px; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-2); }
+.km-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.km-bar-track { height: 6px; border-radius: 3px; background: hsl(var(--chip-tint) / 0.1); overflow: hidden; }
+.km-bar-track i { display: block; height: 100%; background: var(--mint); border-radius: 3px; }
+.km-bar-n { font-family: var(--mono); font-size: 11px; color: var(--text-3); text-align: right; }
+.km-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.km-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: var(--r-control); font-size: 11.5px; background: hsl(var(--chip-tint) / 0.08); color: var(--text-2); }
+.km-chip .icon { width: 11px; height: 11px; color: var(--mint); }
+.km-tags { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11.5px; color: var(--text-2); }
+.km-text { font-size: 12.5px; color: var(--text-3); }
+
+.km-detail { position: sticky; top: 24px; display: grid; gap: 8px; padding: 20px; border-radius: var(--r-hero); background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--elev-card); }
+.km-detail-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-panel); background: hsl(var(--chip-tint) / 0.12); color: var(--mint); }
+.km-detail-icon .icon { width: 22px; height: 22px; }
+.km-detail h2 { font-size: 20px; }
+.km-detail-count { font-family: var(--mono); font-size: 26px; font-weight: 500; }
+.km-detail p { font-size: 14px; color: var(--text-2); }
+.km-detail h3 { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--text-3); }
+.km-detail .btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 1100px) {
+  .km-body { grid-template-columns: minmax(0, 1fr); }
+  .km-detail { position: static; }
+  .km-row { flex-direction: column; gap: 8px; }
+  .km-cell { width: 100%; }
+  .km-arrow { transform: rotate(90deg); width: 100%; }
+  .km-row-note { width: auto; }
+}
+@media (max-width: 760px) { .km { padding: 16px 16px 48px; } }
+
+/* ================= System board (Explorer: Domains and Purpose) =================
+   One structured system: module > panel > entry. Wires are drawn only for the entry in hand. */
+
+/* ================= Framework pages (Reference) =================
+   A full-height page: the content on the left, a detail panel on the right. */
+.fw { display: grid; grid-template-rows: auto minmax(0, 1fr); height: calc(100dvh - var(--topbar-h)); min-height: 600px; }
+
+.fw-body { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+.fw-canvas { position: relative; min-width: 0; min-height: 0; display: grid; padding: 8px 12px 14px 20px; }
+
+.fw-panel { min-height: 0; overflow-y: auto; margin: 0 16px 16px 0; padding: 18px 20px 24px; border-radius: var(--r-hero); background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: var(--elev-card); }
+.fw-detail { display: grid; gap: 8px; }
+.fw-detail h2 { font-size: 21px; letter-spacing: -0.01em; }
+.fw-detail h3 { margin-top: 10px; font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); display: flex; align-items: baseline; gap: 8px; }
+.fw-detail p { font-size: 13.5px; color: var(--text-2); }
+.fw-detail .fw-kicker { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--text-3); }
+.fw-kicker .icon { width: 14px; height: 14px; color: var(--mint); }
+
+.fw-detail .fw-lede { color: var(--text); }
+.fw-detail .fw-muted, .fw-muted { color: var(--text-3); }
+.fw-detail .fw-note { font-size: 12.5px; color: var(--text-3); }
+
+.fw-score { margin-left: auto; font-family: var(--mono); letter-spacing: 0; text-transform: none; color: var(--text-2); }
+
+.fw-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.fw-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+@media (max-width: 1100px) {
+  .fw { height: auto; }
+  .fw-body { grid-template-columns: minmax(0, 1fr); }
+  .fw-canvas { height: min(100vw, 760px); padding: 8px 4px; }
+  .fw-panel { margin: 0 12px 16px; }
+}
+
+/* Relation lists in detail panels. */
+
+.lk-verb { color: var(--text-3); font-weight: 500; }
+
+/* Explorer entries: one tinted region per domain, so the map reads as categories first and links second. */
+.ex-region { fill: color-mix(in oklab, var(--dc) 7%, transparent); stroke: color-mix(in oklab, var(--dc) 45%, transparent); stroke-width: 1px; vector-effect: non-scaling-stroke; transition: opacity var(--t-fast); }
+.ex-region.quiet { opacity: 0.4; }
+.ex-edges line.cross { stroke-opacity: 0.22; }
+.ex-edges line.within:not(.hot):not(.faint) { stroke-opacity: 0.55; }
+.ex-region-label { cursor: pointer; outline: none; transition: opacity var(--t-fast); }
+.ex-region-label text { text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.ex-region-name { font-size: 12.5px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--text); }
+.ex-region-n { font-family: var(--mono); font-size: 11.5px; font-weight: 500; fill: var(--text-3); }
+.ex-region-label:hover .ex-region-name, .ex-region-label:focus-visible .ex-region-name { text-decoration: underline; text-decoration-color: var(--dc); text-decoration-thickness: 2px; }
+.ex-region-label.quiet { opacity: 0.45; }
+
+/* Columns are balanced in FrameworkIndex.tsx (see balance), so an opening card only pushes panels below it. */
+
+/* Index: each domain section carries its own colour theme, drawn from the domain palette (--dc).
+   Tints stay light enough that text keeps its ink colour; the hue does the identifying. */
+
+.rf-cite { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; font-family: var(--mono); font-size: 12px !important; line-height: 1.45 !important; color: var(--text-2); background: hsl(var(--chip-tint) / 0.06); border: 1px solid var(--glass-border); border-radius: var(--r-control); }
+.rf-cite span { flex: 1; }
+
+/* Discover, high level: a short card on a small deck, controls centred right beneath it.
+   Shuffling deals the next card off the deck; going back returns it from the pile. */
+
+/* ---------------------------------------------------------------------------------------
+   OPEN STANDARD COLOUR (part of the design package; the last word on colour)
+   Monochrome: USWDS base greys and ink, and nothing else. Links, selection, focus, and states are
+   shades of grey, told apart by weight, line, and wording, never by hue. The one exception is the
+   Explorer, where the validated categorical palette (distinct, CVD-safe, always labelled) tells
+   seven domains apart on a graph: the --d* hues are defined for `.explorer` only.
+   --------------------------------------------------------------------------------------- */
+:root {
+  --bg: #f0f0f0;            /* base-lightest */
+  --surface: #ffffff;
+  --surface-2: #f7f7f7;
+  --surface-3: #e6e6e6;
+  --rail-bg: var(--bg);
+  --border: #dfe1e2;        /* base-lighter */
+  --border-strong: #a9aeb1; /* base-light */
+  --text: #1b1b1b;          /* ink */
+  --text-2: #3d4551;        /* base-darker */
+  --text-3: #565c65;        /* base-dark */
+
+  --primary: #3d4551;       /* base-darker */
+  --accent: #3d4551;
+  --accent-hover: #1b1b1b;  /* ink */
+  --accent-soft: #e6e6e6;
+  --accent-text: #1b1b1b;
+  --on-accent: #ffffff;
+  --focus: #565c65;         /* focus ring, base-dark */
+  --mint: var(--primary);
+  --neon: var(--primary);
+  --glow: transparent;
+  --mark: #dcdee0;
+  --brand: #1b1b1b;
+
+  --good: #3d4551;  --good-soft: #eeeeee;  /* states: grey, named in text */
+  --warn: #565c65;  --warn-soft: #eeeeee;
+  --bad: #1b1b1b;   --bad-soft: #e6e6e6;
+
+  --d1: #71767a; --d2: #71767a; --d3: #71767a; --d4: #71767a; --d5: #71767a; --d6: #71767a; --d7: #71767a;
+
+  --chip-tint: 0 0% 40%;
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --glass-border: #dfe1e2;
+  --glass-rim: transparent;
+  --chip-ledge: transparent;
+  --chip-ambient: rgb(0 0 0 / 0.06);
+  --grid-line: rgb(0 0 0 / 0.045);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 28px -14px rgb(0 0 0 / 0.2);
+  --scrim: rgb(27 27 27 / 0.4);
+
+  --elev-card: none;
+  --elev-card-hover: 0 0 0 1px var(--border-strong);
+  --elev-control: none;
+  --elev-panel: 0 16px 40px -24px rgb(0 0 0 / 0.35);
+  --elev-selected: 0 0 0 1px var(--primary);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111214;
+    --surface: #1b1c1e;
+    --surface-2: #212225;
+    --surface-3: #2d2e31;
+    --border: #2f3236;
+    --border-strong: #565c65;
+    --text: #f0f0f0;
+    --text-2: #dfe1e2;
+    --text-3: #a9aeb1;
+
+    --primary: #dfe1e2;
+    --accent: #dfe1e2;
+    --accent-hover: #f0f0f0;
+    --accent-soft: #2d2e31;
+    --accent-text: #f0f0f0;
+    --on-accent: #111214;
+    --focus: #a9aeb1;
+    --mark: #3d4551;
+    --brand: #f0f0f0;
+
+    --good: #dfe1e2;  --good-soft: #212225;
+    --warn: #a9aeb1;  --warn-soft: #212225;
+    --bad: #f0f0f0;   --bad-soft: #2d2e31;
+
+    --d1: #a9aeb1; --d2: #a9aeb1; --d3: #a9aeb1; --d4: #a9aeb1; --d5: #a9aeb1; --d6: #a9aeb1; --d7: #a9aeb1;
+
+    --chip-tint: 0 0% 75%;
+    --glass: #1b1c1e;
+    --glass-strong: #1b1c1e;
+    --glass-border: #2f3236;
+    --chip-ambient: rgb(0 0 0 / 0.6);
+    --grid-line: rgb(255 255 255 / 0.04);
+    --shadow: 0 0 0 1px #2f3236, 0 16px 40px -20px rgb(0 0 0 / 0.9);
+    --scrim: rgb(0 0 0 / 0.6);
+    --elev-panel: 0 0 0 1px #2f3236, 0 16px 40px -20px rgb(0 0 0 / 0.9);
+  }
+}
+
+/* The one place colour earns its keep: telling seven domains apart on the Explorer graph. */
+.explorer { --d1: #2a78d6; --d2: #eb6834; --d3: #1baf7a; --d4: #eda100; --d5: #e87ba4; --d6: #008300; --d7: #6250d6; }
+@media (prefers-color-scheme: dark) {
+  .explorer { --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #0ca30c; --d7: #9085e9; }
+}
+
+/* Flat and exact: hairlines, a visible focus ring, no glow or blur. */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.input:focus, .select:focus, .textarea:focus, .search input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 1px var(--primary) !important; }
+.inspector, .ex-toolbar, .ex-status, .ex-zoom, .ex-panel { backdrop-filter: none; }
+.results .table .row[aria-selected='true'] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+/* Icons are bare glyphs: no tile, no fill, in every state. */
+.entry-icon, .km-part-icon, .km-detail-icon { background: transparent; color: var(--text-2); }
+.results .table .row[aria-selected='true'] .entry-icon { background: transparent; color: var(--text); }
+
+/* Instrument labels: small uppercase mono, wide tracking. */
+.fw-kicker, .km-row-note, .ex-control-label, .fw-detail h3, .section h3, .entry-tabs + * h3 {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3);
+}
+
+/* Framework Index: each domain is marked by its own colour at the edge and in the header band
+   only; sub-domain titles take a matching tick. Bodies and cards stay neutral. */
+
+/* Hover lights an entry's links softly: a slightly firmer edge, a breath of tint, no ring. */
+
+/* Index card disclosure. The card is the header: choosing it slides a summary down beneath it, and
+   choosing it again slides it back up. Height animates through grid rows (0fr to 1fr), so the panel
+   follows its real content height with no measuring. Opening decelerates gently; closing is quicker,
+   so the index never feels like it is waiting. The text fades and settles a beat after the height. */
+
+/* ---------------------------------------------------------------------------------------
+   COMMAND BAR (part of the design package)
+   Every page opens with one compact bar: an uppercase mono title, a quiet readout, and the
+   page's controls on the right, over a single hairline. No explanatory paragraphs. Space is
+   for content.
+   --------------------------------------------------------------------------------------- */
+.page { padding-top: 14px; }
+.results { padding-top: 14px; }
+
+.page-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  min-height: 40px; padding-bottom: 10px; margin: 0 0 14px; border-bottom: 0;
+}
+.page-head h1, .page .page-head h1 {
+  margin: 0; font-family: var(--mono); font-size: 12.5px; font-weight: 600; line-height: 1.2;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); white-space: nowrap;
+}
+.page-head h1:focus { outline: none; }
+.page-readout { min-width: 22ch; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); white-space: nowrap; }
+.page-head-actions { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.fw > .page-head { padding: 12px 28px 10px; margin: 0; }
+
+@media (max-width: 860px) {
+  .fw > .page-head { padding: 10px 16px; }
+  .page-head-actions { margin-left: 0; width: 100%; }
+  .page-readout { white-space: normal; }
+}
+
+/* ---------------------------------------------------------------------------------------
+   HEADER NAV (part of the design package)
+   No sidebar, no branding, no rules: one 48px bar on the page background holds the primary
+   destinations as uppercase mono tabs (a blue underline marks the current one), search, then
+   system pages and settings at the far end. Below 1100px it folds into a menu panel.
+   --------------------------------------------------------------------------------------- */
+:root { --topbar-h: 48px; --rail-w: 0px; }
+.app { display: grid; grid-template-rows: var(--topbar-h) 1fr; min-height: 100dvh; }
+.main { min-width: 0; }
+.hdr {
+  position: sticky; top: 0; z-index: 40; display: flex; align-items: stretch; gap: 0;
+  height: var(--topbar-h); padding: 0 16px 0 14px; background: var(--bg); border: 0;
+}
+.hdr-menu { display: none; }
+.hdr-panel { display: flex; flex: 1; align-items: stretch; min-width: 0; }
+.hdr-nav, .hdr-aux { display: flex; align-items: stretch; gap: 2px; }
+.hdr-nav a, .hdr-aux a {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-2); text-decoration: none; white-space: nowrap;
+}
+.hdr-nav a:hover, .hdr-aux a:hover { color: var(--text); text-decoration: none; }
+.hdr-nav a[aria-current='page'], .hdr-aux a[aria-current='page'] { color: var(--text); font-weight: 600; }
+.hdr-nav a[aria-current='page']::after, .hdr-aux a[aria-current='page']::after {
+  content: ''; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: var(--primary);
+}
+
+.hdr-aux { padding-left: 6px; }
+.hdr-aux a { color: var(--text-3); font-size: 11px; }
+.hdr-icon { padding: 0 10px; }
+.hdr-icon .icon { width: 16px; height: 16px; }
+.hdr-icon-label { display: none; }
+.hdr-icon[aria-current='page']::after { left: 8px; right: 8px; }
+@media (max-width: 1100px) {
+  .hdr { padding: 0 8px 0 16px; }
+  .hdr-menu { display: inline-flex; align-items: center; justify-content: center; width: 40px; margin: 4px 0 4px auto; background: none; border: 0; color: var(--text); cursor: pointer; border-radius: var(--r-control); }
+  .hdr-menu { margin-left: 0; }
+  .hdr-panel {
+    display: none; position: absolute; top: var(--topbar-h); left: 0; right: 0; flex-direction: column; gap: 6px; padding: 10px 12px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--elev-panel);
+  }
+  .hdr-panel.open { display: flex; }
+
+  .hdr-nav, .hdr-aux { flex-direction: column; gap: 0; }
+  .hdr-aux { border-left: 0; border-top: 1px solid var(--border); padding: 6px 0 0; }
+  .hdr-nav a, .hdr-aux a { min-height: 42px; padding: 0 8px; font-size: 12.5px; }
+  .hdr-nav a[aria-current='page']::after, .hdr-aux a[aria-current='page']::after { left: 0; right: auto; top: 10px; bottom: 10px; width: 2px; height: auto; }
+  .hdr-icon-label { display: inline; }
+}
+
+/* Header, centred: navigation and search sit in the middle of the bar where the eye already is;
+   system pages hold the far right. */
+@media (min-width: 1101px) {
+  .hdr { display: block; padding: 0 16px; }
+  .hdr-panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; height: 100%; }
+  .hdr-nav { grid-column: 2; }
+
+  .hdr-aux { grid-column: 3; justify-self: end; padding-left: 0; }
+}
+
+/* ---------------------------------------------------------------------------------------
+   LIBRARY TABLE (part of the design package)
+   Full width. One 32px line per entry with hairline rules and no gaps; domains and
+   sub-domains are collapsible group rows in framework order. Columns: reference, name, type,
+   (domain when flat), summary. The column bar and each domain header stay pinned on scroll.
+   --------------------------------------------------------------------------------------- */
+.results { padding: 14px 24px 48px; }
+.results > * { max-width: none; }
+.results .table.lt { --lt-gap: 24px; --lt-cols: 92px minmax(200px, 280px) 112px minmax(0, 1fr); margin-top: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.results .table.lt.lt-flat { --lt-cols: 92px minmax(200px, 280px) 112px 112px minmax(0, 1fr); }
+/* Groups are plain labels: no chevron, no fold. */
+.lt-group-label { cursor: default; }
+.lt-l2 .lt-group-label { padding-left: 30px; }
+ .lt-grouped .lt-domain { display: none; }
+
+.results .table.lt .list { display: block; gap: 0; margin: 0; padding: 0; list-style: none; }
+.results .table.lt .row.lt-row {
+  display: grid; grid-template-columns: var(--lt-cols); align-items: center; column-gap: var(--lt-gap);
+  height: 32px; min-height: 0; padding: 0 12px; margin: 0;
+  background: transparent; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; box-shadow: none; transform: none;
+}
+.results .table.lt .row.lt-row:hover { background: var(--surface); }
+.results .table.lt .row.lt-row[aria-selected='true'] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--primary); border-color: var(--border); }
+.results .table.lt .row.lt-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; box-shadow: none; }
+.lt-row > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lt-id .chip-id { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); background: none; border: 0; padding: 0; height: auto; }
+.lt-row[aria-selected='true'] .lt-id .chip-id { color: var(--primary); }
+.lt-name { display: flex; align-items: center; gap: 8px; padding-right: 16px; font-size: 13px; font-weight: 600; color: var(--text); }
+
+.lt-name .entry-icon, .results .table .row[aria-selected='true'] .lt-name .entry-icon { flex: none; width: 20px; height: 20px; border-radius: 3px; background: transparent; color: var(--text-3); }
+.lt-name .entry-icon .icon { width: 12px; height: 12px; }
+.lt-title { overflow: hidden; text-overflow: ellipsis; }
+.lt-name .saved-mark .icon { width: 12px; height: 12px; color: var(--text-3); }
+ .lt-domain .chip-domain { height: auto; padding: 0; border: 0; background: none; font-size: 12px; font-weight: 450; color: var(--text-2); }
+
+.lt-domain .chip-dot { display: inline-block; }
+.lt-summary { font-size: 12.5px; color: var(--text-3); }
+.lt-summary b { font-weight: 600; color: var(--text-2); }
+
+/* Group rows: a domain is a tinted band with its colour at the edge; a sub-domain is an indented
+   rule with its reference. Both fold. */
+.lt-group { list-style: none; }
+.lt-group-btn {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 0 12px; background: none; border: 0; border-bottom: 1px solid var(--border);
+  font: inherit; color: var(--text); text-align: left; cursor: pointer;
+}
+.lt-group-btn > .icon:first-child { width: 12px; height: 12px; color: var(--text-3); transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+.lt-group-btn[aria-expanded='true'] > .icon:first-child { transform: rotate(90deg); }
+.lt-group-btn code { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: color-mix(in oklab, var(--dc) 70%, var(--text)); }
+.lt-group-note { margin-left: 10px; font-size: 12px; color: var(--text-3); }
+.lt-group-n { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+.lt-l1 { position: sticky; top: calc(var(--topbar-h) + 30px); z-index: 2; }
+.lt-l1 .lt-group-btn {
+  height: 34px; margin-top: 10px; background: color-mix(in oklab, var(--dc) 9%, var(--bg));
+  border-bottom-color: color-mix(in oklab, var(--dc) 30%, var(--border)); box-shadow: inset 3px 0 0 var(--dc);
+}
+.lt-l1:first-child .lt-group-btn { margin-top: 0; }
+.lt-l1 .lt-group-btn > .icon:nth-child(2) { width: 14px; height: 14px; color: var(--dc); }
+.lt-l1 .lt-group-name { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+.lt-l2 .lt-group-btn { height: 28px; padding-left: 30px; background: var(--bg); }
+.lt-l2 .lt-group-name { font-size: 12.5px; font-weight: 600; color: var(--text-2); }
+.lt-grouped .lt-row .lt-id { padding-left: 18px; }
+.lt-grouped .row.lt-row { --lt-indent: 0; }
+
+/* Columns breathe: one shared gap for the column bar and every row. */
+
+.lt-name { padding-right: 0; }
+
+@media (max-width: 900px) {
+  .results { padding: 12px 12px 40px; }
+  .results .table.lt, .results .table.lt.lt-flat { --lt-cols: 76px minmax(0, 1fr) 96px; }
+  .lt-summary, .lt-domain { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lt-group-btn > .icon:first-child { transition: none; } }
+/* Library filter: one bare row of domain chips, no card and no label. */
+
+.results .dt-note { margin: 6px 0 0; font-size: 12.5px; color: var(--text-3); }
+/* Library command bar: title and readout, then the domain filters in one horizontal run, then
+   layout and the single fold toggle at the far right. */
+.page-head-filters { display: flex; align-items: center; min-width: 0; }
+
+.page-head-filters .chip { height: 28px; padding: 0 10px; gap: 6px; font-size: 12.5px; }
+.page-head-filters .chip .icon { width: 13px; height: 13px; }
+
+.results .dt-note { margin: -6px 0 10px; }
+/* While a new filter or search loads, the previous rows stay put, slightly dimmed. */
+.lt-stale .lt-body { opacity: 0.55; transition: opacity 120ms ease 80ms; }
+
+/* ---------------------------------------------------------------------------------------
+   FILTER BAR (part of the design package)
+   One look for every filter and jump row: quiet outlined pills, a colour dot or icon, a mono
+   count. Chosen = ink outline on a surface fill (never a solid colour block). Hidden layer =
+   faded and struck through. Used by the Library, the Framework Index, and the Explorer.
+   --------------------------------------------------------------------------------------- */
+
+/* In a single-choice bar the chosen pill is the one with the fill. */
+
+/* ---------------------------------------------------------------------------------------
+   MINIMAL PASS (part of the design package; the last word on colour and lines)
+   Colour has three jobs and no others: ink for structure and action, one blue for links,
+   focus, and "you are here", and domain hues as thin data marks. Lines are 1px hairlines
+   only: no shadows, no dashed boxes (a dash survives only where it means "analogy"), no
+   cards inside cards. A chosen option is an ink outline on a surface, never a colour block.
+   --------------------------------------------------------------------------------------- */
+:root {
+  --accent: var(--text);
+  --accent-hover: color-mix(in oklab, var(--text) 82%, var(--bg));
+  --on-accent: var(--bg);
+  --shadow: 0 0 0 1px var(--border);
+  --elev-panel: 0 0 0 1px var(--border);
+  --elev-card: none;
+  --elev-card-hover: none;
+  --elev-control: none;
+}
+
+/* Buttons and toggles */
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: none; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.seg { border: 1px solid var(--border); background: transparent; box-shadow: none; }
+.seg button { background: transparent; color: var(--text-2); font-weight: 500; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed='true'], .chip[aria-pressed='true'] {
+  background: var(--surface); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--text); border-color: transparent;
+}
+
+/* Icons carry no colour of their own */
+.chip-type .icon, .results .table .chip-type .icon { color: var(--text-3); }
+.entry-icon { color: var(--text-2); }
+
+/* Heat and matrices: ink tones, a 1px blue mark for the selection, empty cells are blank */
+.heat[aria-pressed='true'] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.heat.zero { border: 1px solid transparent; background: transparent; }
+
+/* Hairlines only */
+.anatomy-example { border-style: solid; border-color: var(--border); }
+.dm-personal, .km-lenses { border-top-style: solid; border-top-color: var(--border); }
+.km-down { border-left-style: solid; border-left-color: var(--border); }
+
+.km-layer { background: transparent; }
+.inspector, .fw-panel, .ex-panel, .ex-toolbar, .ex-status, .ex-zoom, .path-step, .dm-inspector { box-shadow: none; }
+
+.heat { --heat-max: 46%; }
+@media (prefers-color-scheme: dark) { .heat { --heat-max: 38%; } }
+
+/* Library group headers, stripped: no bands, edges, or rules. A domain is its name in mono caps
+   with the one touch of colour on its icon; a sub-domain is a quiet indented label. Spacing,
+   not lines, separates the groups. The column bar keeps a single hairline. */
+
+.lt-group-btn { border-bottom: 0; background: transparent; }
+.lt-l1 .lt-group-btn { height: 36px; margin-top: 14px; background: var(--bg); border-bottom: 0; box-shadow: none; }
+.lt-l1:first-child .lt-group-btn { margin-top: 2px; }
+.lt-l1 .lt-group-btn > .icon:nth-child(2) { color: var(--dc); }
+.lt-group-btn code { color: var(--text-3); font-weight: 500; }
+.lt-l2 .lt-group-btn { height: 28px; background: var(--bg); }
+.lt-l2 .lt-group-name { font-weight: 500; color: var(--text-2); }
+.lt-group-n { color: var(--text-3); }
+
+/* ---------------------------------------------------------------------------------------
+   OFF-WHITE + INDEX MINIMAL (part of the design package; the last word on surfaces)
+   No white anywhere: greyscale only. Panels are one grey step above the page; controls sit on the
+   page grey with a hairline. Colour
+   lives only on icons and small marks. Framework Index domains are plain titled sections under
+   one hairline; the domain hue survives on its icon and the sub-domain ticks, nowhere else.
+   --------------------------------------------------------------------------------------- */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ececea;
+    --surface: #f0f0ee; /* one quiet step above the page; every card face on every page */
+    --surface-2: #efefed;
+    --surface-3: #e4e4e1;
+    --border: #d8d8d4;
+    --border-strong: #b8b8b3;
+    --on-accent: #ececea;
+    --glass: var(--bg);
+    --glass-strong: var(--surface);
+    --glass-border: var(--border);
+    --mark: #dcdee0;
+  }
+}
+
+.toast.error { color: var(--surface); }
+
+/* ---------------------------------------------------------------------------------------
+   CONTROLS AND STATES (the last word on shape and emphasis)
+   Shape: nothing you press is a pill or a circle; every control takes the same small corner.
+   Emphasis: the current tab or chosen option is marked once, softly, in the theme primary (a
+   light tint and hairline; a thin underline in the header). Labels keep their weight. Bars of
+   on/off layers (Explorer) mark only what is off. The one primary action per page is solid ink.
+   --------------------------------------------------------------------------------------- */
+button, .btn, .chip, .seg, .seg button, .search, .search input, .lk-verb, .step-num, .kind-step, .km-step { border-radius: var(--r-sm); }
+input[type='checkbox'], input[type='radio'] { accent-color: var(--primary); }
+
+/* Tooltips: one quiet grey panel everywhere. */
+.tip, .ex-tip { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); box-shadow: none; padding: 6px 9px; font-size: 12px; }
+.ex-tip span, .ex-tip-rel { color: var(--text-3); }
+
+.hdr-nav a[aria-current='page'], .hdr-aux a[aria-current='page'] { color: var(--text); font-weight: 500; }
+.hdr-nav a[aria-current='page']::after, .hdr-aux a[aria-current='page']::after { height: 1px; background: color-mix(in oklab, var(--primary) 55%, transparent); }
+.seg button[aria-pressed='true'], .chip[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--primary) 7%, var(--surface)); color: var(--text); font-weight: 500;
+  border-color: color-mix(in oklab, var(--primary) 35%, var(--border)); box-shadow: none;
+}
+
+/* Only highlighted cards ease (never opacity: animating it on 300 cards cost ~100ms per hover). */
+
+/* Hover highlights only what is relevant (the card and the cards it links to); nothing else changes.
+   An open record still fades the rest slightly, so the drawer's links read against the grid. */
+
+/* Off-screen domains skip layout and paint until scrolled near. */
+
+/* Zero layout shift: the scrollbar's gutter is always reserved, so the centred header and every
+   page stay put whether or not the page scrolls. */
+html { scrollbar-gutter: stable; }
+
+/* Library: one view. The fold toggle sits at the top left of the column bar, in line with the
+   group chevrons; the reference label steps right to make room. Type reads as words, no icon.
+   Each domain label pins under the column bar while its rows scroll, then the next slides over it. */
+
+.lt-l1 { position: sticky; top: calc(var(--topbar-h) + 30px); z-index: 2; }
+.lt-l1 .lt-group-btn { background: var(--bg); }
+
+/* Section titles carry no icon; only end items (entries) do. */
+.lt-group-label > .icon { display: none; }
+
+/* Explorer: section headers (domain and purpose modules) carry no icon; only entries do. */
+
+/* Selects, everywhere: the same grey control as the rest of the page, with a quiet chevron. */
+.select {
+  appearance: none; -webkit-appearance: none; height: 30px; padding: 0 30px 0 10px; font: inherit; font-size: 12.5px; color: var(--text);
+  background-color: var(--bg); border: 1px solid var(--border); border-radius: var(--r-control); cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%), linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 13px, calc(100% - 10px) 13px; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.select:hover { border-color: var(--border-strong); }
+
+/* A learning path on the graph: a grey route with grey step markers. */
+.ex-path { stroke: var(--text-2); }
+.ex-step circle { fill: var(--text-2); stroke: var(--bg); }
+.ex-step text { fill: var(--bg); }
+
+/* Library columns, implied rather than labelled: reference, name, summary (plus domain in a
+   search or sorted list). No header bar; a wide, even gap does the separating. */
+.results .table.lt { --lt-gap: 40px; --lt-cols: 84px minmax(200px, 280px) minmax(0, 1fr); }
+.results .table.lt.lt-flat { --lt-cols: 84px minmax(200px, 280px) 112px minmax(0, 1fr); }
+.lt-l1 { top: var(--topbar-h); }
+@media (max-width: 900px) {
+  .results .table.lt, .results .table.lt.lt-flat { --lt-gap: 20px; --lt-cols: 76px minmax(0, 1fr); }
+}
+
+/* The site tooltip: small, grey, square, above the element (below when near the top edge). */
+.tip { position: fixed; z-index: 100; max-width: 320px; transform: translate(-50%, -100%); pointer-events: none; line-height: 1.4; white-space: pre-line; animation: tip-in 120ms ease; }
+.tip.below { transform: translate(-50%, 0); }
+@keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
+
+/* Library: wide column gaps; both label levels pin while their rows scroll. The domain label (36px)
+   pins under the top bar and the sub-domain label pins directly under it, fully in view; each next
+   label slides over the last. Spacing above a domain is margin, so it never pins as empty space. */
+.results .table.lt { --lt-gap: 72px; }
+.lt-l1 { top: var(--topbar-h); height: 36px; margin-top: 14px; padding: 0; background: var(--bg); }
+.lt-l1:first-child { margin-top: 2px; }
+.lt-l1 .lt-group-btn, .lt-l1:first-child .lt-group-btn { height: 36px; margin-top: 0; }
+.lt-l2 { position: sticky; top: calc(var(--topbar-h) + 36px); z-index: 1; height: 28px; background: var(--bg); }
+.lt-l2 .lt-group-btn { height: 28px; }
+
+/* The Library's search: subtle, in its page header, the only search in the app. */
+.lib-search { flex: none; width: 200px; }
+.lib-search input { height: 28px; font-size: 12.5px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-control); }
+
+/* The one dropdown: grey control, grey list, page type, square corners. */
+.sel { position: relative; display: inline-block; }
+.sel-btn {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 180px; max-width: 260px; height: 30px; padding: 0 10px;
+  font: inherit; font-size: 12.5px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-control); cursor: pointer;
+}
+.sel-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-btn .icon { flex: none; width: 12px; height: 12px; color: var(--text-3); transform: rotate(90deg); transition: transform 120ms ease; }
+.sel-btn[aria-expanded='true'] .icon { transform: rotate(-90deg); }
+.sel-btn:hover, .sel-btn[aria-expanded='true'] { border-color: var(--border-strong); }
+.sel-list {
+  position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; min-width: 100%; max-height: 320px; overflow-y: auto; margin: 0; padding: 4px; list-style: none;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-control);
+}
+.sel-list li { padding: 6px 8px; font-size: 12.5px; color: var(--text-2); border-radius: var(--r-sm); cursor: pointer; white-space: nowrap; }
+.sel-list li.active { background: var(--surface-3); color: var(--text); }
+.sel-list li[aria-selected='true'] { color: var(--text); font-weight: 600; }
+
+/* Zoom controls (plus, minus, fit): small, borderless, and faint until the pointer is over the map. */
+.ex-zoom { gap: 2px; padding: 2px; background: transparent; border: 0; box-shadow: none; opacity: 0.35; transition: opacity 160ms ease; }
+.ex-zoom .btn { height: 24px; min-width: 24px; padding: 0 6px; font-size: 11.5px; color: var(--text-3); background: transparent; border-color: transparent; }
+.ex-zoom .btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+.ex-zoom .icon { width: 12px; height: 12px; }
+.ex-body:hover .ex-zoom, .ex-zoom:focus-within { opacity: 1; }
+@media (hover: none) { .ex-zoom { opacity: 1; } }
+
+/* Approach: one ratio and six rules, set as plain type on the page grey. */
+/* Inside About's wide page, the Approach keeps the reading measure it had as its own page. */
+.approach { max-width: 860px; }
+.approach h2 { margin: 28px 0 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.ap-formula { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 8px 0 14px; font-family: var(--mono); font-size: 14px; color: var(--text); }
+.ap-eq { color: var(--text-3); }
+.ap-frac { display: inline-grid; text-align: center; }
+.ap-frac span:first-child { padding: 0 6px 4px; border-bottom: 1px solid var(--text-3); }
+.ap-frac span:last-child { padding: 4px 6px 0; color: var(--text-2); }
+.ap-lede, .ap-why p, .ap-test p { max-width: 68ch; font-size: 14.5px; line-height: 1.6; color: var(--text-2); }
+.ap-why p + p { margin-top: 10px; }
+.ap-rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ap-rule { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 14px 0; border-top: 1px solid var(--border); }
+.ap-n { font-family: var(--mono); font-size: 11px; color: var(--text-3); padding-top: 3px; }
+.ap-rule h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.ap-rule-text { margin: 0 0 8px; font-size: 14px; color: var(--text); max-width: 68ch; }
+.ap-rule dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; margin: 0; }
+.ap-rule dt { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); }
+.ap-rule dd { margin: 2px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-2); }
+@media (max-width: 700px) { .ap-rule dl { grid-template-columns: 1fr; } }
+
+@keyframes dc-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes dc-back { from { opacity: 0; transform: translateY(-4px); } }
+
+/* ================= Reference =================
+   The catalogue as one compact table of icons: sub-domains by need. */
+.rf-canvas { grid-template-rows: minmax(0, 1fr); }
+.rf-scroll { min-height: 0; overflow: auto; padding-bottom: 12px; }
+.rf-entry-title { display: flex; align-items: center; gap: 10px; }
+.rf-grid { display: grid; grid-template-columns: 52px minmax(130px, 180px) repeat(4, minmax(0, 1fr)); gap: 2px 3px; align-items: stretch; }
+.rf-grid > * { min-width: 0; }
+.rf-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--bg); border-bottom: 1px solid var(--glass-border); font-size: 12px; color: var(--text-2); }
+.rf-head b { font-weight: 650; color: var(--text); }
+.rf-stage { color: var(--text-3); white-space: nowrap; }
+.rf-head.lit { color: var(--text); background: hsl(var(--chip-tint) / 0.08); }
+.rf-corner { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.rf-n { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--text-3); }
+.rf-ref { font-family: var(--mono); font-size: 11px; color: var(--text-3); white-space: nowrap; }
+.rf-domain { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; padding: 4px 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); border-bottom: 1px solid var(--text-3); }
+.rf-domain .rf-n { letter-spacing: 0; }
+.rf-subref { align-self: center; padding-left: 2px; }
+.rf-rowhead { align-self: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600; color: var(--text); }
+.rf-cell { display: flex; flex-wrap: wrap; align-content: center; gap: 2px; min-height: 26px; padding: 2px; background: hsl(var(--chip-tint) / 0.04); transition: opacity 140ms ease; }
+.rf-cell.dim { opacity: 0.45; }
+.rf-chip { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; color: var(--text-2); background: none; border: 1px solid transparent; border-radius: var(--r-control); cursor: pointer; transition: opacity 120ms ease, background 120ms ease; }
+.rf-chip .entry-icon { width: 18px; height: 18px; background: none; color: inherit; }
+.rf-chip .entry-icon .icon { width: 13px; height: 13px; }
+.rf-grid.has-active .rf-chip { opacity: 0.3; }
+.rf-grid.has-active .rf-chip.lit { opacity: 1; color: var(--text); border-color: var(--text-3); }
+.rf-grid .rf-chip.active, .rf-chip:hover, .rf-chip:focus-visible { opacity: 1; color: var(--bg); background: var(--text); border-color: var(--text); outline: none; }
+.rf-chip.pinned { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--text); }
+.rf-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.rf-legend li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.rf-legend b { color: var(--text); font-weight: 650; }
+.rf-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.rf-links button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; padding: 4px 6px; font: inherit; font-size: 12.5px; color: var(--text); text-align: left; background: none; border: 0; border-radius: var(--r-control); cursor: pointer; }
+.rf-links button:hover, .rf-links button:focus-visible { background: hsl(var(--chip-tint) / 0.08); outline: none; }
+.rf-links small { font-size: 11px; color: var(--text-3); white-space: nowrap; }
+@media (max-width: 1100px) { .rf-canvas { height: auto; } .rf-scroll { max-height: 70vh; } }
+.rf-card { position: fixed; z-index: 100; display: grid; gap: 3px; padding: 8px 10px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--r-sm); pointer-events: none; font-size: 12px; line-height: 1.4; animation: tip-in 120ms ease; }
+.rf-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rf-card-kind { font-size: 11px; color: var(--text-3); }
+.rf-card b { font-size: 13px; font-weight: 650; }
+.rf-card-text { color: var(--text-2); }

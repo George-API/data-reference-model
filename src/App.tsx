@@ -1,0 +1,127 @@
+import { useEffect, useRef, useState } from 'react';
+import { match, useLocation } from './lib/router.ts';
+import { Icon } from './components/Icon.tsx';
+import { Link, Toasts, Tooltips } from './components/ui.tsx';
+import { Library } from './views/Library.tsx';
+import { AssetPage } from './views/AssetPage.tsx';
+import { Manage } from './views/Manage.tsx';
+import { About } from './views/About.tsx';
+import { Explorer } from './views/Explorer.tsx';
+import { Reference } from './views/Reference.tsx';
+import { Help } from './views/Help.tsx';
+import { Redirect, retiredRoute } from './views/Redirect.tsx';
+import { PathsList, PathView } from './views/Paths.tsx';
+import { FRAMEWORK } from '../shared/framework.ts';
+
+/** Primary destinations, in the order of the work: find, inspect the standard, connect, learn. */
+const NAV: ReadonlyArray<{ href: string; label: string; active: (path: string) => boolean }> = [
+  { href: '/', label: 'Library', active: (p) => p === '/' || p.startsWith('/asset') },
+  { href: '/reference', label: 'Reference', active: (p) => p === '/reference' },
+  { href: '/explore', label: 'Explorer', active: (p) => p === '/explore' },
+  { href: '/paths', label: 'Paths', active: (p) => p.startsWith('/paths') },
+];
+/** System pages: quieter, at the far end of the bar. */
+const AUX: ReadonlyArray<{ href: string; label: string; icon: 'settings' | 'help' | 'info' }> = [
+  { href: '/manage', label: 'Data', icon: 'settings' },
+  { href: '/about', label: 'About', icon: 'info' },
+  { href: '/help', label: 'Help', icon: 'help' },
+];
+
+export function App() {
+  const { path, params } = useLocation();
+  // On narrow screens the bar folds into a menu; it remembers the page it opened on, so any navigation closes it.
+  const [menuOpenAt, setMenuOpenAt] = useState<string | null>(null);
+  const menuOpen = menuOpenAt === path;
+  const setMenuOpen = (open: boolean) => setMenuOpenAt(open ? path : null);
+  const isLibrary = path === '/';
+  // Focus search; where the bar is folded, open the menu first.
+  // New pages start at the top; the Library restores its own scroll position.
+  useEffect(() => {
+    if (!isLibrary) window.scrollTo(0, 0);
+  }, [path, isLibrary]);
+
+  let view: React.ReactNode;
+  let m: Record<string, string> | null;
+  if (isLibrary) view = <Library />;
+  else if ((m = match('/asset/:id', path))) view = <AssetPage key={m.id} id={m.id!} />;
+  else if (path === '/manage') view = <Manage />;
+  else if (path === '/about') view = <About />;
+  else if (path === '/explore') view = <Explorer />;
+  else if (path === '/reference') view = <Reference />;
+  else if (path === '/help') view = <Help />;
+  else if (path === '/paths') view = <PathsList />;
+  else if ((m = match('/paths/:id', path))) view = <PathView key={m.id} id={m.id!} />;
+  else if (retiredRoute(path, params)) view = <Redirect to={retiredRoute(path, params)!} />;
+  else
+    view = (
+      <div className="page">
+        <div className="empty">
+          <h2>Page not found</h2>
+          <p>That address doesn’t lead anywhere in {FRAMEWORK.name}.</p>
+          <Link className="btn" href="/">
+            Go to the Library
+          </Link>
+        </div>
+      </div>
+    );
+
+  return (
+    <div className="app">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Header open={menuOpen} setOpen={setMenuOpen} />
+      <main id="main" className="main" tabIndex={-1}>
+        {view}
+      </main>
+      <Toasts />
+      <Tooltips />
+    </div>
+  );
+}
+
+/**
+ * The command bar: primary navigation and system pages in one unbranded row on the page
+ * background. Below the desktop breakpoint it folds into a menu panel.
+ */
+function Header({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
+  const { path } = useLocation();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onDown = (e: PointerEvent) => !ref.current?.parentElement?.contains(e.target as Node) && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('pointerdown', onDown);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onDown);
+    };
+  }, [open, setOpen]);
+
+  return (
+    <header className="hdr">
+      <button type="button" className="hdr-menu" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="hdr-panel" onClick={() => setOpen(!open)}>
+        <Icon name={open ? 'close' : 'menu'} />
+      </button>
+      <div ref={ref} id="hdr-panel" className={`hdr-panel ${open ? 'open' : ''}`}>
+        <nav className="hdr-nav" aria-label="Main">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={n.active(path) ? 'page' : undefined}>
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <nav className="hdr-aux" aria-label="System">
+          {AUX.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={path === n.href ? 'page' : undefined} aria-label={n.label} title={n.label} className="hdr-icon">
+              <Icon name={n.icon} />
+              <span className="hdr-icon-label">{n.label}</span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
