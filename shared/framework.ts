@@ -49,6 +49,17 @@ const PLACEMENTS: Record<string, Array<[id: string, why: string]>> = {
     ['placeholder-concept', 'Placeholder: an engine fixture until Phase 5 writes real entries.'],
     ['placeholder-technique', 'Placeholder: an engine fixture until Phase 5 writes real entries.'],
   ],
+  'quality-dimensions': [
+    ['data-quality', 'Says what “good” means for data: conformance to the requirements of a use.'],
+    ['data-quality-dimension', 'The aspects along which “good” is judged; the frame for every other entry here.'],
+    ['accuracy-data-quality', 'A core dimension: whether values match the reality they describe.'],
+    ['completeness', 'A core dimension: whether the data a use expects are present.'],
+    ['consistency-data-quality', 'A core dimension: whether data contradict other data about the same things.'],
+    ['timeliness', 'A core dimension: whether data are recent enough for the task.'],
+    ['null', 'How a missing or unknown value is represented, which this sub-domain’s question names.'],
+    ['data-quality-measure', 'How a dimension is measured, so that “good” can be checked.'],
+    ['disguised-missing-value', 'Missing values that look valid, so they evade what counts as missing.'],
+  ],
 };
 
 /** Known gaps per sub-domain id, shown as planned entries. Filled as Phase 5 plans each sub-domain. */
