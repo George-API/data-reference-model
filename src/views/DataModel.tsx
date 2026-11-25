@@ -13,7 +13,7 @@ import { ASSET_TYPE_LABEL, RELATION_LABEL, type ModelGraph, type PathSummary, ty
 
 type Key = 'PK' | 'FK' | 'UQ' | '';
 type Field = [name: string, type: string, key: Key, meaning: string];
-type EntityId = 'domain' | 'subdomain' | 'purpose' | 'entry' | 'relation' | 'source' | 'path' | 'saved' | 'recent';
+type EntityId = 'domain' | 'subdomain' | 'entry' | 'relation' | 'source' | 'path' | 'saved' | 'recent';
 type Counts = ModelGraph['counts'];
 
 interface Entity {
@@ -53,39 +53,30 @@ const ENTITIES: Entity[] = [
     ],
   },
   {
-    id: 'purpose', name: 'Purpose', table: 'purposes', prefix: 'PUR', group: 'content', count: (c) => c.purposes,
-    summary: 'The job an entry helps with, such as making a decision or weighing evidence, independent of its domain.',
-    fields: [
-      ['id', 'text', 'PK', 'Stable slug'],
-      ['code', 'text', 'UQ', 'Permanent record code, e.g. PUR-002'],
-      ['name', 'text', '', 'Purpose name'],
-      ['question', 'text', '', 'The question it helps answer'],
-      ['position', 'integer', '', 'Display order'],
-    ],
-  },
-  {
     id: 'entry', name: 'Entry', table: 'assets', prefix: 'ENT', group: 'content', count: (c) => c.entries,
-    summary: 'One idea, written as a fixed card: what it is, how to spot it, how to use it, where it transfers, and what to watch out for.',
+    summary: 'One concept (docs/MODEL.md §4): a one-sentence definition, then explanation, use, example, and watch out, with its facets.',
     fields: [
       ['id', 'text', 'PK', 'Stable slug used in URLs'],
       ['code', 'text', 'UQ', 'Permanent record code, e.g. ENT-042'],
       ['title', 'text', '', 'Unique among live entries'],
-      ['type', 'enum', '', 'concept · pattern · framework · technique'],
+      ['type', 'enum', '', 'Kind: practice · technique · design · concept'],
       ['domain_id', 'text', 'FK', 'Home domain → Domain'],
       ['subdomain_id', 'text', 'FK', 'Sub-domain → Sub-domain (same domain)'],
-      ['purpose_id', 'text', 'FK', 'Purpose → Purpose'],
-      ['summary', 'text', '', 'One sentence'],
-      ['what · spot · use_it · transfer · watch_out', 'text', '', 'The five card sections'],
-      ['depth', 'text', '', 'Optional deeper notes'],
-      ['evidence', 'enum', '', 'established · formal · mixed · practice'],
+      ['definition', 'text', '', 'One sentence: genus plus what sets it apart'],
+      ['explanation · use_it · example · watch_out', 'text', '', 'The practice block'],
+      ['scope_note · history', 'text', '', 'Optional: what the term excludes; renames and merges'],
+      ['authority', 'enum', '', 'standard · established · emerging'],
+      ['roles', 'json', '', 'Core and adjacent roles (1 to 4 core)'],
+      ['foundation', 'boolean', '', 'Core for every role, in place of a list'],
+      ['lifecycle', 'json', '', 'One or two stages, or cross-cutting'],
+      ['reviewed', 'date', '', 'Last checked against its sources'],
       ['status', 'enum', '', 'draft · published'],
       ['origin', 'enum', '', 'starter · user'],
       ['created_at · updated_at', 'timestamp', '', 'Unedited starter entries have equal times'],
       ['deleted_at', 'timestamp', '', 'Soft delete; undo restores it'],
     ],
     links: [
-      ['Aliases', 'asset_aliases', (c) => c.aliases, 'Other names an entry goes by'],
-      ['Also in', 'asset_domains', (c) => c.alsoIn, 'Secondary domains (many to many)'],
+      ['Aliases', 'asset_aliases', (c) => c.aliases, 'Other names, each typed: synonym, abbreviation, vendor term, role, deprecated, variant'],
     ],
   },
   {
@@ -96,15 +87,14 @@ const ENTITIES: Entity[] = [
       ['code', 'text', 'UQ', 'Permanent record code, e.g. REL-118'],
       ['from_id', 'text', 'FK', 'Source entry → Entry'],
       ['to_id', 'text', 'FK', 'Target entry → Entry'],
-      ['type', 'enum', '', 'builds on · prerequisite for · applies to · similar mechanism · contrasts with'],
-      ['basis', 'enum', '', 'direct (same mechanism) · analogy (helpful parallel)'],
+      ['type', 'enum', '', 'kind of · part of · requires · implements · contrasts with · often confused with · related to'],
       ['note', 'text', '', 'Why the connection matters'],
       ['origin', 'enum', '', 'starter · user'],
     ],
   },
   {
     id: 'source', name: 'Source', table: 'sources', prefix: 'SRC', group: 'content', count: (c) => c.sources,
-    summary: 'A cited work. Entries cite sources as evidence; a cited source cannot be deleted.',
+    summary: 'A cited work. Entries cite sources for their definitions; a cited source cannot be deleted.',
     fields: [
       ['id', 'text', 'PK', 'Stable slug, e.g. kahneman-2011'],
       ['code', 'text', 'UQ', 'Permanent record code, e.g. SRC-010'],
@@ -114,7 +104,7 @@ const ENTITIES: Entity[] = [
       ['publisher', 'text', '', 'Publisher or journal'],
       ['url', 'text', '', 'Optional link'],
     ],
-    links: [['Citations', 'asset_sources', (c) => c.citations, 'Which entries cite which sources, with an optional note']],
+    links: [['Citations', 'asset_sources', (c) => c.citations, 'Which entries cite which sources, with an optional note and section']],
   },
   {
     id: 'path', name: 'Path', table: 'paths', prefix: 'PTH', group: 'content', count: (c) => c.paths,
@@ -150,7 +140,6 @@ const ENTITIES: Entity[] = [
 const RELATIONSHIPS: Array<[from: EntityId, to: EntityId, label: string, card: string]> = [
   ['domain', 'entry', 'home of', '1 : n'],
   ['subdomain', 'entry', 'groups', '1 : n'],
-  ['entry', 'purpose', 'serves', 'n : 1'],
   ['source', 'entry', 'cited by', 'n : m'],
   ['entry', 'relation', 'linked by', '1 : n ×2'],
   ['entry', 'path', 'step of', 'n : m'],
@@ -256,7 +245,7 @@ function Diagram({ counts, selected, select }: { counts: Counts; selected: Entit
       ))}
       <div className="dm-col">{['domain', 'subdomain', 'source'].map((id) => card(id as EntityId))}</div>
       <div className="dm-col dm-hub">{card('entry')}</div>
-      <div className="dm-col">{['relation', 'purpose', 'path'].map((id) => card(id as EntityId))}</div>
+      <div className="dm-col">{['relation', 'path'].map((id) => card(id as EntityId))}</div>
       <div className="dm-personal">
         <p className="dm-group-label">Personal · stored apart from the library content, referenced by key</p>
         <div className="dm-personal-row">{['saved', 'recent'].map((id) => card(id as EntityId))}</div>
@@ -366,7 +355,7 @@ function Samples({ entity, graph }: { entity: EntityId; graph: ModelGraph }) {
   let rows: Array<{ key: string; cells: React.ReactNode[] }> = [];
   if (entity === 'domain') {
     head = ['Code', 'Name', 'Entries'];
-    rows = byCode(domains).map((d) => ({ key: d.id, cells: [d.code, <Link key="l" href={libraryHref({ domain: d.id })}>{d.name}</Link>, d.assetCount] }));
+    rows = byCode(domains).map((d) => ({ key: d.id, cells: [d.code, <Link key="l" href={libraryHref({ domain: d.id })}>{d.name}</Link>, d.homeCount] }));
   } else if (entity === 'entry') {
     head = ['Code', 'Title', 'Type'];
     rows = byCode(graph.entries).map((e) => ({ key: e.id, cells: [e.code, <Link key="l" href={libraryHref({ sel: e.id })}>{e.title}</Link>, ASSET_TYPE_LABEL[e.type]] }));
@@ -374,9 +363,6 @@ function Samples({ entity, graph }: { entity: EntityId; graph: ModelGraph }) {
     head = ['Code', 'Name', 'Domain'];
     const domainName = new Map(domains.map((d) => [d.id, d.name]));
     rows = byCode(graph.subdomains).map((sd) => ({ key: sd.id, cells: [sd.code, sd.name, domainName.get(sd.domainId) ?? sd.domainId] }));
-  } else if (entity === 'purpose') {
-    head = ['Code', 'Name', 'Question'];
-    rows = byCode(graph.purposes).map((pu) => ({ key: pu.id, cells: [pu.code, pu.name, pu.question] }));
   } else if (entity === 'relation') {
     head = ['Code', 'From', 'Type', 'To'];
     rows = byCode(graph.relations).map((r) => ({ key: r.id, cells: [r.code, title.get(r.fromId), RELATION_LABEL[r.type].out, title.get(r.toId)] }));

@@ -5,8 +5,10 @@ import { Link, domainColor, domainIcon } from '../components/ui.tsx';
 import {
   ASSET_TYPES,
   ASSET_TYPE_LABEL,
-  EVIDENCE_LABEL,
-  EVIDENCE_LEVELS,
+  AUTHORITY_LABEL,
+  AUTHORITY_LEVELS,
+  LIFECYCLE_LABEL,
+  LIFECYCLE_STAGES,
   RELATION_LABEL,
   RELATION_TYPES,
   type Domain,
@@ -20,7 +22,7 @@ import {
  * becomes yours. Every part shows live numbers; selecting one explains its role and where to use it.
  */
 
-type PartId = 'domains' | 'subdomains' | 'entries' | 'types' | 'purposes' | 'connections' | 'evidence' | 'paths';
+type PartId = 'domains' | 'subdomains' | 'entries' | 'types' | 'lifecycle' | 'connections' | 'authority' | 'paths';
 
 interface Part {
   id: PartId;
@@ -36,44 +38,44 @@ interface Part {
 const PARTS: Record<PartId, Part> = {
   domains: {
     id: 'domains', name: 'Domains', icon: 'database', count: (g) => g.counts.domains,
-    role: 'Fields of knowledge, the one tree every idea is filed in once and cited from.',
-    why: 'Knowing which field an idea comes from tells you its assumptions and where its evidence lives.',
+    role: 'The broad questions about data, the one tree every idea is filed in once and cited from.',
+    why: 'An idea lives where the question it answers lives, so you always know where to find it and what it is about.',
     go: { label: 'Open the reference', href: '/reference' },
   },
   subdomains: {
     id: 'subdomains', name: 'Sub-domains', icon: 'list', count: (g) => g.counts.subdomains,
-    role: 'Finer groupings inside each domain.',
-    why: 'Small, coherent groups are easier to hold in mind than one long list. They are chunks for the library itself.',
+    role: 'Sharper questions inside each domain.',
+    why: 'Small, coherent groups are easier to hold in mind than one long list. Each answers one sharper question.',
     go: { label: 'Open the reference', href: '/reference' },
   },
   entries: {
     id: 'entries', name: 'Entries', icon: 'library', count: (g) => g.counts.entries,
-    role: 'One idea each, written as the same card: what, when, how, where, watch out.',
+    role: 'One concept each, written the same way: definition, explanation, use, example, watch out.',
     why: 'A fixed shape means every idea answers the same practical questions, so they are quick to compare and apply.',
     go: { label: 'Open the library', href: '/' },
   },
   types: {
-    id: 'types', name: 'Types', icon: 'concept', count: () => ASSET_TYPES.length,
-    role: 'What kind of idea it is: a concept, a pattern, a framework, or a technique.',
-    why: 'The type tells you how to use an idea: understand it, recognise it, think with it, or act with it.',
+    id: 'types', name: 'Kinds', icon: 'concept', count: () => ASSET_TYPES.length,
+    role: 'What kind of idea it is: a practice, a technique, a design, or a concept.',
+    why: 'The kind tells you how to use an idea: organise with it, perform it, build it, or understand it.',
     go: { label: 'Open the reference', href: '/reference' },
   },
-  purposes: {
-    id: 'purposes', name: 'Purposes', icon: 'target', count: (g) => g.counts.purposes,
-    role: 'The job an idea helps with, grouped into needs.',
-    why: 'When you have a problem, you start from the job, not the field. Purposes gather the ideas that help from everywhere.',
-    go: { label: 'Browse by job', href: '/' },
+  lifecycle: {
+    id: 'lifecycle', name: 'Lifecycle', icon: 'cycle', count: () => LIFECYCLE_STAGES.length,
+    role: 'The stage of a data asset’s life an idea acts on, from planning to retirement.',
+    why: 'When you work at one stage, the lifecycle gathers the ideas that act there, from every domain.',
+    go: { label: 'Browse by stage', href: '/' },
   },
   connections: {
     id: 'connections', name: 'Connections', icon: 'link', count: (g) => g.counts.relations,
-    role: 'Typed, explained links between entries. Direct links share a mechanism; analogies are useful parallels.',
+    role: 'Typed, explained links between entries: broader and narrower, prerequisites, realisations, choices, and distinctions.',
     why: 'Understanding is a network, not a list. Every link says why two ideas belong together.',
     go: { label: 'Explore connections', href: '/explore' },
   },
-  evidence: {
-    id: 'evidence', name: 'Evidence', icon: 'check', count: (g) => g.counts.sources,
-    role: 'How far to trust each entry, and the sources behind it.',
-    why: 'Strong ideas and useful heuristics deserve different confidence. The trust level travels with every entry.',
+  authority: {
+    id: 'authority', name: 'Authority', icon: 'check', count: (g) => g.counts.sources,
+    role: 'What backs each definition, and the sources behind it.',
+    why: 'A term defined by a standard and one still emerging deserve different confidence. The authority travels with every entry.',
     go: { label: 'Open help', href: '/help' },
   },
   paths: {
@@ -85,8 +87,8 @@ const PARTS: Record<PartId, Part> = {
 };
 
 const LAYERS: Array<{ id: string; name: string; question: string; rows: PartId[][] }> = [
-  { id: 'organise', name: 'Organise', question: 'Where does an idea live?', rows: [['domains', 'subdomains', 'entries'], ['types', 'purposes']] },
-  { id: 'connect', name: 'Connect', question: 'How do ideas relate, and how far can I trust them?', rows: [['connections', 'evidence']] },
+  { id: 'organise', name: 'Organise', question: 'Where does an idea live?', rows: [['domains', 'subdomains', 'entries'], ['types', 'lifecycle']] },
+  { id: 'connect', name: 'Connect', question: 'How do ideas relate, and how far can I trust them?', rows: [['connections', 'authority']] },
   { id: 'learn', name: 'Make it yours', question: 'How does an idea become understanding?', rows: [['paths']] },
 ];
 
@@ -124,7 +126,7 @@ export function KnowledgeMap({ graph: data, domains, params, set }: { graph: Mod
               ))}
               {li < LAYERS.length - 1 && (
                 <span className="km-down" aria-hidden="true">
-                  {li === 0 ? 'entries link to each other and to their evidence' : 'connected ideas are put in a learning order'}
+                  {li === 0 ? 'entries link to each other and to their sources' : 'connected ideas are put in a learning order'}
                 </span>
               )}
             </li>
@@ -195,16 +197,9 @@ function Mini({ id, graph, domains }: { id: PartId; graph: ModelGraph; domains: 
     return bar(domains.map((d) => [d.name, graph.subdomains.filter((s) => s.domainId === d.id).length]));
   if (id === 'entries') return bar(domains.map((d) => [d.name, graph.entries.filter((e) => e.domainId === d.id).length]));
   if (id === 'types') return bar(ASSET_TYPES.map((t) => [`${ASSET_TYPE_LABEL[t]}s`, graph.entries.filter((e) => e.type === t).length]));
-  if (id === 'purposes')
-    return (
-      <span className="km-tags">
-        {graph.purposes.map((p) => (
-          <span key={p.id}>{p.name}</span>
-        ))}
-      </span>
-    );
+  if (id === 'lifecycle') return bar(LIFECYCLE_STAGES.map((l) => [LIFECYCLE_LABEL[l], graph.entries.filter((e) => e.lifecycle.includes(l)).length]));
   if (id === 'connections') return bar(RELATION_TYPES.map((t) => [RELATION_LABEL[t].out, graph.relations.filter((r) => r.type === t).length]));
-  if (id === 'evidence') return bar(EVIDENCE_LEVELS.map((e) => [EVIDENCE_LABEL[e], graph.entries.filter((x) => x.evidence === e).length]));
+  if (id === 'authority') return bar(AUTHORITY_LEVELS.map((e) => [AUTHORITY_LABEL[e], graph.entries.filter((x) => x.authority === e).length]));
   return <PathNames />;
 }
 

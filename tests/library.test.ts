@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { completeRecordCodes, openDatabase, type DB } from '../server/db.ts';
+import Database from 'better-sqlite3';
+import { completeRecordCodes, migrate, openDatabase, type DB } from '../server/db.ts';
 import { checkIntegrity, ensureSeeded, exportLibrary, importLibrary, syncStarter, type LibraryBundle } from '../server/library.ts';
 import { starterBundle } from '../server/content/index.ts';
 import * as assets from '../server/assets.ts';
@@ -9,16 +10,15 @@ import * as paths from '../server/paths.ts';
 import { getModel } from '../server/catalog.ts';
 import { assetInputSchema, type AssetInput } from '../shared/schema.ts';
 import { AppError } from '../server/errors.ts';
-import { DOMAINS, USES } from '../shared/framework.ts';
+import { DOMAINS } from '../shared/framework.ts';
 
 // Engine tests, run on the placeholder content (server/content/). Fixture names, kept in one place:
-const DOMAIN = 'placeholder';
-const DOMAIN_NAME = 'Placeholder domain';
+const DOMAIN = 'governance'; // the placeholder entries' home (GV.SM) until Phase 5
+const DOMAIN_NAME = 'Data governance and strategy';
 const CONCEPT = 'placeholder-concept'; // carries alias "stand-in idea" and the content words "lantern", "scaffold"
-const TECHNIQUE = 'placeholder-technique'; // carries alias "dummy procedure"; builds on CONCEPT (analogy)
+const TECHNIQUE = 'placeholder-technique'; // carries alias "dummy procedure"; requires CONCEPT
 const SOURCE = 'placeholder-source';
 const PATH = 'placeholder-path';
-const JOB = 'placeholder-job';
 
 let db: DB;
 beforeEach(() => {
@@ -31,13 +31,14 @@ const draft = (over: Partial<AssetInput> = {}) =>
     title: 'Test Concept',
     type: 'concept',
     domainId: DOMAIN,
-    summary: 'A summary.',
-    what: 'What it is.',
-    spot: 'Where it shows up.',
+    definition: 'Stand-in idea used only by this suite.',
+    explanation: 'What it is.',
     use: 'How to use it.',
-    transfer: 'Elsewhere.',
+    example: 'One case.',
     watchOut: 'Limits.',
-    evidence: 'practice',
+    authority: 'emerging',
+    roles: [{ role: 'data-steward', level: 'core' }],
+    lifecycle: ['use'],
     ...over,
   });
 
@@ -48,10 +49,8 @@ describe('starter library', () => {
     expect(report.stats.assets).toBe(starterBundle().assets.length);
     const domains = catalog.listDomains(db);
     expect(domains).toHaveLength(DOMAINS.length);
-    for (const d of domains) expect(d.assetCount).toBeGreaterThanOrEqual(1);
-    // A balanced map: no domain more than 25% larger than the smallest (L2).
-    const homes = domains.map((d) => d.homeCount);
-    expect(Math.max(...homes) / Math.min(...homes)).toBeLessThanOrEqual(1.25);
+    expect(domains.map((d) => d.id)).toEqual(DOMAINS.map((d) => d.id));
+    expect(domains.reduce((k, d) => k + d.homeCount, 0)).toBe(starterBundle().assets.length);
     const unlinked = db
       .prepare('SELECT id FROM assets a WHERE NOT EXISTS (SELECT 1 FROM relations r WHERE r.from_id = a.id OR r.to_id = a.id)')
       .pluck()
@@ -59,12 +58,9 @@ describe('starter library', () => {
     expect(unlinked).toEqual([]);
   });
 
-  it('cites a source for every asset that makes research claims', () => {
+  it('cites a source for every entry (E4)', () => {
     const unsourced = db
-      .prepare(
-        `SELECT id FROM assets a WHERE evidence IN ('established','mixed')
-           AND NOT EXISTS (SELECT 1 FROM asset_sources s WHERE s.asset_id = a.id)`,
-      )
+      .prepare('SELECT id FROM assets a WHERE NOT EXISTS (SELECT 1 FROM asset_sources s WHERE s.asset_id = a.id)')
       .pluck()
       .all();
     expect(unsourced).toEqual([]);
@@ -77,9 +73,13 @@ describe('starter library', () => {
     }
   });
 
-  it('preserves the analogy distinction', () => {
-    const link = assets.getAsset(db, CONCEPT).related.find((r) => r.asset.id === TECHNIQUE);
-    expect(link?.basis).toBe('analogy');
+  it('keeps typed aliases, facets, and source sections', () => {
+    const a = assets.getAsset(db, CONCEPT);
+    expect(a.aliases).toEqual([{ term: 'stand-in idea', type: 'synonym' }]);
+    expect([a.authority, a.lifecycle, a.foundation]).toEqual(['established', ['cross-cutting'], false]);
+    expect(a.roles).toEqual([{ role: 'data-governance-lead', level: 'core' }]);
+    expect(a.sources[0]?.section).toBe('ch. 1');
+    expect(a.subdomain?.id).toBe('strategy-maturity');
   });
 
   it('uses no em dashes in starter content', () => {
@@ -162,10 +162,11 @@ describe('search', () => {
     const r = assets.listAssets(db, { q: 'placeholder', type: 'technique' });
     expect(r.length).toBeGreaterThan(0);
     expect(r.every((x) => x.type === 'technique')).toBe(true);
-    // A domain filter also finds entries that list the domain as secondary.
+    // One concept, one home: a domain filter finds the entries whose home it is.
     const second = catalog.createDomain(db, { name: 'Second domain', description: '' });
-    const id = assets.insertAsset(db, draft({ secondaryDomainIds: [second] }));
-    expect(assets.listAssets(db, { domain: second }).some((x) => x.id === id)).toBe(true);
+    const id = assets.insertAsset(db, draft({ domainId: second }));
+    expect(assets.listAssets(db, { domain: second }).map((x) => x.id)).toEqual([id]);
+    expect(assets.listAssets(db, { domain: DOMAIN }).map((x) => x.id)).not.toContain(id);
   });
 });
 
@@ -183,7 +184,19 @@ describe('asset lifecycle', () => {
     expect(() => assets.insertAsset(db, draft({ title: 'placeholder concept' }))).toThrow(/already exists/);
     expect(() => assets.insertAsset(db, draft({ domainId: 'nope' }))).toThrow(/Unknown domain/);
     expect(() => assets.insertAsset(db, draft({ sources: [{ sourceId: 'nope' }] }))).toThrow(/Unknown source/);
-    expect(() => assetInputSchema.parse({ ...draft(), secondaryDomainIds: [DOMAIN] })).toThrow();
+  });
+
+  it('enforces the entry rules at the boundary (E7, E8, E14)', () => {
+    const bad = (over: Record<string, unknown>) => () => assetInputSchema.parse({ ...draft(), ...over });
+    expect(bad({ roles: [] })).toThrow(/core roles/);
+    expect(bad({ foundation: true })).toThrow(/foundation/);
+    expect(bad({ roles: [{ role: 'data-steward', level: 'core' }, { role: 'data-steward', level: 'adjacent' }] })).toThrow(/twice/);
+    expect(bad({ lifecycle: ['cross-cutting', 'use'] })).toThrow(/stands alone/);
+    expect(bad({ lifecycle: ['plan', 'store', 'use'] })).toThrow();
+    expect(bad({ definition: 'A test concept that defines itself.' })).toThrow(/uses the term/);
+    expect(bad({ aliases: [{ term: 'test concept', type: 'synonym' }] })).toThrow(/repeats/);
+    expect(bad({ type: 'pattern' })).toThrow();
+    expect(() => assetInputSchema.parse({ ...draft(), foundation: true, roles: [{ role: 'data-steward', level: 'adjacent' }] })).not.toThrow();
   });
 
   it('soft-deletes from every view while keeping links for an exact undo', () => {
@@ -209,22 +222,34 @@ describe('relations', () => {
   it('shows links in both directions with perspective-correct labels', () => {
     const out = assets.getAsset(db, TECHNIQUE).related.find((r) => r.asset.id === CONCEPT);
     const back = assets.getAsset(db, CONCEPT).related.find((r) => r.asset.id === TECHNIQUE);
-    expect(out?.label).toBe('Builds on');
-    expect(back?.label).toBe('Foundation for');
-    const r = relations.createRelation(db, { basis: 'direct', note: 'x', fromId: TECHNIQUE, toId: CONCEPT, type: 'applies_to' });
-    expect(assets.getAsset(db, TECHNIQUE).related.find((x) => x.relationId === r.id)?.label).toBe('Applies to');
-    expect(assets.getAsset(db, CONCEPT).related.find((x) => x.relationId === r.id)?.label).toBe('Applied by');
+    expect(out?.label).toBe('Requires');
+    expect(back?.label).toBe('Prerequisite for');
+    const r = relations.createRelation(db, { note: 'x', fromId: TECHNIQUE, toId: CONCEPT, type: 'implements' });
+    expect(assets.getAsset(db, TECHNIQUE).related.find((x) => x.relationId === r.id)?.label).toBe('Implements');
+    expect(assets.getAsset(db, CONCEPT).related.find((x) => x.relationId === r.id)?.label).toBe('Implemented by');
+    // Hierarchy reads first.
+    relations.createRelation(db, { note: 'x', fromId: TECHNIQUE, toId: CONCEPT, type: 'kind_of' });
+    expect(assets.getAsset(db, TECHNIQUE).related[0]?.type).toBe('kind_of');
   });
 
   it('rejects self-links, duplicates, and reversed symmetric duplicates', () => {
-    const base = { basis: 'direct' as const, note: 'x' };
-    relations.createRelation(db, { ...base, fromId: TECHNIQUE, toId: CONCEPT, type: 'similar_mechanism' });
-    expect(() => relations.createRelation(db, { ...base, fromId: CONCEPT, toId: CONCEPT, type: 'builds_on' })).toThrow();
-    expect(() => relations.createRelation(db, { ...base, fromId: TECHNIQUE, toId: CONCEPT, type: 'similar_mechanism' })).toThrow(/already linked/);
-    expect(() => relations.createRelation(db, { ...base, fromId: CONCEPT, toId: TECHNIQUE, type: 'similar_mechanism' })).toThrow(/already linked/);
-    expect(() => relations.createRelation(db, { ...base, fromId: TECHNIQUE, toId: CONCEPT, type: 'builds_on' })).toThrow(/already linked/);
-    const r = relations.createRelation(db, { ...base, fromId: CONCEPT, toId: TECHNIQUE, type: 'prerequisite_for' });
-    expect(assets.getAsset(db, TECHNIQUE).related.find((x) => x.relationId === r.id)?.label).toBe('Requires');
+    const base = { note: 'x' };
+    relations.createRelation(db, { ...base, fromId: TECHNIQUE, toId: CONCEPT, type: 'related_to' });
+    expect(() => relations.createRelation(db, { ...base, fromId: CONCEPT, toId: CONCEPT, type: 'requires' })).toThrow();
+    expect(() => relations.createRelation(db, { ...base, fromId: TECHNIQUE, toId: CONCEPT, type: 'related_to' })).toThrow(/already linked/);
+    expect(() => relations.createRelation(db, { ...base, fromId: CONCEPT, toId: TECHNIQUE, type: 'related_to' })).toThrow(/already linked/);
+    expect(() => relations.createRelation(db, { ...base, fromId: TECHNIQUE, toId: CONCEPT, type: 'requires' })).toThrow(/already linked/);
+    const r = relations.createRelation(db, { ...base, fromId: CONCEPT, toId: TECHNIQUE, type: 'part_of' });
+    expect(assets.getAsset(db, TECHNIQUE).related.find((x) => x.relationId === r.id)?.label).toBe('Has part');
+  });
+
+  it('reports a pair that is both hierarchical and associative (R5), or contrasting and confused (R6)', () => {
+    relations.createRelation(db, { note: 'x', fromId: TECHNIQUE, toId: CONCEPT, type: 'kind_of' });
+    expect(checkIntegrity(db).problems.join(' ')).toMatch(/hierarchical and also requires/);
+    db.prepare("DELETE FROM relations WHERE type = 'kind_of'").run();
+    relations.createRelation(db, { note: 'x', fromId: TECHNIQUE, toId: CONCEPT, type: 'contrasts_with' });
+    relations.createRelation(db, { note: 'x', fromId: CONCEPT, toId: TECHNIQUE, type: 'confused_with' });
+    expect(checkIntegrity(db).problems.join(' ')).toMatch(/both contrasts with and often confused with/);
   });
 });
 
@@ -256,7 +281,7 @@ describe('starter sync', () => {
     const gone = new Set(dropped);
     return {
       ...b,
-      assets: b.assets.filter((a) => !gone.has(a.id as string)).map((a) => ({ ...a, summary: 'Old summary.' })),
+      assets: b.assets.filter((a) => !gone.has(a.id as string)).map((a) => ({ ...a, definition: 'Old definition of a stand-in.' })),
       relations: b.relations.filter((r) => !gone.has(r.fromId) && !gone.has(r.toId)),
       paths: [], // older libraries predate learning paths
     };
@@ -268,7 +293,7 @@ describe('starter sync', () => {
     const r = syncStarter(old, starterBundle);
     expect(r.added).toBeGreaterThan(0);
     expect(assets.getAsset(old, TECHNIQUE).title).toBe('Placeholder Technique');
-    expect(assets.getAsset(old, CONCEPT).summary).not.toBe('Old summary.');
+    expect(assets.getAsset(old, CONCEPT).definition).not.toBe('Old definition of a stand-in.');
     expect(assets.getAsset(old, CONCEPT).updatedAt).toBe(assets.getAsset(old, CONCEPT).createdAt);
     expect(checkIntegrity(old).ok).toBe(true);
     expect(syncStarter(old, starterBundle)).toEqual({ added: 0, refreshed: 0 });
@@ -278,11 +303,11 @@ describe('starter sync', () => {
     const old = openDatabase(':memory:');
     ensureSeeded(old, olderBundle([]));
     const edited = assets.getAsset(old, CONCEPT);
-    assets.updateAsset(old, CONCEPT, { ...assetInputSchema.parse(edited), summary: 'My own summary.' });
+    assets.updateAsset(old, CONCEPT, { ...assetInputSchema.parse(edited), definition: 'My own definition of a stand-in.' });
     assets.deleteAsset(old, TECHNIQUE);
 
     syncStarter(old, starterBundle);
-    expect(assets.getAsset(old, CONCEPT).summary).toBe('My own summary.');
+    expect(assets.getAsset(old, CONCEPT).definition).toBe('My own definition of a stand-in.');
     expect(() => assets.getAsset(old, TECHNIQUE)).toThrow();
     expect(checkIntegrity(old).ok).toBe(true);
     // A second sync has nothing left to do.
@@ -389,7 +414,7 @@ describe('record codes', () => {
     expect(name()).toBe('Renamed');
     const changed = (): LibraryBundle => {
       const b = starterBundle();
-      return { ...b, purposes: b.purposes?.map((p) => ({ ...p, question: `${p.question} ` })) };
+      return { ...b, paths: (b.paths ?? []).map((p) => ({ ...p, summary: `${p.summary} ` })) };
     };
     syncStarter(db, changed);
     expect(name()).toBe(DOMAIN_NAME);
@@ -466,36 +491,62 @@ describe('sub-domains', () => {
 describe('starter link retirement', () => {
   it('removes starter links the curated content dropped, but keeps edited ones', () => {
     const old = openDatabase(':memory:');
-    const extra = (b: LibraryBundle, type: 'contrasts_with' | 'similar_mechanism') => ({ ...b, relations: [...b.relations, { ...b.relations[0]!, id: `${CONCEPT}--${type}--${TECHNIQUE}`, fromId: CONCEPT, toId: TECHNIQUE, type, note: 'A link the curators later dropped.' }] });
-    ensureSeeded(old, () => extra(extra(starterBundle(), 'contrasts_with'), 'similar_mechanism'));
+    const extra = (b: LibraryBundle, type: 'contrasts_with' | 'related_to') => ({ ...b, relations: [...b.relations, { ...b.relations[0]!, id: `${CONCEPT}--${type}--${TECHNIQUE}`, fromId: CONCEPT, toId: TECHNIQUE, type, note: 'A link the curators later dropped.' }] });
+    ensureSeeded(old, () => extra(extra(starterBundle(), 'contrasts_with'), 'related_to'));
     // A person's edit stamps updated_at, which marks the link as theirs.
-    old.prepare("UPDATE relations SET note = 'Edited by a person.', updated_at = '2026-06-01T00:00:00.000Z' WHERE id = ?").run(`${CONCEPT}--similar_mechanism--${TECHNIQUE}`);
+    old.prepare("UPDATE relations SET note = 'Edited by a person.', updated_at = '2026-06-01T00:00:00.000Z' WHERE id = ?").run(`${CONCEPT}--related_to--${TECHNIQUE}`);
     syncStarter(old, starterBundle);
     const ids = new Set(getModel(old).relations.map((r) => r.id));
     expect(ids.has(`${CONCEPT}--contrasts_with--${TECHNIQUE}`)).toBe(false);
-    expect(ids.has(`${CONCEPT}--similar_mechanism--${TECHNIQUE}`)).toBe(true);
+    expect(ids.has(`${CONCEPT}--related_to--${TECHNIQUE}`)).toBe(true);
   });
 });
 
-describe('purposes', () => {
-  it('gives every starter entry one purpose, and keeps them through export, import, and sync', () => {
+describe('lifecycle facet', () => {
+  it('gives every starter entry a lifecycle, and keeps it through export and import', () => {
     const m = getModel(db);
-    expect(m.purposes.length).toBeGreaterThanOrEqual(1);
-    expect(m.entries.every((e) => e.purposeId && m.purposes.some((p) => p.id === e.purposeId))).toBe(true);
-    expect(m.purposes.every((p) => /^PUR-\d{3,}$/.test(p.code))).toBe(true);
-    expect(assets.getAsset(db, TECHNIQUE).purpose?.id).toBe(JOB);
+    expect(m.entries.every((e) => e.lifecycle.length >= 1)).toBe(true);
+    expect(assets.listAssets(db, {}).find((x) => x.id === TECHNIQUE)?.lifecycle).toEqual(['plan']);
     const before = exportLibrary(db);
     importLibrary(db, JSON.parse(JSON.stringify(before)));
     expect(exportLibrary(db)).toEqual(before);
-    const old = openDatabase(':memory:');
-    ensureSeeded(old, () => ({ ...starterBundle(), purposes: [], purposeOf: [] }));
-    syncStarter(old, starterBundle);
-    expect(getModel(old).entries.every((e) => e.purposeId)).toBe(true);
   });
+});
 
-  it('groups every starter purpose under exactly one human need', () => {
-    const grouped = USES.flatMap((u) => u.purposes);
-    expect(new Set(grouped).size).toBe(grouped.length);
-    expect([...grouped].sort()).toEqual(getModel(db).purposes.map((p) => p.id).sort());
+describe('the entry-shape migration (11)', () => {
+  it('carries a version 10 library into the model 1.0 shape without losing a record', () => {
+    const old = new Database(':memory:');
+    old.pragma('foreign_keys = ON');
+    migrate(old, 10);
+    const at = '2026-01-01T00:00:00.000Z';
+    old.exec(`INSERT INTO domains (id, name, description, position) VALUES ('d', 'Old domain', '', 0)`);
+    const asset = old.prepare(`INSERT INTO assets (id, type, title, summary, what, spot, use_it, transfer, watch_out, evidence, origin, domain_id, created_at, updated_at)
+      VALUES (?, ?, ?, 'Old summary.', 'Old what.', 'Old spot.', 'Old use.', 'Old transfer.', 'Old watch.', ?, 'user', 'd', '${at}', '${at}')`);
+    asset.run('a', 'pattern', 'Alpha', 'formal');
+    asset.run('b', 'framework', 'Beta', 'practice');
+    old.exec(`INSERT INTO asset_aliases (asset_id, alias, position) VALUES ('a', 'alpha alias', 0);
+      INSERT INTO relations (id, from_id, to_id, type, basis, note, origin, created_at, updated_at) VALUES ('r', 'a', 'b', 'prerequisite_for', 'direct', 'n', 'user', '${at}', '${at}');
+      INSERT INTO relations (id, from_id, to_id, type, basis, note, origin, created_at, updated_at) VALUES ('a--builds_on--b', 'a', 'b', 'builds_on', 'analogy', 'n', 'starter', '${at}', '${at}');
+      INSERT INTO saved (asset_id, saved_at) VALUES ('a', '${at}');`);
+    migrate(old);
+    const rows = old.prepare('SELECT id, type, authority, definition, explanation, example, code FROM assets ORDER BY id').all();
+    expect(rows).toEqual([
+      { id: 'a', type: 'design', authority: 'standard', definition: 'Old summary.', explanation: 'Old what.', example: 'Old spot.', code: 'ENT-001' },
+      { id: 'b', type: 'practice', authority: 'emerging', definition: 'Old summary.', explanation: 'Old what.', example: 'Old spot.', code: 'ENT-002' },
+    ]);
+    // prerequisite_for reverses into requires: b requires a. A starter link takes the starter id scheme.
+    expect(old.prepare('SELECT id, from_id, to_id, type FROM relations ORDER BY id').all()).toEqual([
+      { id: 'a--requires--b', from_id: 'a', to_id: 'b', type: 'requires' },
+      { id: 'r', from_id: 'b', to_id: 'a', type: 'requires' },
+    ]);
+    expect(old.prepare('SELECT alias, type FROM asset_aliases').get()).toEqual({ alias: 'alpha alias', type: 'synonym' });
+    expect(old.prepare('SELECT asset_id FROM saved').pluck().all()).toEqual(['a']);
+    expect(old.prepare("SELECT name FROM sqlite_master WHERE name IN ('purposes', 'asset_domains')").all()).toEqual([]);
+    expect(old.pragma('foreign_keys', { simple: true })).toBe(1);
+    expect(old.pragma('foreign_key_check')).toEqual([]);
+    // New entries still take the next code.
+    old.prepare(`INSERT INTO assets (id, type, title, definition, explanation, use_it, example, watch_out, authority, origin, domain_id, created_at, updated_at)
+      VALUES ('c', 'concept', 'Gamma', 'd', 'e', 'u', 'x', 'w', 'emerging', 'user', 'd', '${at}', '${at}')`).run();
+    expect(old.prepare("SELECT code FROM assets WHERE id = 'c'").pluck().get()).toBe('ENT-003');
   });
 });

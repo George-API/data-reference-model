@@ -2,16 +2,19 @@ import type { DB } from './db.ts';
 import { ENTRY_REFS, RETIRED_REFS } from '../shared/framework.ts';
 import { AppError, notFound } from './errors.ts';
 import {
+  HIERARCHICAL_RELATIONS,
   RELATION_LABEL,
+  type AliasType,
   type AssetData,
   type AssetDetail,
   type AssetListItem,
   type AssetStatus,
   type AssetType,
-  type Evidence,
+  type Authority,
+  type LifecycleStage,
   type RelatedAsset,
-  type RelationBasis,
   type RelationType,
+  type RoleTag,
   type SearchMatch,
 } from '../shared/schema.ts';
 
@@ -20,21 +23,22 @@ interface AssetRow {
   id: string;
   type: AssetType;
   title: string;
-  summary: string;
-  what: string;
-  spot: string;
+  definition: string;
+  explanation: string;
   use_it: string;
-  transfer: string;
+  example: string;
+  scope_note: string | null;
   watch_out: string;
-  depth: string | null;
-  card_when: string | null;
-  card_how: string | null;
-  evidence: Evidence;
+  authority: Authority;
+  roles: string;
+  foundation: number;
+  lifecycle: string;
+  reviewed: string | null;
+  history: string | null;
   status: AssetStatus;
   origin: 'starter' | 'user';
   domain_id: string;
   subdomain_id: string | null;
-  purpose_id: string | null;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -71,12 +75,13 @@ function reindexAsset(db: DB, id: string): void {
   const aliases = (db.prepare('SELECT alias FROM asset_aliases WHERE asset_id = ? ORDER BY position').all(id) as { alias: string }[])
     .map((r) => r.alias)
     .join(' · ');
-  const body = [a.what, a.spot, a.use_it, a.transfer, a.watch_out, a.depth ?? ''].join('\n');
+  const body = [a.explanation, a.use_it, a.example, a.scope_note ?? '', a.watch_out].join('\n');
+  // The FTS column named summary holds the definition (the index is derived and keeps its v1 layout).
   db.prepare('INSERT INTO assets_fts (asset_id, title, aliases, summary, body) VALUES (?, ?, ?, ?, ?)').run(
     id,
     a.title,
     aliases,
-    a.summary,
+    a.definition,
     body,
   );
 }
@@ -92,9 +97,8 @@ export function rebuildSearchIndex(db: DB): void {
 // ---------- Writes ----------
 
 function assertReferences(db: DB, data: AssetData): void {
-  const domainExists = db.prepare('SELECT 1 FROM domains WHERE id = ?');
-  for (const d of [data.domainId, ...data.secondaryDomainIds]) {
-    if (!domainExists.get(d)) throw new AppError(400, `Unknown domain “${d}”`, { domainId: 'Choose an existing domain' });
+  if (!db.prepare('SELECT 1 FROM domains WHERE id = ?').get(data.domainId)) {
+    throw new AppError(400, `Unknown domain “${data.domainId}”`, { domainId: 'Choose an existing domain' });
   }
   const sourceExists = db.prepare('SELECT 1 FROM sources WHERE id = ?');
   for (const s of data.sources) {
@@ -111,14 +115,33 @@ function assertTitleFree(db: DB, title: string, exceptId?: string): void {
 
 function writeChildren(db: DB, id: string, data: AssetData): void {
   db.prepare('DELETE FROM asset_aliases WHERE asset_id = ?').run(id);
-  db.prepare('DELETE FROM asset_domains WHERE asset_id = ?').run(id);
   db.prepare('DELETE FROM asset_sources WHERE asset_id = ?').run(id);
-  const alias = db.prepare('INSERT INTO asset_aliases (asset_id, alias, position) VALUES (?, ?, ?)');
-  data.aliases.forEach((a, i) => alias.run(id, a, i));
-  const dom = db.prepare('INSERT INTO asset_domains (asset_id, domain_id) VALUES (?, ?)');
-  data.secondaryDomainIds.forEach((d) => dom.run(id, d));
-  const src = db.prepare('INSERT INTO asset_sources (asset_id, source_id, note, position) VALUES (?, ?, ?, ?)');
-  data.sources.forEach((s, i) => src.run(id, s.sourceId, s.note ?? null, i));
+  const alias = db.prepare('INSERT INTO asset_aliases (asset_id, alias, type, position) VALUES (?, ?, ?, ?)');
+  data.aliases.forEach((a, i) => alias.run(id, a.term, a.type, i));
+  const src = db.prepare('INSERT INTO asset_sources (asset_id, source_id, note, section, position) VALUES (?, ?, ?, ?, ?)');
+  data.sources.forEach((s, i) => src.run(id, s.sourceId, s.note ?? null, s.section ?? null, i));
+}
+
+/** The stored row's columns for an entry's content. Facets are JSON text; optional fields are null. */
+function rowOf(data: AssetData) {
+  return {
+    type: data.type,
+    title: data.title,
+    definition: data.definition,
+    explanation: data.explanation,
+    use: data.use,
+    example: data.example,
+    scopeNote: data.scopeNote ?? null,
+    watchOut: data.watchOut,
+    authority: data.authority,
+    roles: JSON.stringify(data.roles),
+    foundation: data.foundation ? 1 : 0,
+    lifecycle: JSON.stringify(data.lifecycle),
+    reviewed: data.reviewed ?? null,
+    history: data.history ?? null,
+    status: data.status,
+    domainId: data.domainId,
+  };
 }
 
 export function insertAsset(
@@ -132,13 +155,10 @@ export function insertAsset(
     const id = opts.id ?? uniqueAssetId(db, data.title);
     const created = opts.createdAt ?? now();
     db.prepare(
-      `INSERT INTO assets (id, type, title, summary, what, spot, use_it, transfer, watch_out, depth, card_when, card_how, evidence, status, origin, domain_id, created_at, updated_at)
-       VALUES (@id, @type, @title, @summary, @what, @spot, @use, @transfer, @watchOut, @depth, @cardWhen, @cardHow, @evidence, @status, @origin, @domainId, @created, @updated)`,
+      `INSERT INTO assets (id, type, title, definition, explanation, use_it, example, scope_note, watch_out, authority, roles, foundation, lifecycle, reviewed, history, status, origin, domain_id, created_at, updated_at)
+       VALUES (@id, @type, @title, @definition, @explanation, @use, @example, @scopeNote, @watchOut, @authority, @roles, @foundation, @lifecycle, @reviewed, @history, @status, @origin, @domainId, @created, @updated)`,
     ).run({
-      ...data,
-      depth: data.depth ?? null,
-      cardWhen: data.cardWhen ?? null,
-      cardHow: data.cardHow ?? null,
+      ...rowOf(data),
       id,
       origin: opts.origin ?? 'user',
       created,
@@ -157,9 +177,10 @@ export function updateAsset(db: DB, id: string, data: AssetData, opts: { updated
     assertReferences(db, data);
     assertTitleFree(db, data.title, id);
     db.prepare(
-      `UPDATE assets SET type=@type, title=@title, summary=@summary, what=@what, spot=@spot, use_it=@use, transfer=@transfer,
-       watch_out=@watchOut, depth=@depth, card_when=@cardWhen, card_how=@cardHow, evidence=@evidence, status=@status, domain_id=@domainId, updated_at=@updated WHERE id=@id`,
-    ).run({ ...data, depth: data.depth ?? null, cardWhen: data.cardWhen ?? null, cardHow: data.cardHow ?? null, id, updated: opts.updatedAt ?? now() });
+      `UPDATE assets SET type=@type, title=@title, definition=@definition, explanation=@explanation, use_it=@use, example=@example,
+       scope_note=@scopeNote, watch_out=@watchOut, authority=@authority, roles=@roles, foundation=@foundation, lifecycle=@lifecycle,
+       reviewed=@reviewed, history=@history, status=@status, domain_id=@domainId, updated_at=@updated WHERE id=@id`,
+    ).run({ ...rowOf(data), id, updated: opts.updatedAt ?? now() });
     db.prepare('UPDATE assets SET subdomain_id = NULL WHERE id = ? AND subdomain_id NOT IN (SELECT id FROM subdomains WHERE domain_id = assets.domain_id)').run(id);
     writeChildren(db, id, data);
     reindexAsset(db, id);
@@ -302,7 +323,7 @@ export function listAssets(db: DB, query: ListQuery): AssetListItem[] {
     params.type = query.type;
   }
   if (query.domain) {
-    where.push('(a.domain_id = @domain OR EXISTS (SELECT 1 FROM asset_domains ad WHERE ad.asset_id = a.id AND ad.domain_id = @domain))');
+    where.push('a.domain_id = @domain');
     params.domain = query.domain;
   }
   let select = 'NULL AS excerpt, NULL AS aliases';
@@ -321,7 +342,7 @@ export function listAssets(db: DB, query: ListQuery): AssetListItem[] {
 
   const rows = db
     .prepare(
-      `SELECT a.id, a.code, a.title, a.type, a.domain_id, a.subdomain_id, a.purpose_id, a.summary, a.status, ${select},
+      `SELECT a.id, a.code, a.title, a.type, a.domain_id, a.subdomain_id, a.lifecycle, a.definition, a.status, ${select},
               EXISTS (SELECT 1 FROM saved s WHERE s.asset_id = a.id) AS saved
          FROM assets a ${join}
         WHERE ${where.join(' AND ')}
@@ -335,8 +356,8 @@ export function listAssets(db: DB, query: ListQuery): AssetListItem[] {
     type: AssetType;
     domain_id: string;
     subdomain_id: string | null;
-    purpose_id: string | null;
-    summary: string;
+    lifecycle: string;
+    definition: string;
     status: AssetStatus;
     excerpt: string | null;
     aliases: string | null;
@@ -351,12 +372,12 @@ export function listAssets(db: DB, query: ListQuery): AssetListItem[] {
       type: r.type,
       domainId: r.domain_id,
       subdomainId: r.subdomain_id,
-      purposeId: r.purpose_id,
-      summary: r.summary,
+      lifecycle: JSON.parse(r.lifecycle) as LifecycleStage[],
+      definition: r.definition,
       status: r.status,
       saved: Boolean(r.saved),
     };
-    if (tokens.length) item.match = explainMatch(r.title, r.summary, r.aliases ? r.aliases.split('\u001f') : [], r.excerpt, tokens);
+    if (tokens.length) item.match = explainMatch(r.title, r.definition, r.aliases ? r.aliases.split('\u001f') : [], r.excerpt, tokens);
     return item;
   });
 }
@@ -372,31 +393,26 @@ function explainMatch(title: string, summary: string, aliases: string[], excerpt
 export function getAsset(db: DB, id: string): AssetDetail {
   const a = db.prepare('SELECT * FROM assets WHERE id = ? AND deleted_at IS NULL').get(id) as AssetRow | undefined;
   if (!a) throw notFound('Entry');
-  const aliases = db.prepare('SELECT alias FROM asset_aliases WHERE asset_id = ? ORDER BY position').pluck().all(id) as string[];
-  const secondaryDomainIds = db
-    .prepare('SELECT ad.domain_id FROM asset_domains ad JOIN domains d ON d.id = ad.domain_id WHERE ad.asset_id = ? ORDER BY d.position')
-    .pluck()
-    .all(id) as string[];
+  const aliases = db.prepare('SELECT alias AS term, type FROM asset_aliases WHERE asset_id = ? ORDER BY position').all(id) as Array<{ term: string; type: AliasType }>;
   const sourceRows = db
     .prepare(
-      `SELECT s.*, x.note FROM asset_sources x JOIN sources s ON s.id = x.source_id WHERE x.asset_id = ? ORDER BY x.position`,
+      `SELECT s.*, x.note, x.section FROM asset_sources x JOIN sources s ON s.id = x.source_id WHERE x.asset_id = ? ORDER BY x.position`,
     )
-    .all(id) as Array<{ id: string; code: string; title: string; authors: string; year: number | null; publisher: string | null; url: string | null; note: string | null }>;
+    .all(id) as Array<{ id: string; code: string; title: string; authors: string; year: number | null; publisher: string | null; url: string | null; note: string | null; section: string | null }>;
 
   const relRows = db
     .prepare(
-      `SELECT r.id, r.type, r.basis, r.note, 'out' AS direction, o.id AS oid, o.title, o.type AS otype, o.domain_id
+      `SELECT r.id, r.type, r.note, 'out' AS direction, o.id AS oid, o.title, o.type AS otype, o.domain_id
          FROM relations r JOIN assets o ON o.id = r.to_id
         WHERE r.from_id = @id AND o.deleted_at IS NULL
        UNION ALL
-       SELECT r.id, r.type, r.basis, r.note, 'in' AS direction, o.id AS oid, o.title, o.type AS otype, o.domain_id
+       SELECT r.id, r.type, r.note, 'in' AS direction, o.id AS oid, o.title, o.type AS otype, o.domain_id
          FROM relations r JOIN assets o ON o.id = r.from_id
         WHERE r.to_id = @id AND o.deleted_at IS NULL`,
     )
     .all({ id }) as Array<{
     id: string;
     type: RelationType;
-    basis: RelationBasis;
     note: string;
     direction: 'out' | 'in';
     oid: string;
@@ -404,49 +420,46 @@ export function getAsset(db: DB, id: string): AssetDetail {
     otype: AssetType;
     domain_id: string;
   }>;
-  // Direct links before analogies; then same-domain-agnostic alphabetical for a stable, readable order.
+  // Hierarchy (kind of, part of) before associative links; then alphabetical, for a stable, readable order.
+  const rank = (t: RelationType) => (HIERARCHICAL_RELATIONS.has(t) ? 0 : 1);
   const related: RelatedAsset[] = relRows
     .map((r) => ({
       relationId: r.id,
       direction: r.direction,
       type: r.type,
       label: RELATION_LABEL[r.type][r.direction],
-      basis: r.basis,
       note: r.note,
       asset: { id: r.oid, title: r.title, type: r.otype, domainId: r.domain_id },
     }))
-    .sort((x, y) => (x.basis === y.basis ? x.asset.title.localeCompare(y.asset.title) : x.basis === 'direct' ? -1 : 1));
+    .sort((x, y) => rank(x.type) - rank(y.type) || x.asset.title.localeCompare(y.asset.title));
 
   const saved = Boolean(db.prepare('SELECT 1 FROM saved WHERE asset_id = ?').get(id));
 
   const subdomain = (a.subdomain_id
     ? db.prepare('SELECT id, code, domain_id AS domainId, name, position FROM subdomains WHERE id = ?').get(a.subdomain_id) ?? null
     : null) as AssetDetail['subdomain'];
-  const purpose = (a.purpose_id
-    ? db.prepare('SELECT id, code, name, question, position FROM purposes WHERE id = ?').get(a.purpose_id) ?? null
-    : null) as AssetDetail['purpose'];
   return {
     id: a.id,
     code: a.code,
     subdomain,
-    purpose,
     title: a.title,
     type: a.type,
     domainId: a.domain_id,
-    secondaryDomainIds,
-    summary: a.summary,
-    what: a.what,
-    spot: a.spot,
+    definition: a.definition,
+    explanation: a.explanation,
     use: a.use_it,
-    transfer: a.transfer,
+    example: a.example,
+    scopeNote: a.scope_note ?? undefined,
     watchOut: a.watch_out,
-    depth: a.depth ?? undefined,
-    cardWhen: a.card_when ?? undefined,
-    cardHow: a.card_how ?? undefined,
     aliases,
-    evidence: a.evidence,
+    authority: a.authority,
+    roles: JSON.parse(a.roles) as RoleTag[],
+    foundation: Boolean(a.foundation),
+    lifecycle: JSON.parse(a.lifecycle) as LifecycleStage[],
+    reviewed: a.reviewed ?? undefined,
+    history: a.history ?? undefined,
     status: a.status,
-    sources: sourceRows.map((s) => ({ sourceId: s.id, note: s.note ?? undefined })),
+    sources: sourceRows.map((s) => ({ sourceId: s.id, note: s.note ?? undefined, section: s.section ?? undefined })),
     origin: a.origin,
     createdAt: a.created_at,
     updatedAt: a.updated_at,
@@ -461,6 +474,7 @@ export function getAsset(db: DB, id: string): AssetDetail {
       publisher: s.publisher ?? undefined,
       url: s.url ?? undefined,
       note: s.note ?? undefined,
+      section: s.section ?? undefined,
       usageCount: 0,
     })),
   };

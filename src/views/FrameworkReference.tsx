@@ -1,13 +1,13 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { EntryIcon, EvidenceBadge, Link, TypeTag } from '../components/ui.tsx';
-import { DOMAIN_BY_ID, FRAMEWORK, FRAMEWORK_VERSION, NEED_OF_JOB, PLACEMENT, SUBDOMAIN_BY_ID, USES, refOf } from '../../shared/framework.ts';
-import { ASSET_TYPE_LABEL, RELATION_LABEL, type Domain, type ModelGraph } from '../../shared/vocab.ts';
+import { AuthorityBadge, EntryIcon, Link, TypeTag } from '../components/ui.tsx';
+import { DOMAIN_BY_ID, FRAMEWORK, HIERARCHY_VERSION, LIFECYCLE, PLACEMENT, SUBDOMAIN_BY_ID, refOf } from '../../shared/framework.ts';
+import { ASSET_TYPE_LABEL, LIFECYCLE_LABEL, RELATION_LABEL, type Domain, type ModelGraph } from '../../shared/vocab.ts';
 
 /*
  * Reference: the whole catalogue on one screen, as a compact table of icons. Rows are the field tree
- * (sub-domains under their domain, the entry's permanent home); columns are the needs of the function facet
- * (USES in shared/framework.ts), the same groups the Library uses. Kind is a
+ * (sub-domains under their domain, the entry's permanent home); columns are the stages of the lifecycle facet
+ * (docs/MODEL.md §3.3), the same groups the Library uses; an entry sits under its first stage. Kind is a
  * tag on the entry, not a column: it describes the idea, it is not how anyone looks for one. Every entry is
  * one icon. Pointing at an icon shows a small card beside it, reads it in the panel, and lights the entries
  * it connects to; selecting it pins it there.
@@ -15,13 +15,13 @@ import { ASSET_TYPE_LABEL, RELATION_LABEL, type Domain, type ModelGraph } from '
 
 type Entry = ModelGraph['entries'][number];
 
-/** The columns: the needs, in framework order. Rows are always the field tree, the one hierarchy. */
-const COLUMNS = USES.map((u) => ({ id: u.id, label: u.name, stage: u.stage, hint: `${u.stage}. ${u.question}` }));
+/** The columns: the lifecycle stages, in life order. Rows are always the field tree, the one hierarchy. */
+const COLUMNS = LIFECYCLE.map((u) => ({ id: u.id, label: u.name, hint: u.question }));
 type Column = (typeof COLUMNS)[number];
-const columnOf = (e: Entry) => NEED_OF_JOB.get(e.purposeId ?? '')?.id ?? '';
+const columnOf = (e: Entry) => e.lifecycle[0] ?? '';
 
 /** How to cite an entry of the standard. */
-export const citation = (e: { id: string; title: string }) => `${FRAMEWORK.name}, version ${FRAMEWORK_VERSION}.0, ${refOf('entry', e.id) ?? e.id}: ${e.title}.`;
+export const citation = (e: { id: string; title: string }) => `${FRAMEWORK.name} ${HIERARCHY_VERSION}, ${refOf('entry', e.id) ?? e.id}: ${e.title}.`;
 
 export function ReferenceView({ graph, domains, params, set }: { graph: ModelGraph; domains: Domain[]; params: URLSearchParams; set: (patch: Record<string, string | null>) => void }) {
   const pinned = params.get('node')?.startsWith('e:') ? params.get('node')!.slice(2) : null;
@@ -56,20 +56,15 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
   }, [graph]);
   const lit = active ? (neighbours.get(active) ?? new Set<string>()) : null;
   const columnCount = (id: string) => graph.entries.filter((e) => columnOf(e) === id).length;
-  const jobs = useMemo(() => new Map(graph.purposes.map((p) => [p.id, p.name])), [graph]);
-  /** The entry's job, with the need it belongs to: the function facet in one line. */
-  const jobName = (e: Entry) => {
-    const job = jobs.get(e.purposeId ?? '');
-    const need = NEED_OF_JOB.get(e.purposeId ?? '');
-    return job && need ? `${need.name} › ${job}` : 'No job yet';
-  };
+  /** The entry's lifecycle stages: the lifecycle facet in one line. */
+  const stagesOf = (e: Entry) => e.lifecycle.map((l) => LIFECYCLE_LABEL[l]).join(', ') || 'No stage yet';
   const domainIds = domains.filter((d) => DOMAIN_BY_ID.has(d.id)).map((d) => d.id);
 
   return (
     <div className="fw-body">
       <section className="fw-canvas rf-canvas" aria-label="Catalogue reference">
         <div className="rf-scroll" onPointerLeave={() => point(null)} onScroll={() => anchor && point(null)}>
-          <div className={`rf-grid ${active ? 'has-active' : ''}`} role="grid" aria-label="Entries by sub-domain and need">
+          <div className={`rf-grid ${active ? 'has-active' : ''}`} style={{ '--rf-cols': columns.length } as React.CSSProperties} role="grid" aria-label="Entries by sub-domain and lifecycle stage">
             <span className="rf-head rf-corner" role="columnheader">
               Ref
             </span>
@@ -79,7 +74,6 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
             {columns.map((c) => (
               <span key={c.id} className={`rf-head ${hoverCol === c.id ? 'lit' : ''}`} role="columnheader" title={c.hint} onPointerEnter={() => setHoverCol(c.id)} onPointerLeave={() => setHoverCol(null)}>
                 <b>{c.label}</b>
-                {c.stage !== c.label && <span className="rf-stage">{c.stage}</span>}
                 <span className="rf-n">{columnCount(c.id)}</span>
               </span>
             ))}
@@ -129,11 +123,11 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
         </div>
       </section>
 
-      {hover && anchor && byId.get(hover) && createPortal(<HoverCard e={byId.get(hover)!} at={anchor} jobName={jobName} />, document.body)}
+      {hover && anchor && byId.get(hover) && createPortal(<HoverCard e={byId.get(hover)!} at={anchor} stagesOf={stagesOf} />, document.body)}
       <aside className="fw-panel rf-panel">
         <div aria-live="polite">
           {active && byId.get(active) ? (
-            <EntryCard e={byId.get(active)!} graph={graph} byId={byId} pinned={pinned === active} jobName={jobName} onPick={(id) => set({ node: `e:${id}` })} />
+            <EntryCard e={byId.get(active)!} graph={graph} byId={byId} pinned={pinned === active} stagesOf={stagesOf} onPick={(id) => set({ node: `e:${id}` })} />
           ) : (
             <Legend columns={columns} columnCount={columnCount} total={graph.entries.length} />
           )}
@@ -148,7 +142,7 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
  * the icon when its measured height fits there, otherwise below; the measure runs before paint, so it
  * never flickers between the two.
  */
-function HoverCard({ e, at, jobName }: { e: Entry; at: DOMRect; jobName: (e: Entry) => string }) {
+function HoverCard({ e, at, stagesOf }: { e: Entry; at: DOMRect; stagesOf: (e: Entry) => string }) {
   const W = 300;
   const GAP = 8;
   const card = useRef<HTMLDivElement>(null);
@@ -161,11 +155,11 @@ function HoverCard({ e, at, jobName }: { e: Entry; at: DOMRect; jobName: (e: Ent
       <span className="rf-card-head">
         <span className="rf-ref">{refOf('entry', e.id) ?? e.code}</span>
         <span className="rf-card-kind">
-          {ASSET_TYPE_LABEL[e.type]} · {jobName(e)}
+          {ASSET_TYPE_LABEL[e.type]} · {stagesOf(e)}
         </span>
       </span>
       <b>{e.title}</b>
-      <span className="rf-card-text">{e.summary}</span>
+      <span className="rf-card-text">{e.definition}</span>
     </div>
   );
 }
@@ -175,7 +169,7 @@ function Legend({ columns, columnCount, total }: { columns: Column[]; columnCoun
     <div className="fw-detail">
       <p className="fw-kicker">Reference</p>
       <h2>{total} entries, one screen</h2>
-      <p className="fw-lede">Rows are fields, where each idea lives and is cited. Columns are the need it serves.</p>
+      <p className="fw-lede">Rows are the sub-domains, where each idea lives and is cited. Columns are the lifecycle stage it acts on.</p>
       <ul className="rf-legend">
         {columns.map((c) => (
           <li key={c.id}>
@@ -190,7 +184,7 @@ function Legend({ columns, columnCount, total }: { columns: Column[]; columnCoun
   );
 }
 
-function EntryCard({ e, graph, byId, pinned, jobName, onPick }: { e: Entry; graph: ModelGraph; byId: Map<string, Entry>; pinned: boolean; jobName: (e: Entry) => string; onPick: (id: string) => void }) {
+function EntryCard({ e, graph, byId, pinned, stagesOf, onPick }: { e: Entry; graph: ModelGraph; byId: Map<string, Entry>; pinned: boolean; stagesOf: (e: Entry) => string; onPick: (id: string) => void }) {
   const sub = SUBDOMAIN_BY_ID.get(e.subdomainId ?? '');
   const links = graph.relations.filter((r) => r.fromId === e.id || r.toId === e.id);
   return (
@@ -204,10 +198,10 @@ function EntryCard({ e, graph, byId, pinned, jobName, onPick }: { e: Entry; grap
       </h2>
       <div className="fw-tags">
         <TypeTag type={e.type} />
-        <EvidenceBadge evidence={e.evidence} />
+        <AuthorityBadge authority={e.authority} />
       </div>
-      <p className="fw-muted">Job: {jobName(e)}</p>
-      <p className="fw-lede">{e.summary}</p>
+      <p className="fw-muted">Lifecycle: {stagesOf(e)}</p>
+      <p className="fw-lede">{e.definition}</p>
       {PLACEMENT.get(e.id)?.why && <p className="fw-muted">{PLACEMENT.get(e.id)!.why}</p>}
       {links.length > 0 && (
         <>

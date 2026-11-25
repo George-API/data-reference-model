@@ -5,7 +5,7 @@ import { Icon, type IconName } from './Icon.tsx';
 import { entryIcon } from '../lib/entryIcons.ts';
 import { useQuery, type ApiError } from '../lib/api.ts';
 import { setSaved } from '../lib/actions.ts';
-import { ASSET_TYPE_LABEL, EVIDENCE_HINT, EVIDENCE_LABEL, type AssetType, type Domain, type Evidence, type Meta } from '../../shared/vocab.ts';
+import { ASSET_TYPE_LABEL, AUTHORITY_HINT, AUTHORITY_LABEL, type AssetType, type Authority, type Domain, type Meta } from '../../shared/vocab.ts';
 
 export function Link({ href, replace, children, ...rest }: { href: string; replace?: boolean; children: ReactNode } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>) {
   return (
@@ -67,7 +67,7 @@ export function SaveButton({ asset }: { asset: { id: string; saved: boolean } })
 }
 
 export function domainColor(d: Domain | undefined) {
-  return d ? `var(--d${(d.position % 7) + 1})` : 'var(--text-3)';
+  return d ? `var(--d${(d.position % 10) + 1})` : 'var(--text-3)';
 }
 
 /** Domain chip: a pill tinted with the domain's (validated) colour; the text stays in ink for legibility. */
@@ -92,14 +92,18 @@ export function TypeTag({ type }: { type: AssetType }) {
   );
 }
 
+/** One glyph per domain of the frozen hierarchy (shared/hierarchy.ts). */
 const DOMAIN_ICON: Record<string, IconName> = {
-  systems: 'cycle',
-  data: 'database',
-  inference: 'scale',
-  decision: 'compass',
-  mind: 'brain',
-  ai: 'spark',
-  software: 'code',
+  governance: 'compass',
+  'security-privacy': 'lock',
+  'metadata-semantics': 'book',
+  'data-quality': 'check',
+  'data-modelling': 'map',
+  'architecture-systems': 'database',
+  'integration-processing': 'cycle',
+  'analytics-bi': 'target',
+  statistics: 'scale',
+  'machine-learning': 'spark',
 };
 export const domainIcon = (id: string): IconName => DOMAIN_ICON[id] ?? 'database';
 
@@ -287,18 +291,19 @@ export function IdTag({ id }: { id: string }) {
   );
 }
 
-const EVIDENCE_BARS: Record<Evidence, number> = { formal: 3, established: 3, mixed: 2, practice: 1 };
-export function EvidenceBadge({ evidence }: { evidence: Evidence }) {
-  const n = EVIDENCE_BARS[evidence];
+/** Authority facet (MODEL.md §3.4): three bars for a standard, two for established, one for emerging. */
+const AUTHORITY_BARS: Record<Authority, number> = { standard: 3, established: 2, emerging: 1 };
+export function AuthorityBadge({ authority }: { authority: Authority }) {
+  const n = AUTHORITY_BARS[authority];
   return (
-    <span className="evidence" title={EVIDENCE_HINT[evidence]}>
+    <span className="evidence" title={AUTHORITY_HINT[authority]}>
       <span className="bar" aria-hidden="true">
         {[1, 2, 3].map((i) => (
           <i key={i} className={i <= n ? 'on' : ''} />
         ))}
       </span>
-      {EVIDENCE_LABEL[evidence]}
-      <span className="sr-only">: {EVIDENCE_HINT[evidence]}</span>
+      {AUTHORITY_LABEL[authority]}
+      <span className="sr-only">: {AUTHORITY_HINT[authority]}</span>
     </span>
   );
 }

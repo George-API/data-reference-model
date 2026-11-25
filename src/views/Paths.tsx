@@ -102,8 +102,8 @@ export function PathView({ id }: { id: string }) {
           {entry ? (
             <div className="sections step-sections">
               <section className="section">
-                <h3>What</h3>
-                <p>{entry.what}</p>
+                <h3>Definition</h3>
+                <p>{entry.definition}</p>
               </section>
               <section className="section">
                 <h3>Use</h3>

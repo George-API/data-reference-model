@@ -10,8 +10,8 @@ import { createDomain, createSource, updateSource } from './catalog.ts';
 import { upsertPath } from './paths.ts';
 import { STARTER_DATE } from './content/index.ts';
 import {
+  HIERARCHICAL_RELATIONS,
   ID_PATTERN,
-  RELATION_BASES,
   RELATION_TYPES,
   SYMMETRIC_RELATIONS,
   assetInputSchema,
@@ -29,7 +29,7 @@ const bundleAssetMeta = z.object({ id, code, origin: z.enum(['starter', 'user'])
 
 const bundleSchema = z.object({
   format: z.literal('drm-library'),
-  version: z.literal(2),
+  version: z.literal(3),
   domains: z.array(z.object({ id, code, name: z.string().min(1).max(60), description: z.string().max(300), position: z.number().int() })).min(1),
   sources: z.array(z.object({ id, code }).and(sourceInputSchema)),
   // Asset entries are validated field-by-field with the same schema the editor uses.
@@ -41,7 +41,6 @@ const bundleSchema = z.object({
       fromId: id,
       toId: id,
       type: z.enum(RELATION_TYPES),
-      basis: z.enum(RELATION_BASES),
       note: z.string().min(1).max(300),
       origin: z.enum(['starter', 'user']),
       createdAt: iso,
@@ -52,9 +51,6 @@ const bundleSchema = z.object({
   subdomains: z.array(z.object({ id, code, domainId: id, name: z.string().min(1).max(60), position: z.number().int() })).default([]),
   /** Which sub-domain each entry belongs to. */
   classification: z.array(z.object({ assetId: id, subdomainId: id })).default([]),
-  purposes: z.array(z.object({ id, code, name: z.string().min(1).max(60), question: z.string().max(200), position: z.number().int() })).default([]),
-  /** Which purpose each entry serves. */
-  purposeOf: z.array(z.object({ assetId: id, purposeId: id })).default([]),
 });
 export type LibraryBundle = z.input<typeof bundleSchema>;
 
@@ -69,10 +65,9 @@ export function exportLibrary(db: DB): LibraryBundle {
     ...(s.publisher != null && { publisher: s.publisher as string }),
     ...(s.url != null && { url: s.url as string }),
   }));
-  const assetRows = db.prepare('SELECT * FROM assets WHERE deleted_at IS NULL ORDER BY id').all() as Array<Record<string, string | null>>;
-  const aliases = db.prepare('SELECT alias FROM asset_aliases WHERE asset_id = ? ORDER BY position').pluck();
-  const secondary = db.prepare('SELECT domain_id FROM asset_domains WHERE asset_id = ? ORDER BY domain_id').pluck();
-  const cites = db.prepare('SELECT source_id, note FROM asset_sources WHERE asset_id = ? ORDER BY position');
+  const assetRows = db.prepare('SELECT * FROM assets WHERE deleted_at IS NULL ORDER BY id').all() as Array<Record<string, string | number | null>>;
+  const aliases = db.prepare('SELECT alias AS term, type FROM asset_aliases WHERE asset_id = ? ORDER BY position');
+  const cites = db.prepare('SELECT source_id, note, section FROM asset_sources WHERE asset_id = ? ORDER BY position');
   const assets = assetRows.map((a) => ({
     id: a.id,
     code: a.code,
@@ -82,27 +77,29 @@ export function exportLibrary(db: DB): LibraryBundle {
     title: a.title,
     type: a.type,
     domainId: a.domain_id,
-    secondaryDomainIds: secondary.all(a.id),
-    summary: a.summary,
-    what: a.what,
-    spot: a.spot,
+    definition: a.definition,
+    explanation: a.explanation,
     use: a.use_it,
-    transfer: a.transfer,
+    example: a.example,
+    ...(a.scope_note != null && { scopeNote: a.scope_note }),
     watchOut: a.watch_out,
-    ...(a.depth != null && { depth: a.depth }),
-    ...(a.card_when != null && { cardWhen: a.card_when }),
-    ...(a.card_how != null && { cardHow: a.card_how }),
     aliases: aliases.all(a.id),
-    evidence: a.evidence,
+    authority: a.authority,
+    roles: JSON.parse(String(a.roles)) as unknown,
+    foundation: Boolean(a.foundation),
+    lifecycle: JSON.parse(String(a.lifecycle)) as unknown,
+    ...(a.reviewed != null && { reviewed: a.reviewed }),
+    ...(a.history != null && { history: a.history }),
     status: a.status,
-    sources: (cites.all(a.id) as Array<{ source_id: string; note: string | null }>).map((c) => ({
+    sources: (cites.all(a.id) as Array<{ source_id: string; note: string | null; section: string | null }>).map((c) => ({
       sourceId: c.source_id,
       ...(c.note != null && { note: c.note }),
+      ...(c.section != null && { section: c.section }),
     })),
   }));
   const relations = db
     .prepare(
-      `SELECT r.id, r.code, r.from_id AS fromId, r.to_id AS toId, r.type, r.basis, r.note, r.origin, r.created_at AS createdAt
+      `SELECT r.id, r.code, r.from_id AS fromId, r.to_id AS toId, r.type, r.note, r.origin, r.created_at AS createdAt
          FROM relations r JOIN assets f ON f.id = r.from_id JOIN assets t ON t.id = r.to_id
         WHERE f.deleted_at IS NULL AND t.deleted_at IS NULL ORDER BY r.id`,
     )
@@ -117,11 +114,7 @@ export function exportLibrary(db: DB): LibraryBundle {
   const classification = db
     .prepare('SELECT id AS assetId, subdomain_id AS subdomainId FROM assets WHERE deleted_at IS NULL AND subdomain_id IS NOT NULL ORDER BY id')
     .all() as LibraryBundle['classification'];
-  const purposes = db.prepare('SELECT id, code, name, question, position FROM purposes ORDER BY position').all() as LibraryBundle['purposes'];
-  const purposeOf = db
-    .prepare('SELECT id AS assetId, purpose_id AS purposeId FROM assets WHERE deleted_at IS NULL AND purpose_id IS NOT NULL ORDER BY id')
-    .all() as LibraryBundle['purposeOf'];
-  return { format: 'drm-library', version: 2, domains, sources, assets, relations, saved, paths, subdomains, classification, purposes, purposeOf } as LibraryBundle;
+  return { format: 'drm-library', version: 3, domains, sources, assets, relations, saved, paths, subdomains, classification } as LibraryBundle;
 }
 
 const WIPE_ORDER = [
@@ -131,12 +124,10 @@ const WIPE_ORDER = [
   'recent',
   'relations',
   'asset_sources',
-  'asset_domains',
   'asset_aliases',
   'assets',
   'sources',
   'subdomains',
-  'purposes',
   'domains',
   'assets_fts',
 ];
@@ -183,7 +174,6 @@ export function importLibrary(db: DB, raw: unknown): { assets: number; relations
       ['sources', 'SRC', bundle.sources],
       ['paths', 'PTH', bundle.paths],
       ['subdomains', 'SUB', bundle.subdomains ?? []],
-      ['purposes', 'PUR', bundle.purposes ?? []],
     ]);
     rebuildSearchIndex(db);
     const report = checkIntegrity(db);
@@ -225,14 +215,7 @@ function adoptFramework(db: DB, bundle: LibraryBundle): boolean {
   const move = db.prepare('UPDATE assets SET domain_id = ?, subdomain_id = NULL WHERE id = ? AND domain_id <> ?');
   for (const [id, domainId] of home) move.run(domainId, id, domainId);
   const rehome = db.prepare('UPDATE assets SET domain_id = ?, subdomain_id = NULL WHERE domain_id = ?');
-  const copyAlso = db.prepare('INSERT OR IGNORE INTO asset_domains (asset_id, domain_id) SELECT asset_id, ? FROM asset_domains WHERE domain_id = ?');
-  const dropAlso = db.prepare('DELETE FROM asset_domains WHERE domain_id = ?');
-  for (const [old, next] of Object.entries(RETIRED_DOMAINS)) {
-    rehome.run(next, old);
-    copyAlso.run(next, old);
-    dropAlso.run(old);
-  }
-  db.prepare('DELETE FROM asset_domains WHERE domain_id = (SELECT domain_id FROM assets WHERE id = asset_id)').run();
+  for (const [old, next] of Object.entries(RETIRED_DOMAINS)) rehome.run(next, old);
   // Curation retires starter entries whose idea now lives in another entry. Untouched copies are soft-deleted
   // (restorable like any deletion); copies a person has edited are theirs, so they stay.
   const untouched = db.prepare("SELECT 1 FROM assets WHERE id = ? AND origin = 'starter' AND updated_at = created_at AND deleted_at IS NULL");
@@ -333,10 +316,10 @@ export function syncStarter(db: DB, bundleFn: () => LibraryBundle): { added: num
       }
     }
 
-    const relRow = db.prepare('SELECT origin, created_at, updated_at, type, basis, note FROM relations WHERE id = ?');
-    const relRefresh = db.prepare('UPDATE relations SET type = ?, basis = ?, note = ? WHERE id = ?');
+    const relRow = db.prepare('SELECT origin, created_at, updated_at, type, note FROM relations WHERE id = ?');
+    const relRefresh = db.prepare('UPDATE relations SET type = ?, note = ? WHERE id = ?');
     for (const r of bundle.relations) {
-      const row = relRow.get(r.id) as { origin: string; created_at: string; updated_at: string; type: string; basis: string; note: string } | undefined;
+      const row = relRow.get(r.id) as { origin: string; created_at: string; updated_at: string; type: string; note: string } | undefined;
       if (!row) {
         try {
           createRelation(db, r, { id: r.id, origin: r.origin, at: r.createdAt });
@@ -344,8 +327,8 @@ export function syncStarter(db: DB, bundleFn: () => LibraryBundle): { added: num
         } catch (e) {
           skip(e);
         }
-      } else if (row.origin === 'starter' && row.updated_at === row.created_at && (row.type !== r.type || row.basis !== r.basis || row.note !== r.note)) {
-        relRefresh.run(r.type, r.basis, r.note, r.id);
+      } else if (row.origin === 'starter' && row.updated_at === row.created_at && (row.type !== r.type || row.note !== r.note)) {
+        relRefresh.run(r.type, r.note, r.id);
         refreshed++;
       }
     }
@@ -383,12 +366,11 @@ export function syncStarter(db: DB, bundleFn: () => LibraryBundle): { added: num
   return { added, refreshed };
 }
 
-const ASSET_FIELDS = ['title', 'type', 'domainId', 'secondaryDomainIds', 'summary', 'what', 'spot', 'use', 'transfer', 'watchOut', 'depth', 'cardWhen', 'cardHow', 'aliases', 'evidence', 'status', 'sources'] as const;
+const ASSET_FIELDS = ['title', 'type', 'domainId', 'definition', 'explanation', 'use', 'example', 'scopeNote', 'watchOut', 'aliases', 'authority', 'roles', 'foundation', 'lifecycle', 'reviewed', 'history', 'status', 'sources'] as const;
 function contentDiffers(db: DB, id: string, data: Record<string, unknown>): boolean {
   const current = getAsset(db, id) as unknown as Record<string, unknown>;
   const norm = (v: unknown) => JSON.stringify(v, (_k, x) => (x === undefined ? null : x));
-  const sorted = (v: unknown) => (Array.isArray(v) && v.every((x) => typeof x === 'string') ? [...v].sort() : v);
-  return ASSET_FIELDS.some((f) => norm(f === 'secondaryDomainIds' ? sorted(current[f]) : current[f]) !== norm(f === 'secondaryDomainIds' ? sorted(data[f]) : data[f]));
+  return ASSET_FIELDS.some((f) => norm(current[f]) !== norm(data[f]));
 }
 
 /** Seed the starter library once, on a fresh database. */
@@ -412,14 +394,6 @@ function applySubdomains(db: DB, bundle: LibraryBundle) {
       WHERE id = @assetId AND domain_id = (SELECT domain_id FROM subdomains WHERE id = @subdomainId)`,
   );
   for (const c of bundle.classification ?? []) place.run(c);
-
-  const purpose = db.prepare(
-    `INSERT INTO purposes (id, name, question, position) VALUES (@id, @name, @question, @position)
-     ON CONFLICT(id) DO UPDATE SET name = excluded.name, question = excluded.question, position = excluded.position`,
-  );
-  for (const p of bundle.purposes ?? []) purpose.run(p);
-  const serve = db.prepare('UPDATE assets SET purpose_id = @purposeId WHERE id = @assetId AND EXISTS (SELECT 1 FROM purposes WHERE id = @purposeId)');
-  for (const p of bundle.purposeOf ?? []) serve.run(p);
 }
 
 export function checkIntegrity(db: DB): IntegrityReport {
@@ -440,8 +414,22 @@ export function checkIntegrity(db: DB): IntegrityReport {
   for (const r of all<{ id: string }>('SELECT a.id FROM assets a JOIN subdomains s ON s.id = a.subdomain_id WHERE s.domain_id <> a.domain_id')) {
     problems.push(`Entry “${r.id}” is in a sub-domain of another domain`);
   }
-  for (const r of all<{ id: string }>('SELECT a.id FROM assets a JOIN asset_domains d ON d.asset_id = a.id AND d.domain_id = a.domain_id')) {
-    problems.push(`Asset “${r.id}” lists its primary domain as secondary`);
+  // STANDARD.md R6: a pair carries at most one of contrasts with and often confused with.
+  for (const r of all<{ a: string; b: string }>(
+    `SELECT DISTINCT r1.from_id a, r1.to_id b FROM relations r1 JOIN relations r2
+       ON ((r1.from_id = r2.from_id AND r1.to_id = r2.to_id) OR (r1.from_id = r2.to_id AND r1.to_id = r2.from_id))
+      WHERE r1.type = 'confused_with' AND r2.type = 'contrasts_with'`,
+  )) {
+    problems.push(`Link ${r.a} ↔ ${r.b} is both contrasts with and often confused with`);
+  }
+  // STANDARD.md R5: no associative link alongside a hierarchical one on the same pair.
+  const hierarchical = [...HIERARCHICAL_RELATIONS].map((t) => `'${t satisfies RelationType}'`).join(',');
+  for (const r of all<{ a: string; b: string; type: string }>(
+    `SELECT r1.from_id a, r1.to_id b, r2.type FROM relations r1 JOIN relations r2
+       ON ((r1.from_id = r2.from_id AND r1.to_id = r2.to_id) OR (r1.from_id = r2.to_id AND r1.to_id = r2.from_id))
+      WHERE r1.type IN (${hierarchical}) AND r2.type NOT IN (${hierarchical})`,
+  )) {
+    problems.push(`Link ${r.a} → ${r.b} is hierarchical and also ${r.type}`);
   }
   const symmetric = [...SYMMETRIC_RELATIONS].map((t) => `'${t satisfies RelationType}'`).join(',');
   for (const r of all<{ a: string; b: string; type: string }>(

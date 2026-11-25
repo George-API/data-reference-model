@@ -1,52 +1,63 @@
 /*
  * The framework: the single, central definition of how knowledge is organised.
  * The server seeds domains, sub-domains, and every entry's placement from it; the client reads
- * its questions, roles, gaps, and interfaces to draw and explain the system. Change the structure
+ * its questions, scopes, boundaries, and facets to draw and explain the system. Change the structure
  * here and every view follows.
  *
- * Three tiers: Domain (DOM) > Sub-domain (SUB) > Entry (ENT). Function (need > job), kind, and evidence
- * are facets across the tree, never a second tree.
- *
- * PLACEHOLDER (Phase 0): one domain, one sub-domain, one need, and one job, so the engine runs. The real
- * model is decided in Phases 2 to 4 (docs/MODEL.md); nothing below is a model decision.
+ * Three tiers: Domain (DOM) > Sub-domain (SUB) > Entry (ENT), taken from the frozen hierarchy
+ * (hierarchy.ts, docs/MODEL.md §2). Kind, role, lifecycle, and authority are facets across the tree
+ * (vocab.ts, docs/MODEL.md §3), never a second tree.
  */
+import { HIERARCHY, type HierarchyNode } from './hierarchy.ts';
+import { LIFECYCLE_HINT, LIFECYCLE_LABEL, LIFECYCLE_STAGES, type LifecycleStage, type Role } from './vocab.ts';
 
-export const FRAMEWORK_VERSION = 1;
+export * from './hierarchy.ts';
+
+/**
+ * Bumped whenever the tree changes, so existing libraries re-adopt it once (server/library.ts).
+ * 1: the Phase 0 placeholder tree. 2: the frozen v1 hierarchy (docs/MODEL.md 1.0).
+ */
+export const FRAMEWORK_VERSION = 2;
 
 export const FRAMEWORK = {
   name: 'Data Reference Model',
   /** The answer, in one sentence. */
-  thesis: 'Placeholder thesis: the model and its thesis are decided in Phase 2.',
+  thesis: 'Every idea in data work answers one question about data; each lives where its question lives, and role, kind, lifecycle, and authority cut across the tree.',
   /** The entry Help uses to show how every entry is organised. */
   exampleEntry: 'placeholder-concept',
 } as const;
 
-export interface FrameworkSubdomain {
-  id: string;
-  name: string;
-  question: string;
-  /** What this sub-domain contributes to its domain. */
-  role: string;
+export interface FrameworkSubdomain extends HierarchyNode {
   /** Entries, foundational first, each with why it belongs here. */
   entries: Array<[id: string, why: string]>;
   /** Well-known ideas this sub-domain should cover but does not yet: the visible gaps. */
   planned: string[];
 }
 
-export interface FrameworkDomain {
-  id: string;
-  name: string;
-  question: string;
-  /** The field's scope: what it covers. */
-  role: string;
-  /** What studying it gives you. */
-  teaches: string;
-  /** The established fields it draws on. */
-  roots: string;
+export interface FrameworkDomain extends HierarchyNode {
   subdomains: FrameworkSubdomain[];
 }
 
-/** Designed relations between domains. Real connections between entries should mostly follow these. */
+/**
+ * Where each starter entry lives, by sub-domain id, foundational first.
+ * PLACEHOLDER: the two engine fixtures (server/content/assets.ts) sit in GV.SM until Phase 5 writes real entries.
+ */
+const PLACEMENTS: Record<string, Array<[id: string, why: string]>> = {
+  'strategy-maturity': [
+    ['placeholder-concept', 'Placeholder: an engine fixture until Phase 5 writes real entries.'],
+    ['placeholder-technique', 'Placeholder: an engine fixture until Phase 5 writes real entries.'],
+  ],
+};
+
+/** Known gaps per sub-domain id, shown as planned entries. Filled as Phase 5 plans each sub-domain. */
+const PLANNED: Record<string, string[]> = {};
+
+export const DOMAINS: FrameworkDomain[] = HIERARCHY.map((d) => ({
+  ...d,
+  subdomains: d.subdomains.map((s) => ({ ...s, entries: PLACEMENTS[s.id] ?? [], planned: PLANNED[s.id] ?? [] })),
+}));
+
+/** Designed relations between domains. Real connections between entries should mostly follow these. Designed in Phase 5. */
 export const INTERFACES: Array<{ from: string; to: string; label: string }> = [];
 
 /** The designed interface between two domains, in either direction, if there is one. */
@@ -54,58 +65,36 @@ export function interfaceBetween(a: string, b: string) {
   return INTERFACES.find((i) => (i.from === a && i.to === b) || (i.from === b && i.to === a));
 }
 
-/**
- * The function facet. Domains say which field an idea belongs to; this says what a person is trying to do.
- * Each need groups the jobs entries are tagged with.
- */
-export interface FrameworkUse {
-  id: string;
-  name: string;
-  question: string;
-  /** The stage of the work this need covers. */
-  stage: string;
-  role: string;
-  purposes: string[];
-}
-export const USES: FrameworkUse[] = [
-  { id: 'placeholder-need', name: 'Placeholder need', question: 'Placeholder: what is a person trying to do?', stage: 'Placeholder stage', role: 'Placeholder: groups the jobs entries are tagged with.', purposes: ['placeholder-job'] },
+/** The named role overlaps (docs/MODEL.md §7, a closed list) that STANDARD.md M7 tests and the role lens compares. */
+export const NAMED_OVERLAPS: Array<[Role, Role]> = [
+  ['data-engineer', 'analytics-engineer'],
+  ['analytics-engineer', 'data-analyst'],
+  ['data-analyst', 'data-scientist'],
+  ['data-scientist', 'ml-engineer'],
+  ['data-engineer', 'data-architect'],
+  ['data-engineer', 'database-administrator'],
+  ['data-steward', 'data-governance-lead'],
+  ['data-steward', 'information-records-manager'],
+  ['data-analyst', 'information-analyst'],
+  ['data-product-manager', 'data-governance-lead'],
 ];
 
-/** The need each job belongs to, so any view can place an entry on the function facet from its job. */
-export const NEED_OF_JOB = new Map(USES.flatMap((u) => u.purposes.map((p) => [p, u] as const)));
-
-export const DOMAINS: FrameworkDomain[] = [
-  {
-    id: 'placeholder',
-    name: 'Placeholder domain',
-    question: 'Placeholder: which broad question does this domain answer?',
-    role: 'Placeholder: the domain’s scope.',
-    teaches: 'Placeholder: what studying the domain gives you.',
-    roots: 'Placeholder: the established fields it draws on.',
-    subdomains: [
-      {
-        id: 'placeholder-sub',
-        name: 'Placeholder sub-domain',
-        question: 'Placeholder: which sharper question does this sub-domain answer?',
-        role: 'Placeholder: what the sub-domain contributes to its domain.',
-        entries: [
-          ['placeholder-concept', 'Placeholder: why the entry belongs here.'],
-          ['placeholder-technique', 'Placeholder: why the entry belongs here.'],
-        ],
-        planned: [],
-      },
-    ],
-  },
-];
+/** The lifecycle facet as a list views can draw: each stage with its name and what it covers. */
+export const LIFECYCLE: Array<{ id: LifecycleStage; name: string; question: string }> = LIFECYCLE_STAGES.map((id) => ({
+  id,
+  name: LIFECYCLE_LABEL[id],
+  question: LIFECYCLE_HINT[id],
+}));
 
 /**
  * Permanent reference identifiers, in the style of a published standard: domain . sub-domain - number
- * (for example AB.CD-01). An identifier is never reused: an entry that moves gets a new one, and a
+ * (for example GV.SM-01). An identifier is never reused: an entry that moves gets a new one, and a
  * retired entry's identifier is retired with it. New entries take the next free number.
- * Empty until the hierarchy is frozen (Phase 3); until then views fall back to record codes (ENT-001).
+ * Domain and sub-domain references come from the frozen hierarchy's codes. Entry references are issued
+ * as Phase 5 admits entries; until then views fall back to record codes (ENT-001).
  */
-export const DOMAIN_REFS: Record<string, string> = {};
-export const SUBDOMAIN_REFS: Record<string, string> = {};
+export const DOMAIN_REFS: Record<string, string> = Object.fromEntries(HIERARCHY.map((d) => [d.id, d.code]));
+export const SUBDOMAIN_REFS: Record<string, string> = Object.fromEntries(HIERARCHY.flatMap((d) => d.subdomains.map((s) => [s.id, s.code])));
 export const ENTRY_REFS: Record<string, string> = {};
 
 /** The full reference of a domain, sub-domain, or entry; undefined for parts created outside the framework. */
@@ -123,7 +112,7 @@ export function refOf(kind: 'domain' | 'sub' | 'entry', id: string, domainId?: s
 export const RETIRED_REFS: Record<string, string | null> = {};
 
 /** Starter domains that existed before the framework, mapped to their successor for user-created entries. */
-export const RETIRED_DOMAINS: Record<string, string> = {};
+export const RETIRED_DOMAINS: Record<string, string> = { placeholder: 'governance' };
 
 /** Lookups derived once. */
 export const DOMAIN_BY_ID = new Map(DOMAINS.map((d) => [d.id, d]));

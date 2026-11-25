@@ -1,23 +1,19 @@
 // Engine tests for permanent references and curation (retired references, entries, and domains).
-// The real maps in shared/framework.ts stay empty until the hierarchy is frozen (Phase 3), so this file
-// swaps in a small fixture framework: the placeholder tree plus references and retirements of its own.
+// The frozen hierarchy gives real domain and sub-domain references; entry references and retirements stay empty
+// until Phase 5 admits entries, so this file adds fixture ones for the placeholder entries (in GV.SM).
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../shared/framework.ts', async (importOriginal) => {
   const real = await importOriginal<typeof import('../shared/framework.ts')>();
-  const DOMAIN_REFS: Record<string, string> = { placeholder: 'PH' };
-  const SUBDOMAIN_REFS: Record<string, string> = { 'placeholder-sub': 'PS' };
-  const ENTRY_REFS: Record<string, string> = { 'placeholder-concept': 'PH.PS-01', 'placeholder-technique': 'PH.PS-03' };
+  const { DOMAIN_REFS, SUBDOMAIN_REFS } = real;
+  const ENTRY_REFS: Record<string, string> = { 'placeholder-concept': 'GV.SM-01', 'placeholder-technique': 'GV.SM-03' };
   return {
     ...real,
-    FRAMEWORK_VERSION: 2,
-    DOMAIN_REFS,
-    SUBDOMAIN_REFS,
     ENTRY_REFS,
-    // PH.PS-02 was merged into PH.PS-03; the dissolved sub-domain PH.OL has no successor.
-    RETIRED_REFS: { 'PH.PS-02': 'PH.PS-03', 'PH.OL': null },
+    // GV.SM-02 was merged into GV.SM-03; the dissolved sub-domain GV.OL has no successor.
+    RETIRED_REFS: { 'GV.SM-02': 'GV.SM-03', 'GV.OL': null },
     RETIRED_ENTRIES: { 'old-placeholder': 'placeholder-concept', 'kept-placeholder': null },
-    RETIRED_DOMAINS: { legacy: 'placeholder' },
+    RETIRED_DOMAINS: { legacy: 'governance' },
     refOf(kind: 'domain' | 'sub' | 'entry', id: string, domainId?: string) {
       if (kind === 'entry') return ENTRY_REFS[id];
       if (kind === 'domain') return DOMAIN_REFS[id];
@@ -47,14 +43,27 @@ beforeEach(() => {
 });
 
 const draft = (over: Record<string, unknown> = {}) =>
-  assetInputSchema.parse({ title: 'Test Concept', type: 'concept', domainId: 'placeholder', summary: 'A summary.', what: 'What it is.', spot: 'Where.', use: 'How.', transfer: 'Elsewhere.', watchOut: 'Limits.', evidence: 'practice', ...over });
+  assetInputSchema.parse({
+    title: 'Test Concept',
+    type: 'concept',
+    domainId: 'governance',
+    definition: 'Stand-in idea used only by this suite.',
+    explanation: 'What it is.',
+    use: 'How.',
+    example: 'One case.',
+    watchOut: 'Limits.',
+    authority: 'emerging',
+    roles: [{ role: 'data-steward', level: 'core' }],
+    lifecycle: ['use'],
+    ...over,
+  });
 
 describe('permanent references', () => {
   it('finds an entry by its permanent reference, in any case, and follows retired references', () => {
-    expect(assets.listAssets(db, { q: 'PH.PS-01' }).map((a) => a.id)).toEqual([CONCEPT]);
-    expect(assets.listAssets(db, { q: ' ph.ps-01 ' }).map((a) => a.id)).toEqual([CONCEPT]);
-    expect(assets.listAssets(db, { q: 'PH.PS-1' }).map((a) => a.id)).toEqual([CONCEPT]);
-    expect(assets.listAssets(db, { q: 'PH.PS-02' }).map((a) => a.id)).toEqual([TECHNIQUE]);
+    expect(assets.listAssets(db, { q: 'GV.SM-01' }).map((a) => a.id)).toEqual([CONCEPT]);
+    expect(assets.listAssets(db, { q: ' gv.sm-01 ' }).map((a) => a.id)).toEqual([CONCEPT]);
+    expect(assets.listAssets(db, { q: 'GV.SM-1' }).map((a) => a.id)).toEqual([CONCEPT]);
+    expect(assets.listAssets(db, { q: 'GV.SM-02' }).map((a) => a.id)).toEqual([TECHNIQUE]);
     expect(assets.listAssets(db, { q: 'ZZ.ZZ-99' })).toEqual([]);
   });
 
@@ -90,7 +99,7 @@ describe('curation', () => {
     db.prepare("INSERT INTO subdomains (id, domain_id, name, position) VALUES ('legacy-sub', 'legacy', 'Old group', 0)").run();
     db.prepare("UPDATE assets SET domain_id = 'legacy', subdomain_id = 'legacy-sub' WHERE id = ?").run(CONCEPT);
     const other = catalog.createDomain(db, { name: 'Personal domain', description: '' });
-    const mine = assets.insertAsset(db, draft({ domainId: 'legacy', secondaryDomainIds: [other] }));
+    const mine = assets.insertAsset(db, draft({ domainId: 'legacy' }));
     assets.setSaved(db, CONCEPT, true);
     db.prepare("DELETE FROM meta WHERE key = 'framework'").run();
 
@@ -99,12 +108,11 @@ describe('curation', () => {
     // Framework domains first, then user-created ones; the retired domain is gone.
     expect(catalog.listDomains(db).map((d) => d.id)).toEqual([...DOMAINS.map((d) => d.id), other]);
     const concept = assets.getAsset(db, CONCEPT);
-    expect(concept.domainId).toBe('placeholder');
-    expect(concept.subdomain?.id).toBe('placeholder-sub');
+    expect(concept.domainId).toBe('governance');
+    expect(concept.subdomain?.id).toBe('strategy-maturity');
     expect(concept.saved).toBe(true);
-    expect(assets.getAsset(db, mine).domainId).toBe('placeholder');
-    expect(assets.getAsset(db, mine).secondaryDomainIds).toEqual([other]);
-    expect(getModel(db).subdomains.find((x) => x.id === 'placeholder-sub')?.code).toBe('SUB-001');
+    expect(assets.getAsset(db, mine).domainId).toBe('governance');
+    expect(getModel(db).subdomains.find((x) => x.id === 'strategy-maturity')?.code).toBe('SUB-001');
     expect(catalog.listDomains(db).map((d) => d.code)[0]).toBe('DOM-001');
     expect(checkIntegrity(db).ok).toBe(true);
   });

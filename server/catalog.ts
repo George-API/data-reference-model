@@ -8,8 +8,6 @@ export function listDomains(db: DB): Domain[] {
   return db
     .prepare(
       `SELECT d.id, d.code, d.name, d.description, d.position,
-              (SELECT count(*) FROM assets a WHERE a.deleted_at IS NULL AND
-                 (a.domain_id = d.id OR EXISTS (SELECT 1 FROM asset_domains ad WHERE ad.asset_id = a.id AND ad.domain_id = d.id))) AS assetCount,
               (SELECT count(*) FROM assets a WHERE a.deleted_at IS NULL AND a.domain_id = d.id) AS homeCount
          FROM domains d ORDER BY d.position`,
     )
@@ -119,32 +117,30 @@ export function getModel(db: DB): ModelGraph {
       domains: count('SELECT count(*) FROM domains'),
       entries: count(`SELECT count(*) FROM assets WHERE ${live}`),
       aliases: count(`SELECT count(*) FROM asset_aliases x JOIN assets a ON a.id = x.asset_id WHERE a.${live}`),
-      alsoIn: count(`SELECT count(*) FROM asset_domains x JOIN assets a ON a.id = x.asset_id WHERE a.${live}`),
       relations: count(`SELECT count(*) FROM relations r JOIN assets f ON f.id = r.from_id JOIN assets t ON t.id = r.to_id WHERE f.${live} AND t.${live}`),
       sources: count('SELECT count(*) FROM sources'),
       citations: count(`SELECT count(*) FROM asset_sources x JOIN assets a ON a.id = x.asset_id WHERE a.${live}`),
       saved: count('SELECT count(*) FROM saved'),
       paths: count('SELECT count(*) FROM paths'),
       subdomains: count('SELECT count(*) FROM subdomains'),
-      purposes: count('SELECT count(*) FROM purposes'),
       pathSteps: count('SELECT count(*) FROM path_steps'),
       recent: count('SELECT count(*) FROM recent'),
     },
-    entries: db
-      .prepare(
-        `SELECT id, code, title, type, domain_id AS domainId, subdomain_id AS subdomainId, purpose_id AS purposeId, evidence, summary,
-                (SELECT count(*) FROM asset_domains x WHERE x.asset_id = assets.id) AS alsoIn
-           FROM assets WHERE ${live} ORDER BY lower(title)`,
-      )
-      .all() as ModelGraph['entries'],
+    entries: (
+      db
+        .prepare(
+          `SELECT id, code, title, type, domain_id AS domainId, subdomain_id AS subdomainId, lifecycle, authority, definition
+             FROM assets WHERE ${live} ORDER BY lower(title)`,
+        )
+        .all() as Array<Omit<ModelGraph['entries'][number], 'lifecycle'> & { lifecycle: string }>
+    ).map((e) => ({ ...e, lifecycle: JSON.parse(e.lifecycle) as ModelGraph['entries'][number]['lifecycle'] })),
     relations: db
       .prepare(
-        `SELECT r.id, r.code, r.from_id AS fromId, r.to_id AS toId, r.type, r.basis, r.note
+        `SELECT r.id, r.code, r.from_id AS fromId, r.to_id AS toId, r.type, r.note
            FROM relations r JOIN assets f ON f.id = r.from_id JOIN assets t ON t.id = r.to_id
           WHERE f.${live} AND t.${live} ORDER BY r.id`,
       )
       .all() as ModelGraph['relations'],
     subdomains: db.prepare('SELECT s.id, s.code, s.domain_id AS domainId, s.name, s.position FROM subdomains s JOIN domains d ON d.id = s.domain_id ORDER BY d.position, s.position').all() as ModelGraph['subdomains'],
-    purposes: db.prepare('SELECT id, code, name, question, position FROM purposes ORDER BY position').all() as ModelGraph['purposes'],
   };
 }

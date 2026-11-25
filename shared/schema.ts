@@ -1,6 +1,18 @@
 // Runtime validation (server-side). Shared vocabulary and types live in vocab.ts.
 import { z } from 'zod';
-import { ASSET_STATUSES, ASSET_TYPES, EVIDENCE_LEVELS, type AssetData, type AssetInput } from './vocab.ts';
+import {
+  ALIAS_TYPES,
+  ASSET_STATUSES,
+  ASSET_TYPES,
+  AUTHORITY_LEVELS,
+  LIFECYCLE_STAGES,
+  MAX_ADJACENT_ROLES,
+  MAX_CORE_ROLES,
+  ROLES,
+  ROLE_LEVELS,
+  type AssetData,
+  type AssetInput,
+} from './vocab.ts';
 
 export * from './vocab.ts';
 
@@ -9,47 +21,60 @@ const id = z.string().regex(ID_PATTERN, 'Use lowercase letters, numbers, and hyp
 const text = (label: string, max: number) =>
   z.string().trim().min(1, `${label} is required`).max(max, `${label} must be ${max} characters or fewer`);
 const optionalText = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
+const key = (s: string) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
 export const assetInputSchema = z
   .object({
-    title: text('Title', 80),
+    title: text('Preferred term', 80),
     type: z.enum(ASSET_TYPES),
     domainId: id,
-    secondaryDomainIds: z.array(id).max(5).default([]),
-    summary: text('Summary', 180),
-    what: text('What', 1500),
-    spot: text('Spot', 1500),
+    definition: text('Definition', 300),
+    explanation: text('Explanation', 1500),
     use: text('Use', 1500),
-    transfer: text('Transfer', 1500),
+    example: text('Example', 1000),
+    scopeNote: optionalText(600),
     watchOut: text('Watch out', 1500),
-    depth: optionalText(8000),
-    cardWhen: optionalText(110),
-    cardHow: optionalText(110),
-    aliases: z.array(z.string().trim().min(1).max(60)).max(12).default([]),
-    evidence: z.enum(EVIDENCE_LEVELS),
+    aliases: z
+      .array(z.object({ term: z.string().trim().min(1).max(60), type: z.enum(ALIAS_TYPES) }))
+      .max(16)
+      .default([]),
+    authority: z.enum(AUTHORITY_LEVELS),
+    roles: z.array(z.object({ role: z.enum(ROLES), level: z.enum(ROLE_LEVELS) })).max(MAX_CORE_ROLES + MAX_ADJACENT_ROLES).default([]),
+    foundation: z.boolean().default(false),
+    lifecycle: z.array(z.enum(LIFECYCLE_STAGES)).min(1, 'Give one or two lifecycle stages, or cross-cutting').max(2),
+    reviewed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use an ISO date (YYYY-MM-DD)').optional(),
+    history: optionalText(600),
     status: z.enum(ASSET_STATUSES).default('published'),
     sources: z
-      .array(z.object({ sourceId: id, note: optionalText(300) }))
+      .array(z.object({ sourceId: id, note: optionalText(300), section: optionalText(120) }))
       .max(12)
       .default([]),
   })
   .superRefine((a, ctx) => {
-    if (a.secondaryDomainIds.includes(a.domainId)) {
-      ctx.addIssue({ code: 'custom', path: ['secondaryDomainIds'], message: 'Secondary domains must differ from the primary domain' });
+    const issue = (path: string, message: string) => ctx.addIssue({ code: 'custom', path: [path], message });
+    // E8: aliases are distinct from each other and from the preferred term.
+    const labels = a.aliases.map((x) => key(x.term));
+    if (new Set(labels).size !== labels.length) issue('aliases', 'Duplicate alias');
+    if (labels.includes(key(a.title))) issue('aliases', 'An alias repeats the preferred term');
+    // E7: the definition never uses the whole term or an alias (MODEL.md §4).
+    const def = ` ${key(a.definition)} `;
+    for (const t of [a.title, ...a.aliases.filter((x) => x.type !== 'variant' && x.type !== 'abbreviation').map((x) => x.term)]) {
+      if (def.includes(` ${key(t)} `)) issue('definition', `The definition uses the term “${t}”`);
     }
-    if (new Set(a.secondaryDomainIds).size !== a.secondaryDomainIds.length) {
-      ctx.addIssue({ code: 'custom', path: ['secondaryDomainIds'], message: 'Duplicate secondary domain' });
-    }
-    const lower = a.aliases.map((x) => x.toLowerCase());
-    if (new Set(lower).size !== lower.length) {
-      ctx.addIssue({ code: 'custom', path: ['aliases'], message: 'Duplicate alias' });
-    }
-    if (new Set(a.sources.map((s) => s.sourceId)).size !== a.sources.length) {
-      ctx.addIssue({ code: 'custom', path: ['sources'], message: 'A source is listed twice' });
-    }
+    // E14: role limits. Foundation replaces the core list; each role appears once.
+    const core = a.roles.filter((r) => r.level === 'core');
+    const adjacent = a.roles.filter((r) => r.level === 'adjacent');
+    if (new Set(a.roles.map((r) => r.role)).size !== a.roles.length) issue('roles', 'A role is listed twice');
+    if (a.foundation && core.length) issue('roles', 'A foundation entry lists no core roles');
+    if (!a.foundation && (core.length < 1 || core.length > MAX_CORE_ROLES)) issue('roles', `Give 1 to ${MAX_CORE_ROLES} core roles, or mark the entry foundation`);
+    if (adjacent.length > MAX_ADJACENT_ROLES) issue('roles', `At most ${MAX_ADJACENT_ROLES} adjacent roles`);
+    // E14: lifecycle is one or two stages, or cross-cutting alone.
+    if (new Set(a.lifecycle).size !== a.lifecycle.length) issue('lifecycle', 'A stage is listed twice');
+    if (a.lifecycle.includes('cross-cutting') && a.lifecycle.length > 1) issue('lifecycle', 'Cross-cutting stands alone');
+    if (new Set(a.sources.map((s) => s.sourceId)).size !== a.sources.length) issue('sources', 'A source is listed twice');
   });
 // Compile-time proof that validators and shared types agree: validated output fits the
-// stored shape, and anything the client may send is accepted input.
+// stored shape, and anything a client may send is accepted input.
 type Assignable<From, To> = [From] extends [To] ? true : never;
 const _assetData: Assignable<z.output<typeof assetInputSchema>, AssetData> = true;
 const _assetInput: Assignable<AssetInput, z.input<typeof assetInputSchema>> = true;
@@ -76,4 +101,3 @@ export const pathSchema = z.object({
   summary: text('Summary', 240),
   steps: z.array(z.object({ assetId: id, note: text('Step note', 300) })).min(2).max(12),
 });
-

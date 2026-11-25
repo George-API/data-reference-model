@@ -4,9 +4,10 @@ import { useQuery } from '../lib/api.ts';
 import { libraryHref, navigate, useLocation } from '../lib/router.ts';
 import { Icon } from '../components/Icon.tsx';
 import { placeLabels, topPerGroup, type Box } from '../lib/labels.ts';
-import { DomainTag, ErrorNotice, EvidenceBadge, Link, Select, Skeleton, TypeTag, domainColor, useMeta } from '../components/ui.tsx';
+import { AuthorityBadge, DomainTag, ErrorNotice, Link, Select, Skeleton, TypeTag, domainColor, useMeta } from '../components/ui.tsx';
 import { RELATION_LABEL, type AssetDetail, type Domain, type ModelGraph, type PathSummary } from '../../shared/vocab.ts';
-import { NEED_OF_JOB, USES } from '../../shared/framework.ts';
+import { LIFECYCLE } from '../../shared/framework.ts';
+import type { LifecycleStage } from '../../shared/vocab.ts';
 
 interface Pos {
   x: number;
@@ -52,12 +53,11 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
   const focus = params.get('focus');
   const hops = Number(params.get('hops') ?? 0);
   const lens = params.get('lens');
-  // Fixed by design: every domain shown, grouped by domain, analogies included.
+  // Fixed by design: every domain shown, grouped by domain, every link type included.
   const hiddenDomains = new Set<string>();
-  const showAnalogies = true;
   const grouped = true;
   const pathId = params.get('path');
-  const need = USES.some((u) => u.id === params.get('need')) ? params.get('need') : null;
+  const stage = LIFECYCLE.find((u) => u.id === params.get('stage'))?.id ?? null;
   const { data: pathList } = useQuery<PathSummary[]>('/paths');
 
   const setParams = (patch: Record<string, string | null>) => {
@@ -77,12 +77,12 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
     let ids = new Set(
       graph.entries.filter((e) => !hiddenDomains.has(e.domainId)).map((e) => e.id),
     );
-    let links = graph.relations.filter((r) => (showAnalogies || r.basis === 'direct') && ids.has(r.fromId) && ids.has(r.toId));
+    let links = graph.relations.filter((r) => ids.has(r.fromId) && ids.has(r.toId));
     if (lens) {
       // A domain's own information model: its entries plus their direct neighbours elsewhere.
       const core = graph.entries.filter((e) => e.domainId === lens).map((e) => e.id);
       const coreSet = new Set(core);
-      const all = graph.relations.filter((r) => showAnalogies || r.basis === 'direct');
+      const all = graph.relations;
       links = all.filter((r) => coreSet.has(r.fromId) || coreSet.has(r.toId));
       ids = new Set([...core, ...links.flatMap((r) => [r.fromId, r.toId])]);
     }
@@ -141,8 +141,8 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
   }, [layoutKey]);
 
   const pathIds = pathId ? (pathList?.find((p) => p.id === pathId)?.entries ?? []).filter((id) => visible.entries.some((e) => e.id === id)) : null;
-  // The function facet on the field map: the entries that serve one need stay lit, wherever they live.
-  const needIds = need ? new Set(visible.entries.filter((e) => NEED_OF_JOB.get(e.purposeId ?? '')?.id === need).map((e) => e.id)) : null;
+  // The lifecycle facet on the field map: the entries that act at one stage stay lit, wherever they live.
+  const stageIds = stage ? new Set(visible.entries.filter((e) => e.lifecycle.includes(stage as LifecycleStage)).map((e) => e.id)) : null;
 
   // Dragged positions override the computed layout until the view changes.
   const [dragged, setDragged] = useState<{ key: string; pos: Record<string, Pos> }>({ key: layoutKey, pos: {} });
@@ -155,13 +155,13 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
         lens={lens}
         setParams={setParams}
         pathId={pathId}
-        need={need}
+        stage={stage}
         pathList={pathList ?? []}
       />
       <div className="ex-body">
       <Stage
         pathIds={pathIds}
-        needIds={needIds}
+        stageIds={stageIds}
         panelOpen={Boolean(focus && visible.entries.some((e) => e.id === focus))}
         layoutKey={layoutKey}
         entries={visible.entries}
@@ -274,7 +274,7 @@ function clusterLayout(nodes: GNode[], edges: Edge[], domains: Domain[], radius:
 
 // ───────────── Toolbar: mode and path ─────────────
 
-function Toolbar({ domains, lens, setParams, pathId, need, pathList }: { pathId: string | null; need: string | null; pathList: PathSummary[]; domains: Domain[]; lens: string | null; setParams: (p: Record<string, string | null>) => void }) {
+function Toolbar({ domains, lens, setParams, pathId, stage, pathList }: { pathId: string | null; stage: string | null; pathList: PathSummary[]; domains: Domain[]; lens: string | null; setParams: (p: Record<string, string | null>) => void }) {
   const lensDomain = lens ? domains.find((d) => d.id === lens) : null;
   return (
     <div className="ex-toolbar">
@@ -287,18 +287,18 @@ function Toolbar({ domains, lens, setParams, pathId, need, pathList }: { pathId:
             id="ex-path"
             value={pathId ?? ''}
             options={[{ value: '', label: 'None' }, ...pathList.map((p) => ({ value: p.id, label: p.title }))]}
-            onChange={(v) => setParams({ path: v || null, need: null, focus: null, hops: null })}
+            onChange={(v) => setParams({ path: v || null, stage: null, focus: null, hops: null })}
           />
         </span>
         <span className="ex-control">
-          <label className="ex-control-label" htmlFor="ex-need">
-            Need
+          <label className="ex-control-label" htmlFor="ex-stage">
+            Stage
           </label>
           <Select
-            id="ex-need"
-            value={need ?? ''}
-            options={[{ value: '', label: 'All' }, ...USES.map((u) => ({ value: u.id, label: `${u.name} · ${u.stage}` }))]}
-            onChange={(v) => setParams({ need: v || null, path: null, focus: null, hops: null })}
+            id="ex-stage"
+            value={stage ?? ''}
+            options={[{ value: '', label: 'All' }, ...LIFECYCLE.map((u) => ({ value: u.id, label: u.name }))]}
+            onChange={(v) => setParams({ stage: v || null, path: null, focus: null, hops: null })}
           />
         </span>
         {lensDomain && (
@@ -322,7 +322,7 @@ const OVERVIEW_ZOOM = 1.3;
 
 function Stage({
   pathIds,
-  needIds,
+  stageIds,
   panelOpen,
   layoutKey,
   entries,
@@ -339,7 +339,7 @@ function Stage({
   onDrag,
 }: {
   pathIds: string[] | null;
-  needIds: Set<string> | null;
+  stageIds: Set<string> | null;
   panelOpen: boolean;
   layoutKey: string;
   entries: ModelGraph['entries'];
@@ -456,7 +456,7 @@ function Stage({
   );
   const showLabel = (id: string) => labelled.has(id);
   const pathSet = new Set(pathIds ?? []);
-  const dim = (id: string) => (active ? id !== active && !neighbours.has(id) : pathIds ? !pathSet.has(id) : needIds ? !needIds.has(id) : false);
+  const dim = (id: string) => (active ? id !== active && !neighbours.has(id) : pathIds ? !pathSet.has(id) : stageIds ? !stageIds.has(id) : false);
   const [edgeHover, setEdgeHover] = useState<{ id: string; x: number; y: number } | null>(null);
   const edgeById = new Map(links.map((r) => [r.id, r]));
 
@@ -525,7 +525,7 @@ function Stage({
                     y1={a.y}
                     x2={b.x}
                     y2={b.y}
-                    className={`${r.basis === 'analogy' ? 'analogy' : ''} ${!clusters.length ? '' : home.get(r.fromId) !== home.get(r.toId) ? 'cross' : 'within'} ${hot ? 'hot' : faint ? 'faint' : ''}`}
+                    className={`${r.type === 'confused_with' ? 'confused' : ''} ${!clusters.length ? '' : home.get(r.fromId) !== home.get(r.toId) ? 'cross' : 'within'} ${hot ? 'hot' : faint ? 'faint' : ''}`}
                     style={{ strokeWidth: (hot ? 1.8 : 1) / t.k, ...(clusters.length && !hot && home.get(r.fromId) === home.get(r.toId) ? { stroke: domainColor(byDomain.get(home.get(r.fromId)!)) } : {}) }}
                   />
                   <line
@@ -632,7 +632,6 @@ function Stage({
             </b>
             <span>
               {r.note}
-              {r.basis === 'analogy' ? ' (analogy)' : ''}
             </span>
           </div>
         );
@@ -649,7 +648,7 @@ function Stage({
       <div className="ex-status">
         {entries.length} entries · {links.length} connections
         <span className="ex-key">
-          <i /> direct <i className="dash" /> analogy
+          <i /> link <i className="dash" /> often confused with
         </span>
         <span className="ex-hint-inline">Hover a line to see why two ideas connect</span>
       </div>
@@ -700,8 +699,8 @@ function SidePanel({ id, hops, setParams }: { id: string; hops: number; setParam
             <TypeTag type={a.type} />
             <DomainTag id={a.domainId} />
           </div>
-          <p className="ex-panel-summary">{a.summary}</p>
-          <EvidenceBadge evidence={a.evidence} />
+          <p className="ex-panel-summary">{a.definition}</p>
+          <AuthorityBadge authority={a.authority} />
           <div className="ex-panel-actions">
             <Link className="btn btn-primary btn-sm" href={`/asset/${a.id}`}>
               Open entry
@@ -717,7 +716,6 @@ function SidePanel({ id, hops, setParams }: { id: string; hops: number; setParam
                 <button type="button" onClick={() => setParams({ focus: r.asset.id })}>
                   <span className="rel">
                     {r.label}
-                    {r.basis === 'analogy' && ' · analogy'}
                   </span>
                   <span className="name">{r.asset.title}</span>
                 </button>

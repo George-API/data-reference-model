@@ -5,12 +5,12 @@ import { Icon } from '../components/Icon.tsx';
 import { ErrorNotice, Link, PageHead, Skeleton, domainColor, useMeta } from '../components/ui.tsx';
 import {
   ASSET_TYPE_LABEL,
-  EVIDENCE_LABEL,
+  AUTHORITY_LABEL,
   RELATION_LABEL,
   type AssetDetail,
   type AssetType,
+  type Authority,
   type Domain,
-  type Evidence,
   type ModelGraph,
   type RelationType,
 } from '../../shared/vocab.ts';
@@ -50,11 +50,12 @@ const degreeOf = (graph: ModelGraph) => {
 
 // 1 ─ What kind of idea is it?
 
+/** The kind facet (docs/MODEL.md §3.1), in the order its test is applied: the first that fits. */
 const KINDS: Array<{ type: AssetType; question: string; meaning: string }> = [
-  { type: 'concept', question: 'Why does this happen?', meaning: 'Explains a mechanism, so you can predict and reason about it.' },
-  { type: 'pattern', question: 'Have I seen this shape before?', meaning: 'A structure that recurs across situations. Learn to spot it early.' },
-  { type: 'framework', question: 'How should I think this through?', meaning: 'A way to organize thinking about a whole problem.' },
-  { type: 'technique', question: 'What can I do right now?', meaning: 'A concrete, repeatable step you can take.' },
+  { type: 'practice', question: 'Who does what?', meaning: 'An arrangement of roles, decisions, and agreements, such as stewardship or a data contract.' },
+  { type: 'technique', question: 'How is it done?', meaning: 'A procedure performed on data or models, such as change data capture.' },
+  { type: 'design', question: 'What do I build or adopt?', meaning: 'A structure, system, or architecture, such as a star schema or a lakehouse.' },
+  { type: 'concept', question: 'What is it?', meaning: 'A kind of data, a property, a measure, or a principle, such as lineage or ACID.' },
 ];
 
 function KindsOfIdea({ graph }: { graph: ModelGraph }) {
@@ -63,7 +64,7 @@ function KindsOfIdea({ graph }: { graph: ModelGraph }) {
     <section className="model-section" aria-labelledby="g-kinds">
       <div className="model-head">
         <h2 id="g-kinds">1. What kind of idea is it?</h2>
-        <p>Every entry is one of four kinds. Together they move from understanding a situation to acting on it.</p>
+        <p>Every entry is one of four kinds. Ask what an idea primarily is, and take the first kind that fits.</p>
       </div>
       <ol className="kinds">
         {KINDS.map((k, i) => {
@@ -99,12 +100,13 @@ function KindsOfIdea({ graph }: { graph: ModelGraph }) {
 
 // 2 ─ How every entry is organised
 
-const SECTIONS: Array<{ key: 'what' | 'spot' | 'use' | 'transfer' | 'watchOut'; label: string; question: string; doThis: string }> = [
-  { key: 'what', label: 'What', question: 'What is it, and why does it work?', doThis: 'Grasp the mechanism, not just the name.' },
-  { key: 'spot', label: 'When', question: 'When does it matter?', doThis: 'Check whether these signals match your situation.' },
-  { key: 'use', label: 'How', question: 'What do I do?', doThis: 'Follow or adapt the steps.' },
-  { key: 'transfer', label: 'Where', question: 'Where else does it apply?', doThis: 'Look for the same mechanism in your own field.' },
-  { key: 'watchOut', label: 'Watch out', question: 'When does it fail or mislead?', doThis: 'Know the limits before relying on it.' },
+/** The entry (docs/MODEL.md §4): a one-sentence definition, then the practice block. */
+const SECTIONS: Array<{ key: 'definition' | 'explanation' | 'use' | 'example' | 'watchOut'; label: string; question: string; doThis: string }> = [
+  { key: 'definition', label: 'Definition', question: 'What is it, in one sentence?', doThis: 'Read the broader idea it belongs to, then what sets it apart.' },
+  { key: 'explanation', label: 'Explanation', question: 'How does it work, and why does it matter?', doThis: 'Grasp the mechanism, not just the name.' },
+  { key: 'use', label: 'Use', question: 'When do I reach for it, and how?', doThis: 'Check whether the situation matches yours.' },
+  { key: 'example', label: 'Example', question: 'What does it look like in practice?', doThis: 'Map the case onto your own data.' },
+  { key: 'watchOut', label: 'Watch out', question: 'When does it fail or mislead?', doThis: 'Know the limits and contested points before relying on it.' },
 ];
 const firstSentence = (s: string) => (s.match(/^.*?[.?!](\s|$)/)?.[0] ?? s).trim();
 
@@ -114,7 +116,7 @@ function AnatomyOfAnEntry() {
     <section className="model-section" aria-labelledby="g-anatomy">
       <div className="model-head">
         <h2 id="g-anatomy">2. How every entry is organised</h2>
-        <p>Each entry answers the same five questions in the same order, so you can read any of them in under a minute.</p>
+        <p>Each entry answers the same five questions in the same order, so you can read any of them in under a minute. Its kind, roles, lifecycle stages, and authority sit beside it.</p>
       </div>
       <div className="anatomy">
         <ol className="anatomy-steps">
@@ -145,11 +147,11 @@ function AnatomyOfAnEntry() {
 
 // 3 ─ How much to trust it
 
-const TRUST: Array<{ level: Evidence; bars: number; howToUse: string }> = [
-  { level: 'formal', bars: 3, howToUse: 'True by logic or mathematics. Check that its assumptions hold in your case.' },
-  { level: 'established', bars: 3, howToUse: 'Replicated or long agreed. A safe default; still check the context.' },
-  { level: 'mixed', bars: 2, howToUse: 'A real effect whose size or reach is debated. Use it as a lens, not a guarantee.' },
-  { level: 'practice', bars: 1, howToUse: 'A tool that works in practice. Judge it by results, not proof.' },
+/** The authority facet (docs/MODEL.md §3.4): what backs the adopted definition. */
+const TRUST: Array<{ level: Authority; bars: number; howToUse: string }> = [
+  { level: 'standard', bars: 3, howToUse: 'Defined in a formal standard or body of knowledge. Use the term exactly as defined.' },
+  { level: 'established', bars: 2, howToUse: 'Defined the same way in independent books or papers. A safe shared vocabulary.' },
+  { level: 'emerging', bars: 1, howToUse: 'Converging, credible use with no standard yet. Agree the meaning before relying on it.' },
 ];
 
 function TrustScale({ graph }: { graph: ModelGraph }) {
@@ -158,11 +160,11 @@ function TrustScale({ graph }: { graph: ModelGraph }) {
     <section className="model-section" aria-labelledby="g-trust">
       <div className="model-head">
         <h2 id="g-trust">3. How much to trust it</h2>
-        <p>Every entry shows its evidence level beside the title. It tells you how to use the idea, not just whether it is “true”.</p>
+        <p>Every entry shows what backs its definition beside the title. It tells you how firmly to hold the term.</p>
       </div>
       <ul className="trust">
         {TRUST.map((t) => {
-          const n = graph.entries.filter((e) => e.evidence === t.level).length;
+          const n = graph.entries.filter((e) => e.authority === t.level).length;
           return (
             <li key={t.level}>
               <span className="trust-name">
@@ -171,7 +173,7 @@ function TrustScale({ graph }: { graph: ModelGraph }) {
                     <i key={b} className={b <= t.bars ? 'on' : ''} />
                   ))}
                 </span>
-                {EVIDENCE_LABEL[t.level]}
+                {AUTHORITY_LABEL[t.level]}
               </span>
               <span className="trust-bar" aria-hidden="true">
                 <span style={{ width: `${(n / total) * 100}%` }} />
@@ -188,16 +190,18 @@ function TrustScale({ graph }: { graph: ModelGraph }) {
 
 // 4 ─ How ideas connect
 
+/** The relation types (docs/MODEL.md §5), grouped by what a reader does with them. */
 const LINK_KINDS: Array<{ title: string; types: RelationType[]; meaning: string; read: string }> = [
-  { title: 'Learning paths', types: ['builds_on', 'prerequisite_for'], meaning: 'One idea rests on another.', read: 'Read the foundation first; it makes the next idea easier.' },
-  { title: 'Problem and remedy', types: ['applies_to'], meaning: 'A technique or framework addresses a problem or pattern.', read: 'When you spot the problem, reach for the remedy.' },
-  { title: 'Same engine', types: ['similar_mechanism'], meaning: 'Two ideas share an underlying mechanism.', read: 'Use the one you know to understand the other.' },
-  { title: 'Trade-offs', types: ['contrasts_with'], meaning: 'Two ideas pull in different directions.', read: 'Ask which one fits the situation in front of you.' },
+  { title: 'Broader and narrower', types: ['kind_of', 'part_of'], meaning: 'One idea is a kind of another, or part of it.', read: 'Climb to the broader idea to see the family; descend for the variants.' },
+  { title: 'Prerequisites', types: ['requires'], meaning: 'One idea cannot be understood or applied without another.', read: 'Read the prerequisite first; paths follow this order.' },
+  { title: 'Realisations', types: ['implements'], meaning: 'A technique, design, or practice realises a concept.', read: 'When you need the concept, reach for one of its realisations.' },
+  { title: 'Choices', types: ['contrasts_with'], meaning: 'Two ideas answer the same question differently.', read: 'Ask which one fits the situation in front of you.' },
+  { title: 'Distinctions', types: ['confused_with'], meaning: 'Two ideas are distinct but often mixed up.', read: 'Read the difference in both entries before using either term.' },
+  { title: 'Related', types: ['related_to'], meaning: 'One idea helps explain the other, and no closer type fits.', read: 'Follow it for context.' },
 ];
 
 function HowIdeasConnect({ graph }: { graph: ModelGraph }) {
   const byId = new Map(graph.entries.map((e) => [e.id, e]));
-  const analogies = graph.relations.filter((r) => r.basis === 'analogy').length;
   return (
     <section className="model-section" aria-labelledby="g-links">
       <div className="model-head">
@@ -207,9 +211,8 @@ function HowIdeasConnect({ graph }: { graph: ModelGraph }) {
       <ul className="linkkinds">
         {LINK_KINDS.map((k) => {
           const of = graph.relations.filter((r) => k.types.includes(r.type));
-          // Show a direct, cross-domain example: the kind of link that teaches the most.
-          const eg =
-            of.find((r) => r.basis === 'direct' && byId.get(r.fromId)?.domainId !== byId.get(r.toId)?.domainId) ?? of[0];
+          // Show a cross-domain example where there is one: the kind of link that teaches the most.
+          const eg = of.find((r) => byId.get(r.fromId)?.domainId !== byId.get(r.toId)?.domainId) ?? of[0];
           return (
             <li key={k.title}>
               <div className="lk-head">
@@ -232,28 +235,23 @@ function HowIdeasConnect({ graph }: { graph: ModelGraph }) {
       <p className="lk-analogy">
         <span className="lk-dash" aria-hidden="true" />
         <span>
-          <b>{analogies} connections are analogies</b>: helpful parallels across domains, not the same mechanism. Use them to build intuition, but do not
-          carry conclusions across them without checking.
+          On the maps, a dashed line marks two ideas that are <b>often confused</b>: check the difference before treating them as one.
         </span>
       </p>
     </section>
   );
 }
 
-// 5 ─ Domains are lenses, not boxes
+// 5 ─ One home, many lenses
 
 function DomainsAsLenses({ graph, domains }: { graph: ModelGraph; domains: Domain[] }) {
-  const multi = graph.entries.filter((e) => e.alsoIn > 0).length;
   return (
     <section className="model-section" aria-labelledby="g-domains">
       <div className="model-head">
-        <h2 id="g-domains">5. Domains are lenses, not boxes</h2>
+        <h2 id="g-domains">5. One home, many lenses</h2>
         <p>
-          Each entry has one home domain, which is where it lives in the catalog, and can also be relevant to others.{' '}
-          <b>
-            {multi} of {graph.entries.length}
-          </b>{' '}
-          entries are useful in more than one domain. That overlap is where transfer happens.
+          Each entry lives in exactly one domain: the one whose question it answers, never the discipline that uses it most. Roles and lifecycle
+          stages cut across every domain, so the same entry shows up wherever a role or a stage needs it.
         </p>
       </div>
       <div className="lenses">
@@ -264,7 +262,7 @@ function DomainsAsLenses({ graph, domains }: { graph: ModelGraph; domains: Domai
               <span className="chip-dot" aria-hidden="true" />
               <span className="lens-name">{d.name}</span>
               <span className="lens-meta">
-                {home} home · {d.assetCount - home} related
+                {home} {home === 1 ? 'entry' : 'entries'}
               </span>
               <span className="lens-go">
                 Explore <Icon name="chevron" />

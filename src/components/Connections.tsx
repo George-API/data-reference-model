@@ -1,14 +1,15 @@
 import { Link } from './ui.tsx';
 import { RelationMap } from './RelationMap.tsx';
 import { setPrefs, usePrefs } from '../lib/prefs.ts';
-import type { AssetDetail, RelatedAsset } from '../../shared/vocab.ts';
+import { HIERARCHICAL_RELATIONS, type AssetDetail, type RelatedAsset } from '../../shared/vocab.ts';
 
 /** An entry's connections, as a list or a small map. The catalogue is authoritative, so they are read-only. */
 export function Connections({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (id: string) => string }) {
   const { connView } = usePrefs();
   const view = connView;
-  const direct = asset.related.filter((r) => r.basis === 'direct');
-  const analogies = asset.related.filter((r) => r.basis === 'analogy');
+  // Broader and narrower ideas first (kind of, part of), then the associative links.
+  const hierarchy = asset.related.filter((r) => HIERARCHICAL_RELATIONS.has(r.type));
+  const associated = asset.related.filter((r) => !HIERARCHICAL_RELATIONS.has(r.type));
 
   const item = (r: RelatedAsset) => (
     <li key={r.relationId}>
@@ -46,15 +47,15 @@ export function Connections({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (
       </div>
       {view === 'map' && <RelationMap asset={asset} hrefFor={hrefFor} />}
       {view === 'list' && asset.related.length === 0 && <p className="sub" style={{ color: 'var(--text-3)', fontSize: 14 }}>No connections yet.</p>}
-      {view === 'list' && direct.length > 0 && <ul className="related related-group">{direct.map(item)}</ul>}
-      {view === 'list' && analogies.length > 0 && (
+      {view === 'list' && hierarchy.length > 0 && (
         <div className="related-group">
-          <p className="rel-label" style={{ fontSize: 12, color: 'var(--text-3)', margin: '12px 0 2px' }} title="Helpful parallels across domains, not the same underlying mechanism.">
-            Analogies: useful parallels, not the same mechanism
+          <p className="rel-label" style={{ fontSize: 12, color: 'var(--text-3)', margin: '0 0 2px' }}>
+            Broader and narrower
           </p>
-          <ul className="related">{analogies.map(item)}</ul>
+          <ul className="related">{hierarchy.map(item)}</ul>
         </div>
       )}
+      {view === 'list' && associated.length > 0 && <ul className="related related-group">{associated.map(item)}</ul>}
     </section>
   );
 }

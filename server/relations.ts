@@ -2,14 +2,13 @@ import { randomUUID } from 'node:crypto';
 import type { DB } from './db.ts';
 import { AppError } from './errors.ts';
 import { now } from './assets.ts';
-import { SYMMETRIC_RELATIONS, type RelationBasis, type RelationType } from '../shared/schema.ts';
+import { SYMMETRIC_RELATIONS, type RelationType } from '../shared/schema.ts';
 
 interface RelationRecord {
   id: string;
   fromId: string;
   toId: string;
   type: RelationType;
-  basis: RelationBasis;
   note: string;
 }
 
@@ -42,9 +41,9 @@ export function createRelation(
     const id = opts.id ?? randomUUID();
     const at = opts.at ?? now();
     db.prepare(
-      `INSERT INTO relations (id, from_id, to_id, type, basis, note, origin, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(id, input.fromId, input.toId, input.type, input.basis, input.note, opts.origin ?? 'user', at, at);
-    return { id, ...input };
+      `INSERT INTO relations (id, from_id, to_id, type, note, origin, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(id, input.fromId, input.toId, input.type, input.note, opts.origin ?? 'user', at, at);
+    return { id, fromId: input.fromId, toId: input.toId, type: input.type, note: input.note };
   })();
 }

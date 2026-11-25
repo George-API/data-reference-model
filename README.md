@@ -34,11 +34,11 @@ These tests checked ATLAS content or ATLAS's own standard, so they were removed,
 
 | Removed | What it checked | Rebuild as |
 |---|---|---|
-| `tests/standard.test.ts` | ATLAS `STANDARD.md` §8 gates (L1 to L4, X1 to X5, X11) on the content; one ledger row per live entry in `docs/records/LEDGER.md`; every title and alias owned by one entry | The gates `STANDARD.md` §7 names, on `scripts/metrics.ts`; the ledger check once `docs/records/` exists (Phase 5); title and alias uniqueness |
+| `tests/standard.test.ts` | ATLAS `STANDARD.md` §8 gates (L1 to L4, X1 to X5, X11) on the content; one ledger row per live entry in `docs/records/LEDGER.md`; every title and alias owned by one entry | **Rebuilt** (model 1.0): `tests/standard.test.ts` and `tests/model.test.ts` enforce the gates `STANDARD.md` §7 names, including title and alias uniqueness (E8). Still to come: the ledger check once `docs/records/` exists (Phase 5) |
 | `tests/blind.test.ts`: "samples 30 entries from 30 distinct sub-domains" | Blind-placement sample size and reproducibility | The same, once the hierarchy has enough sub-domains (Phase 3) |
 | `tests/library.test.ts` content counts | At least 30 and at most 300 entries, 7 domains with at least 5 entries each, at least 20 cross-domain links, at least 8 paths of at least 5 steps, at least 12 sub-domains, at least 6 jobs | The thresholds `STANDARD.md` sets (repointed to placeholder counts for now) |
 | `tests/library.test.ts`: merged entry keeps the retired name as an alias | That a merged idea stays findable through its successor | An entry rule in `STANDARD.md`, tested on real retirements |
-| Reference consistency on the real maps | Every entry has a reference matching its place; retired references resolve | Kept as engine tests on a fixture framework (`tests/curation.test.ts`); run them on the real `*_REFS` maps once Phase 3 fills them |
+| Reference consistency on the real maps | Every entry has a reference matching its place; retired references resolve | **Rebuilt on the frozen hierarchy**: `tests/curation.test.ts` runs on the real domain and sub-domain references, with fixture entry references until Phase 5 issues real ones |
 | `scripts/metrics.ts` L3 "Share in Data, Software, AI" | ATLAS's STEM emphasis (`FRAMEWORK.emphasis`) | Whatever share rule `STANDARD.md` adopts, if any |
 
 Also removed: ATLAS's release pipeline (`.claude/workflows/atlas-release.js`, `scripts/record.ts`, `tests/record.test.ts`), which saves records produced by ATLAS's review prompts. Phase 5 adds one entries prompt (`docs/APPROACH.md` §6). Port the pipeline then, if that prompt needs it.

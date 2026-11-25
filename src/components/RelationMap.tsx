@@ -2,22 +2,26 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { navigate } from '../lib/router.ts';
 import type { AssetDetail, RelatedAsset } from '../../shared/vocab.ts';
 
-/** Place each relation by what it means for the centre entry. */
+/**
+ * Place each relation by what it means for the centre entry: what it requires or belongs under (left),
+ * what requires it or sits under it (right), and the associative links (below).
+ */
+const LEADS: ReadonlySet<RelatedAsset['type']> = new Set(['requires', 'kind_of', 'part_of']);
 function group(r: RelatedAsset): 'foundations' | 'enables' | 'related' {
-  if ((r.type === 'builds_on' && r.direction === 'out') || (r.type === 'prerequisite_for' && r.direction === 'in')) return 'foundations';
-  if ((r.type === 'builds_on' && r.direction === 'in') || (r.type === 'prerequisite_for' && r.direction === 'out')) return 'enables';
+  if (LEADS.has(r.type)) return r.direction === 'out' ? 'foundations' : 'enables';
   return 'related';
 }
 
 interface Edge {
   id: string;
   d: string;
-  analogy: boolean;
+  /** Often confused with: drawn dashed. */
+  confused: boolean;
 }
 
 /**
  * A focused, one-hop map of an entry's connections, laid out like data lineage:
- * what it builds on (left), the entry (centre), what it enables (right), related ideas below.
+ * what it requires or belongs under (left), the entry (centre), what builds on it (right), related ideas below.
  * Nodes are ordinary buttons laid out by CSS; edges are measured from the layout and drawn in SVG.
  */
 export function RelationMap({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (id: string) => string }) {
@@ -60,15 +64,15 @@ export function RelationMap({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (
         if (!n) continue;
         const ny = n.top + n.height / 2 - o.top;
         const d = group(r) === 'foundations' ? curve(n.right - o.left, ny, c.left - o.left, cy) : curve(c.right - o.left, cy, n.left - o.left, ny);
-        next.push({ id: r.relationId, d, analogy: r.basis === 'analogy' });
+        next.push({ id: r.relationId, d, confused: r.type === 'confused_with' });
       }
       // Related grid: one stem to a bracket over the grid, so no line passes through a node.
       const g = relatedGrid.current?.getBoundingClientRect();
       if (g) {
         const cx = c.left + c.width / 2 - o.left;
         const bus = g.top - o.top - 9; // the grid's top margin reserves this band below the heading
-        next.push({ id: 'related-stem', d: `M${cx},${c.bottom - o.top} V${bus}`, analogy: false });
-        next.push({ id: 'related-bracket', d: `M${g.left - o.left + 8},${bus + 6} V${bus} H${g.right - o.left - 8} V${bus + 6}`, analogy: false });
+        next.push({ id: 'related-stem', d: `M${cx},${c.bottom - o.top} V${bus}`, confused: false });
+        next.push({ id: 'related-bracket', d: `M${g.left - o.left + 8},${bus + 6} V${bus} H${g.right - o.left - 8} V${bus + 6}`, confused: false });
       }
       setEdges(next);
     };
@@ -88,7 +92,7 @@ export function RelationMap({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (
     <button
       key={r.relationId}
       type="button"
-      className={`map-node ${r.basis === 'analogy' ? 'analogy' : ''}`}
+      className={`map-node ${r.type === 'confused_with' ? 'confused' : ''}`}
       ref={(el) => {
         if (el) nodes.current.set(r.relationId, el);
         else nodes.current.delete(r.relationId);
@@ -99,7 +103,7 @@ export function RelationMap({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (
       onFocus={() => setHot(r.relationId)}
       onBlur={() => setHot(null)}
       title={r.note}
-      aria-label={`${r.label}${r.basis === 'analogy' ? ' (analogy)' : ''}: ${r.asset.title}. ${r.note}`}
+      aria-label={`${r.label}: ${r.asset.title}. ${r.note}`}
     >
       <span className="rel">{r.label}</span>
       <span className="name">{r.asset.title}</span>
@@ -128,8 +132,8 @@ export function RelationMap({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (
           <span className="id">{asset.id}</span>
         </div>
         <div className="map-trunk">
-          {branch('Builds on', groups.foundations)}
-          {branch('Foundation for', groups.enables)}
+          {branch('Requires or belongs under', groups.foundations)}
+          {branch('Builds on it', groups.enables)}
           {branch('Related', groups.related)}
         </div>
         <Legend />
@@ -141,16 +145,16 @@ export function RelationMap({ asset, hrefFor }: { asset: AssetDetail; hrefFor: (
     <div className="map" ref={root} role="group" aria-label={`Connection map for ${asset.title}`}>
       <svg className="edges" aria-hidden="true">
         {edges.map((e) => (
-          <path key={e.id} d={e.d} className={`${e.analogy ? 'analogy' : ''} ${hot === e.id ? 'hot' : ''}`} />
+          <path key={e.id} d={e.d} className={`${e.confused ? 'confused' : ''} ${hot === e.id ? 'hot' : ''}`} />
         ))}
       </svg>
       <div className="map-grid">
-        {column('Builds on', groups.foundations, 'None recorded')}
+        {column('Requires or belongs under', groups.foundations, 'None recorded')}
         <div className="map-center" ref={center}>
           <span className="name">{asset.title}</span>
           <span className="id">{asset.id}</span>
         </div>
-        {column('Foundation for', groups.enables, 'None recorded')}
+        {column('Builds on it', groups.enables, 'None recorded')}
       </div>
       {groups.related.length > 0 && (
         <div className="map-related">
@@ -169,10 +173,10 @@ function Legend() {
   return (
     <div className="map-legend" aria-hidden="true">
       <span>
-        <i /> Direct link
+        <i /> Link
       </span>
       <span>
-        <i className="dash" /> Analogy
+        <i className="dash" /> Often confused with
       </span>
       <span>Select an entry to re-centre the map</span>
     </div>

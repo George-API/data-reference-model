@@ -4,7 +4,7 @@ import { ErrorNotice, PageHead, Skeleton, useMeta } from '../components/ui.tsx';
 import type { ModelGraph } from '../../shared/vocab.ts';
 import { ReferenceView } from './FrameworkReference.tsx';
 
-/** Reference: the whole catalogue as one compact table of icons, rows by field, columns by need. */
+/** Reference: the whole catalogue as one compact table of icons, rows by sub-domain, columns by lifecycle stage. */
 export function Reference() {
   const { data, error, reload } = useQuery<ModelGraph>('/model');
   const { domains } = useMeta();

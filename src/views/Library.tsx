@@ -5,8 +5,8 @@ import { Icon } from '../components/Icon.tsx';
 import { DomainTag, EntryIcon, ErrorNotice, Highlighted, HighlightQuery, IdTag, PageHead, Skeleton, domainColor, useMeta } from '../components/ui.tsx';
 import { Inspector } from './Inspector.tsx';
 import { SearchField } from '../components/Search.tsx';
-import { DOMAINS, USES, refOf } from '../../shared/framework.ts';
-import { ASSET_TYPES, type AssetListItem, type ModelGraph, type Purpose } from '../../shared/vocab.ts';
+import { DOMAINS, LIFECYCLE, refOf } from '../../shared/framework.ts';
+import { ASSET_TYPES, type AssetListItem } from '../../shared/vocab.ts';
 
 const scrollPositions = new Map<string, number>();
 
@@ -26,14 +26,15 @@ const SORTS = {
 type SortKey = keyof typeof SORTS;
 const isSortKey = (k: string): k is SortKey => Object.hasOwn(SORTS, k);
 
-/** One line of the table: a need or job group header, or an entry with its position among the entries. */
+/** One line of the table: a lifecycle-stage group header, or an entry with its position among the entries. */
 type Line = { kind: 'group'; level: 1 | 2; id: string; name: string; note?: string; count: number } | { kind: 'entry'; a: AssetListItem; level: number; i: number };
 
 /**
- * Lay the list out. Browsing groups entries by need, then job, in framework order; a search reads
- * best as one list in relevance order. In a domain view, entries whose home is elsewhere follow.
+ * Lay the list out. Browsing groups entries by the lifecycle stage they first act on (docs/MODEL.md §3.3),
+ * in life order; a search reads best as one list in relevance order. In a domain view, entries whose home
+ * is elsewhere follow.
  */
-function layout(home: AssetListItem[], related: AssetListItem[], purposes: Purpose[], grouped: boolean): Line[] {
+function layout(home: AssetListItem[], related: AssetListItem[], grouped: boolean): Line[] {
   const out: Line[] = [];
   let i = 0;
   const entry = (a: AssetListItem, level: number) => out.push({ kind: 'entry', a, level, i: i++ });
@@ -41,35 +42,16 @@ function layout(home: AssetListItem[], related: AssetListItem[], purposes: Purpo
     for (const a of [...home, ...related]) entry(a, 0);
     return out;
   }
-  const jobs = new Map(purposes.map((p) => [p.id, p]));
-  const byJob = new Map<string, AssetListItem[]>();
-  for (const a of home) {
-    if (!a.purposeId) continue;
-    const list = byJob.get(a.purposeId);
-    if (list) list.push(a);
-    else byJob.set(a.purposeId, [a]);
+  for (const stage of LIFECYCLE) {
+    const list = home.filter((a) => a.lifecycle[0] === stage.id).sort((a, c) => order(a) - order(c) || a.title.localeCompare(c.title));
+    if (!list.length) continue;
+    out.push({ kind: 'group', level: 1, id: `s:${stage.id}`, name: stage.name, note: stage.question, count: list.length });
+    for (const a of list) entry(a, 1);
   }
-  const placed = new Set<string>();
-  for (const need of USES) {
-    const lists: Array<[string, AssetListItem[]]> = [];
-    for (const pid of need.purposes) {
-      const list = (byJob.get(pid) ?? []).filter((a) => !placed.has(a.id));
-      if (list.length) lists.push([pid, list.sort((a, c) => order(a) - order(c) || a.title.localeCompare(c.title))]);
-    }
-    if (!lists.length) continue;
-    out.push({ kind: 'group', level: 1, id: `n:${need.id}`, name: need.name, note: need.stage, count: lists.reduce((n, [, l]) => n + l.length, 0) });
-    for (const [pid, list] of lists) {
-      out.push({ kind: 'group', level: 2, id: `p:${pid}`, name: jobs.get(pid)?.name ?? pid, count: list.length });
-      for (const a of list) {
-        entry(a, 2);
-        placed.add(a.id);
-      }
-    }
-  }
-  // Anything not yet given a job still shows, at the end.
-  const rest = home.filter((a) => !placed.has(a.id));
+  // Anything not yet given a stage still shows, at the end.
+  const rest = home.filter((a) => !a.lifecycle.length);
   if (rest.length) {
-    out.push({ kind: 'group', level: 1, id: 'n:unsorted', name: 'No job yet', count: rest.length });
+    out.push({ kind: 'group', level: 1, id: 's:unsorted', name: 'No stage yet', count: rest.length });
     for (const a of rest) entry(a, 1);
   }
   if (related.length) {
@@ -80,17 +62,17 @@ function layout(home: AssetListItem[], related: AssetListItem[], purposes: Purpo
 }
 
 /** The laid-out list, rebuilt only when its inputs change (not on selection or hover). */
-function useLines(data: AssetListItem[] | undefined, domain: string | null, placeholder: boolean, purposes: Purpose[] | undefined, grouped: boolean, sort: string) {
+function useLines(data: AssetListItem[] | undefined, domain: string | null, placeholder: boolean, grouped: boolean, sort: string) {
   return useMemo(() => {
     const key = sort.replace(/^-/, '');
     const dir = sort.startsWith('-') ? -1 : 1;
     const all = isSortKey(key) ? [...(data ?? [])].sort((a, b) => dir * SORTS[key](a, b)) : (data ?? []);
     const home = domain ? all.filter((a) => a.domainId === domain) : all;
     const related = domain && !placeholder ? all.filter((a) => a.domainId !== domain) : [];
-    const lines = layout(home, related, purposes ?? [], grouped);
+    const lines = layout(home, related, grouped);
     const items = lines.flatMap((l) => (l.kind === 'entry' ? [l.a] : []));
     return { home, related, lines, items };
-  }, [data, domain, placeholder, purposes, grouped, sort]);
+  }, [data, domain, placeholder, grouped, sort]);
 }
 
 export function Library() {
@@ -107,7 +89,6 @@ export function Library() {
   const { data, error, loading, placeholder, reload } = useQuery<AssetListItem[]>(listKey);
   const { domainById, domains } = useMeta();
   const d = domain ? domainById(domain) : undefined;
-  const { data: graph } = useQuery<ModelGraph>('/model');
 
   // Restore the scroll position for this exact list when returning to it.
   const restored = useRef<string | null>(null);
@@ -156,7 +137,7 @@ export function Library() {
   // In a domain view, entries whose home is this domain come first, then related entries from elsewhere.
   // Held data from another list would show the wrong neighbours; related rows wait for this list's own answer.
   const grouped = !q && !sort;
-  const { home, related, lines, items } = useLines(data, domain, placeholder, graph?.purposes, grouped, sort);
+  const { home, related, lines, items } = useLines(data, domain, placeholder, grouped, sort);
   const onRowKey = (e: React.KeyboardEvent, i: number) => {
     const go = (j: number) => {
       const next = items[Math.max(0, Math.min(items.length - 1, j))];
@@ -203,7 +184,7 @@ export function Library() {
 
         {error && !data ? (
           <ErrorNotice error={error} onRetry={reload} />
-        ) : loading || (grouped && !graph) ? (
+        ) : loading ? (
           <Skeleton />
         ) : home.length + related.length === 0 ? (
           <EmptyState q={q} hasFilters={hasFilters} scope={d && q ? d.name : undefined} clear={() => navigate(libraryHref({ q: q || undefined }), { replace: true })} />
@@ -272,7 +253,7 @@ export function Library() {
                             <b>Mentions</b> <Highlighted text={a.match.excerpt} />
                           </>
                         ) : (
-                          <HighlightQuery text={a.summary} query={a.match?.field === 'summary' ? q : undefined} />
+                          <HighlightQuery text={a.definition} query={a.match?.field === 'summary' ? q : undefined} />
                         )}
                       </span>
                     </div>

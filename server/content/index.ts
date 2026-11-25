@@ -5,7 +5,6 @@ import { domains, sources } from './sources.ts';
 import { relations } from './relations.ts';
 import { paths } from './paths.ts';
 import { subdomains } from './subdomains.ts';
-import { purposes } from './purposes.ts';
 import type { LibraryBundle } from '../library.ts';
 import { PLACEMENT } from '../../shared/framework.ts';
 
@@ -21,7 +20,7 @@ function home(id: string): string {
 export function starterBundle(): LibraryBundle {
   return {
     format: 'drm-library',
-    version: 2,
+    version: 3,
     domains: domains.map((d, i) => ({ ...d, position: i })),
     sources: sources.map((s) => ({ ...s })),
     assets: assets.map((a) => {
@@ -33,30 +32,29 @@ export function starterBundle(): LibraryBundle {
         updatedAt: STARTER_DATE,
         title: a.title,
         type: a.type,
-        // The framework is the only source of an entry's home; secondary domains never repeat it.
+        // The framework is the only source of an entry's home (one concept, one home).
         domainId,
-        secondaryDomainIds: (a.also ?? []).filter((d) => d !== domainId),
-        summary: a.summary,
-        what: a.what,
-        spot: a.spot,
+        definition: a.definition,
+        explanation: a.explanation,
         use: a.use,
-        transfer: a.transfer,
+        example: a.example,
+        scopeNote: a.scopeNote,
         watchOut: a.watchOut,
-        depth: a.depth,
-        cardWhen: a.card?.[0],
-        cardHow: a.card?.[1],
         aliases: a.aliases,
-        evidence: a.evidence,
+        authority: a.authority,
+        roles: a.roles,
+        foundation: a.foundation ?? false,
+        lifecycle: a.lifecycle,
+        reviewed: a.reviewed,
         status: 'published' as const,
-        sources: a.sources.map(([sourceId, note]) => ({ sourceId, note })),
+        sources: a.sources.map(([sourceId, note, section]) => ({ sourceId, note, section })),
       };
     }),
-    relations: relations.map(([fromId, type, toId, basis, note]) => ({
+    relations: relations.map(([fromId, type, toId, note]) => ({
       id: `${fromId}--${type}--${toId}`,
       fromId,
       toId,
       type,
-      basis,
       note,
       origin: 'starter' as const,
       createdAt: STARTER_DATE,
@@ -65,7 +63,5 @@ export function starterBundle(): LibraryBundle {
     paths: paths.map((p) => ({ id: p.id, title: p.title, summary: p.summary, steps: p.steps.map(([assetId, note]) => ({ assetId, note })) })),
     subdomains: subdomains.map((s, i) => ({ id: s.id, domainId: s.domainId, name: s.name, position: i })),
     classification: subdomains.flatMap((s) => s.entries.map((assetId) => ({ assetId, subdomainId: s.id }))),
-    purposes: purposes.map((p, i) => ({ id: p.id, name: p.name, question: p.question, position: i })),
-    purposeOf: purposes.flatMap((p) => p.entries.map((assetId) => ({ assetId, purposeId: p.id }))),
   };
 }

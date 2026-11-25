@@ -1,22 +1,23 @@
-import type { AssetType, Evidence } from '../../shared/schema.ts';
+import type { Alias, AssetType, Authority, LifecycleStage, RoleTag } from '../../shared/schema.ts';
 
+/** A starter entry in the shape of docs/MODEL.md §4. Its home comes from the framework's placement. */
 export interface StarterAsset {
   id: string;
+  /** Preferred term. */
   title: string;
   type: AssetType;
-  /** Secondary domain ids. */
-  also?: string[];
-  aliases: string[];
-  summary: string;
-  what: string;
-  spot: string;
+  aliases: Alias[];
+  definition: string;
+  explanation: string;
   use: string;
-  transfer: string;
+  example: string;
+  scopeNote?: string;
   watchOut: string;
-  depth?: string;
-  /** Card lines (STANDARD E15): [when, how], one line each. */
-  card?: [string, string];
-  evidence: Evidence;
-  /** [sourceId, what the source supports] */
-  sources: Array<[string, string?]>;
+  authority: Authority;
+  roles: RoleTag[];
+  foundation?: boolean;
+  lifecycle: LifecycleStage[];
+  reviewed?: string;
+  /** [sourceId, what the source supports, section] */
+  sources: Array<[string, string?, string?]>;
 }

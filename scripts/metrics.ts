@@ -1,12 +1,22 @@
-// The model and entry metrics and model signals, measured from the starter content.
-// Carried over from the engine snapshot as a working base: Phase 2 rewrites them to match docs/STANDARD.md §7.
-// One measurement for every process (reviews, submission, board), so numbers never drift between them.
+// The gates of docs/STANDARD.md §7, measured on the framework and the starter content.
+// One measurement for every process (structure review, entries, release), so numbers never drift between them.
+// Gated metrics fail `npm run check` (tests/standard.test.ts); reported metrics wait for real entries (Phases 4 and 5).
 // Usage: npm run metrics            (markdown report)
 //        npm run metrics -- --json  (machine-readable)
 import { pathToFileURL } from 'node:url';
-import { DOMAINS, FRAMEWORK, PLACEMENT, REVIEW, USES, interfaceBetween, refOf } from '../shared/framework.ts';
+import {
+  DOMAINS,
+  FRAMEWORK,
+  HIERARCHY,
+  HIERARCHY_VERSION,
+  MAPPING_SOURCES,
+  MATCH_TYPES,
+  NAMED_OVERLAPS,
+  PLACEMENT,
+  type HierarchyDomain,
+} from '../shared/framework.ts';
+import { HIERARCHICAL_RELATIONS, ROLES, SYMMETRIC_RELATIONS, type AssetData, type RelationType } from '../shared/schema.ts';
 import { starterBundle } from '../server/content/index.ts';
-import { purposes } from '../server/content/purposes.ts';
 
 export interface Metric {
   id: string;
@@ -14,152 +24,185 @@ export interface Metric {
   value: string;
   threshold: string;
   pass: boolean;
+  /** Gated metrics fail the check; reported ones are shown until the content exists to gate them. */
+  gate: boolean;
   detail?: string;
 }
 
-/** E15: each Discover card line is one short sentence in this band, so every card reads the same length. */
-const CARD_MIN = 60;
-const CARD_MAX = 100;
-const spread = (xs: number[]) => {
-  if (!xs.length) return null;
-  const s = [...xs].sort((a, b) => a - b);
-  return { min: s[0]!, median: s[Math.floor(s.length / 2)]!, max: s.at(-1)! };
-};
+/** Comparison key for terms and aliases: case, apostrophes, and punctuation do not distinguish labels (E8). */
+export const labelKey = (s: string) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-export function measure() {
-  const b = starterBundle();
-  const assets = b.assets as Array<{ id: string; type: string; title: string; summary: string; cardWhen?: string; cardHow?: string }>;
-  const kindOf = new Map(assets.map((a) => [a.id, a.type]));
-  const domainOf = (id: string) => PLACEMENT.get(id)?.domainId ?? '?';
-  const subOf = (id: string) => PLACEMENT.get(id)?.subdomainId ?? '?';
-  const subName = new Map(DOMAINS.flatMap((d) => d.subdomains.map((s) => [s.id, `${refOf('sub', s.id, d.id)} ${s.name}`] as const)));
-  const ref = (id: string) => refOf('entry', id) ?? id;
-
-  // Links by domain pair, sibling sub-domain pair, and per entry.
-  const pairs = new Map<string, number>();
-  const siblings = new Map<string, number>();
-  const outward = new Map<string, { inside: number; all: number }>();
-  const degree = new Map<string, number>();
-  const homeLinks = new Map<string, number>();
-  const awayLinks = new Map<string, number>();
-  for (const r of b.relations) {
-    const [da, db] = [domainOf(r.fromId), domainOf(r.toId)];
-    const k = [da, db].sort().join('|');
-    pairs.set(k, (pairs.get(k) ?? 0) + 1);
-    const [sa, sb] = [subOf(r.fromId), subOf(r.toId)];
-    if (da === db && sa !== sb) {
-      const s = [sa, sb].sort().join('|');
-      siblings.set(s, (siblings.get(s) ?? 0) + 1);
-    }
-    for (const [x, y] of [[r.fromId, r.toId], [r.toId, r.fromId]] as const) {
-      degree.set(x, (degree.get(x) ?? 0) + 1);
-      const m = domainOf(x) === domainOf(y) ? homeLinks : awayLinks;
-      m.set(x, (m.get(x) ?? 0) + 1);
-      const o = outward.get(subOf(x)) ?? { inside: 0, all: 0 };
-      o.all++;
-      if (subOf(x) === subOf(y)) o.inside++;
-      outward.set(subOf(x), o);
-    }
-  }
-
-  // Domain sizes and cohesion (same rule as the Framework page).
-  const size = DOMAINS.map((d) => ({ id: d.id, n: d.subdomains.reduce((k, s) => k + s.entries.length, 0), subs: d.subdomains.length }));
-  const cohesion = DOMAINS.map((d) => {
-    let own = 0;
-    let all = 0;
-    const designed: number[] = [];
-    for (const [k, n] of pairs) {
-      const [a, c] = k.split('|') as [string, string];
-      if (a !== d.id && c !== d.id) continue;
-      if (a === c) {
-        own += 2 * n;
-        all += 2 * n;
-      } else {
-        all += n;
-        if (interfaceBetween(a, c)) designed.push(n);
-      }
-    }
-    const top = designed.sort((x, y) => y - x).slice(0, 2).reduce((k, n) => k + n, 0);
-    return { id: d.id, share: all ? (own + top) / all : 1 };
-  });
-
-  const subs = DOMAINS.flatMap((d) => d.subdomains.map((s) => ({ ...s, domainId: d.id, kinds: new Set(s.entries.map(([id]) => kindOf.get(id))) })));
-  const placed = DOMAINS.flatMap((d) => d.subdomains.flatMap((s) => s.entries.map(([id]) => id)));
-  const placedOnce = new Set(placed).size === placed.length && assets.every((a) => PLACEMENT.has(a.id));
-  const undesigned = [...pairs].map(([k, n]) => ({ pair: k.split('|') as [string, string], n })).filter((p) => p.pair[0] !== p.pair[1] && !interfaceBetween(...p.pair));
-  const jobs = purposes.map((p) => ({ id: p.id, n: p.entries.length, domains: new Set(p.entries.map(domainOf)).size }));
-  const weakLinks = assets.filter((a) => (degree.get(a.id) ?? 0) < 2 || !homeLinks.get(a.id));
-  const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
-  const minCoh = Math.min(...cohesion.map((c) => c.share));
-  const largest = Math.max(...size.map((s) => s.n));
-  const smallest = Math.min(...size.map((s) => s.n));
-  const badSize = subs.filter((s) => s.entries.length < 3 || s.entries.length > 15);
-  const noTechnique = subs.filter((s) => !s.kinds.has('technique'));
-  const gaps = Object.keys(REVIEW).length;
-  const planned = subs.reduce((k, s) => k + s.planned.length, 0);
-  const thinJobs = jobs.filter((j) => j.n < 10 || j.domains < 3);
-  const busyUndesigned = undesigned.filter((p) => p.n >= 10);
-
-  const inBand = (t?: string) => Boolean(t) && t!.length >= CARD_MIN && t!.length <= CARD_MAX;
-  const badCards = assets.filter((a) => !inBand(a.cardWhen) || !inBand(a.cardHow));
+/**
+ * The model gates on the frozen hierarchy (M3, M4, M10), plus reference integrity (C1):
+ * every code and id unique, and every code a boundary note names exists.
+ */
+export function measureModel(h: readonly HierarchyDomain[] = HIERARCHY) {
+  const subs = h.flatMap((d) => d.subdomains.map((s) => ({ d, s, ref: `${d.code}.${s.code}` })));
+  const nodes = [...h.map((d) => ({ ref: d.code, n: d as typeof d | (typeof subs)[number]['s'] })), ...subs.map((x) => ({ ref: x.ref, n: x.s }))];
+  const known = new Set(nodes.map((x) => x.ref));
+  const incomplete = nodes.filter(({ n }) => !n.question.trim().endsWith('?') || !n.scope.trim() || !n.boundary.trim() || !n.mappings.length).map((x) => x.ref);
+  const badMappings = nodes.filter(({ n }) => n.mappings.some(([src, cat, match]) => !(src in MAPPING_SOURCES) || !cat.trim() || !MATCH_TYPES.includes(match))).map((x) => x.ref);
+  const badSubCounts = h.filter((d) => d.subdomains.length < 3 || d.subdomains.length > 8).map((d) => `${d.code} ${d.subdomains.length}`);
+  const dupes = [...new Set(nodes.map((x) => x.ref).filter((r, i, a) => a.indexOf(r) !== i))];
+  const dupeIds = [...new Set(nodes.map((x) => x.n.id).filter((r, i, a) => a.indexOf(r) !== i))];
+  const domainCodes = new Set(h.map((d) => d.code));
+  const dangling = nodes.flatMap(({ ref, n }) =>
+    [...n.boundary.matchAll(/\b([A-Z]{2})(\.[A-Z]{2})?\b/g)].filter((m) => domainCodes.has(m[1]!)).map((m) => m[0]).filter((c) => !known.has(c)).map((c) => `${ref} names ${c}`),
+  );
   const metrics: Metric[] = [
-    { id: 'L1', name: 'Starter entries', value: String(assets.length), threshold: '≤300', pass: assets.length <= 300 },
-    { id: 'L2', name: 'Largest domain ÷ smallest', value: (largest / smallest).toFixed(3), threshold: '≤1.25', pass: largest / smallest <= 1.25 },
-    { id: 'L4', name: 'Entries placed exactly once', value: placedOnce ? '100%' : 'no', threshold: '100%', pass: placedOnce },
-    { id: 'X1', name: 'Lowest domain cohesion', value: pct(minCoh), threshold: '≥70%', pass: minCoh >= 0.7, detail: cohesion.map((c) => `${c.id} ${pct(c.share)}`).join(', ') },
-    { id: 'X2', name: 'Entries not anchored at home', value: String(assets.filter((a) => !homeLinks.get(a.id) && (awayLinks.get(a.id) ?? 0) >= 3).length), threshold: '0', pass: !assets.some((a) => !homeLinks.get(a.id) && (awayLinks.get(a.id) ?? 0) >= 3) },
-    { id: 'X3', name: 'Isolated entries', value: String(assets.filter((a) => !degree.get(a.id)).length), threshold: '0', pass: assets.every((a) => degree.get(a.id)) },
-    { id: 'X4', name: 'Sub-domains outside 3 to 15', value: String(badSize.length), threshold: '0', pass: !badSize.length, detail: badSize.map((s) => subName.get(s.id)).join(', ') || undefined },
-    { id: 'X5', name: 'Entries under review', value: String(gaps), threshold: '0', pass: !gaps, detail: planned ? `${planned} known gaps recorded as planned (reported, not gated: M3)` : undefined },
-    { id: 'X6', name: 'Blind placement agreement', value: 'manual', threshold: '≥90%', pass: true, detail: 'Measured by the structure review (STRUCTURE.md step 4)' },
-    { id: 'X7', name: 'Undesigned domain pairs with ≥10 links', value: String(busyUndesigned.length), threshold: '0', pass: !busyUndesigned.length, detail: busyUndesigned.map((p) => `${p.pair.join('–')} ${p.n}`).join(', ') || undefined },
-    { id: 'X8', name: 'Sub-domains with a technique', value: `${subs.length - noTechnique.length} of ${subs.length}`, threshold: '100%', pass: !noTechnique.length, detail: noTechnique.map((s) => subName.get(s.id)).join(', ') || undefined },
-    { id: 'X9', name: 'Jobs meeting J3 (≥10 entries, ≥3 domains)', value: `${jobs.length - thinJobs.length} of ${jobs.length}`, threshold: '100%', pass: !thinJobs.length, detail: thinJobs.map((j) => `${j.id} ${j.n} entries, ${j.domains} domains`).join(', ') || undefined },
-    { id: 'X10', name: 'Entries meeting R6', value: `${assets.length - weakLinks.length} of ${assets.length}`, threshold: '100%', pass: !weakLinks.length, detail: weakLinks.map((a) => ref(a.id)).join(', ') || undefined },
-    { id: 'X11', name: `Entries meeting E15 (card lines ${CARD_MIN} to ${CARD_MAX} chars)`, value: `${assets.length - badCards.length} of ${assets.length}`, threshold: '100%', pass: !badCards.length, detail: badCards.slice(0, 20).map((a) => ref(a.id)).join(', ') + (badCards.length > 20 ? `, and ${badCards.length - 20} more` : '') || undefined },
+    { id: 'M3', name: 'Nodes with question, scope, boundary, and mapping', value: `${nodes.length - incomplete.length} of ${nodes.length}`, threshold: '100%', pass: !incomplete.length, gate: true, detail: incomplete.join(', ') || undefined },
+    { id: 'M4a', name: 'Domains', value: String(h.length), threshold: '6 to 10', pass: h.length >= 6 && h.length <= 10, gate: true },
+    { id: 'M4b', name: 'Domains outside 3 to 8 sub-domains', value: String(badSubCounts.length), threshold: '0', pass: !badSubCounts.length, gate: true, detail: badSubCounts.join(', ') || undefined },
+    { id: 'M10', name: 'Nodes whose mappings are all typed and sourced', value: `${nodes.length - badMappings.length} of ${nodes.length}`, threshold: '100%', pass: !badMappings.length, gate: true, detail: badMappings.join(', ') || undefined },
+    { id: 'C1a', name: 'Duplicate node codes or ids', value: String(dupes.length + dupeIds.length), threshold: '0', pass: !dupes.length && !dupeIds.length, gate: true, detail: [...dupes, ...dupeIds].join(', ') || undefined },
+    { id: 'C1b', name: 'Boundary notes naming an unknown node', value: String(dangling.length), threshold: '0', pass: !dangling.length, gate: true, detail: dangling.join('; ') || undefined },
   ];
+  return { version: HIERARCHY_VERSION, domains: h.length, subdomains: subs.length, metrics };
+}
 
-  const signals = {
-    domainSizes: size.map((s) => ({ ...s, pass: s.subs >= 4 && s.subs <= 8 })),
-    interfaces: [...pairs].filter(([k]) => { const [a, c] = k.split('|') as [string, string]; return a !== c && interfaceBetween(a, c); }).map(([k, n]) => ({ pair: k.replace('|', '–'), n, belowRetire: n < 5, belowTarget: n < 10 })),
-    undesigned: undesigned.sort((x, y) => y.n - x.n).map((p) => ({ pair: p.pair.join('–'), n: p.n })),
-    siblingLinks: [...siblings].sort((x, y) => y[1] - x[1]).slice(0, 10).map(([k, n]) => ({ pair: k.split('|').map((s) => subName.get(s)).join(' + '), n })),
-    outwardSubs: [...outward].filter(([, o]) => o.all && o.inside / o.all < 0.25).map(([s, o]) => ({ sub: subName.get(s), inside: pct(o.inside / o.all) })),
-    allKinds: subs.filter((s) => s.kinds.size === 4).length,
-    cardLength: spread(assets.filter((a) => a.cardWhen && a.cardHow).map((a) => a.summary.length + a.cardWhen!.length + a.cardHow!.length)),
-    jobs: jobs.map((j) => ({ ...j, need: USES.find((u) => u.purposes.includes(j.id))?.id })),
+/** A cycle in a directed graph, as a list of ids, or null. */
+export function findCycle(edges: Array<[string, string]>): string[] | null {
+  const next = new Map<string, string[]>();
+  for (const [a, b] of edges) next.set(a, [...(next.get(a) ?? []), b]);
+  const state = new Map<string, 'open' | 'done'>();
+  const stack: string[] = [];
+  const visit = (n: string): string[] | null => {
+    if (state.get(n) === 'done') return null;
+    if (state.get(n) === 'open') return [...stack.slice(stack.indexOf(n)), n];
+    state.set(n, 'open');
+    stack.push(n);
+    for (const m of next.get(n) ?? []) {
+      const c = visit(m);
+      if (c) return c;
+    }
+    stack.pop();
+    state.set(n, 'done');
+    return null;
   };
-  return { metrics, signals, counts: { entries: assets.length, subdomains: subs.length, domains: DOMAINS.length, links: b.relations.length, sources: b.sources.length } };
+  for (const n of next.keys()) {
+    const c = visit(n);
+    if (c) return c;
+  }
+  return null;
+}
+
+type Entry = AssetData & { id: string };
+type Link = { fromId: string; toId: string; type: RelationType };
+
+/** The entry gates (E, R, and the content-dependent M rules), on the starter content unless given other content. */
+export function measure(content?: { entries: Entry[]; relations: Link[] }, today = new Date()) {
+  const b = starterBundle();
+  const entries = content?.entries ?? (b.assets as unknown as Entry[]);
+  const relations = content?.relations ?? (b.relations as Link[]);
+  const domainOf = (id: string) => PLACEMENT.get(id)?.domainId ?? entries.find((e) => e.id === id)?.domainId;
+  const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
+
+  // E4: every entry cites at least one source.
+  const unsourced = entries.filter((e) => !e.sources.length).map((e) => e.id);
+  // E8: every term and alias belongs to exactly one entry.
+  const owners = new Map<string, Set<string>>();
+  for (const e of entries) for (const t of [e.title, ...e.aliases.map((a) => a.term)]) owners.set(labelKey(t), new Set([...(owners.get(labelKey(t)) ?? []), e.id]));
+  const shared = [...owners].filter(([, ids]) => ids.size > 1).map(([t, ids]) => `${t}: ${[...ids].join(', ')}`);
+  // E13 (reported): reviewed within 12 months, or 6 for emerging entries.
+  const stale = entries.filter((e) => {
+    if (!e.reviewed) return true;
+    const months = (today.getTime() - Date.parse(e.reviewed)) / (30.44 * 864e5);
+    return months > (e.authority === 'emerging' ? 6 : 12);
+  });
+  // E14: facet limits. The schema enforces them on input; this proves the content honours them.
+  const facetBreaks = entries.filter((e) => {
+    const core = e.roles.filter((r) => r.level === 'core').length;
+    const roleOk = e.foundation ? core === 0 : core >= 1 && core <= 4;
+    const life = e.lifecycle;
+    const lifeOk = life.length >= 1 && life.length <= 2 && (!life.includes('cross-cutting') || life.length === 1);
+    return !roleOk || e.roles.length - core > 4 || !lifeOk;
+  });
+  // R2: no reversed duplicates of symmetric types (self-links and exact duplicates are impossible in the store).
+  const seen = new Set(relations.map((r) => `${r.fromId}|${r.type}|${r.toId}`));
+  const reversed = relations.filter((r) => SYMMETRIC_RELATIONS.has(r.type) && seen.has(`${r.toId}|${r.type}|${r.fromId}`));
+  // R3: hierarchy and prerequisite links form no cycles.
+  const hierarchyCycle = findCycle(relations.filter((r) => HIERARCHICAL_RELATIONS.has(r.type)).map((r) => [r.fromId, r.toId]));
+  const requiresCycle = findCycle(relations.filter((r) => r.type === 'requires').map((r) => [r.fromId, r.toId]));
+  // R4: every entry has at least one relation inside its own domain.
+  const anchored = new Set(relations.filter((r) => domainOf(r.fromId) === domainOf(r.toId)).flatMap((r) => [r.fromId, r.toId]));
+  const isolated = entries.filter((e) => !anchored.has(e.id)).map((e) => e.id);
+  // R5 and R6: hierarchical pairs carry no associative link; a pair is never both contrasting and confused.
+  const pairKey = (a: string, c: string) => [a, c].sort().join('|');
+  const typesByPair = new Map<string, Set<RelationType>>();
+  for (const r of relations) typesByPair.set(pairKey(r.fromId, r.toId), new Set([...(typesByPair.get(pairKey(r.fromId, r.toId)) ?? []), r.type]));
+  const r5 = [...typesByPair].filter(([, t]) => [...t].some((x) => HIERARCHICAL_RELATIONS.has(x)) && [...t].some((x) => !HIERARCHICAL_RELATIONS.has(x))).map(([k]) => k);
+  const r6 = [...typesByPair].filter(([, t]) => t.has('contrasts_with') && t.has('confused_with')).map(([k]) => k);
+
+  // M4c (reported until Phase 5): entries per sub-domain, 3 to 15.
+  const subSizes = DOMAINS.flatMap((d) => d.subdomains.map((s) => ({ ref: `${d.code}.${s.code}`, n: s.entries.length })));
+  const offSize = subSizes.filter((s) => s.n < 3 || s.n > 15);
+  // M7 (reported until Phase 4): role span, sole-core share, and named overlaps. Foundation entries are excluded.
+  const tagged = entries.filter((e) => !e.foundation);
+  const span = ROLES.map((role) => ({ role, n: new Set(tagged.filter((e) => e.roles.some((r) => r.role === role && r.level === 'core')).map((e) => domainOf(e.id))).size }));
+  const narrow = span.filter((s) => s.n < 3);
+  const dominated = DOMAINS.flatMap((d) => {
+    const own = tagged.filter((e) => domainOf(e.id) === d.id);
+    const sole = new Map<string, number>();
+    for (const e of own) {
+      const core = e.roles.filter((r) => r.level === 'core');
+      if (core.length === 1) sole.set(core[0]!.role, (sole.get(core[0]!.role) ?? 0) + 1);
+    }
+    const share = own.length ? Math.max(0, ...sole.values()) / own.length : 0;
+    return share > 0.8 ? [`${d.code} ${pct(share)} of ${own.length}`] : [];
+  });
+  const thinOverlaps = NAMED_OVERLAPS.filter(([a, c]) => tagged.filter((e) => e.roles.some((r) => r.role === a) && e.roles.some((r) => r.role === c)).length < 5);
+
+  const list = (xs: string[], max = 12) => (xs.length ? xs.slice(0, max).join(', ') + (xs.length > max ? `, and ${xs.length - max} more` : '') : undefined);
+  const metrics: Metric[] = [
+    { id: 'E4', name: 'Entries with at least one source', value: `${entries.length - unsourced.length} of ${entries.length}`, threshold: '100%', pass: !unsourced.length, gate: true, detail: list(unsourced) },
+    { id: 'E8', name: 'Terms and aliases owned by more than one entry', value: String(shared.length), threshold: '0', pass: !shared.length, gate: true, detail: list(shared) },
+    { id: 'E14', name: 'Entries outside the facet limits', value: String(facetBreaks.length), threshold: '0', pass: !facetBreaks.length, gate: true, detail: list(facetBreaks.map((e) => e.id)) },
+    { id: 'R2', name: 'Reversed duplicates of symmetric links', value: String(reversed.length), threshold: '0', pass: !reversed.length, gate: true },
+    { id: 'R3', name: 'Cycles in kind of, part of, or requires', value: String(Number(Boolean(hierarchyCycle)) + Number(Boolean(requiresCycle))), threshold: '0', pass: !hierarchyCycle && !requiresCycle, gate: true, detail: [hierarchyCycle, requiresCycle].filter(Boolean).map((c) => c!.join(' → ')).join('; ') || undefined },
+    { id: 'R4', name: 'Entries with no link inside their own domain', value: String(isolated.length), threshold: '0', pass: !isolated.length, gate: true, detail: list(isolated) },
+    { id: 'R5', name: 'Hierarchical pairs that also carry an associative link', value: String(r5.length), threshold: '0', pass: !r5.length, gate: true, detail: list(r5) },
+    { id: 'R6', name: 'Pairs both contrasting and often confused', value: String(r6.length), threshold: '0', pass: !r6.length, gate: true, detail: list(r6) },
+    { id: 'E13', name: 'Entries reviewed within 12 months (6 if emerging)', value: `${entries.length - stale.length} of ${entries.length}`, threshold: '100%', pass: !stale.length, gate: false, detail: list(stale.map((e) => e.id)) },
+    { id: 'M4c', name: 'Sub-domains outside 3 to 15 entries', value: `${offSize.length} of ${subSizes.length}`, threshold: '0', pass: !offSize.length, gate: false, detail: 'Gated from Phase 5, when each sub-domain is written' },
+    { id: 'M7a', name: 'Roles whose core entries span fewer than 3 domains', value: `${narrow.length} of ${ROLES.length}`, threshold: '0', pass: !narrow.length, gate: false, detail: 'Gated from Phase 4 (roles and paths)' },
+    { id: 'M7b', name: 'Domains over 80% sole-core to one role', value: String(dominated.length), threshold: '0', pass: !dominated.length, gate: false, detail: list(dominated) },
+    { id: 'M7c', name: 'Named overlaps sharing fewer than 5 entries', value: `${thinOverlaps.length} of ${NAMED_OVERLAPS.length}`, threshold: '0', pass: !thinOverlaps.length, gate: false },
+    { id: 'M8', name: 'Roles with a path through their core entries', value: `0 of ${ROLES.length}`, threshold: '100%', pass: false, gate: false, detail: 'Phase 4 writes one path per role' },
+  ];
+  return { metrics, counts: { entries: entries.length, subdomains: subSizes.length, domains: DOMAINS.length, links: relations.length, sources: b.sources.length } };
 }
 
 function report() {
-  const { metrics, signals, counts } = measure();
+  const { metrics, counts } = measure();
+  const model = measureModel();
+  const row = (m: Metric) => `| ${m.id} | ${m.name} | ${m.value} | ${m.threshold} | ${m.pass ? 'pass' : m.gate ? 'FAIL' : 'not yet'} |`;
+  const head = ['| ID | Metric | Value | Threshold | Result |', '|---|---|---|---|---|'];
   const lines = [
     `# ${FRAMEWORK.name} metrics`,
     '',
-    `${counts.domains} domains · ${counts.subdomains} sub-domains · ${counts.entries} entries · ${counts.links} links · ${counts.sources} sources`,
+    `Hierarchy ${model.version}: ${counts.domains} domains · ${counts.subdomains} sub-domains · ${counts.entries} entries · ${counts.links} links · ${counts.sources} sources`,
     '',
-    '| ID | Metric | Value | Threshold | Result |',
-    '|---|---|---|---|---|',
-    ...metrics.map((m) => `| ${m.id} | ${m.name} | ${m.value} | ${m.threshold} | ${m.value === 'manual' ? 'manual' : m.pass ? 'pass' : 'FAIL'} |`),
+    '## Model (gated)',
     '',
-    ...metrics.filter((m) => m.detail).map((m) => `- **${m.id}:** ${m.detail}`),
+    ...head,
+    ...model.metrics.map(row),
     '',
-    '## Model signals',
+    '## Entries (gated)',
     '',
-    `- **D4 sub-domains per domain (4 to 8):** ${signals.domainSizes.map((d) => `${d.id} ${d.subs}${d.pass ? '' : ' (out of range)'}`).join(', ')}`,
-    `- **Designed interfaces by links:** ${signals.interfaces.sort((x, y) => y.n - x.n).map((i) => `${i.pair} ${i.n}${i.belowRetire ? ' (below 5)' : i.belowTarget ? ' (below 10)' : ''}`).join(', ')}`,
-    `- **Undesigned pairs by links:** ${signals.undesigned.map((u) => `${u.pair} ${u.n}`).join(', ') || 'none'}`,
-    `- **Most-linked sibling sub-domains:** ${signals.siblingLinks.map((s) => `${s.pair} (${s.n})`).join('; ')}`,
-    `- **Sub-domains whose links mostly leave them (<25% inside):** ${signals.outwardSubs.map((s) => `${s.sub} ${s.inside}`).join(', ') || 'none'}`,
-    `- **SD6 sub-domains with all four kinds:** ${signals.allKinds} of ${counts.subdomains}`,
-    `- **Discover card length (summary + When + How, chars):** ${signals.cardLength ? `min ${signals.cardLength.min}, median ${signals.cardLength.median}, max ${signals.cardLength.max}` : 'no card lines yet'}`,
-    `- **Jobs:** ${signals.jobs.map((j) => `${j.id} ${j.n}/${j.domains}d`).join(', ')}`,
+    ...head,
+    ...metrics.filter((m) => m.gate).map(row),
+    '',
+    '## Reported until the content exists',
+    '',
+    ...head,
+    ...metrics.filter((m) => !m.gate).map(row),
+    '',
+    ...[...model.metrics, ...metrics].filter((m) => m.detail).map((m) => `- **${m.id}:** ${m.detail}`),
   ];
   console.log(lines.join('\n'));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  if (process.argv.includes('--json')) console.log(JSON.stringify(measure(), null, 2));
+  if (process.argv.includes('--json')) console.log(JSON.stringify({ ...measure(), model: measureModel() }, null, 2));
   else report();
 }

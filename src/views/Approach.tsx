@@ -11,7 +11,7 @@ const RULES: Array<{ id: string; name: string; rule: string; product: string; wr
     id: 'compress',
     name: 'Compress, never truncate',
     rule: 'Remove everything the reader does not need for the next decision, and nothing they do.',
-    product: 'Every entry is one idea in a fixed shape: what it is, when to use it, how, where it transfers, what to watch.',
+    product: 'Every entry is one idea in a fixed shape: a one-sentence definition, then how it works, when to use it, an example, and what to watch.',
     writing: 'Lead with the point. One idea per sentence. Cut what the reader would skip anyway.',
   },
   {

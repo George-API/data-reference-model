@@ -23,12 +23,12 @@ export function upsertPath(db: DB, p: PathData, position: number): void {
   p.steps.forEach((s, i) => step.run(p.id, i, s.assetId, s.note));
 }
 
-type StepRow = { path_id: string; position: number; asset_id: string; code: string; note: string; title: string; type: AssetType; domain_id: string; summary: string };
+type StepRow = { path_id: string; position: number; asset_id: string; code: string; note: string; title: string; type: AssetType; domain_id: string; definition: string };
 
 function stepRows(db: DB, pathId?: string): StepRow[] {
   return db
     .prepare(
-      `SELECT s.path_id, s.position, s.asset_id, s.note, a.code, a.title, a.type, a.domain_id, a.summary
+      `SELECT s.path_id, s.position, s.asset_id, s.note, a.code, a.title, a.type, a.domain_id, a.definition
          FROM path_steps s JOIN assets a ON a.id = s.asset_id
         WHERE a.deleted_at IS NULL ${pathId ? 'AND s.path_id = @pathId' : ''}
         ORDER BY s.path_id, s.position`,
@@ -59,7 +59,7 @@ export function getPath(db: DB, id: string): PathDetail {
     steps: steps.map((s) => ({
       position: s.position,
       note: s.note,
-      asset: { id: s.asset_id, code: s.code, title: s.title, type: s.type, domainId: s.domain_id, summary: s.summary },
+      asset: { id: s.asset_id, code: s.code, title: s.title, type: s.type, domainId: s.domain_id, definition: s.definition },
     })),
   };
 }

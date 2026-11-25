@@ -173,7 +173,6 @@ function DomainMatrix({ graph, domains }: { graph: ModelGraph; domains: Domain[]
                 <Link href={libraryHref({ sel: r.fromId })}>{title.get(r.fromId)}</Link>
                 <span className="drill-rel">
                   {RELATION_LABEL[r.type].out.toLowerCase()}
-                  {r.basis === 'analogy' && <span className="badge">analogy</span>}
                 </span>
                 <Link href={libraryHref({ sel: r.toId })}>{title.get(r.toId)}</Link>
                 <span className="drill-note">{r.note}</span>

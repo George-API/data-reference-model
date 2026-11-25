@@ -9,7 +9,8 @@ import puppeteer from 'puppeteer-core';
 
 const PORT = Number(process.env.E2E_PORT ?? 4399); // override to run two suites side by side
 const BASE = `http://127.0.0.1:${PORT}`;
-// Journeys run on the placeholder content (server/content/): two entries, one link, one domain, one path.
+// Journeys run on the placeholder content (server/content/): two entries, one link, one path, both entries in GV.SM of the
+// frozen hierarchy (ten domains, so only the governance domain holds entries until Phase 5).
 const C = { id: 'placeholder-concept', title: 'Placeholder Concept' };
 const T = { id: 'placeholder-technique', title: 'Placeholder Technique' };
 const outDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
@@ -108,8 +109,9 @@ try {
     await waitText('.inspector .card-title', T.title);
     assert(url().searchParams.get('q') === 'placeholder concept', 'lost query');
     assert(await page.$eval('#global-search', (el) => el.value) === 'placeholder concept', 'search box cleared');
-    const analogy = await page.$$eval('.inspector .rel-label', (els) => els.some((e) => e.textContent.includes('Analogies')));
-    assert(analogy, 'analogy section not rendered');
+    // Connections read from the viewed entry's side: the technique requires the concept.
+    const typed = await page.$$eval('.inspector .rel-label', (els) => els.some((e) => e.textContent.includes('Requires')));
+    assert(typed, 'typed connection label not rendered');
   });
 
   await check('focus view and back restore the library state', async () => {
@@ -132,9 +134,12 @@ try {
   await check('each entry shows its code, location, and details', async () => {
     await page.goto(`${BASE}/?sel=${T.id}`, { waitUntil: 'networkidle0' });
     await waitText('.inspector .id-chip .id', 'ENT-');
-    await waitText('.inspector .crumbs', 'Placeholder domain');
+    await waitText('.inspector .crumbs', 'Data governance and strategy');
     await clickText('.inspector [role="tab"]', 'Details');
     await waitText('.inspector .kv', 'Primary domain');
+    // The facets of the model's entry shape (docs/MODEL.md §3).
+    await waitText('.inspector .kv', 'Lifecycle');
+    await waitText('.inspector .kv', 'Authority');
     await shot('12-details');
   });
 
@@ -165,17 +170,19 @@ try {
     await page.goto(`${BASE}/?sel=${C.id}`, { waitUntil: 'networkidle0' });
   });
 
-  await check('the library table groups domain, sub-domain, and entry as labels, with no fold toggles', async () => {
+  await check('the library table groups entries by lifecycle stage as labels, with no fold toggles', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
-    await page.waitForSelector('.lt-l2');
+    await page.waitForSelector('.lt-l1');
     const shape = await page.$$eval('.lt-l1', (d) => [d.length, document.querySelectorAll('.lt-l2').length, document.querySelectorAll('[data-row]').length]);
-    assert(shape.join('/') === '1/1/2', `expected 1 need / 1 job / 2 rows, got ${shape.join('/')}`);
-    await waitText('.lt-l1 .lt-group-name', 'Placeholder need');
+    assert(shape.join('/') === '2/0/2', `expected 2 stages / no second level / 2 rows, got ${shape.join('/')}`);
+    // Stages read in life order: the technique plans, the concept cuts across.
+    const groups = await page.$$eval('.lt-l1 .lt-group-name', (n) => n.map((x) => x.textContent).join('|'));
+    assert(groups === 'Plan and design|Cross-cutting', `expected stages in life order, got ${groups}`);
     const rowH = await page.$eval('[data-row]', (r) => r.getBoundingClientRect().height);
     assert(rowH <= 34, `rows should be compact, got ${rowH}px`);
     assert(!(await page.$('.lt-group button, .lt-fold')), 'groups are labels: no fold toggles');
     assert(!(await page.$('.page-head .seg')), 'one view: no Hierarchy / Flat / Minimal switch');
-    assert(!(await page.$('.lt-head')) && !(await page.$('[data-row] .lt-type')), 'no column header and no Type column: reference, name, summary');
+    assert(!(await page.$('.lt-head')) && !(await page.$('[data-row] .lt-type')), 'no column header and no Type column: reference, name, definition');
     assert(!(await page.$('.page-head .fbar')), 'one view: no domain filter row');
     assert((await page.$$('input[type="search"]')).length === 1, 'the Library search is the only search bar');
     await clickText('[data-row]', T.title);
@@ -199,7 +206,7 @@ try {
     await page.goto(`${BASE}/model?view=data`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('view') === 'data');
     await waitText('.dm-entry .dm-rows', 'rows');
-    await page.waitForFunction(() => document.querySelectorAll('.dm-lines path').length === 6);
+    await page.waitForFunction(() => document.querySelectorAll('.dm-lines path').length === 5);
     await clickText('.dm-entity', 'Connection');
     await waitText('.dm-inspector h2', 'Connection');
     await waitText('.dm-samples', 'REL-');
@@ -221,9 +228,9 @@ try {
     // Entries sit in one labelled, colour-coded region per domain; a region label narrows to that domain.
     const regions = await page.$$eval('.ex-region', (n) => n.length);
     assert(regions === 1, `expected 1 domain region, got ${regions}`);
-    await clickText('.ex-region-label', 'Placeholder domain');
-    await page.waitForFunction(() => new URL(location.href).searchParams.get('lens') === 'placeholder');
-    await clickText('.ex-region-label', 'Placeholder domain');
+    await clickText('.ex-region-label', 'Data governance and strategy');
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('lens') === 'governance');
+    await clickText('.ex-region-label', 'Data governance and strategy');
     await page.waitForFunction(() => !new URL(location.href).searchParams.get('lens'));
     assert(!(await page.$('#ex-search')) && !(await page.$('.ex-toolbar .fbar')) && !(await page.$('.ex-toolbar .toggle')), 'no explorer search, filters, or toggles');
     await page.goto(`${BASE}/explore?focus=${T.id}`, { waitUntil: 'networkidle0' });
@@ -243,13 +250,13 @@ try {
     await page.goto(`${BASE}/explore?mode=domains`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.ex-node');
     assert(!(await page.$('.sb-module')), 'old board views fall back to the network');
-    await page.goto(`${BASE}/explore?lens=placeholder`, { waitUntil: 'networkidle0' });
-    await waitText('.ex-lens', 'Placeholder domain');
-    // The need facet lights the entries that serve one need, wherever they live.
-    // Every placeholder serves the one need, so all are lit; real content (Phase 5) restores the check that others dim.
-    await page.goto(`${BASE}/explore?need=placeholder-need`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/explore?lens=governance`, { waitUntil: 'networkidle0' });
+    await waitText('.ex-lens', 'Data governance and strategy');
+    // The lifecycle facet lights the entries that act at one stage, wherever they live, and dims the rest.
+    await page.goto(`${BASE}/explore?stage=plan`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.ex-node');
-    assert((await page.$$eval('.ex-node:not(.dim)', (n) => n.length)) > 0, 'expected the need entries lit');
+    const lit = await page.$$eval('.ex-node', (n) => [n.filter((x) => !x.classList.contains('dim')).length, n.filter((x) => x.classList.contains('dim')).length]);
+    assert(lit.join('/') === '1/1', `expected the planning entry lit and the other dimmed, got ${lit.join('/')}`);
     await shot('18-explorer-lens');
     // Native tooltips are replaced by one site tooltip.
     await page.goto(`${BASE}/reference`, { waitUntil: 'networkidle0' });
@@ -273,22 +280,25 @@ try {
     await page.waitForSelector('.rf-chip');
     const chips = await page.$$eval('.rf-chip', (n) => n.length);
     assert(chips === 2, `expected every entry as one icon, got ${chips}`);
-    // Rows are the field tree; columns are the Library's needs (kind is a tag, not a column).
-    const needs = await page.$$eval('.rf-head b', (h) => h.map((x) => x.textContent).join('|'));
-    assert(needs === 'Placeholder need', `expected the framework needs, got ${needs}`);
+    // Rows are the field tree; columns are the lifecycle stages, in life order (kind is a tag, not a column).
+    const stages = await page.$$eval('.rf-head b', (h) => h.map((x) => x.textContent).join('|'));
+    assert(stages === 'Plan and design|Create and acquire|Store|Prepare and transform|Use|Retain and retire|Cross-cutting', `expected the lifecycle stages, got ${stages}`);
+    // Every column header sits on one row: the grid follows the number of stages.
+    const tops = await page.$$eval('.rf-head', (h) => [...new Set(h.map((x) => Math.round(x.getBoundingClientRect().top)))].length);
+    assert(tops === 1, `expected the column headers on one row, got ${tops} rows`);
     await waitText('.fw-detail h2', 'entries, one screen');
     // Pointing reads the entry and lights its connections; selecting pins it in the URL.
     await page.hover('.rf-chip[aria-label*="Placeholder Concept"]');
     await waitText('.fw-detail h2', C.title);
-    // References are empty until the hierarchy is frozen (Phase 3), so cards show the record code.
+    // Entry references are issued in Phase 5, so until then cards show the record code.
     await waitText('.rf-card', 'ENT-');
     await waitText('.rf-card b', C.title);
     assert((await page.$$eval('.rf-chip.lit', (n) => n.length)) > 0, 'expected connected entries lit');
     await shot('37d-reference');
-    // The longest summary shows in full, and the card stays on screen, at the top of the table and lower down.
+    // The longest definition shows in full, and the card stays on screen, at the top of the table and lower down.
     const longest = await page.evaluate(async () => {
       const { entries } = await (await fetch('/api/model')).json();
-      return entries.reduce((a, b) => (b.summary.length > a.summary.length ? b : a));
+      return entries.reduce((a, b) => (b.definition.length > a.definition.length ? b : a));
     });
     // ('start' would park the icon under the sticky column headers.)
     for (const block of ['center', 'end']) {
@@ -303,7 +313,7 @@ try {
         const r = card.getBoundingClientRect();
         return { text: card.querySelector('.rf-card-text').textContent, inside: r.top >= 0 && r.left >= 0 && r.bottom <= innerHeight && r.right <= innerWidth };
       });
-      assert(fit.text === longest.summary, `expected the full summary in the card, got "${fit.text}"`);
+      assert(fit.text === longest.definition, `expected the full definition in the card, got "${fit.text}"`);
       assert(fit.inside, 'expected the card fully on screen');
     }
     await page.hover('.rf-chip[aria-label*="Placeholder Concept"]');
@@ -312,7 +322,7 @@ try {
     await page.mouse.move(2, 2);
     await page.waitForFunction(() => !document.querySelector('.rf-card'));
     await waitText('.fw-detail h2', C.title);
-    await waitText('.rf-cite', `Data Reference Model, version 1.0, ${C.id}: ${C.title}.`);
+    await waitText('.rf-cite', `Data Reference Model 1.0, ${C.id}: ${C.title}.`);
     await page.click('.rf-links button');
     await page.waitForFunction(() => new URL(location.href).searchParams.get('node') !== 'e:placeholder-concept');
   });
@@ -355,19 +365,19 @@ try {
   await check('codes identify records and lead straight to them', async () => {
     await page.goto(`${BASE}/?q=ENT-001`, { waitUntil: 'networkidle0' });
     const rows = await page.$$eval('[data-row] .chip-id', (n) => n.map((x) => x.textContent));
-    // Until references exist (Phase 3) a row shows its record code; Phase 3 restores the AB.CD-01 reference check.
+    // Until Phase 5 issues entry references a row shows its record code; Phase 5 restores the GV.SM-01 reference check.
     assert(rows.length === 1 && rows[0] === 'ENT-001', `expected one row showing its code, got ${rows}`);
-    await page.goto(`${BASE}/?domain=placeholder`, { waitUntil: 'networkidle0' });
-    await waitText('.dt-note', 'broad question');
+    await page.goto(`${BASE}/?domain=governance`, { waitUntil: 'networkidle0' });
+    await waitText('.dt-note', 'Who decides about data');
     await shot('22-environment');
   });
 
   await check('the information model opens on the knowledge map; old model and experimental links follow it there', async () => {
-    await page.goto(`${BASE}/experimental?view=map&part=purposes`, { waitUntil: 'networkidle0' });
-    await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('part') === 'purposes');
+    await page.goto(`${BASE}/experimental?view=map&part=lifecycle`, { waitUntil: 'networkidle0' });
+    await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('part') === 'lifecycle');
     const parts = await page.$$eval('.km-part', (n) => n.length);
     assert(parts === 8, `expected 8 parts, got ${parts}`);
-    await waitText('.km-detail h2', 'Purposes');
+    await waitText('.km-detail h2', 'Lifecycle');
     await clickText('.km-part', 'Paths');
     await waitText('.km-detail h2', 'Paths');
     await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('part') === 'paths');
@@ -390,7 +400,7 @@ try {
   });
 
   await check('domain filter narrows results; the library has no view presets, type filters, or new-entry button', async () => {
-    await page.goto(`${BASE}/?domain=placeholder`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/?domain=governance`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
     const refs = await page.$$eval('[data-row] .chip-id', (n) => n.slice(0, 20).map((x) => x.textContent));
     assert(refs.length > 0 && refs.every((x) => x.startsWith('ENT-')), `expected the domain's entries, got ${refs.slice(0, 3)}`);
