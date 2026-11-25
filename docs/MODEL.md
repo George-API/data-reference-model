@@ -2,7 +2,7 @@
 
 **How knowledge is organised:** the organising principle, tiers, facets, the entry, relations, and identifiers. Every view, path, and entry follows this doc. The hierarchy itself lives in `shared/framework.ts`; this doc gives its rules and reasons.
 
-> **Version 1.0** (2026-11-25). Every decision below compares at least two options and cites `research/FRAMEWORKS.md` (cited as **F** plus section, for example F4.2 D1) or says why it departs from it. The hierarchy passed `STANDARD.md` M2 to M7, was signed off by the maintainer on 2026-11-25, and is **frozen as v1**: its codes are permanent (C1), and any change is a model change (C3).
+> **Version 1.1** (2026-11-25). Every decision below compares at least two options and cites `research/FRAMEWORKS.md` (cited as **F** plus section, for example F4.2 D1) or says why it departs from it. The hierarchy passed `STANDARD.md` M2 to M7, was signed off by the maintainer on 2026-11-25, and is **frozen as v1**: its codes are permanent (C1), and any change is a model change (C3).
 
 ## 1. Principles
 
@@ -151,7 +151,7 @@ Stages are listed in life order; the FDE and CDMC columns are alignments, not eq
 ### 3.4 Authority
 
 **Decision.** What backs the entry's adopted definition. The source must *define* the concept, not merely use the term, and the adopted definition must agree with it (it may be reworded to ISO 704 form).
-- **standard:** defined in a formal standard (ISO, IEC, national standards bodies, W3C Recommendations, NIST publications) or a recognised body of knowledge (the closed list in F1: DMBOK, DCAM and CDMC, EDISON, ACM), read at a cited edition and section. Adding a body to the list is a model change;
+- **standard:** defined in a formal standard (ISO, IEC, national standards bodies, W3C Recommendations, NIST publications, IETF standards-track RFCs, OASIS Standards, OMG specifications, CCSDS Recommended Standards), in binding legislation for the terms it defines (the entry names the jurisdiction, as in "personal data (GDPR, EU)"), or in a recognised body of knowledge (the closed list in F1: DMBOK, DCAM and CDMC, EDISON, ACM), read at a cited edition and section. A third-party page quoting a standard is a secondary source and never carries this level. Government guidance supports a definition but is not itself a standard. Adding a body to the list is a model change;
 - **established:** defined consistently in two or more independent published books or peer-reviewed papers (Kimball, Kleppmann, Reis and Housley);
 - **emerging:** defined consistently in two or more independent non-vendor sources of any other kind (practitioner articles, talks, standards drafts), with neither of the above (data contract, feature store).
 
@@ -242,5 +242,6 @@ Decided by the maintainer on 2026-11-25:
 
 ## 9. Changelog
 
+- *1.1 (2026-11-25):* the *standard* authority level (§3.4) adds IETF standards-track RFCs, OASIS, OMG, and CCSDS, and binding legislation for the terms it defines, with the jurisdiction named; a third-party quotation of a standard never carries the level. Decided under the maintainer's delegation, prompted by the Phase 5 pilot review and the candidate inventory. Named languages and standards (SQL, GQL, SPARQL) stay individuals, not entries (§5): they appear as examples and aliases of the concept entries.
 - *1.0 (2026-11-25):* hypotheses replaced by decisions. Hierarchy proposed in `shared/hierarchy.ts` (10 domains, 56 sub-domains), with ten departures from the study recorded (§2.3), an independent review applied, and five blind-placement rounds passed (§2.3). Signed off and frozen as v1 the same day; twelve roles. Tree by knowledge area; three tiers with a sub-domain limit of 3 to 8; facets kind (concept, technique, design, practice), role (twelve), lifecycle (six stages plus cross-cutting), authority (standard, established, emerging); typed aliases; seven relation types; persistent `DRM-` identifiers alongside tree codes.
 - *Draft (Phase 0):* hypotheses only.
