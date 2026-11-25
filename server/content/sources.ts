@@ -130,11 +130,11 @@ export const sources: StarterSource[] = [
   {
     id: 'libkin-peterfreund-2023',
     authors: 'L. Libkin, L. Peterfreund',
-    year: 2023,
-    title: 'SQL Nulls and Two-Valued Logic',
-    edition: 'Proceedings of PODS 2023, pp. 11-20 (peer-reviewed version)',
-    publisher: 'ACM',
-    url: 'https://doi.org/10.1145/3584372.3588661',
+    year: 2024,
+    title: 'Handling SQL Nulls with Two-Valued Logic',
+    edition: 'arXiv:2012.13198v3, 1 July 2024 (extended version of the PODS 2023 paper, doi 10.1145/3584372.3588661)',
+    publisher: 'arXiv',
+    url: 'https://arxiv.org/abs/2012.13198v3',
   },
   {
     id: 'pipino-2002',
