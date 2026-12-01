@@ -433,6 +433,16 @@ DELETE FROM meta WHERE key IN ('framework', 'starter');
     sql: `ALTER TABLE sources ADD COLUMN edition TEXT;
 DELETE FROM meta WHERE key = 'starter';`,
   },
+  {
+    version: 13,
+    name: 'defining sources',
+    // MODEL.md §3.4: a citation records whether its source defines the concept and whose definition it takes;
+    // a source records its kind. Together they decide the authority level an entry can carry (gate A1).
+    sql: `ALTER TABLE sources ADD COLUMN kind TEXT;
+ALTER TABLE asset_sources ADD COLUMN defines INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE asset_sources ADD COLUMN defined_after TEXT;
+DELETE FROM meta WHERE key = 'starter';`,
+  },
 ];
 
 /** Apply every pending migration, or only those up to `upTo` (tests rebuild old libraries this way). */

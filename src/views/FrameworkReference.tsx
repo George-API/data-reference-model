@@ -1,6 +1,6 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AuthorityBadge, EntryIcon, Link, TypeTag } from '../components/ui.tsx';
+import { AuthorityBadge, EntryIcon, Link, TypeTag, domainColor } from '../components/ui.tsx';
 import { DOMAIN_BY_ID, FRAMEWORK, HIERARCHY_VERSION, LIFECYCLE, PLACEMENT, SUBDOMAIN_BY_ID, refOf } from '../../shared/framework.ts';
 import { ASSET_TYPE_LABEL, LIFECYCLE_LABEL, RELATION_LABEL, type Domain, type ModelGraph } from '../../shared/vocab.ts';
 
@@ -59,6 +59,8 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
   /** The entry's lifecycle stages: the lifecycle facet in one line. */
   const stagesOf = (e: Entry) => e.lifecycle.map((l) => LIFECYCLE_LABEL[l]).join(', ') || 'No stage yet';
   const domainIds = domains.filter((d) => DOMAIN_BY_ID.has(d.id)).map((d) => d.id);
+  // Each icon takes its home domain's colour, as on the Explorer graph.
+  const tint = (domainId: string) => ({ '--dc': domainColor(domains.find((d) => d.id === domainId)) }) as React.CSSProperties;
 
   return (
     <div className="fw-body">
@@ -103,6 +105,7 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
                                 className={`rf-chip ${active === e.id ? 'active' : ''} ${pinned === e.id ? 'pinned' : ''} ${lit?.has(e.id) ? 'lit' : ''}`}
                                 aria-label={`${refOf('entry', e.id) ?? e.code} ${e.title}`}
                                 aria-pressed={pinned === e.id}
+                                style={tint(did)}
                                 onPointerEnter={(ev) => point(e.id, ev.currentTarget)}
                                 onFocus={(ev) => point(e.id, ev.currentTarget)}
                                 onBlur={() => point(null)}
@@ -127,7 +130,7 @@ export function ReferenceView({ graph, domains, params, set }: { graph: ModelGra
       <aside className="fw-panel rf-panel">
         <div aria-live="polite">
           {active && byId.get(active) ? (
-            <EntryCard e={byId.get(active)!} graph={graph} byId={byId} pinned={pinned === active} stagesOf={stagesOf} onPick={(id) => set({ node: `e:${id}` })} />
+            <EntryCard e={byId.get(active)!} graph={graph} byId={byId} pinned={pinned === active} stagesOf={stagesOf} tint={tint} onPick={(id) => set({ node: `e:${id}` })} />
           ) : (
             <Legend columns={columns} columnCount={columnCount} total={graph.entries.length} />
           )}
@@ -167,7 +170,7 @@ function HoverCard({ e, at, stagesOf }: { e: Entry; at: DOMRect; stagesOf: (e: E
 function Legend({ columns, columnCount, total }: { columns: Column[]; columnCount: (id: string) => number; total: number }) {
   return (
     <div className="fw-detail">
-      <p className="fw-kicker">Reference</p>
+      <p className="fw-kicker">Index</p>
       <h2>{total} entries, one screen</h2>
       <p className="fw-lede">Rows are the sub-domains, where each idea lives and is cited. Columns are the lifecycle stage it acts on.</p>
       <ul className="rf-legend">
@@ -184,7 +187,7 @@ function Legend({ columns, columnCount, total }: { columns: Column[]; columnCoun
   );
 }
 
-function EntryCard({ e, graph, byId, pinned, stagesOf, onPick }: { e: Entry; graph: ModelGraph; byId: Map<string, Entry>; pinned: boolean; stagesOf: (e: Entry) => string; onPick: (id: string) => void }) {
+function EntryCard({ e, graph, byId, pinned, stagesOf, tint, onPick }: { e: Entry; graph: ModelGraph; byId: Map<string, Entry>; pinned: boolean; stagesOf: (e: Entry) => string; tint: (domainId: string) => React.CSSProperties; onPick: (id: string) => void }) {
   const sub = SUBDOMAIN_BY_ID.get(e.subdomainId ?? '');
   const links = graph.relations.filter((r) => r.fromId === e.id || r.toId === e.id);
   return (
@@ -193,7 +196,7 @@ function EntryCard({ e, graph, byId, pinned, stagesOf, onPick }: { e: Entry; gra
         <span className="rf-ref">{refOf('entry', e.id) ?? e.code}</span> · {DOMAIN_BY_ID.get(e.domainId)?.name}
         {sub && ` › ${sub.name}`}
       </p>
-      <h2 className="rf-entry-title">
+      <h2 className="rf-entry-title" style={tint(e.domainId)}>
         <EntryIcon id={e.id} size="lg" /> {e.title}
       </h2>
       <div className="fw-tags">
@@ -214,7 +217,7 @@ function EntryCard({ e, graph, byId, pinned, stagesOf, onPick }: { e: Entry; gra
               if (!other) return null;
               return (
                 <li key={r.id}>
-                  <button type="button" onClick={() => onPick(other.id)}>
+                  <button type="button" style={tint(other.domainId)} onClick={() => onPick(other.id)}>
                     <EntryIcon id={other.id} />
                     <span>{other.title}</span>
                     <small>{RELATION_LABEL[r.type][r.fromId === e.id ? 'out' : 'in']}</small>

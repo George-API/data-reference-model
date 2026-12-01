@@ -46,6 +46,17 @@ describe('the hierarchy', () => {
     expect(names.filter((n) => /\b(engineer|engineering|analyst|scientist|steward|architect|administrator)s?\b/i.test(n))).toEqual([]);
   });
 
+  it('keeps names brief enough to read in one glance (MODEL.md §2.3)', () => {
+    const words = (n: string) => n.split(/\s+/).length;
+    // Domains: one to three words; sub-domains: one to three words and at most 20 characters, so /index never truncates.
+    expect(HIERARCHY.filter((d) => words(d.name) > 3).map((d) => d.name)).toEqual([]);
+    const long = HIERARCHY.flatMap((d) => d.subdomains).filter((s) => words(s.name) > 3 || s.name.length > 20);
+    expect(long.map((s) => s.name)).toEqual([]);
+    // Siblings never repeat their parent's name, so each label adds information.
+    const echo = HIERARCHY.flatMap((d) => d.subdomains.filter((s) => s.name.toLowerCase() === d.name.toLowerCase()).map((s) => s.name));
+    expect(echo).toEqual([]);
+  });
+
   it('gives a blind placer questions and boundaries only, never scope or mappings', () => {
     const text = hierarchyText();
     for (const d of HIERARCHY) {

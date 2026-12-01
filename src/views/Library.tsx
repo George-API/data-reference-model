@@ -5,14 +5,12 @@ import { Icon } from '../components/Icon.tsx';
 import { DomainTag, EntryIcon, ErrorNotice, Highlighted, HighlightQuery, IdTag, PageHead, Skeleton, domainColor, useMeta } from '../components/ui.tsx';
 import { Inspector } from './Inspector.tsx';
 import { SearchField } from '../components/Search.tsx';
-import { DOMAINS, LIFECYCLE, refOf } from '../../shared/framework.ts';
+import { DOMAINS, refOf } from '../../shared/framework.ts';
 import { ASSET_TYPES, type AssetListItem } from '../../shared/vocab.ts';
 
 const scrollPositions = new Map<string, number>();
 
 /** The standard's reading order: domain, then sub-domain, then each sub-domain's teaching order. */
-const ORDER = new Map(DOMAINS.flatMap((d) => d.subdomains.flatMap((s) => s.entries.map(([id]) => id))).map((id, i) => [id, i]));
-const order = (a: AssetListItem) => ORDER.get(a.id) ?? 1e6;
 
 /** Column sorts, set by `?sort=key` (or `-key` for descending). Any sort turns grouping off. */
 const DOMAIN_RANK = new Map(DOMAINS.map((d, i) => [d.id, i]));
@@ -26,15 +24,15 @@ const SORTS = {
 type SortKey = keyof typeof SORTS;
 const isSortKey = (k: string): k is SortKey => Object.hasOwn(SORTS, k);
 
-/** One line of the table: a lifecycle-stage group header, or an entry with its position among the entries. */
-type Line = { kind: 'group'; level: 1 | 2; id: string; name: string; note?: string; count: number } | { kind: 'entry'; a: AssetListItem; level: number; i: number };
+/** One line of the table: a domain or sub-domain group header, or an entry with its position among the entries. */
+type Line = { kind: 'group'; level: 1 | 2; id: string; name: string; note?: string; title?: string; domainId?: string; count: number } | { kind: 'entry'; a: AssetListItem; level: number; i: number };
 
 /**
- * Lay the list out. Browsing groups entries by the lifecycle stage they first act on (docs/MODEL.md §3.3),
- * in life order; a search reads best as one list in relevance order. In a domain view, entries whose home
- * is elsewhere follow.
+ * Lay the list out. Browsing follows the framework, as /index does: each domain, then its sub-domains,
+ * in framework order (docs/MODEL.md §2). In a domain view the sub-domains are the top level. A search reads
+ * best as one list in relevance order. In a domain view, entries whose home is elsewhere follow.
  */
-function layout(home: AssetListItem[], related: AssetListItem[], grouped: boolean): Line[] {
+function layout(home: AssetListItem[], related: AssetListItem[], grouped: boolean, domain: string | null): Line[] {
   const out: Line[] = [];
   let i = 0;
   const entry = (a: AssetListItem, level: number) => out.push({ kind: 'entry', a, level, i: i++ });
@@ -42,17 +40,32 @@ function layout(home: AssetListItem[], related: AssetListItem[], grouped: boolea
     for (const a of [...home, ...related]) entry(a, 0);
     return out;
   }
-  for (const stage of LIFECYCLE) {
-    const list = home.filter((a) => a.lifecycle[0] === stage.id).sort((a, c) => order(a) - order(c) || a.title.localeCompare(c.title));
-    if (!list.length) continue;
-    out.push({ kind: 'group', level: 1, id: `s:${stage.id}`, name: stage.name, note: stage.question, count: list.length });
-    for (const a of list) entry(a, 1);
+  const top = domain ? 0 : 1;
+  for (const d of DOMAINS) {
+    if (domain && d.id !== domain) continue;
+    const inDomain = home.filter((a) => a.domainId === d.id);
+    if (!inDomain.length) continue;
+    if (!domain) out.push({ kind: 'group', level: 1, id: `d:${d.id}`, name: d.name, note: d.question, domainId: d.id, count: inDomain.length });
+    const level = (top + 1) as 1 | 2;
+    // A to Z within each sub-domain: the Library is for finding, so order must be predictable (the framework's teaching order lives in /index).
+    for (const s of d.subdomains) {
+      const list = inDomain.filter((a) => a.subdomainId === s.id).sort(byTitle);
+      if (!list.length) continue;
+      out.push({ kind: 'group', level, id: `s:${s.id}`, name: s.name, title: s.question, domainId: d.id, count: list.length });
+      for (const a of list) entry(a, level);
+    }
+    // Entries not yet placed in a sub-domain (a person's own additions) still show, at the end of their domain.
+    const rest = inDomain.filter((a) => !d.subdomains.some((s) => s.id === a.subdomainId)).sort(byTitle);
+    if (rest.length) {
+      out.push({ kind: 'group', level, id: `s:${d.id}:unplaced`, name: 'Not yet placed', domainId: d.id, count: rest.length });
+      for (const a of rest) entry(a, level);
+    }
   }
-  // Anything not yet given a stage still shows, at the end.
-  const rest = home.filter((a) => !a.lifecycle.length);
-  if (rest.length) {
-    out.push({ kind: 'group', level: 1, id: 's:unsorted', name: 'No stage yet', count: rest.length });
-    for (const a of rest) entry(a, 1);
+  // Entries in no framework domain still show, at the end.
+  const orphans = home.filter((a) => !DOMAINS.some((d) => d.id === a.domainId)).sort(byTitle);
+  if (orphans.length) {
+    out.push({ kind: 'group', level: 1, id: 'd:other', name: 'Other', count: orphans.length });
+    for (const a of orphans) entry(a, 1);
   }
   if (related.length) {
     out.push({ kind: 'group', level: 1, id: 'n:related', name: 'Related from other domains', count: related.length });
@@ -69,7 +82,7 @@ function useLines(data: AssetListItem[] | undefined, domain: string | null, plac
     const all = isSortKey(key) ? [...(data ?? [])].sort((a, b) => dir * SORTS[key](a, b)) : (data ?? []);
     const home = domain ? all.filter((a) => a.domainId === domain) : all;
     const related = domain && !placeholder ? all.filter((a) => a.domainId !== domain) : [];
-    const lines = layout(home, related, grouped);
+    const lines = layout(home, related, grouped, domain);
     const items = lines.flatMap((l) => (l.kind === 'entry' ? [l.a] : []));
     return { home, related, lines, items };
   }, [data, domain, placeholder, grouped, sort]);
@@ -194,8 +207,13 @@ export function Library() {
               {lines.map((l) => {
                 if (l.kind === 'group')
                   return (
-                    <li key={l.id} role="presentation" className={`lt-group lt-l${l.level}`}>
-                      <div className="lt-group-btn lt-group-label">
+                    <li
+                      key={l.id}
+                      role="presentation"
+                      className={`lt-group lt-l${l.level}`}
+                      style={l.domainId ? ({ '--dc': domainColor(domainById(l.domainId)) } as React.CSSProperties) : undefined}
+                    >
+                      <div className="lt-group-btn lt-group-label" title={l.title}>
                         <span className="lt-group-name">{l.name}</span>
                         {l.note && <span className="lt-group-note">{l.note}</span>}
                         <span className="lt-group-n">{l.count}</span>

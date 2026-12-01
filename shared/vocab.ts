@@ -51,6 +51,27 @@ export const SYMMETRIC_RELATIONS: ReadonlySet<RelationType> = new Set(['contrast
 export const HIERARCHICAL_RELATIONS: ReadonlySet<RelationType> = new Set(['kind_of', 'part_of']);
 
 /** Alias types (MODEL.md §4). A variant is a spelling or hyphenation form: searchable, never shown. */
+/** What kind of work a source is, which decides the authority levels its definition can back (docs/MODEL.md §3.4). */
+export const SOURCE_KINDS = ['standard', 'legislation', 'body-of-knowledge', 'paper', 'book', 'guidance', 'preprint', 'practitioner', 'vendor'] as const;
+export type SourceKind = (typeof SOURCE_KINDS)[number];
+export const SOURCE_KIND_LABEL: Record<SourceKind, string> = {
+  standard: 'Standard',
+  legislation: 'Legislation',
+  'body-of-knowledge': 'Body of knowledge',
+  paper: 'Peer-reviewed paper',
+  book: 'Book',
+  guidance: 'Guidance',
+  preprint: 'Preprint',
+  practitioner: 'Practitioner work',
+  vendor: 'Vendor work',
+};
+/** The source kinds whose definition backs each level: standard needs one, established and emerging two independent ones. */
+export const KINDS_FOR: Record<Authority, readonly SourceKind[]> = {
+  standard: ['standard', 'legislation', 'body-of-knowledge'],
+  established: ['paper', 'book'],
+  emerging: SOURCE_KINDS.filter((k) => k !== 'vendor'),
+};
+
 export const ALIAS_TYPES = ['synonym', 'abbreviation', 'vendor', 'role', 'deprecated', 'variant'] as const;
 export type AliasType = (typeof ALIAS_TYPES)[number];
 export const ALIAS_TYPE_LABEL: Record<AliasType, string> = {
@@ -107,16 +128,15 @@ export const MAX_CORE_ROLES = 4;
 export const MAX_ADJACENT_ROLES = 4;
 
 /** Lifecycle facet (MODEL.md §3.3): the stage of a data asset's life an idea acts on, in life order. */
-export const LIFECYCLE_STAGES = ['plan', 'acquire', 'store', 'transform', 'use', 'retire', 'cross-cutting'] as const;
+export const LIFECYCLE_STAGES = ['plan', 'acquire', 'store', 'transform', 'use', 'retire'] as const;
 export type LifecycleStage = (typeof LIFECYCLE_STAGES)[number];
 export const LIFECYCLE_LABEL: Record<LifecycleStage, string> = {
-  plan: 'Plan and design',
-  acquire: 'Create and acquire',
+  plan: 'Plan',
+  acquire: 'Acquire',
   store: 'Store',
-  transform: 'Prepare and transform',
+  transform: 'Prepare',
   use: 'Use',
-  retire: 'Retain and retire',
-  'cross-cutting': 'Cross-cutting',
+  retire: 'Retire',
 };
 export const LIFECYCLE_HINT: Record<LifecycleStage, string> = {
   plan: 'Deciding what data is needed and how it will be structured.',
@@ -125,7 +145,6 @@ export const LIFECYCLE_HINT: Record<LifecycleStage, string> = {
   transform: 'Data being cleaned, reshaped, and combined.',
   use: 'Data being analysed, served, shared, or learned from.',
   retire: 'Data being kept for a period, archived, or destroyed.',
-  'cross-cutting': 'Acts at three or more stages.',
 };
 
 export const ASSET_STATUSES = ['draft', 'published'] as const;
@@ -151,13 +170,17 @@ export interface AssetData {
   roles: RoleTag[];
   /** Core to five or more roles: counts as core for every role. */
   foundation: boolean;
-  /** One or two stages, or cross-cutting alone. */
+  /** The one or two stages where the idea primarily acts. */
   lifecycle: LifecycleStage[];
   /** ISO date the entry was last checked against its sources. */
   reviewed?: string;
   history?: string;
   status: AssetStatus;
-  sources: Array<{ sourceId: string; note?: string; section?: string }>;
+  /**
+   * Each citation: what it supports, where (STANDARD.md S3), whether the source explicitly defines the concept,
+   * and, when its definition is taken from another work, which one (so the two do not count as independent; MODEL.md §3.4).
+   */
+  sources: Array<{ sourceId: string; note?: string; section?: string; defines?: boolean; after?: string }>;
 }
 /** Input: fields with defaults may be omitted. */
 export type AssetInput = Omit<AssetData, 'aliases' | 'status' | 'sources' | 'roles' | 'foundation'> &
@@ -183,6 +206,7 @@ export interface Source {
   year?: number;
   /** The edition or version read (STANDARD.md S3). */
   edition?: string;
+  kind?: SourceKind;
   publisher?: string;
   url?: string;
   usageCount: number;
@@ -228,7 +252,7 @@ export interface AssetDetail extends AssetData {
   updatedAt: string;
   saved: boolean;
   related: RelatedAsset[];
-  sourceDetails: Array<Source & { note?: string; section?: string }>;
+  sourceDetails: Array<Source & { note?: string; section?: string; defines?: boolean; after?: string }>;
 }
 
 export interface Meta {
@@ -244,7 +268,7 @@ export interface IntegrityReport {
 
 export interface ModelGraph {
   counts: Record<'domains' | 'entries' | 'aliases' | 'relations' | 'sources' | 'citations' | 'saved' | 'paths' | 'subdomains' | 'pathSteps' | 'recent', number>;
-  entries: Array<{ id: string; code: string; title: string; type: AssetType; domainId: string; subdomainId: string | null; lifecycle: LifecycleStage[]; authority: Authority; definition: string }>;
+  entries: Array<{ id: string; code: string; title: string; type: AssetType; domainId: string; subdomainId: string | null; lifecycle: LifecycleStage[]; authority: Authority; definition: string; roles: RoleTag[]; foundation: boolean }>;
   subdomains: Subdomain[];
   relations: Array<{ id: string; code: string; fromId: string; toId: string; type: RelationType; note: string }>;
 }

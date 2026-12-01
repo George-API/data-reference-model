@@ -34,7 +34,7 @@ export function createDomain(db: DB, input: { name: string; description: string 
 
 // ---------- Sources ----------
 
-type SourceRow = { id: string; code: string; title: string; authors: string; year: number | null; edition: string | null; publisher: string | null; url: string | null; usageCount: number };
+type SourceRow = { id: string; code: string; title: string; authors: string; year: number | null; edition: string | null; kind: string | null; publisher: string | null; url: string | null; usageCount: number };
 const toSource = (r: SourceRow): Source => ({
   id: r.id,
   code: r.code,
@@ -42,6 +42,7 @@ const toSource = (r: SourceRow): Source => ({
   authors: r.authors,
   year: r.year ?? undefined,
   edition: r.edition ?? undefined,
+  kind: (r.kind ?? undefined) as Source['kind'],
   publisher: r.publisher ?? undefined,
   url: r.url ?? undefined,
   usageCount: r.usageCount,
@@ -64,6 +65,7 @@ interface SourceData {
   authors: string;
   year?: number;
   edition?: string;
+  kind?: Source['kind'];
   publisher?: string;
   url?: string;
 }
@@ -77,12 +79,13 @@ export function createSource(db: DB, s: SourceData, opts: { id?: string; at?: st
     let id = opts.id ?? base;
     for (let n = 2; taken.get(id); n++) id = `${base}-${n}`;
     const at = opts.at ?? now();
-    db.prepare('INSERT INTO sources (id, title, authors, year, edition, publisher, url, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').run(
+    db.prepare('INSERT INTO sources (id, title, authors, year, edition, kind, publisher, url, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(
       id,
       s.title,
       s.authors,
       s.year ?? null,
       s.edition ?? null,
+      s.kind ?? null,
       s.publisher ?? null,
       s.url ?? null,
       at,
@@ -94,8 +97,8 @@ export function createSource(db: DB, s: SourceData, opts: { id?: string; at?: st
 
 export function updateSource(db: DB, id: string, s: SourceData): void {
   const r = db
-    .prepare('UPDATE sources SET title = ?, authors = ?, year = ?, edition = ?, publisher = ?, url = ?, updated_at = ? WHERE id = ?')
-    .run(s.title, s.authors, s.year ?? null, s.edition ?? null, s.publisher ?? null, s.url ?? null, now(), id);
+    .prepare('UPDATE sources SET title = ?, authors = ?, year = ?, edition = ?, kind = ?, publisher = ?, url = ?, updated_at = ? WHERE id = ?')
+    .run(s.title, s.authors, s.year ?? null, s.edition ?? null, s.kind ?? null, s.publisher ?? null, s.url ?? null, now(), id);
   if (r.changes === 0) throw notFound('Source');
 }
 
@@ -132,11 +135,16 @@ export function getModel(db: DB): ModelGraph {
     entries: (
       db
         .prepare(
-          `SELECT id, code, title, type, domain_id AS domainId, subdomain_id AS subdomainId, lifecycle, authority, definition
+          `SELECT id, code, title, type, domain_id AS domainId, subdomain_id AS subdomainId, lifecycle, authority, definition, roles, foundation
              FROM assets WHERE ${live} ORDER BY lower(title)`,
         )
-        .all() as Array<Omit<ModelGraph['entries'][number], 'lifecycle'> & { lifecycle: string }>
-    ).map((e) => ({ ...e, lifecycle: JSON.parse(e.lifecycle) as ModelGraph['entries'][number]['lifecycle'] })),
+        .all() as Array<Omit<ModelGraph['entries'][number], 'lifecycle' | 'roles' | 'foundation'> & { lifecycle: string; roles: string; foundation: number }>
+    ).map((e) => ({
+      ...e,
+      lifecycle: JSON.parse(e.lifecycle) as ModelGraph['entries'][number]['lifecycle'],
+      roles: JSON.parse(e.roles) as ModelGraph['entries'][number]['roles'],
+      foundation: Boolean(e.foundation),
+    })),
     relations: db
       .prepare(
         `SELECT r.id, r.code, r.from_id AS fromId, r.to_id AS toId, r.type, r.note

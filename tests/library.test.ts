@@ -15,7 +15,7 @@ import { DOMAINS, PLACEMENT, RETIRED_ENTRIES } from '../shared/framework.ts';
 // Engine tests, run on the real starter content (server/content/). Fixtures, kept in one place:
 const DOMAIN = 'data-quality';
 const DOMAIN_NAME = 'Data quality';
-const CONCEPT = 'data-quality'; // a concept with a typed alias; the first step of PATH
+const CONCEPT = 'data-quality'; // a concept with a typed alias; the second step of PATH
 const CONCEPT_TITLE = 'data quality';
 const TECHNIQUE = 'data-quality-assessment'; // a technique that requires CONCEPT, with no other link between the two
 const TECHNIQUE_TITLE = 'data quality assessment';
@@ -24,7 +24,7 @@ const CONTENT_WORD = 'reachable'; // in CONCEPT's body only: no other entry has 
 const INFLECTED = 'purposes'; // CONCEPT's body says "purpose"
 const PREFIX = 'qualit';
 const SOURCE = 'wang-strong-1996'; // CONCEPT's first source
-const PATH = 'judging-data-quality'; // the seed path, which starts at CONCEPT
+const PATH = 'data-analyst'; // a role path (MODEL.md §7) whose second step is CONCEPT
 const PHASE0_FIXTURES = ['placeholder-concept', 'placeholder-technique']; // retired by the first real batch
 const starterEntry = (id: string) => starterAssets.find((a) => a.id === id)!;
 
@@ -205,7 +205,7 @@ describe('asset lifecycle', () => {
     expect(bad({ roles: [] })).toThrow(/core roles/);
     expect(bad({ foundation: true })).toThrow(/foundation/);
     expect(bad({ roles: [{ role: 'data-steward', level: 'core' }, { role: 'data-steward', level: 'adjacent' }] })).toThrow(/twice/);
-    expect(bad({ lifecycle: ['cross-cutting', 'use'] })).toThrow(/stands alone/);
+    expect(bad({ lifecycle: ['cross-cutting'] })).toThrow(); // no such stage: every idea has a primary stage
     expect(bad({ lifecycle: ['plan', 'store', 'use'] })).toThrow();
     expect(bad({ definition: 'A test concept that defines itself.' })).toThrow(/uses the term/);
     expect(bad({ aliases: [{ term: 'test concept', type: 'synonym' }] })).toThrow(/repeats/);
@@ -357,7 +357,7 @@ describe('learning paths', () => {
       expect(detail.steps.map((st) => st.position)).toEqual(detail.steps.map((_, i) => i));
       for (const st of detail.steps) expect(st.note.length).toBeGreaterThan(10);
     }
-    expect(paths.getPath(db, PATH).steps[0]?.asset.id).toBe(CONCEPT);
+    expect(paths.getPath(db, PATH).steps[1]?.asset.id).toBe(CONCEPT);
   });
 
   it('carries paths through export and import', () => {

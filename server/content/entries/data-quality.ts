@@ -26,7 +26,7 @@ export const content: DomainContent = {
       authority: 'established',
       roles: [],
       foundation: true,
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['wang-strong-1996', 'Defines data quality as data that are fit for use by data consumers', 'Related research'],
@@ -65,7 +65,7 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
         ['wang-strong-1996', 'Defines a dimension as a set of attributes that represent a single aspect of data quality; four categories', 'Related research; Toward a hierarchical framework'],
@@ -287,7 +287,7 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
         { role: 'ml-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
         ['w3c-dqv-2016', 'A metric gives a procedure for measuring a dimension; a measurement evaluates a data set against a metric', '§3, §4.1, §4.2'],
@@ -391,7 +391,7 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
         { role: 'information-analyst', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
         ['ehrlinger-woss-2022', 'Assessment extends measurement by evaluating the results and drawing a conclusion, after Sebastian-Coleman; often confused with measurement', '§2.1.2'],
@@ -426,7 +426,7 @@ export const content: DomainContent = {
         { role: 'database-administrator', level: 'adjacent' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-30r1-2012', 'Root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks', 'Appendix B, Glossary'],
@@ -720,6 +720,115 @@ export const content: DomainContent = {
         ['winkler-2006', 'The Fellegi-Sunter model: M and U, the likelihood ratio as matching weight, the decision rule with clerical review, frequency-based weights', '§3.1'],
       ],
     },
+
+    // Top-up (2026-11-25, data/pipeline/topup-brief.md): DQ.VM data quality rule; DQ.PA data quality issue, data smell.
+    // DQ.VM Validation and monitoring
+    {
+      id: 'data-quality-rule',
+      title: 'data quality rule',
+      type: 'concept',
+      aliases: [{ term: 'validation rule', type: 'synonym' }],
+      definition:
+        'A condition that data must satisfy to be fit for an intended use, stated so that values, records, or whole data sets can be tested against it.',
+      scopeNote:
+        'Covers the testable condition on data. A statement of business policy or meaning is a business rule (MS.VO), and a rule declared in a schema and enforced by the database is an integrity constraint (DM.RD). A rule can serve as a control in the risk sense (GV.RC), but is not defined as one.',
+      explanation:
+        'A requirement such as “contact details must be usable” cannot be checked until it is written as a condition the data either meet or fail. Fürber and Hepp define a data quality rule as an externally given directive or a consensual agreement that defines the content or structure of high-quality data instances and values, and describe such rules as executable definitions that identify and measure data quality problems. Their classes include legal value and legal value range rules, functional dependency rules, uniqueness rules, syntax rules, completeness rules, and update rules that set how often an instance must be refreshed. Van der Loo and de Jonge, writing for official statistics, call them validation rules: logical restrictions on variables, records, or data sets that should be satisfied before the data are used, from “age is at least 0” to “the unemployed share is at most 30%”. The UK Government framework ties each rule to one dimension of quality and a target, the share of the data that must pass for the purpose to be served. Data validation applies rules at a point in the data’s flow; the share of data passing a rule, measured repeatedly, is what data quality monitoring tracks.',
+      use: 'Write a rule for each requirement that matters to a use, starting with the critical fields. Give every rule a name, the dimension it measures, the purpose it protects, an owner, and a target. Keep rules as versioned objects outside application code, so the same rule can check each new version of a data set and be reviewed by the people who own the requirement.',
+      example:
+        'A hospital writes three rules for its admissions table: the discharge date is not before the admission date, the ward code is in the list of current wards, and the NHS number is present for 99.5% of admissions. The first two must hold for every record; the third has a target, because emergency admissions sometimes arrive before identity is confirmed.',
+      watchOut:
+        'Fact: sources differ on whether every value must pass. The UK Government guidance says its data quality rules are not rules every value must meet but describe typical good quality with a target, and contrasts them with business rules applied as validation or standardisation routines in processing; van der Loo and de Jonge treat validation rules as restrictions the data should satisfy before use, and some of their rules apply to a whole data set. Fact: Fürber and Hepp give each rule a confidence level and a validity period, because rule creators may be unsure of a rule and rules change. Fact: Chiang and Miller note that data quality rules are contextual and discover them from the data as conditional functional dependencies, searching also for rules that almost hold, since the data may be dirty. Inference: a rule discovered from data describes what the data are, not what they should be, so an owner must confirm it. Opinion: keep one condition per rule, so that a failure points to one cause.',
+      authority: 'established',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['plan', 'transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['fuerber-hepp-2011', 'Defines a data quality rule as an externally given directive or consensual agreement that defines the content and structure of high-quality data instances and values; executable definitions that identify and measure data quality problems; rule classes; confidence and validity period', 'Abstract; §4.1; §4.2.1'],
+        ['van-der-loo-de-jonge-2021', 'Validation rules as logical restrictions on variables, records, or data sets that should be satisfied before data are used; the age, employment, and unemployed-share rule set; rules as reusable objects with metadata', 'Abstract; §1; §2.1'],
+        ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality rule as one of the specific conditions a data asset must meet to be fit for an intended purpose, defined in one dimension; target as the share that must pass', 'What data quality rules and issues are; Glossary'],
+        ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2'],
+        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', 'Abstract; §1'],
+      ],
+    },
+
+    // DQ.PA Profiling and assessment
+    {
+      id: 'data-quality-issue',
+      title: 'data quality issue',
+      type: 'concept',
+      aliases: [{ term: 'data quality problem', type: 'synonym' }],
+      definition:
+        'A problem with the fitness of data for a use that is identified by their failure to meet a stated quality requirement, such as a rule or its target.',
+      scopeNote:
+        'Covers shortfalls found in the data against stated requirements. A failed or late pipeline run is an operational incident; it often causes an issue in the data but is not one itself.',
+      explanation:
+        'An issue is what an assessment finds when data fall short. Fürber and Hepp define a data quality problem as occurring when a data value or a data instance does not meet the quality requirements, and classify problems by the rule that finds them: syntax violations, functional dependency violations, illegal and out-of-range values, missing elements, outdated instances, duplicate instances, and uniqueness violations. They record each problem with the affected instance, class, and property, and the time it was identified. The UK Government issues framework works at the level of a data asset: each rule has a target, set from the importance of the purpose the data serve and the impact of non-conforming data on it, and performance below the target is a data quality issue. The issue is then graded by how far performance falls short, given a priority, and given a timescale, counted in measurement cycles, for investigation and remediation. Taleb and colleagues, following Fürber and Hepp, add that issues arise at the data source, at generation, and in processes such as collection and transmission.',
+      use: 'Log every issue with the rule it fails, the data affected, the date found, the measured performance against the target, and a priority. Prioritise by the importance of the purpose and the impact of the shortfall rather than by the number of failing records. Then find the cause with root cause analysis, and close the issue only when a later measurement meets the target.',
+      example:
+        'A housing register has a rule that every tenancy has a start date, with a target of 99%, because rents are calculated from it. This month 97.1% of tenancies pass. The purpose and the impact are both rated high, the shortfall is large, and the issue is given high priority, to be investigated before the next monthly measurement.',
+      watchOut:
+        'Fact: sources draw the line at different levels. Fürber and Hepp call a single value or instance that misses a requirement a data quality problem; the UK Government framework calls such data non-conforming and keeps issue for a data asset that misses a rule’s target, so a few failing values within the target are not an issue. Fact: in that framework a rule with a 100% target has no performance bands, and any failure is graded critical. Inference: an issue exists only relative to a rule, so a data set with few logged issues may simply have few rules. A data quality issue is often confused with a data smell: an issue is an established failure to meet a stated requirement, while a smell is only a suspicion that a latent problem may cause trouble later.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '§4.3; §4.4'],
+        ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality issue as a problem with the fitness for purpose of a data asset, identified by its failure to hit a rule target; non-conforming data; targets from importance and impact; performance bands; priority; timescales in measurement cycles', 'What data quality rules and issues are; Set a data quality target; performance bands; issue priority; Glossary'],
+        ['taleb-2021', 'Data quality issues appear when quality requirements are not met on data values, after Fürber and Hepp; source, generation, and process levels', 'Data quality issues (p. 8); Table 4'],
+        ['gov-uk-dqf-guidance-2020', 'For checks that do not meet the data quality rules, a root cause analysis identifies how the errors arose', 'Data quality action planning, step 7'],
+      ],
+    },
+    {
+      id: 'data-smell',
+      title: 'data smell',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'An indication in a data set, such as an ambiguous value or a number stored as text, that a latent quality problem may cause trouble later, although no error has been confirmed.',
+      scopeNote:
+        'Covers suspicious patterns in data, by analogy with code smells in software. A smell becomes an error only once the context of use rules the value out.',
+      explanation:
+        'Some defects are not wrong yet, only suspicious. Foidl, Felderer, and Ramler define data smells as context-independent, data value-based indications of latent data quality issues, caused by poor practices, that may lead to problems in the future. A value such as “New York” is smelly because it may mean the city or the state; “999” in an age column is a dummy value that probably stands for a missing entry, a suspected disguised missing value. Their catalogue has 36 smells within one column, grouped as believability smells (implausible values), understandability smells (unusual or ambiguous characters, formats, or data types, such as an integer stored as a string), and consistency smells (the same thing written in different ways). Shome, Cruz, and van Deursen define data smells as anti-patterns in data sets that indicate early signs of problems or technical debt, and found 14 in 25 public data sets, from correlated features and unique identifiers used as features to numbers stored as strings and special missing values.',
+      use: 'Look for smells when you profile a data set you have not used before, and before training a model on it. Treat each smell as a question for the people who produce the data, not as a defect to correct at once. Where a smell recurs, change the practice that causes it, such as a form that allows free text for a coded field.',
+      example:
+        'A team preparing a churn model scans a customer table. The age column holds 999 for 2% of customers, the region column holds both “NY” and “New York”, and contract value is text with a currency sign. None breaks a rule the table has, but each is checked with the sales system’s owners before the data are used.',
+      watchOut:
+        'Fact: the two catalogues differ in scope. Foidl and colleagues count missing and duplicate values as obvious issues rather than smells, and limit smells to single columns; Shome and colleagues include missing values and data set-level smells such as correlated features and imbalanced examples. Fact: Foidl and colleagues propose detecting smells offline, apart from data validation, because smell detection raises many alerts that need human judgement, while validation aims at precise, actionable alerts about real errors. Inference: many smells will prove harmless in context, so a smell count is not a quality score. A data smell is often confused with a data quality issue: a smell is only a suspicion that a latent problem may cause trouble later, while an issue is an established failure to meet a stated requirement.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['foidl-2022', 'Defines data smells as context-independent, data value-based indications of latent data quality issues caused by poor practices that may lead to future problems; New York and 999 examples; 36 smells in three categories; offline detection apart from validation', 'Abstract; §3.1; §3.2; §4.2.1; §6.1'],
+        ['shome-2022', 'Defines data smells as anti-patterns in data sets that indicate early signs of problems or technical debt; 14 smells found in 25 public data sets, in five groups', 'Abstract; §1; §4, Table 4'],
+      ],
+    },
   ],
   relations: [
     // DQ.DM
@@ -796,5 +905,18 @@ export const content: DomainContent = {
     // Cross-domain links (scripts/link-batch.ts)
     ['data-quality-monitoring', 'related_to', 'anomaly-detection', 'Anomaly detection is the method monitoring often applies to the time series of quality measures.'],
     ['data-drift', 'confused_with', 'concept-drift', 'Data drift is a change in the distribution of the inputs; concept drift is a change in their relation to the target, which is what degrades a model directly.'],
+    // Top-up (2026-11-25)
+    ['data-quality-rule', 'requires', 'data-quality-dimension', 'Each rule is defined in one dimension of quality, so the dimension it measures must be chosen first.'],
+    ['data-validation', 'requires', 'data-quality-rule', 'Validation tests data against rules, so the rules must be written before data can pass or fail.'],
+    ['data-quality-assessment', 'requires', 'data-quality-rule', 'An assessment measures the critical data against rules and their targets to set a baseline.'],
+    ['data-quality-issue', 'requires', 'data-quality-rule', 'An issue is identified when data fail a rule or its target, so the rule comes first.'],
+    ['data-quality-issue', 'related_to', 'root-cause-analysis', 'Root cause analysis starts from a logged issue and traces it back to the step that produced it.'],
+    [
+      'data-smell',
+      'confused_with',
+      'data-quality-issue',
+      'A smell is a suspicion that a latent problem may cause trouble later; an issue is an established failure to meet a stated requirement.',
+    ],
+    ['data-smell', 'related_to', 'disguised-missing-value', 'A dummy value such as 999 in an age column is a smell that suggests a disguised missing value, to be confirmed before it is treated as one.'],
   ],
 };

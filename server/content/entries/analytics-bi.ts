@@ -1,6 +1,6 @@
 import type { DomainContent } from '../types.ts';
 
-// AB Analytics and business intelligence. Wave 1: AB.AF, AB.ED, AB.MS, AB.RB, AB.VC (prompts/ENTITIES.md, 2026-11-25).
+// AB Analytics. Wave 1: AB.AF, AB.ED, AB.MS, AB.RB, AB.VC (prompts/ENTITIES.md, 2026-11-25).
 // Placement and why-lines: data/pipeline/batch/analytics-bi.json (merged into shared/framework.ts PLACEMENTS by the lead).
 // Sources: data/pipeline/batch/analytics-bi.json (merged into server/content/sources.ts by the lead).
 export const content: DomainContent = {
@@ -806,6 +806,140 @@ export const content: DomainContent = {
         ['shneiderman-1996', 'Information visualisations as interfaces for information seeking', 'Abstract; §1'],
       ],
     },
+
+    // Top-up (data/pipeline/topup-brief.md, 2026-11-25): AB.MS, AB.VC, AB.AF
+    // AB.MS
+    {
+      id: 'key-performance-indicator',
+      title: 'key performance indicator',
+      type: 'concept',
+      aliases: [{ term: 'KPI', type: 'abbreviation' }],
+      definition: 'A metric that quantifies how far a critical objective is being achieved.',
+      scopeNote:
+        'Covers metrics chosen because an objective depends on them. A quantity tracked with no stated objective is a metric but not a KPI; the quality of data itself is measured by data quality measures (DQ.DM).',
+      explanation:
+        'ISO 22400-1 defines a KPI as the quantifiable level of achieving a critical objective, and notes that KPIs are derived directly from, or through an aggregation function of, measurements, data, or other KPIs. What sets a KPI apart from other metrics is the objective it is tied to: the standard says the monitoring of performance is specific to identified objectives, and that KPIs are most useful when their values show trends relative to those objectives. A KPI definition should state its name, identifier, description, scope, formula in terms of its elements, unit of measure, range, and trend (whether higher or lower is better), and its context: how often it is calculated (in real time, periodically, or on demand), its constraints, its usage, and its audience. ISO/IEC/IEEE 15939 gives the general measurement vocabulary: an indicator is a measure that evaluates attributes against defined information needs, and decision criteria are the thresholds, targets, or patterns that decide when action or further investigation is needed.',
+      use: 'Start from the objective, not from the data: name the critical objective, then the one or two quantities that show progress towards it. Write each KPI down with its formula, unit, scope, direction of improvement, calculation frequency, and audience, and set the target or threshold that triggers action. Keep the set small, and check that the team that owns each KPI can act on it.',
+      example:
+        'A support team’s objective is to resolve customer problems quickly. Its KPI is the share of tickets resolved within 24 hours, computed daily from ticket open and close times, with higher being better and a target of 90%. When the value stays below 85% for three days, the team lead reviews staffing. The team also counts tickets closed, but that count is not a KPI, because no objective is judged by it.',
+      watchOut:
+        'Fact: ISO 22400-1 lists criteria for a good KPI, among them that it is aligned with higher-level KPIs, quantifiable, timely, actionable by the team responsible for it, understandable, and inexpensive to measure. Fact: it judges a KPI’s validity and correctness against a standard definition, and says that where no standard exists, validity is zero. Fact: ISO 22400 sets out its framework for manufacturing operations management; its definition of the term is general. Inference: a KPI that people are rewarded on can be moved without moving the objective, so pair it with a metric that would show gaming. Opinion: calling every reported number a KPI empties the term; if no objective is judged by it, it is a metric.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['iso-22400-1-2014', 'KPI defined as the quantifiable level of achieving a critical objective, derived from measurements, data, or other KPIs; monitoring specific to identified objectives; criteria for KPIs; content and context of a KPI definition', '2.1.5; Introduction; 4.2; 4.3'],
+        ['iso-iec-ieee-15939-2017', 'Indicator as a measure evaluated against information needs; decision criteria as thresholds, targets, or patterns that determine the need for action', '3.7; 3.10'],
+      ],
+    },
+    {
+      id: 'derived-measure',
+      title: 'derived measure',
+      type: 'concept',
+      aliases: [{ term: 'derived metric', type: 'synonym' }],
+      definition:
+        'A metric that is computed by a function from the values of two or more base measures, each of which quantifies a single attribute by a stated method.',
+      scopeNote:
+        'Covers quantities computed from other measured quantities, such as ratios, rates, and averages. ISO/IEC/IEEE 15939 defines the term for systems and software measurement; the definition is the same in analytics.',
+      explanation:
+        'ISO/IEC/IEEE 15939 separates two kinds of measure. A base measure is defined by an attribute and the method for quantifying it, and is functionally independent of other measures: a count of orders, or a sum of revenue. A derived measure is defined as a function of two or more values of base measures, such as revenue per order; the algorithm that combines them is the measurement function. Both definitions are adapted from the base and derived quantities of the International Vocabulary of Metrology. The standard then builds on them: a model combines base or derived measures with decision criteria, and an indicator is a measure derived from such a model to evaluate attributes against an information need. In analytics, most headline numbers, such as conversion rate, average order value, and margin, are derived measures, and they do not aggregate the way their base measures do.',
+      use: 'Define a derived measure by naming its base measures and its function, and keep the base measures available, not only the result. To report it at another level of detail, aggregate the base measures first and apply the function last. The Kimball Group gives the same advice for ratios: store the additive components, sum them, and calculate the ratio at the end, often in the BI layer.',
+      example:
+        'Conversion rate is defined as orders divided by sessions. One store has 50 orders from 1,000 sessions (5%) and another has 10 orders from 100 sessions (10%). Together they have 60 orders from 1,100 sessions, a rate of about 5.5%, not the 7.5% that averaging the two rates gives.',
+      watchOut:
+        'Fact: ISO/IEC/IEEE 15939 notes that a base measure is functionally independent of other measures, which a derived measure by definition is not. Fact: the Kimball Group classes ratios as non-additive. Inference: a derived measure stored only as its result cannot be re-aggregated correctly; once the base measures are lost, so is the ability to recompute it at a new level. Inference: a change to the definition of a base measure silently changes every derived measure built on it, so record which base measures each one uses.',
+      authority: 'standard',
+      roles: [
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+      ],
+      lifecycle: ['transform', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['iso-iec-ieee-15939-2017', 'Base measure, derived measure, measurement function, model, and indicator defined; base and derived measures adapted from the International Vocabulary of Metrology', '3.3; 3.8; 3.10; 3.20; 3.27'],
+        ['kimball-group-techniques', 'Ratios are non-additive: store the additive components, sum them, and calculate the ratio last, often in the BI layer', 'Additive, semi-additive, non-additive facts'],
+      ],
+    },
+    // AB.VC
+    {
+      id: 'colour-map',
+      title: 'colour map',
+      type: 'design',
+      aliases: [
+        { term: 'colour scale', type: 'synonym' },
+        { term: 'color map', type: 'variant' },
+        { term: 'colormap', type: 'variant' },
+        { term: 'color scale', type: 'variant' },
+      ],
+      definition:
+        'A visual encoding that maps the values of a data variable to colours along a designed sequence, so that a viewer can read values or categories back from the colours.',
+      scopeNote: 'Covers the mapping of data values to colour, its classes, and its design. Colour used only for decoration or branding is not a colour map.',
+      explanation:
+        'Zhou and Hansen define a colour map as a mapping from data values to colours that generates visual structures for the data, and Moreland calls the mapping of numbers to colours one of the most fundamental aspects of visualisation, because the viewer must perform the reverse mapping back to values. Colour maps fall into classes by the data they suit. Brewer’s widely used schemes, as Zhou and Hansen describe them, are qualitative, binary, sequential, and diverging; Crameri, Shephard, and Heron also name multi-sequential and cyclic classes. A sequential map runs from low to high values with lightness changing steadily; a diverging map has two colour components that meet at an unsaturated colour, for data with a meaningful value in the middle of the range, such as zero; a qualitative map gives unordered categories distinct colours. Good maps are perceptually uniform, so that equal steps in the data look like equal steps in colour, and perceptually ordered, so that the order can be read without the colour bar.',
+      use: 'Choose the class from the data: sequential for ordered values, diverging when there is a meaningful midpoint, qualitative for categories, and cyclic for periodic values such as direction. Prefer a perceptually uniform map that stays readable in greyscale and for people with colour-vision deficiency, always show the colour bar or legend, and do not give colour the comparison that matters most when position could carry it.',
+      example:
+        'A heat map shows each region’s change in sales against last year, from minus 20% to plus 20%. A rainbow map makes the bright yellow band stand out and hides which changes are rises and which are falls. A diverging map, blue for falls, white at zero, and red for rises, shows at a glance which regions grew and which shrank.',
+      watchOut:
+        'Fact: Moreland reports Borland and Taylor’s finding that the rainbow colour map was the default in 8 of the 9 toolkits they examined, although its colours have no natural perceived order, change unevenly, and are hard to tell apart for viewers with colour-vision deficiency. Fact: Crameri, Shephard, and Heron give the estimate that 8% of men and 0.5% of women worldwide have a colour-vision deficiency, and say that maps pairing red and green of similar lightness cannot be read by a large share of readers. Fact: they compare a colour map shown without its colour bar to an axis without labels and tick marks. Fact: Zhou and Hansen report studies concluding that no single colour map is best for all data and tasks. Inference: a charting tool’s default colour map is a design choice made for you; check it against the data before publishing.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['zhou-hansen-2016', 'Colour map defined as a mapping from data values to colours; Brewer’s qualitative, binary, sequential, and diverging schemes; order and uniformity criteria; no single best colour map', '§1; §3.1; §3.3'],
+        ['moreland-2009', 'The mapping of numbers to colours and the viewer’s reverse mapping; problems of the rainbow map; diverging maps with two colour components through an unsaturated midpoint', '§1; §2.1; §4'],
+        ['crameri-2020', 'Perceptual uniformity and order; classes of colour map; choosing a class from the data; colour-vision deficiency; the colour bar', 'pp. 1 to 2 and 5 to 6 (The importance of colour to prevent data distortion); Figs. 5 and 6'],
+      ],
+    },
+    // AB.AF
+    {
+      id: 'structured-analytic-technique',
+      title: 'structured analytic technique',
+      type: 'technique',
+      aliases: [{ term: 'SAT', type: 'abbreviation' }],
+      definition:
+        'A judgement-support method that an analyst applies in set steps to make assumptions, reasoning, and alternative explanations explicit, so that mind-sets and cognitive biases can be exposed and challenged.',
+      scopeNote:
+        'Covers the family of methods for structuring an analyst’s own reasoning. Drawing conclusions from data with a probability model is ST, and designing an experiment is ST.EC.',
+      explanation:
+        'The US Tradecraft Primer presents structured analytic techniques as ways to challenge judgements, identify mind-sets, stimulate creativity, and manage uncertainty, by making mental models explicit and exposing their key assumptions. It groups them by purpose. Diagnostic techniques make arguments, assumptions, or intelligence gaps more transparent: the key assumptions check, the quality of information check, indicators of change, and analysis of competing hypotheses. Contrarian techniques challenge current thinking: devil’s advocacy, team A and team B, high-impact and low-probability analysis, and what-if analysis. Imaginative thinking techniques develop new insights and alternative outcomes: brainstorming, outside-in thinking, red team analysis, and alternative futures. Mandel and Tetlock describe the techniques as simple judgement-support methods, first improvised by Heuer and others, that analysts apply themselves to remove bias from their judgements.',
+      use: 'Pick the technique by the job: at the start of an analysis, brainstorm and check key assumptions; when several explanations fit the evidence, weigh them in a matrix; before finalising, challenge the favoured conclusion with a contrarian technique. Write the output down, so that a reviewer can see what was considered and why.',
+      example:
+        'A product team must explain why weekly active users fell. The analysts first check their key assumptions about tracking and seasonality, then brainstorm explanations, and then weigh a tracking change, a competitor’s launch, and a public holiday against the same evidence in a competing-hypotheses matrix. The written matrix shows the reviewer which explanations were considered and why one was preferred.',
+      watchOut:
+        'Fact: the Tradecraft Primer says that applying the techniques alone is no guarantee of analytic precision or accurate judgements. Fact: Mandel and Tetlock argue that the techniques spread through endorsement rather than evidence that they work, and that their loosely defined multistep processes leave many decisions to the analyst, which adds inconsistency. Fact: Dhami, Belton, and Mandel found that analysts trained in one technique, analysis of competing hypotheses, were less consistent than untrained analysts. Inference: treat a technique as a way to make reasoning reviewable, not as proof that the conclusion is right.',
+      authority: 'emerging',
+      roles: [
+        { role: 'information-analyst', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['tradecraft-2009', 'Purposes of structured analytic techniques; diagnostic, contrarian, and imaginative thinking groups and their techniques; no guarantee of accuracy', 'Front matter; Introduction; How to use these techniques; Contents'],
+        ['mandel-tetlock-2018', 'The techniques as judgement-support methods analysts self-apply to debias judgements; spread by endorsement; loosely defined steps and inconsistency', 'pp. 1 to 3'],
+        ['dhami-2019', 'The techniques help analysts think critically and avoid cognitive bias; ACH-trained analysts less consistent than untrained ones', 'Summary; §1; §6.1'],
+      ],
+    },
   ],
   relations: [
     // AB.AF
@@ -864,5 +998,13 @@ export const content: DomainContent = {
     ['exploratory-data-analysis', 'related_to', 'multiple-comparisons-problem', 'Patterns found by exploring many views must be tested with methods that allow for many comparisons.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['outlier', 'confused_with', 'anomaly-detection', 'An outlier is an observation that deviates from the rest of a sample; anomaly detection (ML.PD) is a method that learns to flag such records.'],
+    // Top-up (data/pipeline/topup-brief.md)
+    ['key-performance-indicator', 'kind_of', 'metric-analytics', 'A KPI is a metric singled out because it shows how far a critical objective is being achieved.'],
+    ['derived-measure', 'kind_of', 'metric-analytics', 'A derived measure is a metric computed by a function from other measured quantities, such as a ratio of two sums.'],
+    ['derived-measure', 'requires', 'measure-additivity', 'Reporting a derived measure at another level means aggregating its base measures first, which needs their additivity.'],
+    ['colour-map', 'kind_of', 'visual-encoding', 'A colour map is the visual encoding that uses colour as the visual property onto which data values are mapped.'],
+    ['key-assumptions-check', 'kind_of', 'structured-analytic-technique', 'The key assumptions check is one of the diagnostic structured analytic techniques.'],
+    ['analysis-of-competing-hypotheses', 'kind_of', 'structured-analytic-technique', 'Analysis of competing hypotheses is one of the diagnostic structured analytic techniques.'],
+    ['structured-analytic-technique', 'requires', 'cognitive-bias-analysis', 'The techniques exist to expose and counter mind-sets and cognitive biases, so their purpose is clear only once those biases are understood.'],
   ],
 };

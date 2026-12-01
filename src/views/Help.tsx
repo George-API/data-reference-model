@@ -76,7 +76,7 @@ function KindsOfIdea({ graph }: { graph: ModelGraph }) {
                 <span className="kind-step">{i + 1}</span>
                 {i < KINDS.length - 1 && <Icon name="chevron" className="icon kind-arrow" />}
               </div>
-              <Link className="kind-type" href="/reference">
+              <Link className="kind-type" href="/index">
                 <Icon name={k.type} /> {ASSET_TYPE_LABEL[k.type]}s <span className="kind-count">{ofType.length}</span>
               </Link>
               <p className="kind-q">“{k.question}”</p>

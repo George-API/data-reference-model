@@ -1,6 +1,6 @@
 import type { DomainContent } from '../types.ts';
 
-// MS Metadata and semantics. Wave 1: MS.MF, MS.VO, MS.CD, MS.LP, MS.MR, MS.CM (prompts/ENTITIES.md, 2026-11-25).
+// MS Metadata. Wave 1: MS.MF, MS.VO, MS.CD, MS.LP, MS.MR, MS.CM (prompts/ENTITIES.md, 2026-11-25).
 // Placement and why-lines: data/pipeline/batch/metadata-semantics.json (merged by the lead). Sources: same sidecar.
 export const content: DomainContent = {
   domainId: 'metadata-semantics',
@@ -24,7 +24,7 @@ export const content: DomainContent = {
       authority: 'standard',
       roles: [],
       foundation: true,
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-11179-3-2023', 'Characteristics of data known as metadata, "data that describes data"', 'Introduction'],
@@ -440,7 +440,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
         { role: 'analytics-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', '§16.1.2; §17.1.2; §18.1.2'],
@@ -528,7 +528,7 @@ export const content: DomainContent = {
       authority: 'standard',
       roles: [],
       foundation: true,
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['w3c-dcat-3-2024', 'Definition and usage notes; dataset series; distributions should contain the same data', '§6.6; §6.7; §6.8 note'],
@@ -587,7 +587,7 @@ export const content: DomainContent = {
         { role: 'data-scientist', level: 'adjacent' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
         ['wilkinson-2016', 'Four foundational principles; F1 to R1.3; not a standard or specification; apply to tools and workflows', 'Box 2; The Principles precede implementation'],
@@ -620,7 +620,7 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
         { role: 'data-analyst', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
         ['w3c-prov-dm-2013', 'Definition; entity, activity, agent; derivation; provenance as a record for trust judgements', 'Abstract; §1; §2.1.1 to §2.1.3'],
@@ -782,7 +782,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform', 'store'],
       reviewed: '2026-11-25',
       sources: [
         ['smith-mckeen-2008', 'A discipline and technologies for a consistent set of identifiers and attributes of core entities; vague use by vendors', 'Abstract'],
@@ -848,7 +848,7 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
         { role: 'data-steward', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store', 'retire'],
       reviewed: '2026-11-25',
       sources: [
         ['aiim-ecm', 'Systematic collection and organisation of information; capture, manage, store, preserve, deliver; document management subsumed', 'What is Enterprise Content Management (ECM)?'],
@@ -937,6 +937,134 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['oasis-cmis-1-1-2013', 'Version as a deep copy preserving state; version series; latest and major versions; check-out', '§2.1.13 to §2.1.13.5.1; §2.1.4'],
+      ],
+    },
+    // Top-up (model 1.2): MS.LP, MS.MR, MS.CD. Sidecar: data/pipeline/batch/metadata-semantics-topup.json.
+    // MS.LP Lineage and provenance
+    {
+      id: 'derivation-provenance',
+      title: 'derivation (provenance)',
+      type: 'concept',
+      aliases: [],
+      definition: 'A provenance relation in which one entity is transformed into another, updated into a new one, or used to construct a new one, so that what results was influenced by what was used.',
+      scopeNote:
+        'Covers the link from an entity to an earlier entity it was made from. Revision and quotation are kinds of it, sections here; the link from secondary material to its primary source is another kind. Carrying out the transformation itself is IP.TR.',
+      explanation:
+        'W3C PROV-DM defines a derivation as a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. Its examples include turning a relational table into a linked data set. The focus is on connecting a generated entity to a used entity, with the claim that the first was affected in some way by the second. A derivation can be stated simply, as one entity derived from another, or in full, naming the activity, how it used the input, and how it generated the output; PROV-DM says the fuller form aids analysis of provenance and reproducibility. It defines three kinds: revision, where the result is a revised version of an original; quotation, the repeat of some or all of an entity; and primary source.',
+      use: 'Record derivations wherever someone will ask what a figure, table, or file was made from: published statistics, model training sets, extracts sent to partners. State them at the granularity the questions need, and add the activity that performed each one when results must be reproduced or checked.',
+      example:
+        'One nightly job reads an orders table and a product table and writes two outputs: a sales summary built from the orders, and a product list built from the product table. Both inputs were used and both outputs generated by the same run, but the sales summary is derived only from the orders. Recording that, rather than linking every input to every output, stops a later trace of a wrong sales figure from leading to the product table.',
+      watchOut:
+        'Fact: PROV-DM says a chain of usage and generation is necessary for a derivation but not sufficient; some influence during the activity is also needed, as with paint an artist mixed but never applied. Fact: PROV does not specify the conditions under which a derivation exists; it treats it as determined by unspecified means. Inference: lineage collected only from which jobs read and wrote which tables over-links outputs to inputs, so treat such links as candidate derivations until checked. The bare word derivation has other senses, as in mathematics, so qualify it.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'information-records-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['w3c-prov-dm-2013', 'Definition; examples; usage and generation necessary but not sufficient; levels of precision; revision, quotation, and primary source as kinds', '§2.1.2; §5.2.1 to §5.2.4'],
+      ],
+    },
+    {
+      id: 'primary-source',
+      title: 'primary source',
+      type: 'concept',
+      aliases: [],
+      definition: 'A resource produced by an agent with direct experience and knowledge of a topic, at the time the topic was studied and without the benefit of hindsight, from which secondary accounts of the topic are drawn.',
+      scopeNote:
+        'A resource is a primary source for a topic, not in itself: the same item can be primary for one topic and secondary for another. In PROV-DM the link from secondary material to its primary source is a kind of derivation (provenance).',
+      explanation:
+        'W3C PROV-DM defines a primary source for a topic as something produced by some agent with direct experience and knowledge about the topic, at the time of the topic’s study, without benefit from hindsight. Because primary sources speak for themselves in ways the filter of secondary sources cannot capture, it says, secondary sources should reference the primary sources they were derived from, so that their reliability can be investigated. PROV-DM records the link as a relation, a kind of derivation from secondary material to its primary source, because one entity can be a primary source for one entity but not another. The SAA Dictionary of Archives Terminology defines primary sources as material that contains firsthand accounts of events, created at the time or later recalled by an eyewitness, such as letters, diaries, government and business records, photographs, and maps; a secondary source relies on other sources rather than direct observation.',
+      use: 'When a figure, claim, or dataset matters, trace it back to its primary source and cite that, not the report that repeated it. Record which primary sources a derived dataset or report rests on, so that others can check them and can tell when apparently separate reports share one origin.',
+      example:
+        'Three news reports give the same casualty figure for a flood. Following their citations shows that all three repeat one press release, which quotes the regional emergency service’s incident log. The log is the primary source: the analyst cites it and treats the three reports as one piece of evidence, not three.',
+      watchOut:
+        'Fact: PROV-DM says that deciding what is a primary source can be up to interpretation and should follow the conventions of the application’s domain. Fact: the SAA dictionary notes that newspaper articles written at the time are traditionally treated as primary sources even when the reporter relied on witnesses, and quotes Robyns that primary sources are subjective interpretations of another person’s observation. Inference: primary means closest to the event, not true; a primary source still needs its own assessment.',
+      authority: 'standard',
+      roles: [
+        { role: 'information-analyst', level: 'core' },
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['w3c-prov-dm-2013', 'Definition; secondary sources should reference primary sources; a relation, not an entity subtype; a kind of derivation; interpretation by domain convention', '§5.2.4'],
+        ['saa-dictionary', 'Material containing firsthand accounts created at the time or recalled by an eyewitness; examples; secondary source', 'primary source; secondary source'],
+      ],
+    },
+    // MS.MR Master and reference data
+    {
+      id: 'data-fusion-integration',
+      title: 'data fusion (integration)',
+      type: 'technique',
+      aliases: [{ term: 'survivorship', type: 'synonym' }],
+      definition: 'A technique that combines several records known to describe the same real-world entity into one consistent representation, resolving the conflicts between their values.',
+      scopeNote:
+        'Covers combining matched records and resolving their conflicting values. Deciding which records match is DQ.CR. Combining readings from several sensors about one situation is a different sense of the phrase.',
+      explanation:
+        'Once records from several sources are known to describe the same customer, product, or person, their values still disagree or have gaps. Bleiholder and Naumann define data fusion as the process of fusing multiple records representing the same real-world object into a single, consistent, and clean representation. Dong, Berti-Equille, and Srivastava describe it as resolving conflicts between the values that sources provide and discovering the values that reflect the real world. Dong and Naumann place it third in data integration, after schema mapping and duplicate detection, and classify its strategies: ignoring conflicts, avoiding them with one rule for all (such as always trusting one source), or resolving each one. Resolving strategies decide from the values or from metadata such as freshness or source reliability, and either choose an existing value or produce a new one, such as an average. Master data management calls the rules that choose each value survivorship rules.',
+      use: 'After matching, set fusion rules attribute by attribute: which source is trusted for which attribute, when the most recent value wins, and when a conflict goes to a person. Keep the source values and the rule that chose each result, and test the rules on records whose true values are known.',
+      example:
+        'Five sources give a researcher’s affiliation. Two give one university and three give another, but those three copy a single out-of-date source. Majority voting picks the stale value; a rule that weights each source by its measured accuracy and discounts copies picks the current one.',
+      watchOut:
+        'Fact: Dong and Naumann note that no simple strategy is perfect: sources differ in accuracy, true values change over time, so the most common value can be out of date and the most recent can be wrong, and sources copy from each other, which spreads errors. Fact: Dong, Berti-Equille, and Srivastava show that naive voting fails when some sources copy others. Fact: Bleiholder and Naumann stress one clean representation, Dong and colleagues the true value; both concern conflicting values about one real-world object. Inference: fusing records of two different entities yields a plausible record that describes neither.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['bleiholder-naumann-2009', 'Data fusion as fusing multiple records representing the same real-world object into one consistent, clean representation', 'Abstract'],
+        ['dong-2013', 'Data fusion as resolving conflicts and discovering values that reflect the real world; naive voting fails when sources copy', 'Abstract; §1'],
+        ['dong-naumann-2009', 'Fusion as the third integration task; uncertainty and contradiction; ignoring, avoiding, and resolving strategies; limits of simple strategies', '§2.1; §2.2, Fig. 2, Table 2; §2.3'],
+      ],
+    },
+    // MS.CD Catalogue and discovery
+    {
+      id: 'dataset-discovery',
+      title: 'dataset discovery',
+      type: 'technique',
+      aliases: [
+        { term: 'dataset search', type: 'synonym' },
+        { term: 'data discovery', type: 'synonym' },
+      ],
+      definition: 'A technique that finds, within a collection of datasets, those that meet a user’s data need, either by matching a query against their descriptions or by relating their contents to an example table.',
+      scopeNote:
+        'Covers finding whole datasets for a need. How any search ranks its results is ML.RS; locating sensitive data in order to protect it is SP.CL; exploring data visually is AB.ED.',
+      explanation:
+        'Data that cannot be found is not reused. Chapman and colleagues describe dataset search as matching a user’s data need against a collection of datasets and returning datasets, not tuples, documents, or corpora. They separate basic search, for a dataset already organised for a purpose, as in data portals and repositories, from constructive search, in which users assemble the dataset they need from several, as in data lakes. Basic search is largely keyword-based over published metadata. Bogatu and colleagues treat the constructive case: given a target table, find the datasets in a lake most related to it, those that can be unioned with it or joined to it, where little metadata beyond column names exists.',
+      use: 'Before building or buying data, search for what already exists: in the catalogue by keyword and theme, and, where a lake has thin metadata, by example, with a sample of the table you need. Judge each result on what its metadata say about coverage, currency, provenance, licence, and quality, not on its title.',
+      example:
+        'An analyst needs the opening hours of family doctors’ practices. A keyword search of the open data portal finds nothing under that phrase. Searching by example with a small table of practice names returns a list of practices that joins on name to a separate opening hours table, and the two together give the data needed.',
+      watchOut:
+        'Fact: Chapman and colleagues report that available metadata may not hold what a user needs to judge whether a dataset is fit for a task, and that result filters designed for web content do not always transfer well to datasets. Fact: Bogatu and colleagues assume a data lake holds little metadata beyond attribute names. Inference: discovery is only as good as the descriptions and content it works from, so poorly described data stay invisible however good the search. The phrase data discovery is also used for finding sensitive data and for visual exploration; those senses are not this one.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['chapman-2020', 'Dataset search matches a data need against a collection of datasets and returns datasets; basic and constructive search; keyword search over metadata and its limits', 'Abstract; §1; §2'],
+        ['bogatu-2020', 'Dataset discovery as finding the datasets in a lake most related to a target table, by unionability and joinability; little metadata assumed', 'Abstract; §I; §III'],
       ],
     },
   ],
@@ -1052,5 +1180,11 @@ export const content: DomainContent = {
     ['master-data-management', 'related_to', 'data-stewardship', 'Master data management depends on stewards who own definitions and approve changes to core entity data.'],
     ['taxonomy', 'confused_with', 'business-classification-scheme', 'A taxonomy organises terms by meaning for retrieval; a business classification scheme classifies records by the business activity that produced them (C-MS18).'],
     ['persistent-identifier', 'related_to', 'digital-preservation', 'Persistent identifiers keep preserved objects citable after their storage location changes.'],
+    // Top-up (model 1.2)
+    ['derivation-provenance', 'part_of', 'provenance', 'Derivation is one of the three core structures of the PROV model, with entities, activities, and agents.'],
+    ['primary-source', 'requires', 'derivation-provenance', 'PROV-DM records the link from secondary material to its primary source as a kind of derivation.'],
+    ['data-fusion-integration', 'implements', 'golden-record', 'Fusing the matched records and resolving their conflicting values is how the golden record is built.'],
+    ['dataset-discovery', 'requires', 'dataset', 'Discovery returns whole datasets, not rows or documents, so what counts as one dataset must be settled first.'],
+    ['dataset-discovery', 'requires', 'metadata', 'Basic dataset search matches queries against the metadata published about each dataset.'],
   ],
 };

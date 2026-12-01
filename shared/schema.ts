@@ -10,6 +10,7 @@ import {
   MAX_CORE_ROLES,
   ROLES,
   ROLE_LEVELS,
+  SOURCE_KINDS,
   type AssetData,
   type AssetInput,
 } from './vocab.ts';
@@ -41,12 +42,12 @@ export const assetInputSchema = z
     authority: z.enum(AUTHORITY_LEVELS),
     roles: z.array(z.object({ role: z.enum(ROLES), level: z.enum(ROLE_LEVELS) })).max(MAX_CORE_ROLES + MAX_ADJACENT_ROLES).default([]),
     foundation: z.boolean().default(false),
-    lifecycle: z.array(z.enum(LIFECYCLE_STAGES)).min(1, 'Give one or two lifecycle stages, or cross-cutting').max(2),
+    lifecycle: z.array(z.enum(LIFECYCLE_STAGES)).min(1, 'Give the one or two stages where the idea primarily acts').max(2, 'At most two stages: choose where it primarily acts'),
     reviewed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use an ISO date (YYYY-MM-DD)').optional(),
     history: optionalText(600),
     status: z.enum(ASSET_STATUSES).default('published'),
     sources: z
-      .array(z.object({ sourceId: id, note: optionalText(300), section: optionalText(120) }))
+      .array(z.object({ sourceId: id, note: optionalText(300), section: optionalText(120), defines: z.boolean().optional(), after: id.optional() }))
       .max(12)
       .default([]),
   })
@@ -68,9 +69,8 @@ export const assetInputSchema = z
     if (a.foundation && core.length) issue('roles', 'A foundation entry lists no core roles');
     if (!a.foundation && (core.length < 1 || core.length > MAX_CORE_ROLES)) issue('roles', `Give 1 to ${MAX_CORE_ROLES} core roles, or mark the entry foundation`);
     if (adjacent.length > MAX_ADJACENT_ROLES) issue('roles', `At most ${MAX_ADJACENT_ROLES} adjacent roles`);
-    // E14: lifecycle is one or two stages, or cross-cutting alone.
+    // E14: lifecycle is the one or two stages where the idea primarily acts.
     if (new Set(a.lifecycle).size !== a.lifecycle.length) issue('lifecycle', 'A stage is listed twice');
-    if (a.lifecycle.includes('cross-cutting') && a.lifecycle.length > 1) issue('lifecycle', 'Cross-cutting stands alone');
     if (new Set(a.sources.map((s) => s.sourceId)).size !== a.sources.length) issue('sources', 'A source is listed twice');
   });
 // Compile-time proof that validators and shared types agree: validated output fits the
@@ -86,6 +86,7 @@ export const sourceInputSchema = z.object({
   authors: text('Authors', 200),
   year: z.number().int().min(1500).max(2100).optional(),
   edition: optionalText(160),
+  kind: z.enum(SOURCE_KINDS).optional(),
   publisher: optionalText(160),
   url: z
     .string()

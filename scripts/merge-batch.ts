@@ -10,7 +10,7 @@ import { HIERARCHY } from '../shared/hierarchy.ts';
 
 interface Sidecar {
   placements: Record<string, Array<[string, string]>>;
-  sources: Array<{ id: string; authors: string; year: number; title: string; edition: string; publisher: string; url?: string }>;
+  sources: Array<{ id: string; authors: string; year: number; title: string; edition: string; kind?: string; publisher: string; url?: string }>;
   icons: Record<string, string>;
   planned?: Record<string, string[]>;
 }
@@ -94,14 +94,29 @@ export async function mergeBatches(domains: string[]): Promise<{ problems: strin
         text.framework = `${text.framework.slice(0, end)}\n  ${q(sub)}: [\n${lines}\n  ],${text.framework.slice(end)}`;
       }
     }
-    const planned = Object.entries(s.planned ?? {}).filter(([, l]) => l.length);
-    if (planned.length) {
-      const body = planned.map(([sub, l]) => `  ${q(sub)}: [${l.map(q).join(', ')}],`).join('\n');
-      text.framework = text.framework.replace(/const PLANNED: Record<string, string\[\]> = \{(\n?)/, (m) => `${m.endsWith('\n') ? m : `${m}\n`}${body}\n`);
+    // Planned gaps: a top-up sidecar lists only its own candidates, so merge into an existing sub-domain's list
+    // (a later wording of the same term replaces the earlier one) instead of adding a duplicate key.
+    for (const [sub, l] of Object.entries(s.planned ?? {})) {
+      if (!l.length) continue;
+      const start = text.framework.indexOf('const PLANNED');
+      const line = new RegExp(`^  ${q(sub).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: \\[(.*)\\],$`, 'm');
+      const block = text.framework.slice(start);
+      const found = line.exec(block);
+      if (found) {
+        const old = [...found[1]!.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1]!.replace(/\\(.)/g, '$1'));
+        const term = (x: string) => x.replace(/\s*\(.*$/s, '').trim().toLowerCase();
+        const merged = [...old.filter((o) => !l.some((n) => term(n) === term(o))), ...l];
+        const at = start + found.index;
+        text.framework = `${text.framework.slice(0, at)}  ${q(sub)}: [${merged.map(q).join(', ')}],${text.framework.slice(at + found[0].length)}`;
+      } else {
+        text.framework = text.framework.replace(/const PLANNED: Record<string, string\[\]> = \{(\n?)/, (m) => `${m.endsWith('\n') ? m : `${m}\n`}  ${q(sub)}: [${l.map(q).join(', ')}],\n`);
+      }
     }
     // Domain list: import and register in framework domain order.
-    if (!text.index.includes(`'./${domain}.ts'`)) {
-      text.index = text.index.replace(/(import \{ content as \w+ \} from '\.\/[\w-]+\.ts';\n)(?!import \{ content)/, `$1import { content as ${camel(domain)} } from './${domain}.ts';\n`);
+    // A sidecar may carry a suffix (data-quality-topup): its entries live in the domain's own file.
+    const file = domainOrder.find((d) => domain === d || domain.startsWith(`${d}-`)) ?? domain;
+    if (!text.index.includes(`'./${file}.ts'`)) {
+      text.index = text.index.replace(/(import \{ content as \w+ \} from '\.\/[\w-]+\.ts';\n)(?!import \{ content)/, `$1import { content as ${camel(file)} } from './${file}.ts';\n`);
     }
   }
   const registered = domainOrder.filter((d) => text.index.includes(`'./${d}.ts'`));
@@ -110,7 +125,7 @@ export async function mergeBatches(domains: string[]): Promise<{ problems: strin
   if (problems.length) return { problems, notes };
 
   const srcText = newSources
-    .map((s) => `  {\n    id: ${q(s.id)},\n    authors: ${q(s.authors)},\n    year: ${s.year},\n    title: ${q(s.title)},\n    edition: ${q(s.edition)},\n    publisher: ${q(s.publisher)},${s.url ? `\n    url: ${q(s.url)},` : ''}\n  },`)
+    .map((s) => `  {\n    id: ${q(s.id)},\n    authors: ${q(s.authors)},\n    year: ${s.year},\n    title: ${q(s.title)},\n    edition: ${q(s.edition)},\n    kind: ${q(s.kind ?? 'TODO')},\n    publisher: ${q(s.publisher)},${s.url ? `\n    url: ${q(s.url)},` : ''}\n  },`)
     .join('\n');
   if (srcText) {
     const end = text.sources.lastIndexOf('\n];');
@@ -131,5 +146,5 @@ if (domains.length) {
     console.error(`Nothing merged:\n- ${problems.join('\n- ')}`);
     process.exit(1);
   }
-  console.log(`Merged ${domains.join(', ')}. Now run npm run check.`);
+  console.log(`Merged ${domains.join(', ')}. Set any 'TODO' source kinds, then run npm run preflight && npm run check.`);
 }

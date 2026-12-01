@@ -1,6 +1,6 @@
 import type { DomainContent } from '../types.ts';
 
-// ST Statistics and experimentation. Wave 1: ST.PD, ST.SD, ST.EH, ST.MR, ST.EC (prompts/ENTITIES.md, 2026-11-25).
+// ST Statistics. Wave 1: ST.PD, ST.SD, ST.EH, ST.MR, ST.EC (prompts/ENTITIES.md, 2026-11-25).
 // Placement and why-lines: data/pipeline/batch/statistics.json (merged into shared/framework.ts PLACEMENTS by the lead).
 // Sources: data/pipeline/batch/statistics.json (merged into server/content/sources.ts by the lead).
 export const content: DomainContent = {

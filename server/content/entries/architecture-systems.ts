@@ -1,6 +1,6 @@
 import type { DomainContent } from '../types.ts';
 
-// AS Data architecture and systems. Wave 1: all eight sub-domains (prompts/ENTITIES.md, 2026-11-25).
+// AS Architecture. Wave 1: all eight sub-domains (prompts/ENTITIES.md, 2026-11-25).
 // Placement and why-lines: data/pipeline/batch/architecture-systems.json (merged into shared/framework.ts PLACEMENTS by the lead).
 // Sources: server/content/sources.ts (new works listed in the sidecar).
 export const content: DomainContent = {
@@ -123,7 +123,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'core' },
         { role: 'ml-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Definition; replication to further nodes and inconsistent reads', '§2; §4.1.6'],
@@ -999,6 +999,143 @@ export const content: DomainContent = {
         ['nist-sp-1500-1r2-2019', 'Switching to a replica and inconsistent results', '§4.1.6'],
       ],
     },
+
+    // Top-up to 300 entries (model 1.2; data/pipeline/batch/architecture-systems-topup.json)
+    // AS.QP Query processing
+    {
+      id: 'declarative-query-language',
+      title: 'declarative query language',
+      type: 'design',
+      aliases: [
+        { term: 'non-procedural query language', type: 'synonym' },
+        { term: 'nonprocedural query language', type: 'variant' },
+      ],
+      definition: 'A data manipulation language in which a query states the data wanted, without the steps or access paths for retrieving them, so that the database system chooses how to execute it.',
+      scopeNote:
+        'Covers the kind of language. Named languages, such as SQL, are examples here, not entries (model 1.1). The operations a query combines, such as the join, and the system’s choice of how to run it, query optimisation, have their own entries. Deciding which question to ask of the data is AB.',
+      explanation:
+        'Selinger and colleagues state the idea for System R: in a high-level query and data manipulation language such as SQL, requests are stated non-procedurally, without reference to access paths, so the system must choose them. Abiteboul, Hull, and Vianu define declarative in the same way: a query is specified in a high-level manner, and an efficient execution does not have to follow its specification exactly. They trace it to Codd’s relational model: the data manipulation languages of network and hierarchical systems focused on navigation through physically stored data, while relational systems offered more declarative languages and hid indexes from users. Hellerstein, Stonebraker, and Hamilton describe what happens to such a query: the query processor takes a declarative SQL statement, validates it, optimises it into a procedural dataflow plan, and executes that plan. In virtually all relational query languages, the result of a query is itself a table.',
+      use: 'Write queries that state the result wanted and leave access paths and join methods to the system. When a query is slow, read its plan rather than rewriting it by trial, and keep statistics current so the system’s choices stay good as the data change.',
+      example:
+        'An analyst asks for the ten customers who spent most last month, written as a filter, a grouping, a sum, and an ordering. She names no index and no join method. The database uses an index on order date today, and chooses a different plan next year, when the table is ten times larger, without any change to the query.',
+      watchOut:
+        'Fact: Abiteboul, Hull, and Vianu note that because execution need not follow the query as written, query compilation and optimisation had to be solved before relational databases were practical. Fact: they note that the relational algebra has a procedural feel, yet most relational systems use algebraic queries as high-level specifications of the output wanted. Inference: declarative is a matter of degree; two queries with the same meaning can still receive different plans, so the way a query is written can affect its speed. Inference: a short declarative query can hide a very expensive computation, which only the plan reveals.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'database-administrator', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['selinger-1979', 'Requests in a high-level query language such as SQL are stated non-procedurally, without reference to access paths, and the system chooses them', 'Abstract'],
+        ['abiteboul-hull-vianu-1995', 'Declarative defined: specified in a high-level manner, execution need not follow it; navigational DMLs versus declarative relational languages; results are tables; the algebra as a high-level specification', '§1.4; ch. 3, introduction; §3.1; §4.4'],
+        ['hellerstein-2007', 'A declarative SQL statement validated, optimised into a procedural dataflow plan, and executed', '§4, introduction'],
+      ],
+    },
+    {
+      id: 'join',
+      title: 'join',
+      type: 'technique',
+      aliases: [{ term: 'join operation', type: 'synonym' }],
+      definition: 'A relational operation that combines two relations into one whose tuples each concatenate a tuple from each input that satisfies a matching condition, usually equal values in their common attributes.',
+      scopeNote:
+        'Covers the operation on relations and tables. Its kinds (natural join, equi-join) and the algorithms that compute it (nested loops, merge, hash) are sections. Matching records that refer to the same real-world entity, entity resolution (DQ.CR), is a different idea, though it is sometimes loosely called joining records.',
+      explanation:
+        'Codd defines it for two relations that share a domain: any relation whose projections give back the two originals is a join of them, and the natural join pairs every tuple of R with every tuple of S that has the same value in the shared domain. Abiteboul, Hull, and Vianu give the two forms in use. The equi-join combines a cross-product with a selection of equality conditions between columns; the natural join requires the concatenated tuples to agree on all common attributes, and is associative and commutative. Selinger and colleagues name a predicate that relates columns of the two tables a join predicate, and describe the System R methods: nested loops, which scans the inner relation for each tuple of the outer one, and merging scans, which reads both in join-column order. Hellerstein, Stonebraker, and Hamilton list nested-loops, merge, and hash joins among the usual operators of a query executor.',
+      use: 'Join on columns the data model says are related, usually a foreign key and the key it refers to, and check the number of rows the join returns against what the keys imply. Before joining, check that the columns hold the same kind of value, and decide how duplicates and missing values in them should behave.',
+      example:
+        'Joining 2 million orders to 50,000 customers on customer identifier gives one row per order with the customer’s region attached. If the customer table held two rows for one customer, every order of that customer would appear twice and revenue by region would be overstated.',
+      watchOut:
+        'Fact: Codd notes that when neither relation is a function on the joining domain, several different joins of the same two relations can exist. Fact: Selinger and colleagues note that the result of joining n relations is the same in any order, but the cost of different orders can differ substantially, so the optimiser chooses the order and the method. Fact: Abiteboul, Hull, and Vianu note that a natural join of relations with no attributes in common is their cross-product. Inference: a missing or wrong join condition multiplies rows without any error, so row counts after a join are worth checking. Inference: in data quality work, joining records often means entity resolution, which matches records about the same entity that share no reliable key.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['transform', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['codd-1970', 'Join of two relations with a common domain; natural join; points of ambiguity and several possible joins', '§2.1.3'],
+        ['abiteboul-hull-vianu-1995', 'Equi-join as cross-product with selection; natural join on common attributes; associative and commutative; cross-product when no attributes are shared', '§4.4'],
+        ['selinger-1979', 'Join predicates and join columns; nested loops and merging scans; join order changes cost, not result', '§5'],
+        ['hellerstein-2007', 'Nested-loops, merge, and hash joins as executor operators', '§4.4'],
+      ],
+    },
+
+    // AS.AP Design trade-offs
+    {
+      id: 'availability-system',
+      title: 'availability (system)',
+      type: 'concept',
+      aliases: [],
+      definition: 'A property of a data system or service of being ready to deliver correct service when it is needed, usually measured as the fraction of time, or of well-formed requests, for which it is usable.',
+      scopeNote:
+        'Covers the operational sense. Availability as one of the properties that information security preserves is SP. The sense used in the CAP theorem is narrower and belongs to AS.TC (not yet admitted). Keeping a system running when a component fails is fault tolerance; switching to a standby is failover (AS.OP); targets set on availability are service level objectives, which belong where the service is run.',
+      explanation:
+        'Beyer and colleagues call availability a service level indicator important to SREs: the fraction of the time that a service is usable, often defined as the fraction of well-formed requests that succeed, sometimes called yield. It is commonly expressed in nines: 99% is two nines and 99.999% five nines. Avizienis, Laprie, Randell, and Landwehr define it as readiness for correct service, one attribute of dependability beside reliability (continuity of correct service), safety, integrity, and maintainability; security combines availability for authorised actions with confidentiality and integrity. They separate the attributes from the means that attain them, such as fault tolerance, which avoids service failures in the presence of faults. For data storage, Beyer and colleagues add durability, the likelihood that data are retained over a long period, as a separate concern.',
+      use: 'State the target as a fraction over a stated window, for the operations users depend on, and say whether it counts time or requests. Derive the redundancy, failover, and maintenance design from the target, and measure it as close to the user as you can.',
+      example:
+        'A target of 99.9% over 30 days allows about 43 minutes of downtime in the month; 99.99% allows about 4 minutes. A restore from backup takes an hour, so the second target needs a standby that takes over automatically.',
+      watchOut:
+        'Fact: Beyer and colleagues note that 100% availability is impossible and that insisting on meeting a target all of the time is unrealistic and undesirable; they allow an error budget instead. Fact: Avizienis and colleagues note that systems are never totally available, so the attribute is relative and probabilistic. Fact: the defining sources differ in form (S2): Avizienis and colleagues define a readiness, Beyer and colleagues a fraction; this entry adopts the readiness, measured as the fraction. Inference: availability is often confused with reliability and with durability; a service can be reachable yet lose data, or keep data safe while unreachable. Inference: time-based and request-based measures disagree when an outage falls in a quiet hour.',
+      authority: 'established',
+      roles: [
+        { role: 'data-architect', level: 'core' },
+        { role: 'database-administrator', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['beyer-2016', 'Availability as the fraction of time a service is usable; yield; nines; 100% impossible; error budget; durability as a separate indicator', 'ch. 4, Indicators; Objectives'],
+        ['avizienis-2004', 'Availability as readiness for correct service; attributes of dependability and security; fault tolerance as a means; never totally available', '§2.3; §2.4; §4.3'],
+      ],
+    },
+
+    // AS.AA Patterns
+    {
+      id: 'lakehouse',
+      title: 'lakehouse',
+      type: 'design',
+      aliases: [
+        { term: 'data lakehouse', type: 'synonym' },
+        { term: 'lake house', type: 'variant' },
+      ],
+      definition: 'A data platform that keeps all its data in open file formats on one low-cost, directly accessible store and adds analytical database features over it, such as transactions and versioning, so that reporting, machine learning, and streaming workloads share the same stored data.',
+      scopeNote:
+        'Covers the arrangement. A data lake keeps files without these management features. The two-tier arrangement, a lake feeding a separate warehouse, is a section here and its usual alternative. The table formats that implement it, a transactional metadata layer over files, are AS.SE (table format, not yet admitted).',
+      explanation:
+        'Armbrust and colleagues describe how it arose. Warehouses were loaded by ETL from operational systems; data lakes then stored raw data cheaply in open file formats, and a subset was loaded again into a downstream warehouse. This two-tier lake and warehouse architecture brings complexity, stale warehouse data, and poor support for machine learning. They define the lakehouse as a data management system based on low-cost, directly accessible storage that also provides analytical database management and performance features such as ACID transactions, versioning, auditing, indexing, caching, and query optimisation. Their design keeps the data in an object store in a standard file format, with a transactional metadata layer that records which files make up each table version. Schneider and colleagues define it as an integrated data platform that uses the same storage type and data format for reporting and OLAP, data mining and machine learning, and streaming, so data are neither copied to other stores nor converted to other formats.',
+      use: 'Consider it when the same data serve both reporting and machine learning, and the cost, delay, and disagreement of copying between a lake and a warehouse hurt. Check that the table format and query engines give the transactions, versioning, and performance each workload needs, and keep the catalogue and access rules in one place.',
+      example:
+        'A retailer keeps sales, stock, and web events as tables of open-format files in one object store. Finance dashboards query them through a SQL engine, a forecasting team reads the same files directly from notebooks to train models, and a streaming job appends new sales every minute, with no nightly copy into a warehouse.',
+      watchOut:
+        'Fact: Armbrust and colleagues, who build such a platform at Databricks, note that direct access gives up some data independence, a cornerstone of relational database design, and that a metadata layer alone does not give good SQL performance. Fact: Schneider and colleagues find no generally accepted definition: some authors count a two-tier lake and warehouse with a uniform access layer as a lakehouse, one calls the term a metaphor, and many definitions come from vendors. Fact: the defining sources differ in emphasis (S2): Armbrust and colleagues stress warehouse features on lake storage, Schneider and colleagues one storage type and format for every workload. Inference: a product sold as a lakehouse may be two tiers underneath; check whether every workload reads the same stored data.',
+      authority: 'established',
+      roles: [
+        { role: 'data-architect', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['store', 'use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['armbrust-2021', 'Two-tier lake and warehouse architecture and its problems; definition; transactional metadata layer over an object store; loss of data independence; performance', '§1; §2; §3; §3.1'],
+        ['schneider-groeger-2024', 'Definition as an integrated platform with one storage type and data format for reporting and OLAP, data mining and machine learning, and streaming; no accepted definition; competing views', 'Concepts and Definitions for Lakehouses; Definition and Requirements for Lakehouses (Definition 1)'],
+      ],
+    },
   ],
   relations: [
     // AS.AP
@@ -1106,5 +1243,22 @@ export const content: DomainContent = {
     // Cross-domain links (scripts/link-batch.ts)
     ['analytical-database', 'related_to', 'online-analytical-processing', 'The analytical database is the system category that runs OLAP-style analysis.'],
     ['materialised-view', 'related_to', 'data-cube', 'Both answer analytical queries from precomputed aggregates.'],
+    // Top-up (model 1.2)
+    ['query-optimisation', 'requires', 'declarative-query-language', 'An optimiser exists because a declarative query leaves the choice of access paths and methods to the system.'],
+    ['join', 'related_to', 'query-optimisation', 'Choosing the order and the method of each join is a central task of the optimiser, since the order changes the cost but not the result.'],
+    ['replication', 'implements', 'availability-system', 'Copies on several nodes let a service keep answering when one node is down.'],
+    ['failover', 'implements', 'availability-system', 'Switching automatically to a standby shortens outages, which keeps the service usable for more of the time.'],
+    [
+      'lakehouse',
+      'contrasts_with',
+      'data-warehouse',
+      'To serve reporting and machine learning together, an architect chooses between one platform over open files for every workload and copying curated data into a separate warehouse.',
+    ],
+    [
+      'lakehouse',
+      'confused_with',
+      'data-lake',
+      'A data lake holds files without management features; a lakehouse adds transactions, versioning, and table definitions over the same kind of storage, so it also serves warehouse workloads.',
+    ],
   ],
 };

@@ -21,11 +21,13 @@ import {
   type HierarchyDomain,
 } from '../shared/framework.ts';
 import { PERSISTENT_IDS, RETIRED_IDS, identifierProblems, isPlaceholder, type IdentifierMaps } from '../shared/identifiers.ts';
-import { HIERARCHICAL_RELATIONS, ROLES, SYMMETRIC_RELATIONS, type AssetData, type RelationType } from '../shared/schema.ts';
+import { AUTHORITY_LEVELS, HIERARCHICAL_RELATIONS, KINDS_FOR, ROLES, SYMMETRIC_RELATIONS, type AssetData, type Authority, type RelationType, type SourceKind } from '../shared/schema.ts';
 import { starterBundle } from '../server/content/index.ts';
 
 export interface Metric {
   id: string;
+  /** Every failing item, untruncated (scripts/domain-gates.ts). */
+  items?: string[];
   name: string;
   value: string;
   threshold: string;
@@ -95,7 +97,7 @@ export function findCycle(edges: Array<[string, string]>): string[] | null {
 type Entry = AssetData & { id: string };
 type Link = { fromId: string; toId: string; type: RelationType; note?: string };
 type Placement = ReadonlyMap<string, { domainId: string; subdomainId: string }>;
-type SourceRecord = { id: string; year?: number; edition?: string };
+type SourceRecord = { id: string; year?: number; edition?: string; kind?: SourceKind; authors?: string };
 export interface Content {
   entries: Entry[];
   relations: Link[];
@@ -103,6 +105,77 @@ export interface Content {
   placement?: Placement;
   /** The source registry; defaults to the starter sources. */
   sources?: SourceRecord[];
+  /** The learning paths; default to the starter paths. */
+  paths?: PathRecord[];
+}
+type PathRecord = { id: string; steps: Array<{ assetId: string }> };
+
+/**
+ * M8 and MODEL.md §7: each role has one path, its id the role's id, through entries core to that role or foundation,
+ * with every foundation step before the rest, no entry twice, and every prerequisite before what requires it, even
+ * through a chain of `requires` that leaves the path. Returns one line per problem.
+ */
+export function pathProblems(paths: PathRecord[], entries: Entry[], relations: Link[]): string[] {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const needs = new Map<string, string[]>();
+  for (const r of relations) if (r.type === 'requires') needs.set(r.fromId, [...(needs.get(r.fromId) ?? []), r.toId]);
+  const prerequisites = (id: string) => {
+    const seen = new Set<string>();
+    const walk = (x: string) => {
+      for (const y of needs.get(x) ?? []) {
+        if (seen.has(y)) continue;
+        seen.add(y);
+        walk(y);
+      }
+    };
+    walk(id);
+    return seen;
+  };
+  const problems: string[] = [];
+  for (const role of ROLES) {
+    const found = paths.filter((p) => p.id === role);
+    if (found.length !== 1) {
+      problems.push(`${role}: ${found.length} paths`);
+      continue;
+    }
+    const ids = found[0]!.steps.map((s) => s.assetId);
+    if (new Set(ids).size !== ids.length) problems.push(`${role}: an entry appears twice`);
+    let pastFoundations = false;
+    ids.forEach((id, i) => {
+      const e = byId.get(id);
+      if (!e) return void problems.push(`${role} step ${i + 1}: no entry ${id}`);
+      if (!e.foundation && !e.roles.some((r) => r.role === role && r.level === 'core')) problems.push(`${role} step ${i + 1}: ${id} is not core to the role`);
+      if (!e.foundation) pastFoundations = true;
+      else if (pastFoundations) problems.push(`${role} step ${i + 1}: foundation ${id} after a non-foundation step`);
+      for (const p of prerequisites(id)) if (ids.indexOf(p) > i) problems.push(`${role} step ${i + 1}: ${id} comes before its prerequisite ${p}`);
+    });
+  }
+  return problems;
+}
+
+/** The people or bodies behind a work, as lower-case surnames or body names, for the independence test. */
+export function authorKeys(authors = ''): Set<string> {
+  const parts = authors.replace(/\((?:eds?|ed\.)\)|et al\.?/gi, '').split(/[;,&]| and /);
+  return new Set(parts.map((p) => p.trim().split(/\s+/).at(-1)?.toLowerCase() ?? '').filter((k) => k.length > 1));
+}
+
+/**
+ * Whether an entry's citations pass an authority level's test (docs/MODEL.md §3.4): `standard` needs one defining
+ * citation of a standard kind; `established` and `emerging` need two defining citations of the level's kinds that are
+ * independent, meaning different works, no shared author, and neither taking its definition from the other.
+ */
+export function backs(level: Authority, cites: Entry['sources'], registry: ReadonlyMap<string, SourceRecord>): boolean {
+  const definers = cites.filter((c) => c.defines && KINDS_FOR[level].includes(registry.get(c.sourceId)?.kind as SourceKind));
+  if (level === 'standard') return definers.length > 0;
+  const origin = (c: (typeof cites)[number]) => c.after ?? c.sourceId;
+  return definers.some((a, i) =>
+    definers.slice(i + 1).some((b) => {
+      if (origin(a) === origin(b)) return false;
+      const x = authorKeys(registry.get(origin(a))?.authors ?? registry.get(a.sourceId)?.authors);
+      const y = authorKeys(registry.get(origin(b))?.authors ?? registry.get(b.sourceId)?.authors);
+      return ![...x].some((k) => y.has(k));
+    }),
+  );
 }
 
 /** Words that end a definition's leading noun phrase: the genus stops where its delimiting characteristic starts. */
@@ -165,7 +238,7 @@ export function measure(content?: Content, today = new Date()) {
     const core = e.roles.filter((r) => r.level === 'core').length;
     const roleOk = e.foundation ? core === 0 : core >= 1 && core <= 4;
     const life = e.lifecycle;
-    const lifeOk = life.length >= 1 && life.length <= 2 && (!life.includes('cross-cutting') || life.length === 1);
+    const lifeOk = life.length >= 1 && life.length <= 2;
     return !roleOk || e.roles.length - core > 4 || !lifeOk;
   });
   // R2: no reversed duplicates of symmetric types (self-links and exact duplicates are impossible in the store).
@@ -203,6 +276,28 @@ export function measure(content?: Content, today = new Date()) {
     }),
   );
 
+  // A1: the authority level rests on sources that define the concept, of the kinds and independence the level needs.
+  // A2 reports entries whose citations would pass a higher level than the one they carry (assign the highest that passes).
+  const a1 = entries.filter((e) => !backs(e.authority, e.sources, registry));
+  const a2 = entries.filter((e) => AUTHORITY_LEVELS.slice(0, AUTHORITY_LEVELS.indexOf(e.authority)).some((l) => backs(l, e.sources, registry)));
+  // E16: a definition's genus is a concept, never the bare kind ("A technique that ...").
+  const e16 = entries.filter((e) => /^(?:an?|the)\s+(?:concept|technique|design|practice|idea|thing)\b/i.test(e.definition.trim())).map((e) => e.id);
+  // R8: a pair of entries carries one link, of one type (MODEL.md §5 precedence picks it).
+  const linksByPair = new Map<string, string[]>();
+  for (const r of relations) linksByPair.set(pairKey(r.fromId, r.toId), [...(linksByPair.get(pairKey(r.fromId, r.toId)) ?? []), r.type]);
+  const r8 = [...linksByPair].filter(([, t]) => t.length > 1).map(([k, t]) => `${k.replace('|', ' ~ ')} (${t.join(', ')})`);
+  // R9 (reported): related to above a fifth of an entry's links is a finding (MODEL.md §5).
+  const linkTypes = new Map<string, RelationType[]>();
+  for (const r of relations) for (const id of [r.fromId, r.toId]) linkTypes.set(id, [...(linkTypes.get(id) ?? []), r.type]);
+  const r9 = [...linkTypes].filter(([, t]) => t.length >= 3 && t.filter((x) => x === 'related_to').length / t.length > 0.2).map(([id]) => id);
+  // E17 (reported): a scope note that names another entry has a reciprocal note there (MODEL.md §4, Z39.19).
+  const escape = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const titleRe = new Map(entries.map((e) => [e.id, new RegExp(`(?<![\\w-])${escape(e.title)}s?(?![\\w-])`, 'i')]));
+  const names = (note: string | undefined, id: string) => Boolean(note && titleRe.get(id)?.test(note));
+  const e17 = entries.flatMap((e) =>
+    e.scopeNote ? entries.filter((o) => o.id !== e.id && o.title.length > 5 && names(e.scopeNote, o.id) && !names(o.scopeNote, e.id)).map((o) => `${e.id} → ${o.id}`) : [],
+  );
+
   // M4c (gated from Phase 5): a written sub-domain, one that holds any real entry, has 3 to 15. M4d reports the rest.
   const perSub = new Map<string, number>();
   for (const e of entries) {
@@ -226,30 +321,38 @@ export function measure(content?: Content, today = new Date()) {
     const share = own.length ? Math.max(0, ...sole.values()) / own.length : 0;
     return share > 0.8 ? [`${d.code} ${pct(share)} of ${own.length}`] : [];
   });
+  const m8 = pathProblems(content?.paths ?? b.paths ?? [], entries, relations);
   const thinOverlaps = NAMED_OVERLAPS.filter(([a, c]) => tagged.filter((e) => e.roles.some((r) => r.role === a) && e.roles.some((r) => r.role === c)).length < 5);
 
   const list = (xs: string[], max = 12) => (xs.length ? xs.slice(0, max).join(', ') + (xs.length > max ? `, and ${xs.length - max} more` : '') : undefined);
+  const items = (xs: string[]) => ({ detail: list(xs), items: xs });
   const metrics: Metric[] = [
-    { id: 'E4', name: 'Entries with at least one source', value: `${entries.length - unsourced.length} of ${entries.length}`, threshold: '100%', pass: !unsourced.length, gate: true, detail: list(unsourced) },
-    { id: 'E8', name: 'Terms and aliases owned by more than one entry', value: String(shared.length), threshold: '0', pass: !shared.length, gate: true, detail: list(shared) },
-    { id: 'E14', name: 'Entries outside the facet limits', value: String(facetBreaks.length), threshold: '0', pass: !facetBreaks.length, gate: true, detail: list(facetBreaks.map((e) => e.id)) },
+    { id: 'E4', name: 'Entries with at least one source', value: `${entries.length - unsourced.length} of ${entries.length}`, threshold: '100%', pass: !unsourced.length, gate: true, ...items(unsourced) },
+    { id: 'E8', name: 'Terms and aliases owned by more than one entry', value: String(shared.length), threshold: '0', pass: !shared.length, gate: true, ...items(shared) },
+    { id: 'E14', name: 'Entries outside the facet limits', value: String(facetBreaks.length), threshold: '0', pass: !facetBreaks.length, gate: true, ...items(facetBreaks.map((e) => e.id)) },
     { id: 'R2', name: 'Reversed duplicates of symmetric links', value: String(reversed.length), threshold: '0', pass: !reversed.length, gate: true },
     { id: 'R3', name: 'Cycles in kind of, part of, or requires', value: String(Number(Boolean(hierarchyCycle)) + Number(Boolean(requiresCycle))), threshold: '0', pass: !hierarchyCycle && !requiresCycle, gate: true, detail: [hierarchyCycle, requiresCycle].filter(Boolean).map((c) => c!.join(' → ')).join('; ') || undefined },
-    { id: 'R4', name: 'Entries with no link inside their own domain', value: String(isolated.length), threshold: '0', pass: !isolated.length, gate: true, detail: list(isolated) },
-    { id: 'R5', name: 'Hierarchical pairs that also carry an associative link', value: String(r5.length), threshold: '0', pass: !r5.length, gate: true, detail: list(r5) },
-    { id: 'R6', name: 'Pairs both contrasting and often confused', value: String(r6.length), threshold: '0', pass: !r6.length, gate: true, detail: list(r6) },
-    { id: 'R7', name: 'Often-confused links whose note states no difference (under 20 characters)', value: String(r7.length), threshold: '0', pass: !r7.length, gate: true, detail: list(r7) },
-    { id: 'E15', name: 'Definitions whose genus is an entry, with no kind of link to it', value: String(e15.length), threshold: '0', pass: !e15.length, gate: true, detail: list(e15) },
-    { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, detail: list(s3) },
-    { id: 'M4c', name: 'Written sub-domains outside 3 to 15 entries', value: String(offSize.length), threshold: '0', pass: !offSize.length, gate: true, detail: list(offSize.map((s) => `${s.ref} ${s.n}`)) },
+    { id: 'R4', name: 'Entries with no link inside their own domain', value: String(isolated.length), threshold: '0', pass: !isolated.length, gate: true, ...items(isolated) },
+    { id: 'R5', name: 'Hierarchical pairs that also carry an associative link', value: String(r5.length), threshold: '0', pass: !r5.length, gate: true, ...items(r5) },
+    { id: 'R6', name: 'Pairs both contrasting and often confused', value: String(r6.length), threshold: '0', pass: !r6.length, gate: true, ...items(r6) },
+    { id: 'R7', name: 'Often-confused links whose note states no difference (under 20 characters)', value: String(r7.length), threshold: '0', pass: !r7.length, gate: true, ...items(r7) },
+    { id: 'E15', name: 'Definitions whose genus is an entry, with no kind of link to it', value: String(e15.length), threshold: '0', pass: !e15.length, gate: true, ...items(e15) },
+    { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, ...items(s3) },
+    { id: 'A1', name: 'Entries whose authority level its defining sources do not back', value: String(a1.length), threshold: '0', pass: !a1.length, gate: true, ...items(a1.map((e) => `${e.id} (${e.authority})`)) },
+    { id: 'E16', name: 'Definitions whose genus is only the kind', value: String(e16.length), threshold: '0', pass: !e16.length, gate: true, ...items(e16) },
+    { id: 'R8', name: 'Pairs carrying more than one link', value: String(r8.length), threshold: '0', pass: !r8.length, gate: true, ...items(r8) },
+    { id: 'M4c', name: 'Written sub-domains outside 3 to 15 entries', value: String(offSize.length), threshold: '0', pass: !offSize.length, gate: true, ...items(offSize.map((s) => `${s.ref} ${s.n}`)) },
     measureIdentifiers(),
     measureRecords(),
-    { id: 'E13', name: 'Entries reviewed within 12 months (6 if emerging)', value: `${entries.length - stale.length} of ${entries.length}`, threshold: '100%', pass: !stale.length, gate: false, detail: list(stale.map((e) => e.id)) },
+    { id: 'A2', name: 'Entries whose sources back a higher authority level than they carry', value: String(a2.length), threshold: '0', pass: !a2.length, gate: false, ...items(a2.map((e) => `${e.id} (${e.authority})`)) },
+    { id: 'R9', name: 'Entries with related to above a fifth of their links (3 or more links)', value: String(r9.length), threshold: '0', pass: !r9.length, gate: false, ...items(r9) },
+    { id: 'E17', name: 'Scope notes naming another entry without a reciprocal note there', value: String(e17.length), threshold: '0', pass: !e17.length, gate: false, ...items(e17) },
+    { id: 'E13', name: 'Entries reviewed within 12 months (6 if emerging)', value: `${entries.length - stale.length} of ${entries.length}`, threshold: '100%', pass: !stale.length, gate: false, ...items(stale.map((e) => e.id)) },
     { id: 'M4d', name: 'Sub-domains with no real entries yet', value: `${unwritten.length} of ${subSizes.length}`, threshold: '0', pass: !unwritten.length, gate: false, detail: 'Phase 5 writes one sub-domain batch at a time (prompts/ENTITIES.md)' },
     { id: 'M7a', name: 'Roles whose core entries span fewer than 3 domains', value: `${narrow.length} of ${ROLES.length}`, threshold: '0', pass: !narrow.length, gate: false, detail: 'Gated from Phase 4 (roles and paths)' },
-    { id: 'M7b', name: 'Domains over 80% sole-core to one role', value: String(dominated.length), threshold: '0', pass: !dominated.length, gate: false, detail: list(dominated) },
+    { id: 'M7b', name: 'Domains over 80% sole-core to one role', value: String(dominated.length), threshold: '0', pass: !dominated.length, gate: false, ...items(dominated) },
     { id: 'M7c', name: 'Named overlaps sharing fewer than 5 entries', value: `${thinOverlaps.length} of ${NAMED_OVERLAPS.length}`, threshold: '0', pass: !thinOverlaps.length, gate: false },
-    { id: 'M8', name: 'Roles with a path through their core entries', value: `0 of ${ROLES.length}`, threshold: '100%', pass: false, gate: false, detail: 'Phase 4 writes one path per role' },
+    { id: 'M8', name: 'Path problems (one path per role, through its core entries, foundations first, ordered by requires)', value: String(m8.length), threshold: '0', pass: !m8.length, gate: true, ...items(m8) },
   ];
   return { metrics, counts: { entries: entries.length, subdomains: subSizes.length, domains: DOMAINS.length, links: relations.length, sources: b.sources.length } };
 }

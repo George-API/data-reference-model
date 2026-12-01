@@ -1,6 +1,6 @@
 import type { DomainContent } from '../types.ts';
 
-// SP Data security and privacy. Wave 1: SP.CL, SP.AC, SP.CR, SP.DI, SP.PR (prompts/ENTITIES.md, 2026-11-25).
+// SP Security and privacy. Wave 1: SP.CL, SP.AC, SP.CR, SP.DI, SP.PR (prompts/ENTITIES.md, 2026-11-25).
 // Placement and why-lines: data/pipeline/batch/security-privacy.json (merged into shared/framework.ts PLACEMENTS by the lead).
 // Sources: server/content/sources.ts (new works listed in the sidecar).
 export const content: DomainContent = {
@@ -26,7 +26,7 @@ export const content: DomainContent = {
       authority: 'standard',
       roles: [],
       foundation: true,
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-27000-2026', 'Information security as preservation of confidentiality, integrity, and availability; the three properties defined', 'cl. 3.1 to 3.4'],
@@ -59,7 +59,7 @@ export const content: DomainContent = {
         { role: 'information-records-manager', level: 'adjacent' },
         { role: 'data-analyst', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-27000-2026', 'Defines confidentiality', 'cl. 3.2'],
@@ -92,7 +92,7 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
         { role: 'information-records-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines data integrity; integrity authentication by authentication code or digital signature', '§2.1, Data integrity; Integrity authentication'],
@@ -424,7 +424,7 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines encryption, decryption, plaintext, ciphertext, and symmetric-key and public-key algorithms', '§2.1'],
@@ -453,7 +453,7 @@ export const content: DomainContent = {
         { role: 'data-architect', level: 'core' },
         { role: 'ml-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines cryptographic key, symmetric, public, and private keys, data-encryption and key-encrypting keys, and cryptoperiod', '§2.1; §5.3'],
@@ -483,7 +483,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'core' },
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines key management, key management system, key states, key update, and key wrapping', '§2.1'],
@@ -777,7 +777,7 @@ export const content: DomainContent = {
       authority: 'standard',
       roles: [],
       foundation: true,
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['eu-gdpr-2016', 'Legal definition of personal data and identifiability; means reasonably likely to be used', 'Art. 4(1); Recital 26'],
@@ -809,7 +809,7 @@ export const content: DomainContent = {
         { role: 'data-analyst', level: 'adjacent' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['acquire'],
       reviewed: '2026-11-25',
       sources: [
         ['eu-gdpr-2016', 'Data subject defined within the definition of personal data; chapter III rights of the data subject', 'Art. 4(1); ch. III heading'],

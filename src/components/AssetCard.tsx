@@ -158,6 +158,7 @@ function Overview({ asset, variant }: { asset: AssetDetail; variant: 'inspector'
                     <cite>{f.title}</cite>
                   )}
                   {f.tail}
+                  {s.defines && <span className="note">Defines the term</span>}
                   {s.section && <span className="note">{s.section}</span>}
                   {s.note && <span className="note">{s.note}</span>}
                 </li>

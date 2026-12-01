@@ -20,9 +20,15 @@ export interface StarterAsset {
   lifecycle: LifecycleStage[];
   reviewed?: string;
   history?: string;
-  /** [sourceId from sources.ts, what the source supports, section (STANDARD.md S3)] */
-  sources: Array<[string, string?, string?]>;
+  /**
+   * [sourceId from sources.ts, what the source supports, section (STANDARD.md S3), defines].
+   * `defines`: the source gives an explicit definition or glossary entry for the concept; `after:<sourceId>`: it does,
+   * but takes that definition from another work, so the two are not independent (docs/MODEL.md §3.4, gate A1).
+   */
+  sources: Array<[string, string?, string?, Defines?]>;
 }
+
+export type Defines = 'defines' | `after:${string}`;
 
 /** [from, type, to, why this connection matters]. Stored once, on side A (docs/MODEL.md §5). */
 export type StarterRelation = [string, RelationType, string, string];

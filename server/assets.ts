@@ -16,6 +16,7 @@ import {
   type RelationType,
   type RoleTag,
   type SearchMatch,
+  type SourceKind,
 } from '../shared/schema.ts';
 
 interface AssetRow {
@@ -118,8 +119,8 @@ function writeChildren(db: DB, id: string, data: AssetData): void {
   db.prepare('DELETE FROM asset_sources WHERE asset_id = ?').run(id);
   const alias = db.prepare('INSERT INTO asset_aliases (asset_id, alias, type, position) VALUES (?, ?, ?, ?)');
   data.aliases.forEach((a, i) => alias.run(id, a.term, a.type, i));
-  const src = db.prepare('INSERT INTO asset_sources (asset_id, source_id, note, section, position) VALUES (?, ?, ?, ?, ?)');
-  data.sources.forEach((s, i) => src.run(id, s.sourceId, s.note ?? null, s.section ?? null, i));
+  const src = db.prepare('INSERT INTO asset_sources (asset_id, source_id, note, section, defines, defined_after, position) VALUES (?, ?, ?, ?, ?, ?, ?)');
+  data.sources.forEach((s, i) => src.run(id, s.sourceId, s.note ?? null, s.section ?? null, s.defines ? 1 : 0, s.after ?? null, i));
 }
 
 /** The stored row's columns for an entry's content. Facets are JSON text; optional fields are null. */
@@ -396,9 +397,9 @@ export function getAsset(db: DB, id: string): AssetDetail {
   const aliases = db.prepare('SELECT alias AS term, type FROM asset_aliases WHERE asset_id = ? ORDER BY position').all(id) as Array<{ term: string; type: AliasType }>;
   const sourceRows = db
     .prepare(
-      `SELECT s.*, x.note, x.section FROM asset_sources x JOIN sources s ON s.id = x.source_id WHERE x.asset_id = ? ORDER BY x.position`,
+      `SELECT s.*, x.note, x.section, x.defines, x.defined_after FROM asset_sources x JOIN sources s ON s.id = x.source_id WHERE x.asset_id = ? ORDER BY x.position`,
     )
-    .all(id) as Array<{ id: string; code: string; title: string; authors: string; year: number | null; edition: string | null; publisher: string | null; url: string | null; note: string | null; section: string | null }>;
+    .all(id) as Array<{ id: string; code: string; title: string; authors: string; year: number | null; edition: string | null; publisher: string | null; url: string | null; kind: string | null; note: string | null; section: string | null; defines: number; defined_after: string | null }>;
 
   const relRows = db
     .prepare(
@@ -459,7 +460,7 @@ export function getAsset(db: DB, id: string): AssetDetail {
     reviewed: a.reviewed ?? undefined,
     history: a.history ?? undefined,
     status: a.status,
-    sources: sourceRows.map((s) => ({ sourceId: s.id, note: s.note ?? undefined, section: s.section ?? undefined })),
+    sources: sourceRows.map((s) => ({ sourceId: s.id, note: s.note ?? undefined, section: s.section ?? undefined, defines: s.defines ? true : undefined, after: s.defined_after ?? undefined })),
     origin: a.origin,
     createdAt: a.created_at,
     updatedAt: a.updated_at,
@@ -474,8 +475,11 @@ export function getAsset(db: DB, id: string): AssetDetail {
       edition: s.edition ?? undefined,
       publisher: s.publisher ?? undefined,
       url: s.url ?? undefined,
+      kind: (s.kind ?? undefined) as SourceKind,
       note: s.note ?? undefined,
       section: s.section ?? undefined,
+      defines: s.defines ? true : undefined,
+      after: s.defined_after ?? undefined,
       usageCount: 0,
     })),
   };

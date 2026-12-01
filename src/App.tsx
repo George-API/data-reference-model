@@ -6,6 +6,7 @@ import { Library } from './views/Library.tsx';
 import { AssetPage } from './views/AssetPage.tsx';
 import { Manage } from './views/Manage.tsx';
 import { About } from './views/About.tsx';
+import { Landing } from './views/Landing.tsx';
 import { Explorer } from './views/Explorer.tsx';
 import { Reference } from './views/Reference.tsx';
 import { Help } from './views/Help.tsx';
@@ -16,7 +17,7 @@ import { FRAMEWORK } from '../shared/framework.ts';
 /** Primary destinations, in the order of the work: find, inspect the standard, connect, learn. */
 const NAV: ReadonlyArray<{ href: string; label: string; active: (path: string) => boolean }> = [
   { href: '/', label: 'Library', active: (p) => p === '/' || p.startsWith('/asset') },
-  { href: '/reference', label: 'Reference', active: (p) => p === '/reference' },
+  { href: '/index', label: 'Index', active: (p) => p === '/index' },
   { href: '/explore', label: 'Explorer', active: (p) => p === '/explore' },
   { href: '/paths', label: 'Paths', active: (p) => p.startsWith('/paths') },
 ];
@@ -46,8 +47,9 @@ export function App() {
   else if ((m = match('/asset/:id', path))) view = <AssetPage key={m.id} id={m.id!} />;
   else if (path === '/manage') view = <Manage />;
   else if (path === '/about') view = <About />;
+  else if (path === '/home') view = <Landing />;
   else if (path === '/explore') view = <Explorer />;
-  else if (path === '/reference') view = <Reference />;
+  else if (path === '/index') view = <Reference />;
   else if (path === '/help') view = <Help />;
   else if (path === '/paths') view = <PathsList />;
   else if ((m = match('/paths/:id', path))) view = <PathView key={m.id} id={m.id!} />;

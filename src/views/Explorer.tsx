@@ -7,7 +7,7 @@ import { placeLabels, topPerGroup, type Box } from '../lib/labels.ts';
 import { AuthorityBadge, DomainTag, ErrorNotice, Link, Select, Skeleton, TypeTag, domainColor, useMeta } from '../components/ui.tsx';
 import { RELATION_LABEL, type AssetDetail, type Domain, type ModelGraph, type PathSummary } from '../../shared/vocab.ts';
 import { LIFECYCLE } from '../../shared/framework.ts';
-import type { LifecycleStage } from '../../shared/vocab.ts';
+import { ROLES, type LifecycleStage } from '../../shared/vocab.ts';
 
 interface Pos {
   x: number;
@@ -141,6 +141,9 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
   }, [layoutKey]);
 
   const pathIds = pathId ? (pathList?.find((p) => p.id === pathId)?.entries ?? []).filter((id) => visible.entries.some((e) => e.id === id)) : null;
+  // A role's path runs through that role's core entries (MODEL.md §7); the rest of its core stays lit around the route.
+  const role = pathId ? ROLES.find((r) => r === pathId) : undefined;
+  const roleIds = role ? new Set(visible.entries.filter((e) => e.foundation || e.roles.some((r) => r.role === role && r.level === 'core')).map((e) => e.id)) : null;
   // The lifecycle facet on the field map: the entries that act at one stage stay lit, wherever they live.
   const stageIds = stage ? new Set(visible.entries.filter((e) => e.lifecycle.includes(stage as LifecycleStage)).map((e) => e.id)) : null;
 
@@ -155,13 +158,14 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
         lens={lens}
         setParams={setParams}
         pathId={pathId}
+        coreCount={roleIds?.size ?? null}
         stage={stage}
         pathList={pathList ?? []}
       />
       <div className="ex-body">
       <Stage
         pathIds={pathIds}
-        stageIds={stageIds}
+        litIds={roleIds ?? (pathIds ? new Set(pathIds) : stageIds)}
         panelOpen={Boolean(focus && visible.entries.some((e) => e.id === focus))}
         layoutKey={layoutKey}
         entries={visible.entries}
@@ -274,8 +278,9 @@ function clusterLayout(nodes: GNode[], edges: Edge[], domains: Domain[], radius:
 
 // ───────────── Toolbar: mode and path ─────────────
 
-function Toolbar({ domains, lens, setParams, pathId, stage, pathList }: { pathId: string | null; stage: string | null; pathList: PathSummary[]; domains: Domain[]; lens: string | null; setParams: (p: Record<string, string | null>) => void }) {
+function Toolbar({ domains, lens, setParams, pathId, coreCount, stage, pathList }: { pathId: string | null; coreCount: number | null; stage: string | null; pathList: PathSummary[]; domains: Domain[]; lens: string | null; setParams: (p: Record<string, string | null>) => void }) {
   const lensDomain = lens ? domains.find((d) => d.id === lens) : null;
+  const path = pathId ? pathList.find((p) => p.id === pathId) : undefined;
   return (
     <div className="ex-toolbar">
       <div className="ex-row">
@@ -301,6 +306,14 @@ function Toolbar({ domains, lens, setParams, pathId, stage, pathList }: { pathId
             onChange={(v) => setParams({ stage: v || null, path: null, focus: null, hops: null })}
           />
         </span>
+        {path && (
+          <span className="ex-lens">
+            {path.steps} steps{coreCount !== null && <> through {coreCount} core entries</>}
+            <Link className="btn btn-quiet btn-sm" href={`/paths/${path.id}`}>
+              Walk the path <Icon name="chevron" />
+            </Link>
+          </span>
+        )}
         {lensDomain && (
           <span className="ex-lens">
             Showing <b>{lensDomain.name}</b> and its neighbours
@@ -322,7 +335,7 @@ const OVERVIEW_ZOOM = 1.3;
 
 function Stage({
   pathIds,
-  stageIds,
+  litIds,
   panelOpen,
   layoutKey,
   entries,
@@ -339,7 +352,8 @@ function Stage({
   onDrag,
 }: {
   pathIds: string[] | null;
-  stageIds: Set<string> | null;
+  /** Entries that stay lit while a path or stage is chosen; the rest dim. */
+  litIds: Set<string> | null;
   panelOpen: boolean;
   layoutKey: string;
   entries: ModelGraph['entries'];
@@ -456,7 +470,7 @@ function Stage({
   );
   const showLabel = (id: string) => labelled.has(id);
   const pathSet = new Set(pathIds ?? []);
-  const dim = (id: string) => (active ? id !== active && !neighbours.has(id) : pathIds ? !pathSet.has(id) : stageIds ? !stageIds.has(id) : false);
+  const dim = (id: string) => (active ? id !== active && !neighbours.has(id) : litIds ? !litIds.has(id) : false);
   const [edgeHover, setEdgeHover] = useState<{ id: string; x: number; y: number } | null>(null);
   const edgeById = new Map(links.map((r) => [r.id, r]));
 

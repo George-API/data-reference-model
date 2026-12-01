@@ -15,7 +15,7 @@ Anyone can find an idea in seconds, understand it from one screen, trust where i
 
 It has two parts:
 - **The reference:** the information model and its entries.
-- **The application** that publishes it: Library, Reference, Explorer, and Paths.
+- **The application** that publishes it: Library, Index, Explorer, and Paths.
 
 The content is the product; the application exists to make it usable.
 

@@ -1,6 +1,6 @@
 # Data Reference Model
 
-The Data Reference Model (`data-reference-model`) is an open, authoritative reference for modern data work: the concepts, terms, techniques, patterns, and architectures a wide-breadth data expert needs, each defined once, placed once in one information model, sourced, connected, and given a permanent identifier. The application (Library, Reference, Explorer, Paths) publishes it so anyone can find an idea in seconds, understand it from one screen, trust where it comes from, and see how it relates to the rest of the field. The content is the product; the application exists to make it usable. Full mission, scope, and commitments: `docs/VISION.md`.
+The Data Reference Model (`data-reference-model`) is an open, authoritative reference for modern data work: the concepts, terms, techniques, patterns, and architectures a wide-breadth data expert needs, each defined once, placed once in one information model, sourced, connected, and given a permanent identifier. The application (Library, Index, Explorer, Paths) publishes it so anyone can find an idea in seconds, understand it from one screen, trust where it comes from, and see how it relates to the rest of the field. The content is the product; the application exists to make it usable. Full mission, scope, and commitments: `docs/VISION.md`.
 
 ## Project status
 
@@ -20,6 +20,7 @@ Read only what the task needs.
 | `docs/MODEL.md` | How knowledge is organised: tiers, facets, entries, relations, identifiers |
 | `docs/STANDARD.md` | The testable quality bar for the model and every entry |
 | `docs/research/FRAMEWORKS.md` | The evidence the model is built on (Phase 1 output) |
+| `docs/research/LANDSCAPE.md` | Which concepts today's platforms, tools, and formats imply, and the gaps in the tree (rerun each release) |
 | `docs/ARCHITECTURE.md` | The engine: structure and technical decisions |
 | `docs/DESIGN.md` | The design rules: calm, monochrome, read-only |
 | `prompts/SETUP.md` | Phase 0 |

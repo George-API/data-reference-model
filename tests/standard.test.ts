@@ -1,7 +1,7 @@
 // Enforces the entry gates of docs/STANDARD.md §7 on the starter content, and proves each gate fails when its
 // rule is broken, so a passing run means something. Model gates live in tests/model.test.ts.
 import { describe, expect, it } from 'vitest';
-import { findCycle, genusOf, measure, type Content } from '../scripts/metrics.ts';
+import { findCycle, genusOf, measure, pathProblems, type Content } from '../scripts/metrics.ts';
 import { starterBundle } from '../server/content/index.ts';
 import { DOMAINS, PLACEMENT } from '../shared/framework.ts';
 
@@ -23,7 +23,7 @@ describe('the standard', () => {
   const { metrics } = measure();
 
   it('measures every gate STANDARD.md §7 names for entries', () => {
-    expect(metrics.filter((m) => m.gate).map((m) => m.id)).toEqual(['E4', 'E8', 'E14', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'E15', 'S3', 'M4c', 'C1c', 'C2']);
+    expect(metrics.filter((m) => m.gate).map((m) => m.id)).toEqual(['E4', 'E8', 'E14', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'E15', 'S3', 'A1', 'E16', 'R8', 'M4c', 'C1c', 'C2', 'M8']);
   });
 
   it.each(metrics.filter((m) => m.gate).map((m) => m.id))('passes gate %s', (id) => {
@@ -43,7 +43,7 @@ describe('the standard', () => {
 
   it('fails E14 outside the facet limits', () => {
     const c = base();
-    entry(c, CONCEPT).lifecycle = ['cross-cutting', 'use'];
+    entry(c, CONCEPT).lifecycle = ['plan', 'store', 'use'];
     expect(gate(c, 'E14').pass).toBe(false);
   });
 
@@ -112,6 +112,51 @@ describe('the standard', () => {
     expect(gate(e, 'S3').pass).toBe(false);
   });
 
+  it('fails A1 unless defining sources of the right kind, and independent, back the authority level', () => {
+    const only = (c: Content) => ({ ...c, entries: [entry(c, CONCEPT)], relations: [] });
+    const c = base();
+    c.sources.push(
+      { id: 'std-1', year: 2020, edition: '1st', kind: 'standard', authors: 'ISO/IEC JTC 1' },
+      { id: 'book-1', year: 2020, edition: '1st', kind: 'book', authors: 'A. Smith, B. Jones' },
+      { id: 'paper-1', year: 2021, edition: '1st', kind: 'paper', authors: 'C. Brown; B. Jones' },
+      { id: 'paper-2', year: 2022, edition: '1st', kind: 'paper', authors: 'D. Green' },
+      { id: 'blog-1', year: 2023, edition: '1st', kind: 'practitioner', authors: 'E. White' },
+      { id: 'vendor-1', year: 2023, edition: '1st', kind: 'vendor', authors: 'F. Black' },
+    );
+    const e = entry(c, CONCEPT);
+    const cite = (sourceId: string, defines = true, after?: string) => ({ sourceId, section: '§1', defines, ...(after && { after }) });
+    const a1 = (authority: typeof e.authority, sources: typeof e.sources) => ((e.authority = authority), (e.sources = sources), gate(only(c), 'A1').pass);
+    // standard: one defining standard; a standard that only uses the term does not count.
+    expect(a1('standard', [cite('std-1')])).toBe(true);
+    expect(a1('standard', [cite('std-1', false), cite('book-1')])).toBe(false);
+    // established: two independent defining books or papers; a shared author or a borrowed definition is not independent.
+    expect(a1('established', [cite('book-1'), cite('paper-2')])).toBe(true);
+    expect(a1('established', [cite('book-1'), cite('paper-1')])).toBe(false);
+    expect(a1('established', [cite('book-1'), cite('paper-2', true, 'book-1')])).toBe(false);
+    expect(a1('established', [cite('book-1'), cite('blog-1')])).toBe(false);
+    // emerging: two independent non-vendor definers of any kind.
+    expect(a1('emerging', [cite('blog-1'), cite('paper-2')])).toBe(true);
+    expect(a1('emerging', [cite('blog-1'), cite('vendor-1')])).toBe(false);
+    // A2 reports an entry that carries a lower level than its sources back.
+    e.authority = 'emerging';
+    e.sources = [cite('std-1')];
+    expect(measure(only(c)).metrics.find((m) => m.id === 'A2')!.pass).toBe(false);
+  });
+
+  it('fails E16 when the genus is only the kind, and R8 when a pair carries two links', () => {
+    const c = base();
+    entry(c, CONCEPT).definition = 'A concept that describes how fit data is for its use.';
+    expect(gate(c, 'E16').pass).toBe(false);
+    const d = base();
+    d.relations = [
+      { fromId: CONCEPT, toId: TECHNIQUE, type: 'related_to', note: 'x' },
+      { fromId: TECHNIQUE, toId: CONCEPT, type: 'requires', note: 'y' },
+    ];
+    expect(gate(d, 'R8').pass).toBe(false);
+    d.relations.pop();
+    expect(gate(d, 'R8').pass).toBe(true);
+  });
+
   it('fails M4c when a written sub-domain holds fewer than 3 real entries, and ignores empty ones', () => {
     const c = base();
     expect(gate(c, 'M4c').pass).toBe(true);
@@ -120,6 +165,26 @@ describe('the standard', () => {
     c.entries.push({ ...entry(c, CONCEPT), id: 'real-entry', title: 'Real entry', aliases: [] });
     c.placement = new Map([...PLACEMENT, ['real-entry', empty]]);
     expect(gate(c, 'M4c').pass).toBe(false);
+  });
+
+  it('fails M8 on a missing path, a step not core to the role, a late foundation, a repeat, or a prerequisite after its user', () => {
+    // A small world: one role path over four entries, where c requires b and b requires the foundation f.
+    const e = (id: string, foundation: boolean, core = true) =>
+      ({ ...entry(base(), CONCEPT), id, foundation, roles: foundation ? [] : [{ role: 'data-steward', level: core ? 'core' : 'adjacent' }] }) as Content['entries'][number];
+    const world = [e('f', true), e('b', false), e('c', false), e('x', false, false)];
+    const links: Content['relations'] = [{ fromId: 'c', toId: 'b', type: 'requires' }, { fromId: 'b', toId: 'f', type: 'requires' }];
+    const steward = (...ids: string[]) => [{ id: 'data-steward', steps: ids.map((assetId) => ({ assetId })) }];
+    const own = (ids: string[]) => pathProblems(steward(...ids), world, links).filter((p) => p.startsWith('data-steward'));
+    expect(own(['f', 'b', 'c'])).toEqual([]);
+    expect(pathProblems([], world, links)).toContain('data-steward: 0 paths');
+    expect(own(['f', 'b', 'x'])).toEqual(['data-steward step 3: x is not core to the role']);
+    expect(own(['b', 'f'])).toContain('data-steward step 2: foundation f after a non-foundation step');
+    expect(own(['f', 'b', 'b'])).toContain('data-steward: an entry appears twice');
+    // Transitive: c needs f through b, which is off the path.
+    expect(own(['c', 'f'])).toContain('data-steward step 1: c comes before its prerequisite f');
+    const c = base();
+    c.paths = [];
+    expect(gate(c, 'M8').pass).toBe(false);
   });
 
   it('finds cycles of any length, and none in a chain', () => {

@@ -632,7 +632,7 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
         ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', '§4.1; §4.2; §4.3; §6; §7'],

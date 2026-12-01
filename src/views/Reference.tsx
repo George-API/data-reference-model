@@ -4,7 +4,7 @@ import { ErrorNotice, PageHead, Skeleton, useMeta } from '../components/ui.tsx';
 import type { ModelGraph } from '../../shared/vocab.ts';
 import { ReferenceView } from './FrameworkReference.tsx';
 
-/** Reference: the whole catalogue as one compact table of icons, rows by sub-domain, columns by lifecycle stage. */
+/** Index: the whole catalogue as one compact table of icons, rows by sub-domain, columns by lifecycle stage. */
 export function Reference() {
   const { data, error, reload } = useQuery<ModelGraph>('/model');
   const { domains } = useMeta();
@@ -29,11 +29,11 @@ export function Reference() {
       else next.set(k, v);
     }
     const s = next.toString();
-    navigate(s ? `/reference?${s}` : '/reference', { replace: true });
+    navigate(s ? `/index?${s}` : '/index', { replace: true });
   };
   return (
-    <div className="fw">
-      <PageHead title="Reference" readout={`${data.entries.length} entries · ${data.subdomains.length} sub-domains`} />
+    <div className="fw index">
+      <PageHead title="Index" readout={`${data.entries.length} entries · ${data.subdomains.length} sub-domains`} />
       <ReferenceView graph={data} domains={domains} params={params} set={set} />
     </div>
   );

@@ -68,7 +68,7 @@ const ENTITIES: Entity[] = [
       ['authority', 'enum', '', 'standard · established · emerging'],
       ['roles', 'json', '', 'Core and adjacent roles (1 to 4 core)'],
       ['foundation', 'boolean', '', 'Core for every role, in place of a list'],
-      ['lifecycle', 'json', '', 'One or two stages, or cross-cutting'],
+      ['lifecycle', 'json', '', 'The one or two stages where it primarily acts'],
       ['reviewed', 'date', '', 'Last checked against its sources'],
       ['status', 'enum', '', 'draft · published'],
       ['origin', 'enum', '', 'starter · user'],

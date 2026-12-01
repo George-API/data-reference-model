@@ -19,12 +19,12 @@ if (!executablePath) throw new Error('No Chrome/Edge found; set CHROME_PATH');
 const ROUTES = [
   '/', '/?sort=name', '/?domain=data-quality', '/?sel=data-cleansing', '/?q=quality',
   '/asset/data-cleansing', '/explore', '/explore?focus=data-cleansing',
-  '/reference', '/reference?node=e:data-profiling',
+  '/index', '/index?node=e:data-profiling',
   '/paths', '/paths/judging-data-quality', '/about', '/about?view=information', '/about?view=data', '/help', '/manage', '/new',
 ];
 /** In-app swaps: click a control and watch everything that was already on screen. */
 const SWAPS = [
-  ['/', '.hdr-nav a[href="/reference"]'], ['/reference', '.hdr-nav a[href="/explore"]'], ['/explore', '.hdr-nav a[href="/paths"]'],
+  ['/', '.hdr-nav a[href="/index"]'], ['/index', '.hdr-nav a[href="/explore"]'], ['/explore', '.hdr-nav a[href="/paths"]'],
   ['/paths', '.hdr-nav a[href="/"]'], ['/', '.hdr-aux a[href="/about"]'],
   ['/', '.page-head .fbar-item:nth-child(3)'],
   ['/about', '.page-head .seg button:nth-child(2)'], ['/about?view=information', '.page-head .seg button:nth-child(3)'], ['/about?view=data', '.page-head .seg button:nth-child(1)'],

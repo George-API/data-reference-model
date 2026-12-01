@@ -19,6 +19,7 @@
     "db:check": "tsx server/cli.ts check",
     "db:export": "tsx server/cli.ts export",
     "metrics": "tsx scripts/metrics.ts",
+    "preflight": "tsx scripts/preflight.ts",
     "mint": "tsx scripts/mint.ts"
   },
   "dependencies": {

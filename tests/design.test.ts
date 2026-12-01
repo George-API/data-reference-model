@@ -1,4 +1,4 @@
-// Enforces docs/product/DESIGN.md §2: greyscale everywhere, hue only in tokens and the Explorer palette.
+// Enforces docs/product/DESIGN.md §2: greyscale everywhere, hue only in tokens and the domain palette (Explorer and Index).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
@@ -15,7 +15,7 @@ describe('the design rules', () => {
   it('uses colour only in token declarations and the Explorer palette', () => {
     const offenders = css.split('\n').flatMap((line, i) => {
       const text = line.trim();
-      if (text.startsWith('--') || text.startsWith('.explorer {')) return [];
+      if (text.startsWith('--') || /^\.explorer(, \.index)? \{/.test(text)) return [];
       const hexes = text.match(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g) ?? [];
       const hsl = [...text.matchAll(/hsl\(\s*\d+[ ,]+(\d+)%/g)].map((m) => Number(m[1]));
       const coloured = hexes.some((h) => chroma(h) > 0.08) || hsl.some((sat) => sat > 8);

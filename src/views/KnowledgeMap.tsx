@@ -40,13 +40,13 @@ const PARTS: Record<PartId, Part> = {
     id: 'domains', name: 'Domains', icon: 'database', count: (g) => g.counts.domains,
     role: 'The broad questions about data, the one tree every idea is filed in once and cited from.',
     why: 'An idea lives where the question it answers lives, so you always know where to find it and what it is about.',
-    go: { label: 'Open the reference', href: '/reference' },
+    go: { label: 'Open the Index', href: '/index' },
   },
   subdomains: {
     id: 'subdomains', name: 'Sub-domains', icon: 'list', count: (g) => g.counts.subdomains,
     role: 'Sharper questions inside each domain.',
     why: 'Small, coherent groups are easier to hold in mind than one long list. Each answers one sharper question.',
-    go: { label: 'Open the reference', href: '/reference' },
+    go: { label: 'Open the Index', href: '/index' },
   },
   entries: {
     id: 'entries', name: 'Entries', icon: 'library', count: (g) => g.counts.entries,
@@ -58,7 +58,7 @@ const PARTS: Record<PartId, Part> = {
     id: 'types', name: 'Kinds', icon: 'concept', count: () => ASSET_TYPES.length,
     role: 'What kind of idea it is: a practice, a technique, a design, or a concept.',
     why: 'The kind tells you how to use an idea: organise with it, perform it, build it, or understand it.',
-    go: { label: 'Open the reference', href: '/reference' },
+    go: { label: 'Open the Index', href: '/index' },
   },
   lifecycle: {
     id: 'lifecycle', name: 'Lifecycle', icon: 'cycle', count: () => LIFECYCLE_STAGES.length,
@@ -80,7 +80,7 @@ const PARTS: Record<PartId, Part> = {
   },
   paths: {
     id: 'paths', name: 'Paths', icon: 'route', count: (g) => g.counts.paths,
-    role: 'Ordered routes that build one mental model step by step.',
+    role: 'One ordered route per data role, through its core entries, foundations first.',
     why: 'Order matters: each step gives the next one something to attach to.',
     go: { label: 'Start a path', href: '/paths' },
   },

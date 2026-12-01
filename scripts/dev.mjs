@@ -2,22 +2,43 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createServer } from 'node:net';
 
+// Default settings: the API on 4317 and the web app on 5173 (vite.config.ts, strictPort), unless PORT is set for the API.
 const API_PORT = Number(process.env.PORT ?? 4317);
+const WEB_PORT = 5173;
 
-// Fail fast with a clear message when an earlier server still holds the API port.
-const free = await new Promise((resolve) => {
-  const probe = createServer()
-    .once('error', () => resolve(false))
-    .once('listening', () => probe.close(() => resolve(true)))
-    .listen(API_PORT, '127.0.0.1');
-});
-if (!free) {
-  console.error(
-    `Port ${API_PORT} is already in use, probably by an earlier \`npm run dev\` or \`npm start\`.\n` +
-      `Stop that process, or run on another port: PORT=4318 npm run dev`,
-  );
+/** True when nothing listens on the port, on IPv4 or IPv6 (Vite binds localhost, which may be either). */
+const isFree = (port, host) =>
+  new Promise((resolve) => {
+    const probe = createServer()
+      .once('error', (e) => resolve(e.code === 'EADDRNOTAVAIL')) // no such interface: nothing can hold it there
+      .once('listening', () => probe.close(() => resolve(true)))
+      .listen(port, host);
+  });
+
+/** The process id holding a port, where the platform can say (Windows netstat), for a precise message. */
+const holder = (port) => {
+  if (process.platform !== 'win32') return null;
+  const out = spawnSync('netstat', ['-ano'], { encoding: 'utf8' }).stdout ?? '';
+  const line = out.split('\n').find((l) => /LISTENING/.test(l) && new RegExp(`:${port}\\s`).test(l));
+  return line?.trim().split(/\s+/).at(-1) ?? null;
+};
+
+// Fail fast with a clear message when an earlier server still holds either port, rather than drifting to another.
+const busy = [];
+for (const [name, port, hosts] of [
+  ['API', API_PORT, ['127.0.0.1']],
+  ['web app', WEB_PORT, ['127.0.0.1', '::1']],
+]) {
+  const free = (await Promise.all(hosts.map((h) => isFree(port, h)))).every(Boolean);
+  if (!free) busy.push({ name, port, pid: holder(port) });
+}
+if (busy.length) {
+  for (const b of busy) console.error(`Port ${b.port} (${b.name}) is already in use${b.pid ? ` by process ${b.pid}` : ''}, probably by an earlier \`npm run dev\` or \`npm start\`.`);
+  const pids = busy.map((b) => b.pid).filter(Boolean);
+  console.error(pids.length && process.platform === 'win32' ? `Stop it with: taskkill /PID ${[...new Set(pids)].join(' /PID ')} /T /F` : 'Stop that process, then run npm run dev again.');
   process.exit(1);
 }
+console.log(`Starting: web app http://localhost:${WEB_PORT} · API http://127.0.0.1:${API_PORT}`);
 
 const opts = { stdio: 'inherit', shell: true };
 const procs = [

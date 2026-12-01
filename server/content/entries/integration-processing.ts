@@ -1,6 +1,6 @@
 import type { DomainContent } from '../types.ts';
 
-// IP Data integration and processing. Wave 1: IP.IC, IP.TR, IP.PM, IP.PO, IP.DO, IP.SS (prompts/ENTITIES.md, 2026-11-25).
+// IP Integration. Wave 1: IP.IC, IP.TR, IP.PM, IP.PO, IP.DO, IP.SS (prompts/ENTITIES.md, 2026-11-25).
 // Placement, why-lines, sources, icons, and cross-domain links: data/pipeline/batch/integration-processing.json (merged by the lead).
 export const content: DomainContent = {
   domainId: 'integration-processing',
@@ -261,6 +261,70 @@ export const content: DomainContent = {
         ['halevy-2006', 'Mappings as semantic relationships between mediated and source schemas; semi-automatic schema mapping, AI-complete', '§2; §3.1'],
       ],
     },
+    // IP.TR top-up (2026-11-25)
+    {
+      id: 'extract-load-transform',
+      title: 'extract, load, transform',
+      type: 'technique',
+      aliases: [{ term: 'ELT', type: 'abbreviation' }],
+      definition:
+        'A data pipeline that copies data from their sources into the target store in the form the sources provide, and transforms them there only after they have been loaded.',
+      scopeNote:
+        'The order matters: data reach the target before any transformation. Transforming data on the way, so that the target receives only conforming data, is extract, transform, load, the contrast. Hybrids that transform partly before and partly after loading (EtLT) are described here.',
+      explanation:
+        'Himpe describes ELT as a process pattern closely related to data lakes: data are extracted from a source system, loaded as they are into the destination system, and transformed on demand. In ETL, by contrast, data are transformed to fit the destination’s schema before they are loaded. Mbata, Sripada, and Zhong describe the same order: raw data are extracted and loaded into places such as data warehouses and data lakes before transformation, and they note that big data pipelines often prefer it to ETL. NIST names the ETL/ELT cycle and describes the underlying shift: a warehouse stores data after preparing them, while a big data volume system stores data immediately in original form and prepares them when they are read (schema on read). Himpe also uses a hybrid, EtLT, that transforms data partly to fit the target’s schema while keeping the raw data for later transformation.',
+      use: 'Use it when the target store can do the transformation work at scale and keeping the raw source data has value: new questions, reprocessing history after a rule changes, or audit. Land raw data in a separate area with restricted access, and build the transformed tables from it with versioned, tested code.',
+      example:
+        'A retailer copies each night’s orders, stock levels, and web events unchanged into raw tables in its warehouse. Transformations run inside the warehouse afterwards to build cleaned sales tables; when the rule for counting a returned order changes, the team rebuilds three years of sales from the raw tables.',
+      watchOut:
+        'Fact: the defining sources differ on timing (S2): Himpe has data transformed on demand, while Mbata and colleagues say only that transformation follows loading. Fact: NIST contrasts warehouses, which persist data after preparation, with volume systems that store raw data first and prepare them on read. Inference: the raw area holds whatever the sources send, including defects and personal data, so access controls and quality checks must cover it, not only the transformed tables. Inference: because the raw data are kept, a corrected rule can be re-applied to history, which ETL allows only if raw extracts are kept as well.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['himpe-2024', 'Defines ELT: extract from a source, load as-is into the destination, transform on demand; the ETL contrast; the EtLT hybrid', '§5.1.1 Data-Lake Architecture', 'defines'],
+        ['mbata-2024', 'Defines ELT: raw data extracted and loaded into warehouses or lakes before transformation; the ETL contrast; preferred for big data', '§2; §4.1', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Warehouses persist data after preparation; volume systems store data in original form and prepare on read (schema on read)', '§2; §5.3.1'],
+        ['nist-sp-1500-6r2-2019', 'Extraction in collection and transformation in preparation within the ETL/ELT cycle', '§4.1.2.1, §4.1.2.2'],
+      ],
+    },
+    {
+      id: 'incremental-loading',
+      title: 'incremental loading',
+      type: 'technique',
+      aliases: [{ term: 'incremental load', type: 'synonym' }],
+      definition:
+        'A loading technique that, once an initial load has populated a target store, propagates to it only the records created, updated, or deleted in the sources since the previous run.',
+      scopeNote:
+        'Covers applying source changes to a target in a pipeline. Rerunning the initial load and comparing the result with the target (full reloading) is the contrast described here. Keeping a materialised view up to date inside one database is incremental view maintenance, a section of materialised view (AS.QP).',
+      explanation:
+        'Jörg and Dessloch name three ways to fill a data warehouse. The initial load is its very first population, usually extracting the sources exhaustively. Full reloading reruns that job and compares the result with the warehouse, which is inefficient because only a small fraction of source data changes between cycles. Incremental loading captures the changes at the sources and propagates only those. It needs dedicated jobs, which tend to be far more complex than initial-load jobs, and it depends on change data capture: reading the database log, audit columns that record when a row last changed, or comparing snapshots. They also note that it differs from incremental maintenance of materialised views, which works inside one database at commit time with full knowledge of the changes. Henke and colleagues give the same definition for a hospital research database: after an initial load, process only the records created, updated, or deleted since the last run. Their process lets the user switch between bulk and incremental loading, reads only the changed records, and checks each one against the target so that no duplicates or obsolete records remain.',
+      use: 'Use it when sources are large and only a small part changes between runs. Start with a full initial load, record the point each run reached, take only the changes since then, and apply them keyed on the record identifier, so that repeating a run leaves the same result. Keep a full reload as the fallback.',
+      example:
+        'A research database receives patient records from a hospital. The first run loads all 3 million records. Each night after that, the job reads only the records whose last-updated time falls after the previous run, removes their old versions from the target, and writes the new ones, finishing in minutes rather than hours.',
+      watchOut:
+        'Fact: Jörg and Dessloch note that audit columns cannot detect deletions, and that a single audit column cannot tell an insert from an update. Fact: Henke and colleagues report that an incremental run took 87.5% less time than the bulk load for one day of changes and gave the same data, and recommend a bulk load for the initial load. Fact: they also report that assigning new identifiers on every incremental run reached the target’s maximum identifier, a failure the bulk load did not have. Inference: a change that one run misses stays wrong in the target indefinitely, since nothing reloads that record; compare counts or totals with the source from time to time. Inference: a run repeated after a failure must not apply the same changes twice.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['jorg-dessloch-2009', 'Defines initial load, full reloading, and incremental loading; dedicated, more complex jobs; CDC approaches and their limitations; difference from view maintenance', 'Abstract; §1; §2.2; §3.2', 'defines'],
+        ['henke-2023', 'Defines incremental loading as processing only records created, updated, or deleted since the last run after an initial load; requirements; 87.5% less time; identifier exhaustion', 'Introduction; Methods; Results; Discussion', 'defines'],
+        ['vassiliadis-2009', 'Bulk loading at first construction and incrementally in everyday maintenance; the delta relation of insertions, deletions, and updates', 'Research efforts concerning data loading tasks'],
+      ],
+    },
 
     // IP.PM Processing models
     {
@@ -504,7 +568,7 @@ export const content: DomainContent = {
         { role: 'data-architect', level: 'adjacent' },
         { role: 'data-scientist', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
         ['beyer-2018-srw', 'Multiple stages, each a separate process with dependencies; reprocessing after failure; freshness and correctness targets', 'ch. 13, Pipeline Applications; Pipeline Best Practices'],
@@ -597,7 +661,7 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
         { role: 'data-scientist', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
         ['fowler-ci-2024', 'Defines it: merging into a shared codebase at least daily, each integration verified by an automated build with tests; semi-integration', 'Opening definition; sidebar Semi-Integration'],
@@ -627,7 +691,7 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
         { role: 'data-architect', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
         ['fowler-cd-2013', 'Defines it: software that can be released to production at any time; indicators; deployment pipeline; contrast with continuous deployment', 'Full article'],
@@ -655,7 +719,7 @@ export const content: DomainContent = {
         { role: 'data-architect', level: 'adjacent' },
         { role: 'ml-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['fowler-iac-2016', 'Defines it: infrastructure defined through source code treated like software; definition files; snowflake servers', 'Full article'],
@@ -688,11 +752,44 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
         { role: 'analytics-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
         ['sato-canary-2014', 'Defines it: rolling out to a small subset of users first; routing, rollback, capacity testing; phased or incremental rollout', 'Full article'],
         ['beyer-2018-srw', 'Canarying partially deploys a pipeline and monitors results; skipping production writes; waiting for a full cycle', 'ch. 13, Canarying'],
+      ],
+    },
+    // IP.DO top-up (2026-11-25)
+    {
+      id: 'dataops',
+      title: 'DataOps',
+      type: 'practice',
+      aliases: [],
+      definition:
+        'A set of practices, processes, and technologies that applies automation and the methods of agile software engineering and DevOps across the data analytics life cycle, to deliver results of higher quality faster and to build a culture of collaboration and continuous improvement.',
+      scopeNote:
+        'Covers the practice as a whole for data and analytics work. Operating machine learning models is MLOps (ML.OP); checks on the data themselves are DQ.VM.',
+      explanation:
+        'Ereth found no generally accepted definition and proposed a working one: a set of practices, processes, and technologies that combines an integrated, process-oriented perspective on data with automation and methods from agile software engineering to improve quality, speed, and collaboration and promote continuous improvement. He describes it as a collection of practices and technologies rather than one method or tool, with data-driven improvement, reuse, testing, and monitoring as key principles. Munappy and colleagues, from a multivocal literature review and a case study at a telecommunications company, define it as an approach that accelerates the delivery of high-quality results by automating and orchestrating the stages of the data life cycle, adopting practices from agile software engineering and DevOps. They note that, unlike DevOps for software, it must manage both data and code, and they describe stages of evolution from ad hoc data collection through data pipelines, agile data science, and continuous testing and monitoring, to DataOps. Continuous integration and continuous delivery are among the practices it draws on.',
+      use: 'Adopt it when analytics changes are slow, manual, or often break. Keep pipeline and analytics code under version control, test code and data automatically on every change, deliver changes through one repeatable path, monitor pipelines in production with alerts, and have the people who produce and consume data work together in short cycles.',
+      example:
+        'Analysts at an operator used to download raw extracts by hand and rebuild reports for each request. The team moves the steps into versioned pipelines with automated tests on both code and data, deploys every change through one automated path, and adds alerts when a stage fails, so a new measure reaches the dashboard in days rather than weeks.',
+      watchOut:
+        'Fact: Ereth and Munappy and colleagues each report that no clear, generally accepted definition existed, and both drew partly on practitioner and grey literature. Fact: Ereth offers his definition as a starting point, not a final one; Munappy and colleagues say theirs mostly aligns with it. Fact: Munappy and colleagues report organisational restructuring, a shortage of staff skilled in both analytics and DevOps, and data silos as obstacles. Opinion: buying a tool labelled for this practice does not establish it; the substance is in how teams work and what they automate.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['ereth-2018', 'Working definition; no generally accepted definition; a collection of practices and technologies; key principles', '§4; §5', 'defines'],
+        ['munappy-2020', 'Definition from a multivocal review and case study; manages data and code; evolution stages; challenges; aligns with Ereth', '§1; §4.1; §4.3', 'defines'],
       ],
     },
 

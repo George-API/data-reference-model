@@ -2,7 +2,7 @@
 
 **How knowledge is organised:** the organising principle, tiers, facets, the entry, relations, and identifiers. Every view, path, and entry follows this doc. The hierarchy itself lives in `shared/framework.ts`; this doc gives its rules and reasons.
 
-> **Version 1.1** (2026-11-25). Every decision below compares at least two options and cites `research/FRAMEWORKS.md` (cited as **F** plus section, for example F4.2 D1) or says why it departs from it. The hierarchy passed `STANDARD.md` M2 to M7, was signed off by the maintainer on 2026-11-25, and is **frozen as v1**: its codes are permanent (C1), and any change is a model change (C3).
+> **Version 1.2** (2026-11-26). Every decision below compares at least two options and cites `research/FRAMEWORKS.md` (cited as **F** plus section, for example F4.2 D1) or says why it departs from it. The hierarchy passed `STANDARD.md` M2 to M7, was signed off by the maintainer on 2026-11-25, and is **frozen as v1**: its codes are permanent (C1), and any change is a model change (C3).
 
 ## 1. Principles
 
@@ -51,12 +51,22 @@ Each domain and sub-domain carries:
 
 ### 2.3 The domains, and where they depart from the study
 
+**The framework in one view.** Ten domains in three layers, each named for its subject in one or two words, each holding sub-domains named in one to three words (at most 20 characters, tested):
+
+| Layer | Domains |
+|---|---|
+| **Govern** the data | Governance (GV), Security and privacy (SP), Metadata (MS), Data quality (DQ) |
+| **Build** with it | Data modelling (DM), Architecture (AS), Integration (IP) |
+| **Use** it | Analytics (AB), Statistics (ST), Machine learning (ML) |
+
+The layers order the domains; they are not a tier and place nothing. Names are short labels for the questions in `shared/hierarchy.ts`, which are what placement follows.
+
 The tree lives in `shared/hierarchy.ts`: 10 domains and 56 sub-domains, each with a question, scope, boundary note, and typed mappings. The study's proposal (F5) was the starting hypothesis; a clean-sheet tree derived blind from 60 terms (no crosswalk) converged on 7 of its domains. Every departure from F5, and why:
 
 | # | F5 proposal | v1 decision | Evidence |
 |---|---|---|---|
 | T1 | Architecture with modelling; storage systems separate | **Data modelling (DM)** separate; architecture joins storage systems in **Data architecture and systems (AS)** | DMBOK keeps Data Architecture and Data Modeling and Design as separate knowledge areas; SFIA separates DTAN from DBDS; Kimball is a modelling authority. Architecture as system arrangement joins systems in DDIA ch. 1 and 4, NIST NBDRA, CDMC Data & Technical Architecture. The clean sheet made the same split. Data models and their design sit in DM; system categories, internals, and query languages in AS |
-| T2 | Statistics inside analytics | **Statistics and experimentation (ST)** a domain | O\*NET and ESCO statistician occupations, EDISON statistical methods, ISO 3534 vocabulary (F2.6). It serves analytics and ML equally, so housing it in either misplaces half its users; it gives three siblings one cut each: describe (AB), infer (ST), predict (ML). The clean sheet made the same split |
+| T2 | Statistics inside analytics | **Statistics (ST)** a domain | O\*NET and ESCO statistician occupations, EDISON statistical methods, ISO 3534 vocabulary (F2.6). It serves analytics and ML equally, so housing it in either misplaces half its users; it gives three siblings one cut each: describe (AB), infer (ST), predict (ML). The clean sheet made the same split |
 | T3 | Master and reference data under quality | **MS.MR** under metadata and semantics | Its delimiting characteristic is the shared agreed meaning and identity of core entities, which is the MS question; DMBOK gives it its own area and places it beside metadata. Matching (a quality technique) stays in DQ.CR; ISO 8000-100 is mapped as related. The clean sheet made the same choice |
 | T4 | Batch and stream processing under storage systems | **IP.PM** under integration and processing | Data at rest (AS) versus data in motion (IP) is the cleaner partition; the clean sheet drew it; FDE treats processing as transformation |
 | T5 | Database administration a storage sub-domain | **AS.OP Database operations** | Kept, renamed for the subject not the job (naming rule) |
@@ -132,21 +142,20 @@ The draft's `pattern` and `architecture` overlapped (is a lakehouse a pattern or
 
 ### 3.3 Lifecycle
 
-**Decision.** One characteristic, *the stage of a data asset's life the idea acts on*, with six stages plus one value:
+**Decision.** One characteristic, *the stage of a data asset's life the idea primarily acts on*, with six stages and no catch-all value:
 
 | Stage | Covers | FDE | CDMC / ISO/IEC 8183 | Example |
 |---|---|---|---|---|
-| **plan and design** | Deciding what data is needed and how it will be structured | (architecture undercurrent) | plan, design | conceptual data model |
-| **create and acquire** | Data coming into existence or into the organisation | generation, ingestion | collect, acquire | change data capture |
-| **store** | Data at rest and how it is kept | storage | store | columnar storage |
-| **prepare and transform** | Data being cleaned, reshaped, and combined | transformation | prepare, process | ELT |
-| **use** | Data being analysed, served, shared, or learned from | serving | use, share | dashboard |
-| **retain and retire** | Data being kept for a period, archived, or destroyed | (none) | archive, destroy | legal hold |
-| **cross-cutting** | Acts at three or more stages | undercurrents | (none) | data governance |
+| **Plan** | Deciding what data is needed, how it is governed, and how it will be structured | (architecture undercurrent) | plan, design | conceptual data model, data governance |
+| **Acquire** | Data coming into existence or into the organisation | generation, ingestion | collect, acquire | change data capture |
+| **Store** | Data at rest, and how it is kept and protected | storage | store | columnar storage, encryption |
+| **Prepare** | Data being cleaned, checked, reshaped, and combined | transformation | prepare, process | ELT, data quality assessment |
+| **Use** | Data being analysed, served, shared, or learned from | serving | use, share | dashboard |
+| **Retire** | Data being kept for a period, archived, or destroyed | (none) | archive, destroy | legal hold |
 
-Stages are listed in life order; the FDE and CDMC columns are alignments, not equivalences. *Retain and retire* stays as a stage although `GV.RR` is a sub-domain: it is a stage data passes through (CDMC, ISO/IEC 8183), whereas the removed *govern* and *secure* are concerns that are not.
+Stages are listed in life order; the FDE and CDMC columns are alignments, not equivalences. *Retire* stays as a stage although `GV.RR` is a sub-domain: it is a stage data passes through (CDMC, ISO/IEC 8183), whereas *govern* and *secure* are concerns, not stages.
 
-**Test:** at which stage does the idea operate on data? Assign the stage where it acts, not the moment it is decided: a slowly changing dimension acts when data is prepared and stored, not when the model is drawn. Ideas that exist only as design work (normalisation, conceptual models) take *plan and design*. Practices, principles, and guarantees that do not act on data themselves take the stage of the data they govern or constrain. Assign one or two stages, in any combination; an idea that acts at three or more is cross-cutting. Stage names follow FDE's lifecycle (generation, storage, ingestion, transformation, serving) widened with planning and disposal from CDMC's data lifecycle and ISO/IEC 8183 (F3 row 17). The draft's `govern` and `secure` were concerns, not stages, and duplicated domains, so they are removed; `cross-cutting` is FDE's undercurrents made explicit.
+**Test:** at which stage does the idea primarily operate on data? Assign the one or two stages where it acts, not the moment it is decided: a slowly changing dimension acts when data is prepared and stored, not when the model is drawn. Ideas that exist only as design work (normalisation, conceptual models) take *Plan*. Practices, principles, and guarantees that do not act on data themselves take the stage of the data they chiefly govern or constrain: decision rights and policies take *Plan*, protection of data at rest takes *Store*, quality checks take *Prepare*. There is no "cross-cutting" value: an idea that seems to act everywhere has a primary stage, and finding it is part of placing the idea. Stage names follow FDE's lifecycle (generation, storage, ingestion, transformation, serving) widened with planning and disposal from CDMC's data lifecycle and ISO/IEC 8183 (F3 row 17).
 
 ### 3.4 Authority
 
@@ -156,6 +165,10 @@ Stages are listed in life order; the FDE and CDMC columns are alignments, not eq
 - **emerging:** defined consistently in two or more independent non-vendor sources of any other kind (practitioner articles, talks, standards drafts), with neither of the above (data contract, feature store).
 
 A source *defines* a concept when it gives an explicit definition or glossary entry for it. Sources are *independent* when they share no author and neither takes its definition from the other. Sources define it *consistently* when they agree on its genus and delimiting characteristic, whatever the wording.
+
+**Source kinds.** Every source in the registry records its kind, which decides the levels its definition can back: *standard*, *legislation*, and *body of knowledge* back **standard**; *peer-reviewed paper* and *book* (including scholarly reference works) back **established**; those and *guidance* (public bodies and standards organisations, other than their standards), *preprint*, and *practitioner work* back **emerging**; *vendor work* backs none. A source's kind follows the edition read: an arXiv copy is a preprint even when a refereed version exists, until that version is read. Each citation records whether its section defines the concept (`defines`) and, when the definition is taken from another work, which one (`after`). Gate A1 (`STANDARD.md`) tests the result; the verifier tests the flags.
+
+**Rulings on withdrawn and co-published standards** (1.2, under the maintainer's delegation, for the maintainer to confirm): a *withdrawn* standard that was not superseded, such as FIPS 184 (IDEF1X), still defines its terms and backs **standard**; the entry's watch out states the withdrawal, and a second defining source is added where one exists. A standard published identically by two bodies, such as CCSDS 650.0 and ISO 14721 (OAIS), is read as the formal standard's text and cited as that standard.
 
 Assign the highest level whose test passes. An idea that passes none is not admitted (`STANDARD.md` E4). Age is not a test: a concept earns *established* by its sources, not its years. **Vendor term** is no longer an entry level: `VISION.md` §4 already admits vendor terms only as aliases, so it becomes an alias type (§4).
 
@@ -175,7 +188,7 @@ Assign the highest level whose test passes. An idea that passes none is not admi
 | **Example** | One concrete, vendor-neutral case | `skos:example` |
 | **Often confused with** | Each near neighbour and the difference; equals the entry's `often confused with` relations | relation |
 | **Watch out** | Limits, misuses, contested points; fact, inference, and opinion kept apart | `skos:note` |
-| **Facets** | Kind (1), roles (1 to 4 core, or foundation; 0 to 4 adjacent), lifecycle (1 to 2, or cross-cutting), authority (1) | local |
+| **Facets** | Kind (1), roles (1 to 4 core, or foundation; 0 to 4 adjacent), lifecycle (1 to 2 stages), authority (1) | local |
 | **Sources** | At least one at the entry's authority level, each with edition, year, and section | `dcterms:source` |
 | **Reviewed** | The date it was last checked against its sources | `dcterms:modified` |
 | **History** | Renames, splits, merges, and successor | `skos:historyNote` |
@@ -237,11 +250,13 @@ Decided by the maintainer on 2026-11-25:
    - lifecycle replaces the purpose facet in the Library, Explorer (stage lens), Reference (columns), and Knowledge map;
    - the Explorer palette has 10 validated slots (light and dark), and every view, the Help page, and the journeys speak the model's vocabulary.
 
-   Still to come, by phase: entry references (`GV.SM-01`) as Phase 5 admits entries; the role lens in the Explorer (Phase 6); one path per role (Phase 4).
-5. Re-review triggers: DMBOK 3.0 (expected 2027), and the facet-value shares after the first 100 entries (if `cross-cutting` exceeds 40% of lifecycle values, the facet is not differentiating).
+   One path per role is in (2026-12-01): twelve paths of 12 steps, the engine's limit, in `server/content/paths.ts`, each with its role's id, gated by M8. The Explorer's Path menu lists the roles and draws a route over all of that role's core entries, which stay lit.
+   Still to come, by phase: entry references (`GV.SM-01`) as Phase 5 admits entries; the full role lens in the Explorer, with adjacent entries faint and two roles compared (Phase 6).
+5. Re-review triggers: DMBOK 3.0 (expected 2027), and the facet-value shares after each wave (if one stage exceeds 40% of lifecycle values, the facet is not differentiating).
 
 ## 9. Changelog
 
+- *1.2 (2026-11-26):* maintainer review and the Wave 1 verification. Authority now rests on recorded evidence: every source records its kind and every citation whether it defines the concept, gated by A1, with rulings on withdrawn and co-published standards (§3.4). The machine-learning domain answers *act* too: AI agents sit in `ML.OP`. Names shortened to one or two words for domains and one to three words (at most 20 characters) for sub-domains, parallel within each domain, with codes, ids, questions, and boundaries unchanged; the domains read as three layers (§2.3). The lifecycle facet loses its catch-all *cross-cutting* value and takes one-word stage labels; the 39 entries that used it now carry their primary stage (§3.3).
 - *1.1 (2026-11-25):* the *standard* authority level (§3.4) adds IETF standards-track RFCs, OASIS, OMG, and CCSDS, and binding legislation for the terms it defines, with the jurisdiction named; a third-party quotation of a standard never carries the level. Decided under the maintainer's delegation, prompted by the Phase 5 pilot review and the candidate inventory. Named languages and standards (SQL, GQL, SPARQL) stay individuals, not entries (§5): they appear as examples and aliases of the concept entries.
 - *1.0 (2026-11-25):* hypotheses replaced by decisions. Hierarchy proposed in `shared/hierarchy.ts` (10 domains, 56 sub-domains), with ten departures from the study recorded (§2.3), an independent review applied, and five blind-placement rounds passed (§2.3). Signed off and frozen as v1 the same day; twelve roles. Tree by knowledge area; three tiers with a sub-domain limit of 3 to 8; facets kind (concept, technique, design, practice), role (twelve), lifecycle (six stages plus cross-cutting), authority (standard, established, emerging); typed aliases; seven relation types; persistent `DRM-` identifiers alongside tree codes.
 - *Draft (Phase 0):* hypotheses only.

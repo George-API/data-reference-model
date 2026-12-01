@@ -55,8 +55,10 @@ Each rule below serves one of these. When rules conflict, the earlier principle 
 | E11 | No vendor or product as the subject; vendor names appear only as aliases or in a neutral example |
 | E12 | Plain international English, short sentences, no marketing language, no em dashes |
 | E13 | Reviewed within the last 12 months; 6 months for emerging entries |
-| E14 | Facets within limits: 1 kind; 1 to 4 core roles (or foundation); 1 to 2 lifecycle stages, or cross-cutting; 1 authority |
+| E14 | Facets within limits: 1 kind; 1 to 4 core roles (or foundation); 1 to 2 lifecycle stages; 1 authority |
 | E15 | If the definition's genus is itself an entry, a `kind of` relation to it exists |
+| E16 | The genus is a concept, never the bare kind ("A technique that ...") |
+| E17 | A scope note that names another entry has a reciprocal note there (`MODEL.md` §4) |
 
 **Value.** Every scored entry gets 1 to 3 on each of: breadth (roles that use it), consequence (cost of not knowing it), frequency, authority, and distinctness. Admission needs at least 10 of 15, and a 1 on distinctness is a veto. At the size budget, a candidate must outscore the weakest entry in its sub-domain.
 
@@ -73,6 +75,8 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 - **S1.** Every source is read, not cited from memory. Anything unread is marked unverified and cannot alone admit an entry.
 - **S2.** Where authorities disagree, the entry says so and names both.
 - **S3.** Each source records its edition, year, and the section that supports the claim.
+- **A1.** The authority level is backed by the citations flagged as defining the concept, of the source kinds and independence `MODEL.md` §3.4 requires. A citation is flagged `defines` only when the cited section gives an explicit definition or glossary entry for this concept; one that describes, uses, or relays it is not. A definition taken from another work is flagged `after` that work, and the two count as one.
+- **A2.** The level is the highest whose test passes.
 
 ## 5. Relation rules (R)
 
@@ -85,6 +89,8 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 | R5 | No associative relation between two entries on the same `kind of` or `part of` chain (SKOS S27) |
 | R6 | A pair has at most one of `contrasts with` and `often confused with`; `often confused with` wins |
 | R7 | Every `often confused with` relation is matched by a difference in both entries' confused-with field |
+| R8 | A pair of entries carries one link, of one type (the precedence of `MODEL.md` §5 picks it) |
+| R9 | `related to` is at most a fifth of an entry's links |
 
 ## 6. Integrity and change (C)
 
@@ -102,12 +108,13 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 | Where | Gated now | Reported until the content exists |
 |---|---|---|
 | Model (`tests/model.test.ts`) | M3, M4 (domains; sub-domains per domain), M10, C1 (unique codes and ids; boundary notes name real nodes) | |
-| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, R2, R3, R4, R5, R6, R7, S3, M4 (entries per written sub-domain) | E13; M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4) |
+| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, E16, R2, R3, R4, R5, R6, R7, R8, S3, A1, M4 (entries per written sub-domain) | E13, E17, R9, A2; M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4) |
 | Records and identifiers (`tests/records.test.ts`) | C1 (persistent identifiers and entry references: format, sequence, never reused, retirements resolve, every real entry has both, each reference matches its placement); C2 (the ledger has one row per live real entry in framework order, agreeing with the content, and cites only findings in a well-formed register) | |
+| Seedability (`tests/preflight.test.ts`; `npm run preflight` after a merge) | Every entry is placed, every cited source has a record with a valid kind, no planned item is already an entry, and a fresh library seeds | |
 | Input (`shared/schema.ts`) | E7 (the definition never uses the term or an alias), E8 (aliases distinct from the term), E14 (facet limits), the seven relation types | |
 | Library integrity (`server/library.ts`) | R5, R6 on every import and sync | |
 
-M5 is measured by the structure review from `scripts/blind.ts <label> hierarchy`. E15 is gated on the definition's leading noun phrase (the words after its article, up to the first relative pronoun, preposition, or comma): when that phrase is another entry's term or alias, a `kind of` link to it must exist; a genus phrased otherwise is checked by the verifier. R7 is gated on the link's note stating the difference (at least 20 characters); that both entries state it is checked by the verifier. The two-source minimum for *established* (`MODEL.md` §3.4) and the value score's anchors (`prompts/ENTITIES.md` §1) are checked by the verifier.
+M5 is measured by the structure review from `scripts/blind.ts <label> hierarchy`. E15 is gated on the definition's leading noun phrase (the words after its article, up to the first relative pronoun, preposition, or comma): when that phrase is another entry's term or alias, a `kind of` link to it must exist; a genus phrased otherwise is checked by the verifier. R7 is gated on the link's note stating the difference (at least 20 characters); that both entries state it is checked by the verifier. A1 is gated on the flags and the registry's source kinds and authors; whether each `defines` flag is true is checked by the verifier, who opens the cited section. The value score's anchors (`prompts/ENTITIES.md` §1) are checked by the verifier.
 
 ## 8. Why these thresholds
 

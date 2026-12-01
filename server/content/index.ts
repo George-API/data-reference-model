@@ -51,7 +51,13 @@ export function starterBundle(): LibraryBundle {
         reviewed: a.reviewed,
         history: a.history,
         status: 'published' as const,
-        sources: a.sources.map(([sourceId, note, section]) => ({ sourceId, note, section })),
+        sources: a.sources.map(([sourceId, note, section, d]) => ({
+          sourceId,
+          note,
+          section,
+          ...(d && { defines: true }),
+          ...(d?.startsWith('after:') && { after: d.slice('after:'.length) }),
+        })),
       };
     }),
     relations: relations.map(([fromId, type, toId, note]) => ({

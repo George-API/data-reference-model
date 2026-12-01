@@ -4,14 +4,14 @@ import { navigate } from '../lib/router.ts';
 /*
  * Retired pages and where their links now go. Catalogue, Discover, and Experimental were archived on
  * 2026-11-24 (DOCS.md, "Archived pages"), and Model and Approach became About's tabs; old bookmarks
- * and citations keep resolving.
+ * and citations keep resolving. Reference became Index (/index) on 2026-12-01.
  */
 
 /** Where an address of a retired page now lives, or null when the address is not retired. */
 export function retiredRoute(path: string, params: URLSearchParams): string | null {
   const node = params.get('node');
-  const reference = node?.startsWith('e:') ? `/reference?node=${encodeURIComponent(node)}` : '/reference';
-  if (path === '/catalogue' || path === '/framework') return reference;
+  const reference = node?.startsWith('e:') ? `/index?node=${encodeURIComponent(node)}` : '/index';
+  if (path === '/catalogue' || path === '/framework' || path === '/reference') return reference;
   if (path === '/discover') return '/';
   if (path === '/approach') return '/about';
   if (path === '/model') {

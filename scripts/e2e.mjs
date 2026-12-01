@@ -16,7 +16,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const C = { id: 'data-profiling', title: 'data profiling', domain: 'Data quality' };
 const T = { id: 'data-cleansing', title: 'data cleansing' }; // requires C
 const EXAMPLE = { title: 'data quality' };
-const P = { id: 'judging-data-quality', title: 'Judging data quality', steps: 8, first: 'data quality', firstWhy: 'Start here', second: 'data quality dimension' };
+const P = { id: 'data-steward', title: 'Data steward', steps: 14, first: 'data governance', firstWhy: 'Start here', second: 'metadata' }; // a role path (MODEL.md §7)
 const outDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'drm-e2e-'));
 const BROWSERS = [
@@ -177,17 +177,34 @@ try {
   await check('the library table groups entries by lifecycle stage as labels, with no fold toggles', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.lt-l1');
-    // One group per lifecycle stage that some entry acts on first, in life order, and one row per entry.
+    // Grouped as /index is: each domain with entries, then each of its sub-domains with entries, in framework order.
     const want = await page.evaluate(async () => {
-      const { entries } = await (await fetch('/api/model')).json();
-      const life = ['plan', 'acquire', 'store', 'transform', 'use', 'retire', 'cross-cutting'];
-      return { stages: life.filter((s) => entries.some((e) => e.lifecycle[0] === s)).length, rows: entries.length };
+      const { subdomains, entries } = await (await fetch('/api/model')).json();
+      const { domains } = await (await fetch('/api/meta')).json();
+      const used = (key, id) => entries.some((e) => e[key] === id);
+      return {
+        domains: domains.filter((d) => used('domainId', d.id)).map((d) => d.name),
+        subs: subdomains.filter((s) => used('subdomainId', s.id)).length,
+        rows: entries.length,
+      };
     });
     const shape = await page.$$eval('.lt-l1', (d) => [d.length, document.querySelectorAll('.lt-l2').length, document.querySelectorAll('[data-row]').length]);
-    assert(shape.join('/') === `${want.stages}/0/${want.rows}`, `expected ${want.stages} stages / no second level / ${want.rows} rows, got ${shape.join('/')}`);
+    assert(shape.join('/') === `${want.domains.length}/${want.subs}/${want.rows}`, `expected ${want.domains.length} domains / ${want.subs} sub-domains / ${want.rows} rows, got ${shape.join('/')}`);
     const groups = await page.$$eval('.lt-l1 .lt-group-name', (n) => n.map((x) => x.textContent));
-    const order = ['Plan and design', 'Create and acquire', 'Store', 'Prepare and transform', 'Use', 'Retain and retire', 'Cross-cutting'];
-    assert(groups.every((g, i) => order.includes(g) && (i === 0 || order.indexOf(groups[i - 1]) < order.indexOf(g))), `expected stages in life order, got ${groups.join('|')}`);
+    assert(groups.join('|') === want.domains.join('|'), `expected domains in framework order, got ${groups.join('|')}`);
+    // Within each sub-domain, entries read A to Z: the Library is for finding.
+    const unsorted = await page.evaluate(() => {
+      const bad = [];
+      let prev = null;
+      for (const el of document.querySelectorAll('.lt-l1, .lt-l2, [data-row]')) {
+        if (el.classList.contains('lt-l1') || el.classList.contains('lt-l2')) { prev = null; continue; }
+        const t = el.querySelector('.lt-title')?.textContent ?? '';
+        if (prev !== null && prev.localeCompare(t) > 0) bad.push(`${prev} > ${t}`);
+        prev = t;
+      }
+      return bad;
+    });
+    assert(!unsorted.length, `expected A to Z within groups, got ${unsorted.slice(0, 3).join('; ')}`);
     const rowH = await page.$eval('[data-row]', (r) => r.getBoundingClientRect().height);
     assert(rowH <= 34, `rows should be compact, got ${rowH}px`);
     assert(!(await page.$('.lt-group button, .lt-fold')), 'groups are labels: no fold toggles');
@@ -240,9 +257,9 @@ try {
     const regions = await page.$$eval('.ex-region', (n) => n.length);
     const homes = new Set(model.map((e) => e.domainId)).size;
     assert(regions === homes, `expected ${homes} domain regions, got ${regions}`);
-    await clickText('.ex-region-label', 'Data governance and strategy');
+    await clickText('.ex-region-label', 'Governance');
     await page.waitForFunction(() => new URL(location.href).searchParams.get('lens') === 'governance');
-    await clickText('.ex-region-label', 'Data governance and strategy');
+    await clickText('.ex-region-label', 'Governance');
     await page.waitForFunction(() => !new URL(location.href).searchParams.get('lens'));
     assert(!(await page.$('#ex-search')) && !(await page.$('.ex-toolbar .fbar')) && !(await page.$('.ex-toolbar .toggle')), 'no explorer search, filters, or toggles');
     await page.goto(`${BASE}/explore?focus=${T.id}`, { waitUntil: 'networkidle0' });
@@ -262,7 +279,7 @@ try {
     await page.waitForSelector('.ex-node');
     assert(!(await page.$('.sb-module')), 'old board views fall back to the network');
     await page.goto(`${BASE}/explore?lens=governance`, { waitUntil: 'networkidle0' });
-    await waitText('.ex-lens', 'Data governance and strategy');
+    await waitText('.ex-lens', 'Governance');
     // The lifecycle facet lights the entries that act at one stage, wherever they live, and dims the rest.
     const planning = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.filter((e) => e.lifecycle.includes('plan')).length);
     const total = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.length);
@@ -273,7 +290,7 @@ try {
     assert(lit.join('/') === `${planning}/${total - planning}`, `expected the ${planning} planning entries lit and the rest dimmed, got ${lit.join('/')}`);
     await shot('18-explorer-lens');
     // Native tooltips are replaced by one site tooltip.
-    await page.goto(`${BASE}/reference`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/index`, { waitUntil: 'networkidle0' });
     const spot = await page.evaluate(() => {
       const el = [...document.querySelectorAll('[title]')].find((e) => { const r = e.getBoundingClientRect(); return r.width > 4 && r.top > 60 && r.bottom < innerHeight; });
       if (!el) return null;
@@ -288,16 +305,16 @@ try {
 
   await check('reference files every entry as an icon by sub-domain and kind, with a card on hover', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
-    await page.click('.hdr-nav a[href="/reference"]');
-    await page.waitForFunction(() => location.pathname === '/reference');
-    await waitText('.page-head h1', 'Reference');
+    await page.click('.hdr-nav a[href="/index"]');
+    await page.waitForFunction(() => location.pathname === '/index');
+    await waitText('.page-head h1', 'Index');
     await page.waitForSelector('.rf-chip');
     const chips = await page.$$eval('.rf-chip', (n) => n.length);
     const entries = await page.evaluate(async () => (await (await fetch('/api/model')).json()).entries.length);
     assert(chips === entries, `expected every entry (${entries}) as one icon, got ${chips}`);
     // Rows are the field tree; columns are the lifecycle stages, in life order (kind is a tag, not a column).
     const stages = await page.$$eval('.rf-head b', (h) => h.map((x) => x.textContent).join('|'));
-    assert(stages === 'Plan and design|Create and acquire|Store|Prepare and transform|Use|Retain and retire|Cross-cutting', `expected the lifecycle stages, got ${stages}`);
+    assert(stages === 'Plan|Acquire|Store|Prepare|Use|Retire', `expected the lifecycle stages, got ${stages}`);
     // Every column header sits on one row: the grid follows the number of stages.
     const tops = await page.$$eval('.rf-head', (h) => [...new Set(h.map((x) => Math.round(x.getBoundingClientRect().top)))].length);
     assert(tops === 1, `expected the column headers on one row, got ${tops} rows`);
@@ -346,11 +363,13 @@ try {
 
   await check('archived pages (Catalogue, Discover, Experimental) redirect, and the header no longer offers them', async () => {
     const cases = [
-      ['/catalogue', '/reference', null],
-      [`/catalogue?node=e:${C.id}`, '/reference', `e:${C.id}`],
-      ['/framework?as=rings', '/reference', null],
-      [`/experimental?view=rings&node=e:${T.id}`, '/reference', `e:${T.id}`],
+      ['/catalogue', '/index', null],
+      [`/catalogue?node=e:${C.id}`, '/index', `e:${C.id}`],
+      ['/framework?as=rings', '/index', null],
+      [`/experimental?view=rings&node=e:${T.id}`, '/index', `e:${T.id}`],
       ['/discover', '/', null],
+      ['/reference', '/index', null],
+      [`/reference?node=e:${C.id}`, '/index', `e:${C.id}`],
     ];
     for (const [from, to, node] of cases) {
       await page.goto(`${BASE}${from}`, { waitUntil: 'networkidle0' });
@@ -376,6 +395,12 @@ try {
     await page.waitForSelector('.ex-path');
     const steps = await page.$$eval('.ex-step', (n) => n.length);
     assert(steps === P.steps, `expected ${P.steps} numbered steps, got ${steps}`);
+    // The route runs through the role's core entries, which stay lit around it; the Path menu lists the roles.
+    await waitText('.ex-lens', `${P.steps} steps through`);
+    await page.click('#ex-path');
+    const options = await page.$$eval('#ex-path-list [role=option]', (o) => o.map((x) => x.textContent));
+    await page.keyboard.press('Escape');
+    assert(options.length === 13 && options.includes(P.title), `expected None plus the 12 roles, got ${options.join('|')}`);
     await shot('21-path-route');
   });
 
@@ -435,12 +460,12 @@ try {
   });
 
   await check('one header bar carries navigation and search; there is no sidebar', async () => {
-    await page.goto(`${BASE}/reference`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/index`, { waitUntil: 'networkidle0' });
     assert(!(await page.$('.rail')), 'no sidebar');
     const links = await page.$$eval('.hdr-nav a', (a) => a.map((x) => x.textContent.trim()).join('|'));
-    assert(links === 'Library|Reference|Explorer|Paths', `expected the primary nav, got ${links}`);
+    assert(links === 'Library|Index|Explorer|Paths', `expected the primary nav, got ${links}`);
     assert(!/Practice/.test(await page.$eval('.hdr', (h) => h.textContent)), 'no Practice link');
-    await waitText('.hdr-nav a[aria-current="page"]', 'Reference');
+    await waitText('.hdr-nav a[aria-current="page"]', 'Index');
     assert(!(await page.$('.hdr input[type="search"]')), 'no search in the header; it lives on the Library');
     await shot('05-header');
   });
@@ -497,6 +522,18 @@ try {
     await shot('11-dark');
   });
 
+  await check('the landing page states the model, shows a live record and figures, and leads into the Library', async () => {
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(`${BASE}/home`, { waitUntil: 'networkidle0' });
+    await waitText('.ld-hero h1', 'The reference model for data work.');
+    await page.waitForFunction(() => document.querySelector('.ld-specimen h2')?.textContent?.trim().length > 0);
+    const figures = await page.$$eval('.ld-spec-cell dd', (els) => Array.from(els, (e) => e.textContent?.trim()));
+    assert(figures.length === 6 && figures.every((f) => /^[d,]+$/.test(f ?? '')), `expected six live figures, got ${figures.join('|')}`);
+    const rows = await page.$$eval('.ld-row', (els) => els.length);
+    assert(rows === 10, `expected ten domain rows, got ${rows}`);
+    await page.click('.ld-actions .btn-primary');
+    await page.waitForFunction(() => location.pathname === '/');
+  });
   await check('about opens on the approach: the ratio and its six rules', async () => {
     await page.setViewport({ width: 1440, height: 900 });
     await page.goto(`${BASE}/approach`, { waitUntil: 'networkidle0' });

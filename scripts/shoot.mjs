@@ -38,7 +38,8 @@ try {
       // SHOOT_SCROLL=900 captures the page part-way down, to check what stays pinned.
       if (process.env.SHOOT_SCROLL) await page.evaluate((y) => window.scrollTo(0, y), Number(process.env.SHOOT_SCROLL)).then(() => new Promise((r) => setTimeout(r, 300)));
       const name = `${route.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home'}-${scheme}.png`;
-      await page.screenshot({ path: path.join(outDir, name) });
+      // SHOOT_FULL=1 captures the whole scrolling page.
+      await page.screenshot({ path: path.join(outDir, name), fullPage: Boolean(process.env.SHOOT_FULL) });
       console.log(path.join(outDir, name));
     }
   }

@@ -1,7 +1,7 @@
 import type { DomainContent } from '../types.ts';
 
-// GV Data governance and strategy. Wave 1: GV.DR, GV.OA, GV.ET, GV.RC, GV.RR (prompts/ENTITIES.md, 2026-11-25).
-// GV.SM holds no entries this wave: only two candidates had readable defining sources (M4; see data/pipeline/batch/governance.json).
+// GV Governance. Wave 1: GV.DR, GV.OA, GV.ET, GV.RC, GV.RR (prompts/ENTITIES.md, 2026-11-25).
+// GV.SM added afterwards (2026-11-25): six entries, sidecar data/pipeline/batch/governance-sm.json.
 // Placement and why-lines: data/pipeline/batch/governance.json (merged into shared/framework.ts PLACEMENTS by the lead).
 export const content: DomainContent = {
   domainId: 'governance',
@@ -28,7 +28,7 @@ export const content: DomainContent = {
       authority: 'standard',
       roles: [],
       foundation: true,
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1; Introduction; Contents (cl. 7 to 9)'],
@@ -60,7 +60,7 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
         { role: 'data-steward', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-38507-2022', 'Guidance for the governing body to enable and govern the use of AI for its effective, efficient, and acceptable use; governance done by humans; use of AI defined broadly', 'cl. 1; Introduction'],
@@ -91,7 +91,7 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
         { role: 'data-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-37301-2021', 'Defines policy; procedure as the specified way to carry out an activity', '3.5; 3.31'],
@@ -129,7 +129,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
         { role: 'data-architect', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['fips-200-2006', 'Defines information owner: authority for specified information and responsibility for its controls', 'App. A, Terms and definitions'],
@@ -163,7 +163,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
         { role: 'analytics-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward'],
@@ -261,7 +261,7 @@ export const content: DomainContent = {
         { role: 'analytics-engineer', level: 'adjacent' },
         { role: 'data-steward', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['dehghani-2020', 'The four principles; data product as architectural quantum; federated computational governance; data product owner', 'Core principles; Domain Ownership; Data as a product; Logical architecture; Federated computational governance'],
@@ -293,7 +293,7 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
         { role: 'data-steward', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-ai-100-1-2023', 'The seven characteristics of trustworthy AI; balancing them for the context of use; trade-offs', '§3, Fig. 4'],
@@ -441,7 +441,7 @@ export const content: DomainContent = {
         { role: 'data-scientist', level: 'core' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
         ['nist-ai-100-1-2023', 'Risk management as coordinated activities to direct and control an organisation with regard to risk (quoting ISO 31000:2018); risk as probability and magnitude; four functions; integration with enterprise risk', '§1.1; §1.2.1; §1.2.4; §5'],
@@ -471,7 +471,7 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
         { role: 'database-administrator', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-42001-2023', 'Defines control <risk> after ISO 31000:2018 3.8; notes; statement of applicability', '3.21; 3.26'],
@@ -500,7 +500,7 @@ export const content: DomainContent = {
         { role: 'data-steward', level: 'adjacent' },
         { role: 'ml-engineer', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-37301-2021', 'Defines management system and its elements; harmonised structure', '3.4; Introduction'],
@@ -530,7 +530,7 @@ export const content: DomainContent = {
         { role: 'data-steward', level: 'adjacent' },
         { role: 'data-architect', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-37301-2021', 'Defines compliance obligations, compliance, noncompliance, compliance risk; nonconformity not necessarily noncompliance; compliance as an ongoing process', '3.25; 3.26; 3.27; 3.24; 3.16; Introduction'],
@@ -622,7 +622,7 @@ export const content: DomainContent = {
         { role: 'data-steward', level: 'adjacent' },
         { role: 'data-architect', level: 'adjacent' },
       ],
-      lifecycle: ['cross-cutting'],
+      lifecycle: ['store', 'retire'],
       reviewed: '2026-11-25',
       sources: [
         ['iso-15489-1-2016', 'Defines records management and records system; principles for managing records', '3.15; 3.16; cl. 4'],
@@ -747,6 +747,185 @@ export const content: DomainContent = {
         ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', '§1.6.2'],
       ],
     },
+    // GV.SM Strategy (added 2026-11-25; sidecar data/pipeline/batch/governance-sm.json)
+    {
+      id: 'data-strategy',
+      title: 'data strategy',
+      type: 'concept',
+      aliases: [],
+      definition: 'A formal course of action that sets how an organisation will organise, govern, analyse, and use its data so that their use serves the organisation’s purpose and objectives.',
+      scopeNote:
+        'Covers the direction for all of an organisation’s data over a period. A document that describes how one research project will handle its data is a data management plan. Who holds authority over data, and how that authority is organised, is GV.DR.',
+      explanation:
+        'The United Nations Network of Economic Statisticians defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets and expertise, so that data are used and reused to best effect, and says it must be aligned with the organisation’s purpose and objectives. It sets a central vision for using data as a strategic asset, gives departments a consistent approach, provides a roadmap, and assigns roles and accountabilities. Its usual components are governance and oversight, stewardship and management, technical infrastructure, ethics and inclusivity, and people and culture, including data literacy. An implementation plan breaks each component into actions with owners, deliverables, timelines, and performance indicators, and monitoring, including data maturity assessments, shows whether the actions achieved their outcomes. A UK Government data architecture post says a data strategy should describe how an organisation wants to manage its data, covering data management, analysis, security and compliance, and technology, aligned with the wider business strategy.',
+      use: 'Write one when data work across an organisation needs a shared direction and a basis for funding. Start from the organisation’s objectives and the information they need, then set the components, a roadmap with owners and indicators, and how progress will be monitored. Review it when the organisation’s own strategy changes.',
+      example:
+        'A regional health authority adopts a three-year data strategy. For each of four objectives, such as shorter waiting lists through better use of referral data, it sets actions, an owner, and an indicator: a shared patient identifier in year one, a steward in every directorate, and data literacy training for 2,000 staff. A yearly maturity assessment reports progress to the board.',
+      watchOut:
+        'Fact: the UN primer is written for governments, and its definition draws on public-sector sources; the UK post is a short practitioner piece. No standard or peer-reviewed definition was read for this entry, so it is emerging. Fact: the UK post notes that alignment with the wider business strategy is often overlooked by those who write data strategies. Fact: the UN primer says a data strategy is successful only if partners and stakeholders buy in. A data strategy is often confused with a data management plan: the strategy sets the direction for an organisation’s data as a whole, the plan covers one project’s data. Inference: a strategy without an implementation plan, owners, and indicators is a statement of intent, not a course of action. Opinion: keep the strategy short and put the detail in the implementation plan, so it can change without reopening the strategy.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', '§II.A paras 6 to 7; §III para 25; §IV paras 51 to 56; §V para 62'],
+        ['uk-gda-data-strategies-2020', 'A data strategy should describe how an organisation wants to manage its data; components; alignment with the business strategy often overlooked', 'Whole post'],
+      ],
+    },
+    {
+      id: 'data-management-plan',
+      title: 'data management plan',
+      type: 'concept',
+      aliases: [{ term: 'DMP', type: 'abbreviation' }],
+      definition: 'A document that describes how the data of a research project will be handled during the project and what will happen to them after it ends.',
+      scopeNote:
+        'Covers the plan for one project’s data, usually written for a research funder. The direction for all of an organisation’s data is a data strategy.',
+      explanation:
+        'Michener defines a data management plan as a document that describes how a project will treat its data during the project and what happens to the data after it ends, and notes that most research funders now require one with a proposal. A plan typically covers all or part of the data life cycle. His ten rules give its usual content: the sponsor’s requirements, the data to be collected, how they will be organised and documented, how quality will be assured, the storage and preservation strategy, the project’s data policies, how the data will be disseminated, roles and responsibilities, and a realistic budget. Miksa and colleagues describe plans as documents that accompany research proposals and project outputs, describing the data used and produced, where they will be archived, which licences apply, and how credit is given. They propose machine-actionable plans, parts of which can be generated and shared automatically by exchanging information between research tools and systems.',
+      use: 'Write the plan while preparing a research proposal, following the funder’s template, and update it as the project changes. Name who is responsible for each part, cost the storage, curation, and deposit, and choose the repository and licence before data collection starts.',
+      example:
+        'A team applying for a three-year soil study writes a two-page plan: sensor readings in CSV with a data dictionary, nightly backup to the university store, a named data manager, quality checks on each upload, deposit in a public repository under an open licence within a year of the project’s end, and a budget line for curation.',
+      watchOut:
+        'Fact: Miksa and colleagues report that plans are often seen as an administrative exercise rather than part of research practice, and that free-text answers can be overly generic. Fact: Michener advises treating the plan as a living document and revisiting it often, for example quarterly. Fact: Michener’s first rule is to determine the research sponsor’s requirements, since the plan must meet them. A data management plan is often confused with a data strategy: the plan covers one project’s data, the strategy sets the direction for an organisation’s data as a whole. Inference: a plan written only to pass funding review rarely matches what the project does.',
+      authority: 'established',
+      roles: [
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['michener-2015', 'Defines a data management plan as a document describing how data are treated during a project and after it ends; funder requirements; ten rules on content; living document', 'Introduction; Rules 1 to 10; Rule 9; Conclusion'],
+        ['miksa-2019', 'Plans as documents accompanying research proposals and outputs that describe the data used and produced, archiving, licences, and credit; seen as an administrative exercise; machine-actionable plans', 'Abstract; Introduction'],
+      ],
+    },
+    {
+      id: 'maturity-model',
+      title: 'maturity model',
+      type: 'design',
+      aliases: [
+        { term: 'maturity assessment model', type: 'synonym' },
+        { term: 'stages-of-growth model', type: 'synonym' },
+      ],
+      definition: 'A model that describes a sequence of levels forming an anticipated, desired, or logical path from an initial state to maturity, against which an organisation’s capabilities in a domain can be assessed and improved.',
+      scopeNote:
+        'Covers the general structure; a model of data management capability is one application of it. Applying a model to an organisation to place it at a level is a maturity assessment, explained here. A maturity grid, a short textual description of levels, is a simpler instrument.',
+      explanation:
+        'Röglinger, Pöppelbuß, and Becker describe maturity models as typically including a sequence of levels, or stages, that form an anticipated, desired, or logical path from an initial state to maturity; an organisation’s current level represents its capabilities for a class of objects in an application domain. The models rest on the assumption of predictable patterns of organisational evolution, and are also called stages-of-growth models. They are used to assess the current situation, guide improvement, and control progress, and serve three purposes: descriptive (an as-is assessment), prescriptive (how to reach a desirable future level), and comparative (benchmarking). Mettler describes maturity assessment models as describing the typical behaviour of a person or organisation at predefined levels for each of several maturity factors, together with the procedures that might lead to the next level: they combine state descriptions, the levels, with key practices, the improvement activities. He distinguishes process maturity, object maturity, and people capability as the things a model may measure.',
+      use: 'Use one to set a baseline for an organisation’s data capability, agree target levels, choose improvements, and reassess to show progress. Pick a model whose levels and criteria are documented, apply the same model each time, and read the gaps per capability area rather than a single overall score.',
+      example:
+        'A water utility assesses its data management against a five-level model and places metadata at level 2 and data quality at level 1. It sets level 3 for both within two years, funds a steward for each business area, and repeats the assessment every year to report progress to its board.',
+      watchOut:
+        'Fact: Röglinger and colleagues report long-standing criticism that maturity models are step-by-step recipes that oversimplify reality and lack empirical foundation, neglect the existence of several possible paths to maturity, and often adopt the Capability Maturity Model blueprint without reflection. Fact: they found that the business process maturity models they reviewed seldom define the central term maturity explicitly. Fact: Mettler notes that maturity assessment models lack a clear definition, and that they should not be confused with maturity grids, which illustrate levels in a simple textual way, like a questionnaire with anchor phrases. Inference: levels from two different models are not comparable, so changing model breaks the trend. Opinion: treat a level as evidence for choosing improvements, not as a goal in itself.',
+      authority: 'established',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['roglinger-2012', 'Maturity models as a sequence of levels forming an anticipated, desired, or logical path from an initial state to maturity; stages-of-growth models; purposes of use; criticism; maturity seldom defined', '§1 (p. 3); §2.1 (p. 4); §3.2 (Ad DP 1.2, p. 10)'],
+        ['mettler-2011', 'Maturity assessment models combine state descriptions (levels) with key practices; process, object, and people maturity; lack a clear definition; not maturity grids', '§2.1; §3.1'],
+      ],
+    },
+    {
+      id: 'data-literacy',
+      title: 'data literacy',
+      type: 'concept',
+      aliases: [],
+      definition: 'A competence that enables a person to access, interpret, critically assess, handle, and ethically use data to ask and answer questions about the real world.',
+      scopeNote:
+        'Covers working with data in general. The competence that the EU AI Act asks providers and deployers to support, for deploying AI systems, is AI literacy (AI Act, EU). Statistical literacy, the critical appraisal of statistical results, is treated by both sources as part of it.',
+      explanation:
+        'Wolff and colleagues define data literacy as the ability to ask and answer real-world questions from large and small data sets through an inquiry process, with consideration of the ethical use of data. It rests on core practical and creative skills, selecting, cleaning, analysing, visualising, critiquing, and interpreting data, communicating stories from data, and using data in design, with specialist skills added according to goals. They organise these skills around an inquiry cycle of problem, plan, data, analysis, and conclusion. Calzada Prado and Marzal define it as the component of information literacy that enables individuals to access, interpret, critically assess, manage, handle, and ethically use data, and see it as part of a continuum that begins at school and continues through life. Both treat statistical literacy, the critical appraisal of statistical results, as one component of data literacy rather than the whole.',
+      use: 'Use it to plan who needs which data skills. Start from what each group does with data, such as reading reports, asking questions of analysts, or building analyses, and set the skills, and the evidence of them, for each. Make training work on the organisation’s own data and questions.',
+      example:
+        'A city council trains its housing officers to read the monthly lettings dashboard: where the figures come from, what a rate per 1,000 homes means, when a change is too small to act on, and how to put a well-formed question to the data team.',
+      watchOut:
+        'Fact: authorities place it differently (S2). Calzada Prado and Marzal treat data literacy as a component of information literacy and report that some authors equate it with statistical literacy; Wolff and colleagues frame it as an inquiry process and set out to distinguish it from statistical literacy. Fact: Wolff and colleagues found every definition they reviewed tied to a specific scenario, and judged current definitions not fit for purpose because they ignore larger, more complex data and the different roles people play. Data literacy is often confused with AI literacy: data literacy is the general competence to work with data, while AI literacy in the EU AI Act is the competence to deploy AI systems in an informed way and know their risks. Opinion: judge it by what people do with data, not by the courses they attended.',
+      authority: 'established',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'information-analyst', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['wolff-2016', 'Proposed definition of data literacy: asking and answering real-world questions from data through an inquiry process, with ethical use; core skills; scenario-bound definitions; distinct from statistical literacy', 'pp. 10 to 11 (Definitions of data literacy and statistical literacy); p. 23 (A definition of data literacy)'],
+        ['calzada-prado-marzal-2013', 'Defines data literacy as the component of information literacy enabling individuals to access, interpret, critically assess, manage, handle, and ethically use data; statistical literacy a component; some equate the two', 'pp. 125 to 126 (Data Literacy)'],
+      ],
+    },
+    {
+      id: 'ai-literacy-ai-act',
+      title: 'AI literacy (AI Act, EU)',
+      type: 'concept',
+      aliases: [],
+      definition: 'A competence, made up of skills, knowledge, and understanding, that allows providers, deployers, and affected persons to make an informed deployment of AI systems and to be aware of the opportunities and risks of AI and the harm it can cause.',
+      scopeNote:
+        'Covers the term as defined in Regulation (EU) 2024/1689 and the duty attached to it in the EU. The general competence to work with data is data literacy.',
+      explanation:
+        'Article 3(56) of the EU AI Act defines AI literacy as the skills, knowledge, and understanding that allow providers, deployers, and affected persons, taking into account their rights and obligations under the Regulation, to make an informed deployment of AI systems and to gain awareness of the opportunities and risks of AI and the possible harm it can cause. Recital 20 says the notions needed vary with context: the correct application of technical elements during development, the measures to apply during use, suitable ways to interpret a system’s output, and, for affected persons, how decisions taken with the help of AI will affect them. Article 4, in Chapter I, applied from 2 February 2025 and required providers and deployers to take measures to ensure, to their best extent, a sufficient level of AI literacy among staff and others operating or using AI systems on their behalf. Regulation (EU) 2026/1744, the Digital Omnibus on AI, replaced Article 4: providers and deployers must take measures to support the development of that literacy, taking into account the people’s knowledge, experience, education, and training, the context of use, and the persons on whom the systems are used, and the Commission and Member States support them, in particular SMEs.',
+      use: 'Providers and deployers in the EU use it to decide what their staff and contractors need to know about each AI system. List who operates or relies on each system, set what they must understand for its context and the people it affects, and provide the training and guidance that meet it.',
+      example:
+        'A recruitment firm that deploys a CV-screening system briefs its recruiters on what the scores mean, the system’s known error patterns, when to override it, and how to explain its role to candidates, and repeats the briefing when the system is updated.',
+      watchOut:
+        'Fact: since Regulation (EU) 2026/1744, Article 4 states that the duty does not require providers or deployers to guarantee any specific level of AI literacy of any individual; the earlier text required measures to ensure a sufficient level. Fact: recital 8 of the amending regulation gives the compliance burden on smaller enterprises as a reason for the change. Fact: its amendments to Article 3 do not touch point (56), so the definition stands. Fact: the amended Article 4 asks the Commission to publish practical examples and the Board to adopt recommendations that take European competence frameworks into account. AI literacy is often confused with data literacy: this term is the competence to deploy AI systems in an informed way and know their risks, while data literacy is the wider competence to work with data. Inference: the definition is legal, so outside the EU AI Act use it with that context named.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['eu-ai-act-2024', 'Defines AI literacy; the original duty on providers and deployers; the notions it covers; Chapter I applies from 2 February 2025', 'Art. 3(56); Art. 4; recital 20; Art. 113(a)'],
+        ['eu-ai-omnibus-2026', 'Replaces Article 4: measures to support AI literacy, no specific level guaranteed, support by the Commission, Member States, and the Board; reasons for the change; Article 3 amendments limited to points (14) to (14b)', 'Art. 1(4) and (5); recital 8'],
+      ],
+    },
+    {
+      id: 'data-monetisation',
+      title: 'data monetisation',
+      type: 'practice',
+      aliases: [{ term: 'data monetization', type: 'variant' }],
+      definition: 'An activity in which an organisation turns data into measurable economic benefit, either directly by selling or exchanging the data or indirectly by using them to improve its products, services, or operations.',
+      scopeNote:
+        'Covers earning or saving from data, by any route. The platforms on which data are traded are IP; the terms on which data are provided to another party are GV.OA.',
+      explanation:
+        'Faroukhi and colleagues describe data monetisation as using an organisation’s data to generate profit, whether by selling the data directly for cash or by relying on them to create value indirectly, and note that the concept is not as new as it looks. Its aim is measurable economic benefit from raw data and the results of analysing them: explicit monetisation sells or shares data, implicit monetisation improves the organisation’s own data-based products. Ofulue and Benyoucef define it as the commercialisation of data and information assets, and stress that it goes beyond selling data: it includes products built on data, financial returns and other tangible benefits such as supplier-funded advertising and discounts, and avoided operating costs. They separate internal monetisation, where a company extracts value from data it does not share, from external monetisation, where it shares data with suppliers, customers, or others, and list models such as data wrapping, bartering, and selling.',
+      use: 'Use it in a data strategy to decide how data will pay for themselves. Start with internal uses, then consider wrapping data into existing products, and sell data only where the organisation holds the rights, the quality is evidenced, and privacy and security risks are managed.',
+      example:
+        'A logistics firm uses its delivery-time data to cut fuel costs on its own routes, adds a delay forecast to its customer portal, and sells aggregated, anonymised traffic statistics to a city transport planner.',
+      watchOut:
+        'Fact: Ofulue and Benyoucef warn that the word monetisation may mislead, since the practice goes beyond selling data. Fact: they state that data monetisation cannot be discussed without security and privacy, and that a lack of trust and security is a major obstacle to sharing data. Fact: Faroukhi and colleagues found little academic research on monetisation in a big data context. Fact: both reviews build on work by Wixom and colleagues at MIT, which was not read for this entry. Inference: selling data about people carries legal exposure under personal-data law that internal use may not. Opinion: count avoided costs as well as revenue, or internal monetisation will look worthless.',
+      authority: 'established',
+      roles: [
+        { role: 'data-product-manager', level: 'core' },
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-11-25',
+      sources: [
+        ['faroukhi-2020', 'Data monetisation as using an organisation’s data to generate profit, directly by selling or indirectly; explicit and implicit monetisation; little academic research; strategy for data to be monetised', 'Abstract; Introduction (p. 3); Towards Big Data monetization (pp. 15 to 18); Conclusion'],
+        ['ofulue-benyoucef-2022', 'Defines data monetisation as the commercialisation of data and information assets; goes beyond selling; internal and external monetisation; models; security and privacy as obstacles', 'Introduction; Operating model; Security and privacy'],
+      ],
+    },
   ],
   relations: [
     // GV.DR
@@ -793,6 +972,23 @@ export const content: DomainContent = {
     ['retention-schedule', 'requires', 'record-records-management', 'A retention schedule identifies records, usually by series, before it sets their disposition.'],
     ['business-classification-scheme', 'requires', 'record-records-management', 'The scheme links records to the business context that created them.'],
     ['digital-preservation', 'related_to', 'disposition', 'Transfer to an archive is one outcome of disposition, after which long-term preservation begins.'],
+    // GV.SM
+    [
+      'data-management-plan',
+      'confused_with',
+      'data-strategy',
+      'A data management plan describes how one project’s data will be handled during and after the project; a data strategy sets the direction for all of an organisation’s data.',
+    ],
+    ['data-management-plan', 'related_to', 'digital-preservation', 'A plan sets the storage and preservation strategy for a project’s data (Michener, Rule 6), which preservation carries out once the project ends.'],
+    ['maturity-model', 'related_to', 'data-strategy', 'Data maturity assessments are one way to measure whether a data strategy’s planned actions achieved their outcomes.'],
+    ['data-literacy', 'related_to', 'data-strategy', 'People and culture, including data literacy, is one of the usual components of a data strategy.'],
+    [
+      'ai-literacy-ai-act',
+      'confused_with',
+      'data-literacy',
+      'AI literacy in the EU AI Act is the competence to deploy AI systems in an informed way and know their risks; data literacy is the wider competence to find, interpret, and use data.',
+    ],
+    ['data-monetisation', 'related_to', 'data-strategy', 'How an organisation will draw economic value from its data is one of the choices its data strategy makes.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['data-sharing-agreement', 'related_to', 'data-sharing', 'The agreement sets the terms; data sharing is the mechanics of providing the data (C-IP14).'],
     ['data-stewardship', 'related_to', 'data-quality', 'Stewards maintain the quality of data in their subject area.'],
