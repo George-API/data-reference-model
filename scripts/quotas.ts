@@ -1,25 +1,30 @@
 // Per-sub-domain entry targets for the next wave (docs/research/WAVE2.md §1). Reproducible from the content,
 // the planned gaps (shared/framework.ts), and the landscape candidates (docs/research/LANDSCAPE.md §2.1 and §2.2).
 // Usage: npx tsx scripts/quotas.ts [total=500] [floor=6] [cap=12]
-// Rule: lift every sub-domain to the floor (as far as its candidate supply allows), then share what is left of the
-// total in proportion to unmet supply, one entry at a time to the sub-domain with the most supply per current entry,
-// never above the cap (M4 allows 15; the gap is headroom for later waves).
+// Rule: lift every sub-domain to the floor (as far as its candidate supply allows). Then hand out what is left of the
+// total one entry at a time, each to the sub-domain with the highest ratio of remaining room (supply-limited, capped)
+// to its current target; never above the cap (M4 allows 15; the gap is headroom for later waves).
 import { readFileSync } from 'node:fs';
 import { DOMAINS } from '../shared/framework.ts';
+import { plannedTerm } from './planned-term.ts';
 
 const [total = 500, floor = 6, cap = 12] = process.argv.slice(2).map(Number);
 
 // Landscape candidates by home code (DM.AM), from the priority 1 and 2 tables. Contested homes (*) count where proposed.
-const landscape = new Map<string, number>();
+const landscape = new Map<string, string[]>();
 const text = readFileSync('docs/research/LANDSCAPE.md', 'utf8');
 const section = text.slice(text.indexOf('### 2.1'), text.indexOf('### 2.3'));
-for (const m of section.matchAll(/^\| [^|]+ \| ([A-Z]{2}\.[A-Z]{2})\\?\*? \|/gm)) landscape.set(m[1]!, (landscape.get(m[1]!) ?? 0) + 1);
+for (const m of section.matchAll(/^\| ([^|]+) \| ([A-Z]{2}\.[A-Z]{2})\\?\*? \|/gm)) landscape.set(m[2]!, [...(landscape.get(m[2]!) ?? []), plannedTerm(m[1]!)]);
 
+// Supply counts concepts, not lines: each planned term once, and a landscape candidate only when it is not already planned there.
+// (A planned item that names several concepts still counts once: read the targets as approximate.)
 const rows = DOMAINS.flatMap((d) =>
   d.subdomains.map((s) => {
     const ref = `${d.code}.${s.code}`;
-    const supply = s.planned.length + (landscape.get(ref) ?? 0);
-    return { ref, name: s.name, now: s.entries.length, planned: s.planned.length, landscape: landscape.get(ref) ?? 0, supply, target: s.entries.length };
+    const planned = [...new Set(s.planned.map(plannedTerm))];
+    const fresh = (landscape.get(ref) ?? []).filter((c) => !planned.some((p) => p === c || c.startsWith(`${p} `) || p.startsWith(`${c} `)));
+    const supply = planned.length + fresh.length;
+    return { ref, name: s.name, now: s.entries.length, planned: planned.length, landscape: fresh.length, supply, target: s.entries.length };
   }),
 );
 const room = (r: (typeof rows)[number]) => Math.min(cap, r.now + r.supply) - r.target;
