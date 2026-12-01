@@ -33,6 +33,26 @@ describe('preflight', () => {
     expect(problems).toEqual([expect.stringContaining('planned item "join" is already the entry join'), expect.stringContaining('ghost: placed')]);
   });
 
+  it('matches planned items to qualified titles and the "term: note" form', () => {
+    const problems = preflight({
+      ...empty,
+      assets: [{ id: 'cal', title: 'calibration (probability)', sources: [] }, { id: 'sd', title: 'schema drift', sources: [] }, { id: 'ev', title: 'event (data)', sources: [] }],
+      placement: new Map([['cal', {}], ['sd', {}], ['ev', {}]]),
+      domains: [{ subdomains: [{ id: 's', planned: ['calibration (probability) (one source read)', 'schema drift: no source', 'event (UML) (a different sense)'] }] }],
+    });
+    expect(problems).toEqual([expect.stringContaining('already the entry cal'), expect.stringContaining('already the entry sd')]);
+  });
+
+  it('fails duplicate entry and source ids, and names a seed failure that is not a validation error', () => {
+    const twice = { id: 'x', title: 'x', sources: [] };
+    expect(preflight({ ...empty, assets: [twice, twice], placement: new Map([['x', {}]]) })).toEqual([expect.stringContaining('x: defined by more than one entry')]);
+    expect(preflight({ ...empty, sources: [{ id: 's', kind: 'book' }, { id: 's', kind: 'book' }] })).toEqual([expect.stringContaining('source s: more than one record')]);
+    const bundle = () => {
+      throw new Error('UNIQUE constraint failed: assets.id');
+    };
+    expect(preflight({ ...empty, bundle })).toEqual([expect.stringContaining('fresh seed fails: UNIQUE constraint failed')]);
+  });
+
   it('fails when a fresh library cannot seed, naming the field', () => {
     const bundle = () => {
       const b = starterBundle();

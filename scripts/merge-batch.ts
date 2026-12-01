@@ -7,6 +7,7 @@
 // Usage: npx tsx scripts/merge-batch.ts <domain-id> [<domain-id> ...]
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { HIERARCHY } from '../shared/hierarchy.ts';
+import { plannedTerm } from './planned-term.ts';
 
 interface Sidecar {
   placements: Record<string, Array<[string, string]>>;
@@ -98,14 +99,22 @@ export async function mergeBatches(domains: string[]): Promise<{ problems: strin
     // (a later wording of the same term replaces the earlier one) instead of adding a duplicate key.
     for (const [sub, l] of Object.entries(s.planned ?? {})) {
       if (!l.length) continue;
+      // PLANNED is one line per sub-domain: a line break inside an item would break the file and the next merge.
+      const broken = l.filter((x) => [10, 13, 0x2028, 0x2029].some((c) => x.includes(String.fromCharCode(c))));
+      if (broken.length) {
+        problems.push(`${domain}: planned item for ${sub} contains a line break: ${broken[0]!.slice(0, 60)}`);
+        continue;
+      }
       const start = text.framework.indexOf('const PLANNED');
       const line = new RegExp(`^  ${q(sub).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}: \\[(.*)\\],$`, 'm');
-      const block = text.framework.slice(start);
+      const block = text.framework.slice(start, text.framework.indexOf('\n};', start));
       const found = line.exec(block);
       if (found) {
         const old = [...found[1]!.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1]!.replace(/\\(.)/g, '$1'));
-        const term = (x: string) => x.replace(/\s*\(.*$/s, '').trim().toLowerCase();
-        const merged = [...old.filter((o) => !l.some((n) => term(n) === term(o))), ...l];
+        const replaced = old.filter((o) => l.some((n) => plannedTerm(n) === plannedTerm(o)));
+        // Say what is replaced, so a different sense under the same term is caught by a person, not lost.
+        for (const o of replaced) notes.push(`${domain}: planned "${plannedTerm(o)}" in ${sub} takes the sidecar's wording`);
+        const merged = [...old.filter((o) => !replaced.includes(o)), ...l];
         const at = start + found.index;
         text.framework = `${text.framework.slice(0, at)}  ${q(sub)}: [${merged.map(q).join(', ')}],${text.framework.slice(at + found[0].length)}`;
       } else {

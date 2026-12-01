@@ -174,7 +174,7 @@ try {
     await page.goto(`${BASE}/?sel=${C.id}`, { waitUntil: 'networkidle0' });
   });
 
-  await check('the library table groups entries by lifecycle stage as labels, with no fold toggles', async () => {
+  await check('the library table groups entries by domain and sub-domain as labels, with no fold toggles', async () => {
     await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.lt-l1');
     // Grouped as /index is: each domain with entries, then each of its sub-domains with entries, in framework order.
@@ -528,7 +528,7 @@ try {
     await waitText('.ld-hero h1', 'The reference model for data work.');
     await page.waitForFunction(() => document.querySelector('.ld-specimen h2')?.textContent?.trim().length > 0);
     const figures = await page.$$eval('.ld-spec-cell dd', (els) => Array.from(els, (e) => e.textContent?.trim()));
-    assert(figures.length === 6 && figures.every((f) => /^[d,]+$/.test(f ?? '')), `expected six live figures, got ${figures.join('|')}`);
+    assert(figures.length === 6 && figures.every((f) => /^[\d,]+$/.test(f ?? '')), `expected six live figures, got ${figures.join('|')}`);
     const rows = await page.$$eval('.ld-row', (els) => els.length);
     assert(rows === 10, `expected ten domain rows, got ${rows}`);
     await page.click('.ld-actions .btn-primary');

@@ -11,8 +11,7 @@ import { openDatabase } from '../server/db.ts';
 import { ensureSeeded } from '../server/library.ts';
 import { AppError } from '../server/errors.ts';
 
-/** The term a planned item names: the text before its first parenthetical note or colon. */
-const plannedTerm = (p: string) => p.replace(/\s*[(:].*$/s, '').trim().toLowerCase();
+import { plannedNames, plannedTerm } from './planned-term.ts';
 
 interface Inputs {
   assets: Array<{ id: string; title: string; sources: Array<[string, ...unknown[]]> }>;
@@ -31,6 +30,9 @@ export function preflight(input: Partial<Inputs> = {}): string[] {
   const known = new Set(sources.map((s) => s.id));
   const kinds = new Set<string>(SOURCE_KINDS);
 
+  const dupes = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) !== i);
+  for (const id of new Set(dupes(assets.map((a) => a.id)))) problems.push(`${id}: defined by more than one entry in the content files`);
+  for (const id of new Set(dupes(sources.map((s) => s.id)))) problems.push(`source ${id}: more than one record in server/content/sources.ts`);
   for (const a of assets) {
     if (!PLACEMENT.has(a.id)) problems.push(`${a.id}: no placement in shared/framework.ts (merge its sidecar: scripts/merge-batch.ts)`);
     for (const [id] of a.sources) if (!known.has(id)) problems.push(`${a.id}: cites ${id}, which has no record in server/content/sources.ts`);
@@ -38,12 +40,12 @@ export function preflight(input: Partial<Inputs> = {}): string[] {
   for (const s of sources) if (!kinds.has(s.kind)) problems.push(`source ${s.id}: kind '${s.kind}' is not one of ${SOURCE_KINDS.join(', ')} (MODEL.md §3.4)`);
 
   // A planned gap that is already an entry contradicts the framework: the gap is filled.
-  const titles = new Map(assets.filter((a) => PLACEMENT.has(a.id)).map((a) => [a.title.toLowerCase(), a.id]));
+  const placedEntries = assets.filter((a) => PLACEMENT.has(a.id));
   for (const d of DOMAINS)
     for (const s of d.subdomains)
       for (const p of s.planned) {
-        const id = titles.get(plannedTerm(p));
-        if (id) problems.push(`${s.id}: planned item "${plannedTerm(p)}" is already the entry ${id}; remove it from PLANNED`);
+        const hit = placedEntries.find((a) => plannedNames(p, a.title));
+        if (hit) problems.push(`${s.id}: planned item "${plannedTerm(p)}" is already the entry ${hit.id}; remove it from PLANNED`);
       }
   const placed = new Set(assets.map((a) => a.id));
   for (const id of PLACEMENT.keys()) if (!placed.has(id)) problems.push(`${id}: placed in shared/framework.ts but defined in no content file`);
@@ -54,9 +56,10 @@ export function preflight(input: Partial<Inputs> = {}): string[] {
     try {
       ensureSeeded(db, bundle);
     } catch (e) {
-      if (!(e instanceof AppError)) throw e;
-      const fields = Object.entries(e.fields ?? {}).map(([k, v]) => `${k}: ${v}`);
-      problems.push(`fresh seed fails: ${e.message}${fields.length ? ` (${fields.slice(0, 10).join('; ')}${fields.length > 10 ? `; and ${fields.length - 10} more` : ''})` : ''}`);
+      // Any failure is a finding to name, not a crash: database errors (a duplicate key) too, not only validation.
+      const fields = e instanceof AppError ? Object.entries(e.fields ?? {}).map(([k, v]) => `${k}: ${v}`) : [];
+      const message = e instanceof Error ? e.message : String(e);
+      problems.push(`fresh seed fails: ${message}${fields.length ? ` (${fields.slice(0, 10).join('; ')}${fields.length > 10 ? `; and ${fields.length - 10} more` : ''})` : ''}`);
     } finally {
       db.close();
     }

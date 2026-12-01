@@ -32,7 +32,7 @@ export function Reference() {
     navigate(s ? `/index?${s}` : '/index', { replace: true });
   };
   return (
-    <div className="fw index">
+    <div className="fw">
       <PageHead title="Index" readout={`${data.entries.length} entries · ${data.subdomains.length} sub-domains`} />
       <ReferenceView graph={data} domains={domains} params={params} set={set} />
     </div>

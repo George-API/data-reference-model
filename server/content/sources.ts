@@ -2225,8 +2225,8 @@ export const sources: StarterSource[] = [
     year: 2020,
     title: 'Data Strategies',
     edition: 'Government Data Architecture blog post, 28 February 2020',
-    kind: 'guidance',
-    publisher: 'GOV.UK',
+    kind: 'practitioner',
+    publisher: 'GOV.UK blogs (Government Data Architecture)',
     url: 'https://dataarchitecture.blog.gov.uk/2020/02/28/data_strategies/',
   },
   {

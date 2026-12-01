@@ -1649,10 +1649,10 @@ article:has(.card-practical) { container-type: inline-size; }
   }
 }
 
-/* The one place colour earns its keep: telling ten domains apart, on the Explorer graph and the Index icons. */
-.explorer, .index { --d1: #2a78d6; --d2: #eb6834; --d3: #1baf7a; --d4: #eda100; --d5: #e87ba4; --d6: #008300; --d7: #6250d6; --d8: #ec4647; --d9: #1f8ea8; --d10: #8a6d00; }
+/* The one place colour earns its keep: telling ten domains apart on the Explorer graph. */
+.explorer { --d1: #2a78d6; --d2: #eb6834; --d3: #1baf7a; --d4: #eda100; --d5: #e87ba4; --d6: #008300; --d7: #6250d6; --d8: #ec4647; --d9: #1f8ea8; --d10: #8a6d00; }
 @media (prefers-color-scheme: dark) {
-  .explorer, .index { --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #0ca30c; --d7: #9085e9; --d8: #eb6263; --d9: #2aa0bd; --d10: #a8891a; }
+  .explorer { --d1: #3987e5; --d2: #d95926; --d3: #199e70; --d4: #c98500; --d5: #d55181; --d6: #0ca30c; --d7: #9085e9; --d8: #eb6263; --d9: #2aa0bd; --d10: #a8891a; }
 }
 
 /* Flat and exact: hairlines, a visible focus ring, no glow or blur. */
@@ -2226,7 +2226,3 @@ html { scrollbar-gutter: stable; }
   .ld-glyph, .ld-sep { font-size: 28px; }
   .ld-tools { grid-template-columns: 1fr; }
 }
-
-/* Index icons: each takes its home domain's colour (--dc, set per icon), the Explorer's palette and mapping. */
-.index .rf-chip, .index .rf-grid.has-active .rf-chip.lit { color: var(--dc, var(--text-2)); }
-.index .rf-entry-title .entry-icon, .index .rf-links .entry-icon { color: var(--dc, var(--text-2)); }
