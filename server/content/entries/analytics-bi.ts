@@ -130,7 +130,8 @@ export const content: DomainContent = {
       sources: [
         ['heuer-1999', 'Definition of cognitive biases as mental errors from simplified information processing; distinct from other biases; awareness does not remove them', 'ch. 9', 'defines'],
         ['tversky-kahneman-1974', 'Heuristics are economical and usually effective but lead to systematic and predictable errors; not motivational; experts prone too', 'Summary; Discussion'],
-        ['dhami-2019', 'Confirmation bias in intelligence analysis and mixed evidence for its reduction', '§1; §6'],
+        ['dhami-2019', 'Confirmation bias in intelligence analysis and mixed evidence for its reduction', 'read in Strathclyde copy; uses confirmation bias, does not define cognitive bias'],
+        ['korteling-2018', 'Defines cognitive biases as the suboptimal decisions that result from heuristic decision making, and notes they are systematic and persistent', 'Introduction (paragraph on heuristics)', 'defines'],
       ],
     },
 
@@ -163,7 +164,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition of EDA and its purposes; how it differs from classical analysis in the order of model and analysis', 'Â§1.1.1', 'defines'],
+        ['nist-ehandbook', 'Definition of EDA and its purposes; how it differs from classical analysis in the order of model and analysis', '§1.1.1', 'defines'],
         ['nist-sp-1500-1r2-2019', 'Exploring data without a preconceived hypothesis; browsing data described pejoratively as data dredging', '§5; §5.1'],
       ],
     },
@@ -199,7 +200,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-28-2025', 'Descriptive and sample statistics defined; summaries need centre and dispersion; range sensitive to extremes', '| defines descriptive statistics, not summary statistic'],
+        ['nist-sp-1500-28-2025', 'Descriptive and sample statistics defined; summaries need centre and dispersion; range sensitive to extremes', 'Descriptive and Inferential Statistics; Measure of Central Tendency; Measure of Dispersion', 'defines'],
         ['nist-ehandbook', 'Quantitative techniques grouped as location, scale, skewness and kurtosis, randomness, distributional measures, and outliers', '§1.3.5'],
       ],
     },
@@ -293,7 +294,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition; causes; when to delete; robust techniques; box plot fences at 1.5 and 3 times the interquartile range', 'Â§1.3.5.17', 'defines'],
+        ['nist-ehandbook', 'Definition; causes; when to delete; robust techniques; box plot fences at 1.5 and 3 times the interquartile range', '§1.3.5.17', 'defines'],
       ],
     },
     {
@@ -385,7 +386,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'Numeric measures as the objects of analysis, each depending on dimensions that provide context; aggregation as a key operation', '§4 Conceptual model and front end tools', 'defines'],
-        ['pedersen-jensen-2001', 'A measure as a numerical property plus an aggregation formula defined in metadata; additive, semi-additive, and non-additive measures', 'Measures'],
+        ['pedersen-jensen-2001', 'A measure as a numerical property plus an aggregation formula defined in metadata; additive, semi-additive, and non-additive measures', 'Measures (a measure is a fact\'s numerical property plus an aggregation formula, valued per dimension combination)', 'defines'],
         ['kimball-group-techniques', 'Ratios are non-additive: store their additive components and compute the ratio afterwards', 'Additive, semi-additive, non-additive facts'],
       ],
     },
@@ -481,8 +482,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['few-2004', 'Definition; defined by display and purpose, not information type; supporting attributes; drill-down optional', 'A Working Definition', 'defines'],
-        ['kitchin-2015', 'Dashboards collect and display indicators through a common graphic interface; they frame rather than mirror', 'Real-time dashboards; Governing the city'],
-        ['bach-2022', 'Against a strict definition; curated dashboards and data collections', '§2.1'],
+        ['kitchin-2015', 'Dashboards collect and display indicators through a common graphic interface; they frame rather than mirror', '§ on dashboards; quotes Few\'s definition, so not independent'],
+        ['bach-2022', 'Against a strict definition; curated dashboards and data collections', '§2.1; quotes Few\'s definition'],
       ],
     },
     {
@@ -517,8 +518,9 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4', 'defines'],
-        ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'Introduction; history sidebar; Cubes'],
+        ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'credits Codd with the term; describes multidimensional databases, no definition'],
         ['codd-1993', 'Defines the OLAP category as dynamic multidimensional enterprise analysis; evaluates a commercial product', 'Introduction', 'defines'],
+        ['vassiliadis-sellis-1999', 'OLAP tools give multidimensional analysis over cubes; typical operations are aggregating and de-aggregating along a dimension, selecting parts of a cube and re-orienting the view', '§2.1 Terminology', 'defines'],
       ],
     },
     {
@@ -552,7 +554,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['gray-1997', 'Defines the data cube operator and structure; super-aggregates and the ALL value; size', 'Abstract; §3; §3.3; §5', 'defines'],
-        ['pedersen-jensen-2001', 'Cubes generalise spreadsheets to many dimensions; cells, facts, and measures; sparsity; practical pre-aggregation', 'Cubes; Facts; sidebar Achieving Fast Query Response Time'],
+        ['pedersen-jensen-2001', 'Cubes generalise spreadsheets to many dimensions; cells, facts, and measures; sparsity; practical pre-aggregation', 'Cubes; Measures (cells defined by dimension-value combinations; no subtotal rule)', 'defines'],
+        ['harinarayan-1996', 'Users view warehouse data as a multidimensional data cube whose cells hold a measure; an ALL value on a dimension gives the consolidated (subtotal) cell', '§1.1 The Data Cube', 'defines'],
       ],
     },
     {
@@ -678,7 +681,8 @@ export const content: DomainContent = {
       sources: [
         ['chaudhuri-dayal-1997', 'Pivot as re-orienting the multidimensional view; values become row and column headers', '§1; §4', 'defines'],
         ['gray-1997', 'The pivot operator transposes a spreadsheet; N times M columns', '§2', 'defines'],
-        ['pedersen-jensen-2001', 'Rotating a cube to group by other dimensions; how many dimensions a view shows', '| uses \'rotating a cube\'; pivot table only mentioned'],
+        ['pedersen-jensen-2001', 'Rotating a cube to group by other dimensions; how many dimensions a view shows', 'pivot table and rotating a cube mentioned only'],
+        ['vassiliadis-sellis-1999', 'Pivoting is the re-orientation of the multidimensional view of the data on the screen, one of the typical OLAP operations', '§2.1 Terminology', 'defines'],
       ],
     },
 
@@ -712,7 +716,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Visualisation as a life cycle step and its definition; exploratory, evaluative, and explanatory types; limits of human processing', '| visualization introduced in §5.4.4 as a step; only exploratory and explanatory types are defined'],
+        ['nist-sp-1500-1r2-2019', 'Visualisation as a life cycle step and its definition; exploratory, evaluative, and explanatory types; limits of human processing', '§5.3 life-cycle step 4 (Visualization); §5.4.4', 'defines'],
       ],
     },
     {
@@ -837,7 +841,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-22400-1-2014', 'KPI defined as the quantifiable level of achieving a critical objective, derived from measurements, data, or other KPIs; monitoring specific to identified objectives; criteria for KPIs; content and context of a KPI definition', '2.1.5; Introduction; 4.2; 4.3'],
-        ['iso-iec-ieee-15939-2017', 'Indicator as a measure evaluated against information needs; decision criteria as thresholds, targets, or patterns that determine the need for action', '3.7; 3.10'],
+        ['iso-iec-ieee-15939-2017', 'Indicator as a measure evaluated against information needs; decision criteria as thresholds, targets, or patterns that determine the need for action', '3.10 defines indicator generally; no critical-objective characteristic'],
       ],
     },
     {
@@ -867,7 +871,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-ieee-15939-2017', 'Base measure, derived measure, measurement function, model, and indicator defined; base and derived measures adapted from the International Vocabulary of Metrology', '3.3; 3.8; 3.10; 3.20; 3.27'],
+        ['iso-iec-ieee-15939-2017', 'Base measure, derived measure, measurement function, model, and indicator defined; base and derived measures adapted from the International Vocabulary of Metrology', '3.8 derived measure; 3.3 base measure (read in iTeh free sample)', 'defines'],
         ['kimball-group-techniques', 'Ratios are non-additive: store the additive components, sum them, and calculate the ratio last, often in the BI layer', 'Additive, semi-additive, non-additive facts'],
       ],
     },
@@ -903,8 +907,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['zhou-hansen-2016', 'Colour map defined as a mapping from data values to colours; Brewer’s qualitative, binary, sequential, and diverging schemes; order and uniformity criteria; no single best colour map', '§1; §3.1; §3.3'],
-        ['moreland-2009', 'The mapping of numbers to colours and the viewer’s reverse mapping; problems of the rainbow map; diverging maps with two colour components through an unsaturated midpoint', '§1; §2.1; §4'],
+        ['zhou-hansen-2016', 'Colour map defined as a mapping from data values to colours; Brewer’s qualitative, binary, sequential, and diverging schemes; order and uniformity criteria; no single best colour map', '§1 (read in OSTI accepted manuscript)', 'defines'],
+        ['moreland-2009', 'The mapping of numbers to colours and the viewer’s reverse mapping; problems of the rainbow map; diverging maps with two colour components through an unsaturated midpoint', '§1 (mapping of numbers to colors; pseudocolor)', 'defines'],
         ['crameri-2020', 'Perceptual uniformity and order; classes of colour map; choosing a class from the data; colour-vision deficiency; the colour bar', 'pp. 1 to 2, 5 to 6'],
       ],
     },
@@ -936,8 +940,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['tradecraft-2009', 'Purposes of structured analytic techniques; diagnostic, contrarian, and imaginative thinking groups and their techniques; no guarantee of accuracy', 'Front matter; Introduction; How to use these techniques; Contents', 'defines'],
-        ['mandel-tetlock-2018', 'The techniques as judgement-support methods analysts self-apply to debias judgements; spread by endorsement; loosely defined steps and inconsistency', 'pp. 1 to 3'],
-        ['dhami-2019', 'The techniques help analysts think critically and avoid cognitive bias; ACH-trained analysts less consistent than untrained ones', 'Summary; §1; §6.1'],
+        ['mandel-tetlock-2018', 'The techniques as judgement-support methods analysts self-apply to debias judgements; spread by endorsement; loosely defined steps and inconsistency', 'Introduction, p. 1 to 2', 'defines'],
+        ['dhami-2019', 'The techniques help analysts think critically and avoid cognitive bias; ACH-trained analysts less consistent than untrained ones', '§1; refers to the term without defining it'],
       ],
     },
   ],

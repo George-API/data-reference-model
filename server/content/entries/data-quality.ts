@@ -466,7 +466,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-55v1-2024', 'Data validation as the process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and their results', 'Appendix A, Glossary', 'defines'],
-        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', 'Â§1 Introduction (also Abstract)', 'defines'],
+        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', '§1 Introduction (also Abstract)', 'defines'],
         ['schelter-2018', 'Declarative quality checks as unit tests for data, raising errors or warnings', 'Abstract; §1; §3.1'],
         ['breck-2019', 'Validation against a schema of expectations; the -1 example; ignored alerts; statistical tests too sensitive', '§1'],
       ],
@@ -562,7 +562,7 @@ export const content: DomainContent = {
         'Before moving to a new customer system, a utility cleanses 2 million customer records. It splits full names into parts, corrects postcodes against the national address file, writes phone numbers in one format, and merges 40,000 duplicate customers, keeping a log that maps every old record to its new one.',
       watchOut:
         'Fact: Ehrlinger and Wöß, citing Maydanchik, warn that automated cleansing can insert new errors that are rarely well understood. Fact: a maturity model quoted in the UK Government guidance treats cleansing data rather than focusing on root causes as a low level of maturity. Fact: Christen and Winkler note that record linkage is also called data cleaning or cleansing; here the two are separate entries. Inference: cleansing downstream treats the symptom, so the same defects return with each new load. Opinion: fix at the source where you can, and cleanse what you cannot yet fix there.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -581,6 +581,7 @@ export const content: DomainContent = {
         ['gov-uk-dqf-guidance-2020', 'Cleansing rather than fixing root causes at maturity level 2 of a quoted model', 'Data maturity models and quality'],
         ['christen-2012-tkde', 'Data cleaning and data cleansing listed as names used for record linkage', '§1'],
         ['winkler-2006', 'Record linkage also referred to as data cleaning', '| says record linkage is also called data cleaning; no definition of data cleansing'],
+        ['hellerstein-2008', 'Data cleaning as computational procedures that automatically or semi-automatically identify and, when possible, correct errors in large data sets', '§1 Introduction', 'defines'],
       ],
     },
     {
@@ -612,7 +613,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['elmagarmid-2007', 'Data standardisation as standardising field values to a specific content format; parsing; part of data preparation before duplicate detection', '§2', 'defines'],
-        ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', 'Â§3.3 (Standardization bullet)', 'defines'],
+        ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', '§3.3 (Standardization bullet)', 'defines'],
         ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '| describes name and address standardisation within record linkage'],
         ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '| unit-based standardisation mentioned, no definition'],
       ],
@@ -652,7 +653,7 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', 'Â§1 (duplicate record detection)', 'defines'],
+        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', '§1 (duplicate record detection)', 'defines'],
         ['getoor-2012', 'Entity resolution as extracting, matching, and resolving entity mentions; its other names', 'Abstract; §1', 'defines'],
         ['christen-2012-tkde', 'The record linkage process from cleaning and standardisation to indexing, comparison, classification, clerical review, and evaluation; linkage versus deduplication; names including data cleansing', 'Abstract; §1', 'defines'],
         ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', '| defines record linkage; entity resolution not used'],
@@ -685,7 +686,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['christen-2012-tkde', 'Blocking as the traditional indexing technique that splits databases into non-overlapping blocks; blocking keys; quadratic number of pairs', '§1.1', 'defines'],
-        ['elmagarmid-2007', 'Blocking as subdividing files into mutually exclusive blocks under the assumption that no matches cross blocks; increased false mismatches', 'Â§5.1.1 / blocking passage', 'defines'],
+        ['elmagarmid-2007', 'Blocking as subdividing files into mutually exclusive blocks under the assumption that no matches cross blocks; increased false mismatches', '§5.1.1 / blocking passage', 'defines'],
         ['sadinle-fienberg-2013', 'Partitioning data files into a common set of blocks so that records in different blocks need not be compared', '§2.1', 'defines'],
       ],
     },
@@ -756,7 +757,7 @@ export const content: DomainContent = {
         ['fuerber-hepp-2011', 'Defines a data quality rule as an externally given directive or consensual agreement that defines the content and structure of high-quality data instances and values; executable definitions that identify and measure data quality problems; rule classes; confidence and validity period', 'Abstract; §4.1', 'defines'],
         ['van-der-loo-de-jonge-2021', 'Validation rules as logical restrictions on variables, records, or data sets that should be satisfied before data are used; the age, employment, and unemployed-share rule set; rules as reusable objects with metadata', 'Abstract (validation rules)', 'defines'],
         ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality rule as one of the specific conditions a data asset must meet to be fit for an intended purpose, defined in one dimension; target as the share that must pass', 'What data quality rules and issues are; Glossary', 'defines'],
-        ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2', 'defines'],
+        ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2'],
         ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', '| proposes discovery of rules; no definition'],
       ],
     },

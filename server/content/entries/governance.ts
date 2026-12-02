@@ -34,7 +34,7 @@ export const content: DomainContent = {
         ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1', 'defines'],
         ['iso-iec-38500-2015', 'Principles, definitions, and a model for governing bodies evaluating, directing, and monitoring IT; governance distinct from management', 'cl. 1'],
         ['iso-37301-2021', 'Defines governing body', '| 3.21 defines governing body only'],
-        ['nist-csrc-glossary', 'Data governance as a set of processes that ensures data assets are formally managed (CNSSI 4009-2022, from NSA/CSS Policy 11-1)', 'Term: data governance', 'defines'],
+        ['nist-csrc-glossary', 'Data governance as a set of processes that ensures data assets are formally managed (CNSSI 4009-2022, from NSA/CSS Policy 11-1)', 'Term: data governance'],
       ],
     },
     {
@@ -65,6 +65,7 @@ export const content: DomainContent = {
       sources: [
         ['iso-iec-38507-2022', 'Guidance for the governing body to enable and govern the use of AI for its effective, efficient, and acceptable use; governance done by humans; use of AI defined broadly', 'cl. 1; Introduction'],
         ['nist-ai-100-1-2023', 'The Govern function: policies, accountability structures, and roles for human-AI configurations and oversight; the framework alone does not create accountability or culture', '| describes governance actors and GOVERN function; no definition'],
+        ['mantymaki-2022', 'Defines AI governance at the organisation level as a system of rules, practices, processes, and tools ensuring the organisation\'s use of AI aligns with its strategy, objectives, values, legal requirements, and ethical principles', '§ Defining organizational AI governance (proposed definition)', 'defines'],
       ],
     },
     {
@@ -631,7 +632,7 @@ export const content: DomainContent = {
     {
       id: 'retention-schedule',
       title: 'retention schedule',
-      type: 'concept',
+      type: 'design',
       aliases: [
         { term: 'disposition authority', type: 'synonym' },
         { term: 'records retention schedule', type: 'synonym' },
@@ -744,7 +745,7 @@ export const content: DomainContent = {
       lifecycle: ['retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', 'Glossary, Long Term Preservation (§1.7.2)', 'defines'],
+        ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', '§1.6.2'],
       ],
     },
     // GV.SM Strategy (added 2026-11-25; sidecar data/pipeline/batch/governance-sm.json)
@@ -773,7 +774,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', 'Â§II.A para 6', 'defines'],
+        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', '§II.A para 6', 'defines'],
         ['uk-gda-data-strategies-2020', 'A data strategy should describe how an organisation wants to manage its data; components; alignment with the business strategy often overlooked', 'What is a data strategy?', 'defines'],
       ],
     },
@@ -836,6 +837,7 @@ export const content: DomainContent = {
       sources: [
         ['roglinger-2012', 'Maturity models as a sequence of levels forming an anticipated, desired, or logical path from an initial state to maturity; stages-of-growth models; purposes of use; criticism; maturity seldom defined', '§1', 'defines'],
         ['mettler-2011', 'Maturity assessment models combine state descriptions (levels) with key practices; process, object, and people maturity; lack a clear definition; not maturity grids', '| discusses design of maturity assessment models; no definition found in the text read'],
+        ['becker-2009', 'A maturity model consists of a sequence of maturity levels for a class of objects and represents an anticipated, desired, or typical evolution path shaped as discrete stages; it serves as the scale for appraising position on the path', '§1 The importance of maturity models for IT management', 'defines'],
       ],
     },
     {
@@ -864,7 +866,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['wolff-2016', 'Proposed definition of data literacy: asking and answering real-world questions from data through an inquiry process, with ethical use; core skills; scenario-bound definitions; distinct from statistical literacy', 'pp. 10 to 11 (Definitions of data literacy and statistical literacy); p. 23 (A definition of data literacy)'],
+        ['wolff-2016', 'Proposed definition of data literacy: asking and answering real-world questions from data through an inquiry process, with ethical use; core skills; scenario-bound definitions; distinct from statistical literacy', 'p. 23 (A definition of data literacy)', 'defines'],
         ['calzada-prado-marzal-2013', 'Defines data literacy as the component of information literacy enabling individuals to access, interpret, critically assess, manage, handle, and ethically use data; statistical literacy a component; some equate the two', 'pp. 125 to 126 (Data Literacy)', 'defines'],
       ],
     },

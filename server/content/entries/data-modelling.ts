@@ -739,7 +739,7 @@ export const content: DomainContent = {
         'A product catalogue stores each product as one document with its name, price, a list of sizes, and a nested list of reviews. A product page needs one read; finding all reviews by one customer needs an index on a nested field.',
       watchOut:
         'Fact: Cattell notes that the document stores he surveyed were schema-less apart from collections and indexes, and did not provide ACID transactions. Inference: data repeated across documents must be kept in step by the application, which is the cost of avoiding joins. Inference: “schema-less” means the schema is implicit in the code that reads the data, not absent.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -752,6 +752,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-1r2-2019', 'Document store as a key-value variant whose value can be indexed and searched; JSON and XML as semi-structured', '| describes record types in §4.2.2 only'],
         ['cattell-2010', 'Document as nested values with per-document attribute names; document stores', '§1.3; §3', 'defines'],
+        ['gessert-2017', 'A document store is a key-value store that restricts values to semi-structured formats such as JSON, so parts of a document can be fetched and queried, including by full-text search', '§2.1.2 Document stores', 'defines'],
       ],
     },
     {
@@ -770,7 +771,7 @@ export const content: DomainContent = {
         'A web shop stores each shopping basket under the key basket:<session id>. Adding an item reads the basket, changes it, and writes it back; the store never looks inside.',
       watchOut:
         'Fact: Cattell notes that the key-value stores he surveyed offered no secondary indexes. Fact: DeCandia and colleagues chose this model because many services needed only primary-key access, and a relational database there would limit scale and availability. Inference: once questions need ranges or filters on values, the model pushes that work into the application.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -783,6 +784,7 @@ export const content: DomainContent = {
         ['nist-sp-1500-1r2-2019', 'Key-value structure: a record of a key and a value, retrieved through the key', '| described, not defined'],
         ['cattell-2010', 'Key-value stores hold values and an index on a programmer-defined key; no secondary indexes', '§1.3; §2', 'defines'],
         ['decandia-2007', 'Query model: reads and writes of an item identified by a key; values as blobs; no relational schema', '| describes the Dynamo interface'],
+        ['gessert-2017', 'A key-value store consists of a set of key-value pairs with unique keys; it supports only get and put, and the value is transparent to the database', '§2.1.1 Key-value stores', 'defines'],
       ],
     },
     {
@@ -856,7 +858,7 @@ export const content: DomainContent = {
         'An order event arrives as JSON with an order number, a customer object, and a list of items. Some events carry a gift message and some do not, and a new field for delivery slot appears one month without notice.',
       watchOut:
         'Fact: Buneman notes that semi-structured data were also called unstructured data, which NIST now uses for data with no predefined structure; read older texts with care. Fact: Buneman notes that even structured data can usefully be viewed as semi-structured, for browsing. Inference: self-describing data still need an agreed meaning for each field; the names alone do not supply it.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -870,6 +872,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '| not defined in §2; structured and unstructured only'],
         ['buneman-1997', 'Schema information contained within the data (self-describing); loose or absent schema; also called unstructured', 'Abstract; §1', 'defines'],
+        ['abiteboul-1997', 'Semi-structured data is data that is neither raw nor strictly typed; its structure is irregular and implicit, and heterogeneous elements may be incomplete or differ in structure', '§1 Introduction; §2.2 Main aspects', 'defines'],
       ],
     },
     {
@@ -977,7 +980,7 @@ export const content: DomainContent = {
         'A customer table gains a preferred-name column with an empty default; applications start writing it; a month later the old nickname column is dropped once no query uses it.',
       watchOut:
         'Fact: Curino, Moon, and Zaniolo report that Wikipedia’s database went through more than 170 schema versions in four and a half years, and call schema evolution error-prone and time-consuming. Fact: the glossary notes some confusion over the term’s exact definition. Inference: a change that is safe for the database can still break a downstream reader that was not told. The only defining source read is the glossary, so the authority is emerging.',
-      authority: 'emerging',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -991,6 +994,7 @@ export const content: DomainContent = {
       sources: [
         ['jensen-1998', 'Schema evolution and schema versioning defined and distinguished', '§3.23', 'defines'],
         ['curino-2008', 'What schema evolution involves; schema modification operators; Wikipedia’s schema history', 'Abstract; §1; §3'],
+        ['roddick-1995', 'Schema evolution is accommodated when a database system facilitates modification of the database schema without loss of existing data; distinguished from schema versioning', '§2 Definitions: Schema Evolution', 'defines'],
       ],
     },
   ],

@@ -98,6 +98,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'Point-to-point and store-and-forward models; multicast through a broker frequently referred to as pub/sub; multicast without guaranteed receipt', '§4.2.3.4.1'],
         ['eugster-2003', 'Subscribers register interest and are notified asynchronously; space, time, and synchronisation decoupling; topic- and content-based schemes; message queuing as one-of-n', '§1; §2; §3.5; §4.1, §4.2', 'defines'],
+        ['oasis-wsn-base-1-3-2006', 'The Notification pattern: a producer disseminates information to a set of consumers without prior knowledge of them; each Subscribe request names a consumer and the subset of notifications wanted, by topic or filter', '§1 Introduction (the family is described as a topic-based publish/subscribe pattern)', 'defines'],
       ],
     },
     {
@@ -127,6 +128,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'Store-and-forward model: an intermediate broker stores the message and forwards it; persistence of undelivered messages; point-to-point contrast; buffering for differences in data rate', '§4.2.3.4.1; §4.2.3.3'],
         ['eugster-2003', 'Message queuing as a product family; centralised and distributed brokers; delay when a central broker fails', '§3.5; §5'],
+        ['oasis-wsn-brokered-1-3-2006', 'A NotificationBroker is an intermediary between message publishers and subscribers that decouples producers from consumers and allows publication from entities that are not themselves service providers', '§1 Introduction', 'defines'],
       ],
     },
     {
@@ -540,6 +542,8 @@ export const content: DomainContent = {
         ['nist-sp-1500-6r2-2019', 'At-most-once, at-least-once, and exactly-once classes; unique keys; per-partition enforcement; only within the framework', '§4.2.3.3.2.1'],
         ['carbone-2015', 'Exactly-once processing through checkpointing; persistent, replayable sources assumed', '§3.3'],
         ['kleppmann-2019-olep', 'Exactly-once as an effect; at-least-once when writing to external storage', '| explains exactly-once semantics only'],
+        ['oasis-mqtt-5-2019', 'Defines three delivery levels for a published message: QoS 0 at most once, QoS 1 at least once, QoS 2 exactly once (neither loss nor duplication), with the sender and receiver actions that provide each', '§4.3 Quality of Service levels and protocol flows', 'defines'],
+        ['fragkoulis-2023', 'Defines at-most-once, at-least-once (duplicates after recovery), and exactly-once processing semantics, on state and on output', '§5.1 Processing semantics', 'defines'],
       ],
     },
 
@@ -634,6 +638,7 @@ export const content: DomainContent = {
         ['kleppmann-2019-olep', 'Subscribers checkpoint the latest processed position and resume from it; at-least-once processing', '| describes subscriber checkpoints of the log position'],
         ['zaharia-2013', 'Upstream backup since a checkpoint; recomputation of lost state from lineage', '§2; §3'],
         ['nist-sp-1500-6r2-2019', 'State management by persistence; the latency trade-off', '§4.2.3.3.2.2'],
+        ['elnozahy-2002', 'Processes achieve fault tolerance by periodically saving recovery information on stable storage during failure-free execution and restarting from the saved state after a failure; checkpoint-based protocols rely on checkpointing alone', '§1 Introduction; §3 Checkpoint-based rollback recovery', 'defines'],
       ],
     },
 
@@ -851,7 +856,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['eu-dga-2022', 'Defines data sharing, data holder, data user, and data intermediation service with its exclusions (EU law)', 'Art. 2(8) to (11)'],
+        ['eu-dga-2022', 'Defines data sharing, data holder, data user, and data intermediation service with its exclusions (EU law)', 'Art. 2(10); read in Council doc 7853/22 (official text), EUR-Lex blocked', 'defines'],
         ['fernandez-2020', 'Lack of information and incentives as obstacles to sharing', 'Abstract; §1'],
       ],
     },

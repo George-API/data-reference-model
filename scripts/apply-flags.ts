@@ -16,6 +16,7 @@ const verdicts = new Map<string, Verdict>();
 const additions = new Map<string, Cite[]>();
 for (const name of process.argv.slice(2)) {
   const r = JSON.parse(readFileSync(`data/pipeline/batch/${name}-revision.json`, 'utf8')) as { flags?: Record<string, Verdict>; addCites?: Record<string, Cite[]> };
+  if (/Ã|Â|â€/.test(JSON.stringify(r))) throw new Error(`${name}: sidecar holds mis-encoded text (Ã, Â, or â€); rewrite it as UTF-8`);
   for (const [k, v] of Object.entries(r.flags ?? {})) verdicts.set(k, v);
   for (const [k, v] of Object.entries(r.addCites ?? {})) additions.set(k, [...(additions.get(k) ?? []), ...v]);
 }

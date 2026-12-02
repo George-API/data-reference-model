@@ -34,7 +34,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines supervised learning as a model learning to predict explicit (often human-generated) labels or output values; training minimises a loss; classification versus regression', 'Â§2.1.1', 'defines'],
+        ['nist-ai-100-2e2025', 'Defines supervised learning as a model learning to predict explicit (often human-generated) labels or output values; training minimises a loss; classification versus regression', '§2.1.1', 'defines'],
         ['goodfellow-2016', 'Supervised learning observes x and an associated y and learns to predict y from x, usually by estimating p(y | x)', '§5.1.3', 'defines'],
         ['murphy-2022', 'Learning a mapping from inputs to outputs; "glorified curve fitting"', '§1.2', 'defines'],
         ['iso-iec-23053-2022', 'Supervised machine learning as a named approach (heading read in the preview contents)', 'Contents, §7.2'],
@@ -127,7 +127,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-ai-100-2e2025', 'Defines fine-tuning as adapting a pre-trained model to specific tasks or a domain by further training on task-specific data; fine-tuning circumvention; RAG changes knowledge without retraining', 'Appendix A, "fine-tuning", "fine-tuning circumvention", "retrieval-augmented generation"', 'defines'],
-        ['murphy-2022', 'Pre-training then fine-tuning as the two phases of transfer learning; new output layer, other layers updated with a small learning rate', '§19.2.1', 'defines'],
+        ['murphy-2022', 'Pre-training then fine-tuning as the two phases of transfer learning; new output layer, other layers updated with a small learning rate', '§19.2.1'],
         ['goodfellow-2016', 'Transfer learning: what was learned in one setting is exploited to improve generalisation in another', '§15.2'],
       ],
     },
@@ -635,8 +635,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', 'Â§6 definition', 'defines'],
-        ['symeonidis-2022', 'MLOps as the techniques and tools for deploying ML models in production, combining DevOps and ML; continuous training', '§III', 'defines'],
+        ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', '§6 definition', 'defines'],
+        ['symeonidis-2022', 'MLOps as the techniques and tools for deploying ML models in production, combining DevOps and ML; continuous training', '§III', 'after:alla-adari-2021'],
       ],
     },
     {
@@ -667,7 +667,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['lu-2020', 'Concept drift as unforeseeable change in the distribution of streaming data; formal definition on the joint distribution; virtual and actual drift; detection, understanding, adaptation', 'Abstract; §2.1', 'defines'],
-        ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2', 'defines'],
+        ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2', 'after:gama-2014'],
         ['kreuzberger-2022', 'The monitoring component detects concept drift and triggers retraining', '§5'],
       ],
     },
@@ -675,7 +675,7 @@ export const content: DomainContent = {
       id: 'adversarial-machine-learning',
       title: 'adversarial machine learning',
       type: 'concept',
-      aliases: [{ term: 'AML', type: 'abbreviation' }],
+      aliases: [{ term: 'AML (machine learning)', type: 'abbreviation' }],
       definition:
         'A class of attacks on machine learning systems that exploit the statistical, data-based way they learn and predict, by manipulating their training data, inputs, model, or the resources they draw on.',
       scopeNote:
@@ -703,10 +703,10 @@ export const content: DomainContent = {
     {
       id: 'data-poisoning',
       title: 'data poisoning',
-      type: 'concept',
+      type: 'technique',
       aliases: [],
       definition:
-        'An adversarial machine learning attack in which the adversary controls part of a model’s training data, by inserting or modifying samples, so as to degrade the model or make it behave as the adversary chooses.',
+        'A poisoning attack in which the adversary controls part of a model’s training data, by inserting or modifying samples, so as to degrade the model or make it behave as the adversary chooses.',
       explanation:
         'NIST AI 100-2 defines data poisoning as a poisoning attack in which an adversary controls part of the training data, by inserting or modifying training samples; in model poisoning, by contrast, the adversary controls the model and its parameters. Poisoning can aim at availability, degrading the model on all samples, or at integrity: a targeted attack changes predictions on a few chosen samples, and a backdoor attack makes the model behave in an adversary-chosen way on inputs that carry a trigger pattern, such as a small square of white pixels in an image. Label flipping, in which the attacker can change only the labels, is a restricted form. NIST notes that data poisoning applies to all learning paradigms, and that an adversary with limited resources could control a fraction of the public data sets used for training.',
       use: 'Treat training data as an attack surface wherever they come from users, the web, partners, or crowd labelling. Record the provenance of every training source, restrict who can add or relabel data, look for clusters of suspicious or duplicated samples, and test models for unexpected behaviour on trigger-like inputs before release.',
@@ -731,7 +731,7 @@ export const content: DomainContent = {
     {
       id: 'evasion-attack',
       title: 'evasion attack',
-      type: 'concept',
+      type: 'technique',
       aliases: [],
       definition:
         'An adversarial machine learning attack that, at deployment time, slightly modifies an input to create an adversarial example that the trained model misclassifies, or treats as the adversary chooses.',
@@ -758,7 +758,7 @@ export const content: DomainContent = {
     {
       id: 'prompt-injection',
       title: 'prompt injection',
-      type: 'concept',
+      type: 'technique',
       aliases: [],
       definition:
         'An adversarial machine learning attack that exploits the joining of untrusted input with a prompt written by a higher-trust party, such as the application designer, so that a generative model follows the untrusted text as instructions.',

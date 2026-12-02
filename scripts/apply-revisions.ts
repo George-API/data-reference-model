@@ -31,6 +31,8 @@ export function applyRevisions(domains: string[]): { problems: string[]; report:
       continue;
     }
     const r = JSON.parse(readFileSync(path, 'utf8')) as Revision;
+    // Text written through the wrong code page ("Â§" for "§") is refused, never merged.
+    if (/Ã|Â|â€/.test(JSON.stringify(r))) problems.push(`${domain}: sidecar holds mis-encoded text (Ã, Â, or â€); rewrite it as UTF-8`);
     for (const s of r.sources ?? []) {
       const missing = (['id', 'authors', 'year', 'title', 'edition', 'kind', 'publisher'] as const).filter((k) => !s[k]);
       if (missing.length) problems.push(`${domain}: source ${s.id ?? '?'} lacks ${missing.join(', ')}`);

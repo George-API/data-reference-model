@@ -382,7 +382,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Key-value structure: a key and data in the value, retrieved through the key; the document store as a variant', '§4.2.2'],
+        ['nist-sp-1500-1r2-2019', 'Key-value structure: a key and data in the value, retrieved through the key; the document store as a variant', '§4.2.2 (record of a key and a value, retrieved through the key)', 'defines'],
         ['cattell-2010', 'Key-value stores store values and an index to find them by a programmer-defined key', '§1', 'defines'],
         ['nist-sp-1500-6r2-2019', 'Complexity in values handled by the application', '§4.2.3.2.3.2'],
       ],
@@ -448,6 +448,7 @@ export const content: DomainContent = {
         ['comer-1979', 'The B-tree as the standard index organisation; nodes of order d; balance on insertion and deletion; path length; name origin', 'Abstract; Introduction; §1', 'defines'],
         ['hellerstein-2007', 'All major commercial systems implement B+-tree indexes', '§4.5'],
         ['oneil-1996', 'B-tree I/O cost at high insert rates', 'Abstract'],
+        ['bayer-mccreight-1970', 'Defines B-trees: all root-to-leaf paths have equal length, each non-root inner node has at least k+1 and at most 2k+1 sons, kept so by insertion and deletion', '§2 Def. 2.1; §3', 'defines'],
       ],
     },
     {
@@ -476,6 +477,7 @@ export const content: DomainContent = {
       sources: [
         ['oneil-1996', 'Definition: a disk-based structure for low-cost indexing under high insert rates; memory and disk components; rolling merge', 'Abstract; §2', 'defines'],
         ['chang-2006', 'Memtable, SSTables, minor, merging, and major compactions; Bloom filters to reduce disk reads', '§5.3; §5.4'],
+        ['luo-carey-2020', 'Describes an LSM-tree as appending writes to a memory component and merging disk components over time; each component may use any index structure', '§2.2.1 Basic Structure', 'defines'],
       ],
     },
     {
@@ -510,6 +512,7 @@ export const content: DomainContent = {
         ['hellerstein-2007', 'Efficiency for wide tables and few columns; compression; row position consistency problem', '§4.6.6'],
         ['stonebraker-2005', 'Row versus column storage; write-optimised versus read-optimised; writeable store and tuple mover (shares authors with abadi-2013)', '| describes the C-Store design'],
         ['nist-sp-1500-6r2-2019', 'BigTable-style stores grouped under columnar storage', '§4.2.3.2.3.3'],
+        ['copeland-khoshafian-1985', 'Describes the decomposed storage model, a transposed layout that stores each attribute separately as a binary relation of surrogate and value, in contrast to the row-wise layout', '§1 Introduction', 'defines'],
       ],
     },
 
@@ -602,7 +605,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['berenson-1995', 'Levels characterised by forbidden phenomena; ANSI levels; ambiguity; lost update; snapshot isolation', '§1; §2.2', 'defines'],
-        ['hellerstein-2007', 'ANSI isolation levels and their locking implementations; degrees of consistency; MVCC and serialisability', '§6.3.1', 'defines'],
+        ['hellerstein-2007', 'ANSI isolation levels and their locking implementations; degrees of consistency; MVCC and serialisability', '§6.3.1'],
       ],
     },
     {
@@ -638,8 +641,7 @@ export const content: DomainContent = {
       title: 'eventual consistency',
       type: 'concept',
       aliases: [
-        { term: 'eventually consistent', type: 'variant' },
-        { term: 'convergence', type: 'synonym' },
+        { term: 'convergence (replication)', type: 'synonym' },
       ],
       definition: 'A consistency model for replicated data that guarantees only that, if no new updates are made to an item, all replicas eventually agree and every read eventually returns the last updated value.',
       scopeNote:
@@ -662,7 +664,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['vogels-2009', 'Definition; weak and strong consistency; inconsistency window; N, W, R; session and monotonic guarantees; asynchronous replication', 'Client-side Consistency (definition under \'Eventual consistency\')', 'defines'],
-        ['bailis-2013', 'Convergence as eventual consistency; anti-entropy; limits of highly available systems', 'Convergence (§5)', 'defines'],
+        ['bailis-2013', 'Convergence as eventual consistency; anti-entropy; limits of highly available systems', 'Convergence (§5)', 'after:vogels-2009'],
         ['cattell-2010', 'Eventually consistent NoSQL systems with additional mechanisms', '§1'],
       ],
     },
@@ -698,6 +700,7 @@ export const content: DomainContent = {
         ['selinger-1979', 'Non-procedural requests; choosing access paths for simple and join queries; cost formulas and selectivity factors', 'Abstract; §4'],
         ['chaudhuri-1998', 'Search space, cost estimation, and enumeration; number of operator trees; System R linear join sequences; statistics', '§2', 'defines'],
         ['hellerstein-2007', 'The optimiser transforms an internal query representation into an efficient plan', '§4.3'],
+        ['jarke-koch-1984', 'Query optimization generates alternative access plans for a query, computes the cost of each, and chooses the cheapest', '§1.3 Steps 3 and 4; §5', 'defines'],
       ],
     },
     {
@@ -731,6 +734,7 @@ export const content: DomainContent = {
         ['hellerstein-2007', 'A query plan as a dataflow diagram through a graph of operators', '§4.3'],
         ['chaudhuri-1998', 'The physical operator tree, or execution plan; physical operators; edges as data flow', '§2', 'defines'],
         ['graefe-1994', 'Dynamic query evaluation plans', '| uses dynamic query evaluation plans; no definition'],
+        ['jarke-koch-1984', 'An access plan is the sequence of operations that leads from stored relations to the result of a query, chosen as the cheapest', '§5 Access Plans', 'defines'],
       ],
     },
     {
@@ -823,7 +827,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Sharding as the splitting of a data set or database across nodes', '| term not defined'],
+        ['nist-sp-1500-1r2-2019', 'Sharding as the splitting of a data set or database across nodes', '§4.2.3 (Sharding is the splitting of a dataset or database across nodes)', 'defines'],
         ['hellerstein-2007', 'Horizontal data partitioning by hash, range, round-robin, or hybrid; local responsibility; coordination; burden of good partitioning', '§3.2'],
         ['cattell-2010', 'Partitioning is unrelated to horizontal and vertical scaling', '§1.1', 'defines'],
       ],
@@ -1035,6 +1039,7 @@ export const content: DomainContent = {
         ['selinger-1979', 'Requests in a high-level query language such as SQL are stated non-procedurally, without reference to access paths, and the system chooses them', 'Abstract'],
         ['abiteboul-hull-vianu-1995', 'Declarative defined: specified in a high-level manner, execution need not follow it; navigational DMLs versus declarative relational languages; results are tables; the algebra as a high-level specification', 'ch. 3, introduction', 'defines'],
         ['hellerstein-2007', 'A declarative SQL statement validated, optimised into a procedural dataflow plan, and executed', '§4, introduction'],
+        ['astrahan-1976', 'A high-level non-procedural interface lets the user specify the properties of the data required without describing the access path or the sequence of operations', '§I High Level Non-Procedural Relational Data Interface', 'defines'],
       ],
     },
     {

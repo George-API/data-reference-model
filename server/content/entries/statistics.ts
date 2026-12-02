@@ -334,7 +334,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['vanbuuren-fimd-2018', 'Missing data mechanism or response mechanism; MCAR, MAR, MNAR (NMAR) with examples; simple fixes need MCAR', '§1.2', 'defines'],
-        ['gelman-hill-2007', 'Four missingness mechanisms; impossibility of proving MAR', 'ch. 25, §25.1', 'defines'],
+        ['gelman-hill-2007', 'Four missingness mechanisms; impossibility of proving MAR', 'ch. 25, §25.1'],
       ],
     },
     {
@@ -880,7 +880,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['vanderweele-shpitser-2013', 'No confounding given S as independence of potential outcomes and exposure; proposed definition of a confounder; critique of the associational definition', '§2', 'defines'],
-        ['pearl-2009-overview', 'Confounding as a causal concept; back-door criterion; stratifying on an admissible set removes confounding bias; associational definition fails', '§3.3', 'defines'],
+        ['pearl-2009-overview', 'Confounding as a causal concept; back-door criterion; stratifying on an admissible set removes confounding bias; associational definition fails', '§3.3'],
       ],
     },
   ],

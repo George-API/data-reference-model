@@ -254,7 +254,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['niso-z39-19-2005', 'Taxonomy as controlled vocabulary terms in a hierarchy or polyhierarchy', '§4.1', 'defines'],
-        ['getty-intrometadata-2016', 'An orderly classification expressing usually hierarchical relationships', 'Glossary: taxonomy', 'defines'],
+        ['getty-intrometadata-2016', 'An orderly classification expressing usually hierarchical relationships', 'Glossary: taxonomy'],
         ['uk-gdac-glossary-2020', 'Objects placed in one and only one category; commonly confused with ontology', 'Taxonomy', 'defines'],
         ['nist-sp-1500-1r2-2019', 'Taxonomy as a hierarchical relationship between entities', '§5.4.6'],
       ],
@@ -443,7 +443,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', 'Â§7 Vocabulary (Business Rule: rule that is under business jurisdiction)', 'defines'],
+        ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', '§7 Vocabulary (Business Rule: rule that is under business jurisdiction)', 'defines'],
         ['brg-2000', 'A statement that defines or constrains some aspect of the business; term definitions are business rules', 'Definition of a business rule; Categories of business rule', 'defines'],
       ],
     },
@@ -473,7 +473,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['w3c-skos-2009', 'Mapping properties link concepts in different concept schemes; closeMatch not transitive', '§10 Mapping Properties', 'defines'],
-        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', '§4.1', 'defines'],
+        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', '§4.1'],
         ['getty-intrometadata-2016', 'Mapping as correspondences between terms used to translate from one vocabulary to another', 'Glossary: mapping', 'defines'],
       ],
     },
@@ -625,7 +625,7 @@ export const content: DomainContent = {
       sources: [
         ['w3c-prov-dm-2013', 'Definition; entity, activity, agent; derivation; provenance as a record for trust judgements', '§1; §2.1', 'defines'],
         ['nist-pf-1-0-2020', 'Metadata pertaining to the origination or source of specified data', 'Appendix B, Glossary: Provenance', 'defines'],
-        ['buneman-2001', 'Where a piece of data came from and the process by which it arrived in the database', 'Â§1 Introduction (also Abstract)', 'defines'],
+        ['buneman-2001', 'Where a piece of data came from and the process by which it arrived in the database', '§1 Introduction (also Abstract)', 'defines'],
         ['cheney-2009', 'Provenance describes the origins and history of data; also called lineage', '§1', 'defines'],
         ['nist-sp-1500-1r2-2019', 'Provenance as a type of metadata that provides the history of the data', '§5.4.6', 'defines'],
       ],

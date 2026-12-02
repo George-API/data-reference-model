@@ -196,8 +196,8 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['iso-iec-27002-2022', 'Defines access control', 'cl. 3.1.1', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Access control as granting or denying requests (FIPS 201-2); access enforcement between subjects and objects at system and application level', 'App. A, access control; AC-3', 'defines'],
-        ['nist-sp-800-162-2014', 'Access lists, roles, and attribute-based policies compared; difficulty of updating list and role implementations', 'Â§2 (text under Understanding ABAC: access control/authorization = decision to permit or deny)', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Access control as granting or denying requests (FIPS 201-2); access enforcement between subjects and objects at system and application level', 'App. A, access control; AC-3', 'after:fips-201-2-2013'],
+        ['nist-sp-800-162-2014', 'Access lists, roles, and attribute-based policies compared; difficulty of updating list and role implementations', '§2 (text under Understanding ABAC: access control/authorization = decision to permit or deny)'],
       ],
     },
     {
@@ -266,10 +266,10 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines authorization (CNSSI 4009) and authorization to operate; AC-3 enforces approved authorizations', 'App. A, authorization; authorization to operate; AC-3', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines authorization (CNSSI 4009) and authorization to operate; AC-3 enforces approved authorizations', 'App. A, authorization; authorization to operate; AC-3', 'after:cnssi-4009-2022'],
         ['nist-sp-800-57p1r5-2020', 'Authorization as access privileges that convey an official sanction', '§2.1, Authorization', 'defines'],
         ['iso-iec-27002-2022', 'A control titled Access rights (contents only read)', 'Contents, 5.18'],
-        ['nist-sp-800-162-2014', 'Failure to revoke access leads to users accumulating privileges', '§2', 'defines'],
+        ['nist-sp-800-162-2014', 'Failure to revoke access leads to users accumulating privileges', '§2'],
       ],
     },
     {
@@ -302,7 +302,7 @@ export const content: DomainContent = {
       sources: [
         ['saltzer-schroeder-1975', 'States the principle; limits damage; need to know as an example', '§I.A.3, design principle f', 'defines'],
         ['ferraiolo-kuhn-1992', 'No more privilege than necessary for the job; enforced through roles', '§5 Principle of least privilege', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Defines least privilege (CNSSI 4009); control applied to users and processes', 'App. A, least privilege; AC-6', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines least privilege (CNSSI 4009); control applied to users and processes', 'App. A, least privilege; AC-6', 'after:cnssi-4009-2022'],
       ],
     },
     {
@@ -333,7 +333,7 @@ export const content: DomainContent = {
       sources: [
         ['ferraiolo-kuhn-1992', 'Role-based control as non-discretionary access control; roles as sets of transactions; least privilege and separation of duty', '§3 Formal description of RBAC; Abstract; §2; §§4 to 6', 'defines'],
         ['nist-sp-800-53r5-2020', 'Defines role-based access control, with role hierarchies', 'App. A, role-based access control', 'defines'],
-        ['nist-sp-800-162-2014', 'A role as a subject attribute; reduced need for access lists; role explosion', 'Â§2 (RBAC paragraph)', 'defines'],
+        ['nist-sp-800-162-2014', 'A role as a subject attribute; reduced need for access lists; role explosion', '§2 (RBAC paragraph)'],
       ],
     },
     {

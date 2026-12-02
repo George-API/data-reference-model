@@ -53,7 +53,7 @@ export function listSources(db: DB): Source[] {
     db
       .prepare(
         `SELECT s.*, (SELECT count(*) FROM asset_sources x JOIN assets a ON a.id = x.asset_id
-                        WHERE x.source_id = s.id AND a.deleted_at IS NULL) AS usageCount
+                        WHERE (x.source_id = s.id OR x.defined_after = s.id) AND a.deleted_at IS NULL) AS usageCount
            FROM sources s ORDER BY lower(s.authors), s.year`,
       )
       .all() as SourceRow[]
