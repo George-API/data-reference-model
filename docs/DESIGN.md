@@ -14,7 +14,7 @@ The front end of an authoritative reference. Every visual item earns its place o
 - **Greyscale only.** USWDS base greys and ink. Light: page `#ececea`, surface `#f8f8f6`, ink `#1b1b1b`. Dark mirrors it.
 - **Three text tones:** `--text` (primary), `--text-2` (secondary), `--text-3` (metadata). Nothing else.
 - **No hue anywhere**, including links, focus, selection, success, warning, and error. Tell states apart by wording, weight, or line.
-- **One exception:** the Explorer graph, where `--d1`…`--d7` separate domains. Defined for `.explorer` only.
+- **Two exceptions:** the Explorer graph, where `--d1`…`--d7` separate domains (defined for `.explorer` only); and the landing page's *Open the Library* button, in NASA red (`--cta`, `#fc3d21`) with ink text for contrast.
 - **Low contrast surfaces.** No pure white. Cards sit one step above the page.
 - Colour lives in tokens in `src/styles.css`. Never a one-off value in a rule or component.
 
@@ -35,7 +35,7 @@ The front end of an authoritative reference. Every visual item earns its place o
 ## 5. Metadata
 
 - **Codes are the metadata.** Show the permanent reference (IN.TA-01) in mono `--text-3`, on one line.
-- **No counts, versions, or subtitles** unless the user acts on them.
+- **No counts, versions, or subtitles** unless the user acts on them. One exception: the model version, once, in grey beside the header icons, because every citation names it.
 - **No restating.** If the heading says it, the subtext goes.
 
 ## 6. Icons
@@ -68,4 +68,4 @@ The catalogue is authoritative. The interface offers no create, edit, or delete.
 
 ## 10. Check
 
-Before shipping a UI change: `npm run build`, then `SHOOT_PORT=4401 node scripts/shoot.mjs <dir> /reference /explore ...` and look at light and dark. `tests/design.test.ts` enforces the colour rule.
+Before shipping a UI change: `npm run build`, then `SHOOT_PORT=4401 node scripts/shoot.mjs <dir> / /library /index /explore ...` and look at light and dark (`SHOOT_FULL=1` for the whole page; in Git Bash, drop the leading slashes). `tests/design.test.ts` enforces the colour rule.

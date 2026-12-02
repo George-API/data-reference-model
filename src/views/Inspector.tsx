@@ -4,7 +4,7 @@ import { navigate } from '../lib/router.ts';
 import { recordView } from '../lib/actions.ts';
 import { Icon } from '../components/Icon.tsx';
 import { AssetCard } from '../components/AssetCard.tsx';
-import { ErrorNotice, SaveButton, Skeleton } from '../components/ui.tsx';
+import { ErrorNotice, SaveButton, Skeleton, useMeta } from '../components/ui.tsx';
 import type { AssetDetail } from '../../shared/vocab.ts';
 
 const OVERLAY_QUERY = '(max-width: 1180px)';
@@ -26,12 +26,14 @@ export function Inspector({ id, hrefFor, onClose }: { id: string; hrefFor: (id: 
   const overlay = useOverlay();
   const panel = useRef<HTMLElement>(null);
   const titleId = `inspector-title-${id}`;
+  const { readOnly } = useMeta();
 
   // Count a view once the entry has stayed open a moment, not for every row an arrow key passes.
   useEffect(() => {
+    if (readOnly !== false) return;
     const t = window.setTimeout(() => recordView(id), 800);
     return () => window.clearTimeout(t);
-  }, [id]);
+  }, [id, readOnly]);
 
   // Overlay: move focus into the sheet and keep it there.
   useEffect(() => {

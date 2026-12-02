@@ -1,7 +1,7 @@
 import { useQuery } from '../lib/api.ts';
 import { libraryHref } from '../lib/router.ts';
 import { Link, useMeta } from '../components/ui.tsx';
-import { FRAMEWORK, HIERARCHY, HIERARCHY_VERSION, MAPPING_SOURCES } from '../../shared/framework.ts';
+import { FRAMEWORK, HIERARCHY, MAPPING_SOURCES, MODEL_VERSION } from '../../shared/framework.ts';
 import { AUTHORITY_LABEL, LIFECYCLE_LABEL, type AssetDetail, type ModelGraph } from '../../shared/vocab.ts';
 
 const SITE = 'datareferencemodel.org';
@@ -18,7 +18,7 @@ const COMMITMENTS: ReadonlyArray<[string, string]> = [
 ];
 
 const INSTRUMENTS: ReadonlyArray<[href: string, name: string, does: string]> = [
-  ['/', 'Library', 'Find any idea by name, alias, or meaning.'],
+  ['/library', 'Library', 'Find any idea by name, alias, or meaning.'],
   ['/index', 'Index', 'The whole tree: domains, sub-domains, and what each one answers.'],
   ['/explore', 'Explorer', 'See how ideas connect across the field.'],
   ['/paths', 'Paths', 'Structured routes through the field, by role.'],
@@ -38,17 +38,17 @@ export function Landing() {
       <section className="ld-hero" aria-labelledby="ld-title">
         <div className="ld-hero-text">
           <p className="ld-kicker">
-            {SITE} <span aria-hidden>·</span> Model {HIERARCHY_VERSION}
+            {SITE} <span aria-hidden>·</span> v{MODEL_VERSION}
           </p>
-          <h1 id="ld-title">The reference model for data work.</h1>
+          <h1 id="ld-title">The core data concepts.</h1>
           <p className="ld-lede">
-            The concepts, terms, techniques, patterns, and architectures a data expert needs. Each defined once, placed once, sourced, connected, and given a permanent identifier.
+            Defined once. Placed once. Sourced, linked, and permanently identified.
           </p>
           <div className="ld-actions">
-            <Link className="btn btn-primary ld-btn" href="/">
+            <Link className="btn btn-primary ld-btn" href="/library">
               Open the Library
             </Link>
-            <Link className="btn ld-btn" href="/index">
+            <Link className="btn ld-btn" href="/library">
               Read the model
             </Link>
           </div>
@@ -124,6 +124,9 @@ export function Landing() {
             </li>
           ))}
         </ul>
+        <p className="ld-more">
+          <Link href="/evidence">See the evidence</Link>: framework coverage, blind-placement results, and every source cited.
+        </p>
       </Section>
 
       <Section n="05" title="Instruments">
@@ -192,7 +195,7 @@ function Specimen({ domainName }: { domainName: (id: string) => string | undefin
       {a && (
         <footer className="ld-specimen-foot">
           <span className="ld-code">
-            Cite as {FRAMEWORK.name} {HIERARCHY_VERSION}, {a.code}
+            Cite as {FRAMEWORK.name} v{MODEL_VERSION}, {a.code}
           </span>
           <Link href={`/asset/${a.id}`}>Open record</Link>
         </footer>

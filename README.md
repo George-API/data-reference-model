@@ -16,6 +16,9 @@ Needs Node 22.13 or later. The e2e and shift scripts drive a locally installed C
 npm install
 npm run dev            # API + Vite dev server
 npm run build && npm start   # production build on http://localhost:4317
+npm run build:static         # the public website as static files in dist (what Vercel deploys)
+npm run preview:static       # serve it locally as vercel.json says, on http://localhost:4330
+DRM_PUBLIC=1 npm start       # self-hosting: the server read-only on all interfaces, strict headers
 npm run check          # typecheck, lint, unit tests
 npm run e2e            # build, then browser journeys on a throwaway database
 npm run metrics        # model and entry metrics from the starter content

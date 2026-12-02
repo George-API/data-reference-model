@@ -3,8 +3,9 @@ import { navigate } from '../lib/router.ts';
 
 /*
  * Retired pages and where their links now go. Catalogue, Discover, and Experimental were archived on
- * 2026-11-24 (DOCS.md, "Archived pages"), and Model and Approach became About's tabs; old bookmarks
- * and citations keep resolving. Reference became Index (/index) on 2026-12-01.
+ * 2026-11-24 (DOCS.md, "Archived pages"); old bookmarks
+ * and citations keep resolving. Reference became Index (/index) on 2026-12-01; the Library moved to /library
+ * and the landing page took / the same day.
  */
 
 /** Where an address of a retired page now lives, or null when the address is not retired. */
@@ -12,19 +13,13 @@ export function retiredRoute(path: string, params: URLSearchParams): string | nu
   const node = params.get('node');
   const reference = node?.startsWith('e:') ? `/index?node=${encodeURIComponent(node)}` : '/index';
   if (path === '/catalogue' || path === '/framework' || path === '/reference') return reference;
-  if (path === '/discover') return '/';
-  if (path === '/approach') return '/about';
-  if (path === '/model') {
-    const v = params.get('view');
-    if (v === 'guide') return '/help';
-    const next = new URLSearchParams(params);
-    next.set('view', v === 'data' ? 'data' : 'information');
-    return `/about?${next}`;
-  }
+  if (path === '/discover') return '/library';
+  if (path === '/approach') return '/about'; // folded into About's Principles on 2026-12-01
+  if (path === '/home') return '/';
+  // The information and data models were retired into About on 2026-12-01; their addresses lead there.
+  if (path === '/model') return params.get('view') === 'guide' ? '/help' : '/about';
   if (path === '/experimental') {
-    if (params.get('view') !== 'map') return reference;
-    const part = params.get('part');
-    return part ? `/about?view=information&part=${encodeURIComponent(part)}` : '/about?view=information';
+    return params.get('view') === 'map' ? '/about' : reference;
   }
   return null;
 }

@@ -904,7 +904,7 @@ export const content: DomainContent = {
     ['data-profiling', 'confused_with', 'exploratory-data-analysis', 'Profiling derives metadata about a data set\'s content and structure; exploratory analysis explores the content to answer a question.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['data-quality-monitoring', 'related_to', 'anomaly-detection', 'Anomaly detection is the method monitoring often applies to the time series of quality measures.'],
-    ['data-drift', 'confused_with', 'concept-drift', 'Data drift is a change in the distribution of the inputs; concept drift is a change in their relation to the target, which is what degrades a model directly.'],
+    ['data-drift', 'confused_with', 'concept-drift', 'Data drift is a change in the distribution of the inputs alone; concept drift is a change in the joint distribution of inputs and target, including the relation between them, which is what degrades a model directly.'],
     // Top-up (2026-11-25)
     ['data-quality-rule', 'requires', 'data-quality-dimension', 'Each rule is defined in one dimension of quality, so the dimension it measures must be chosen first.'],
     ['data-validation', 'requires', 'data-quality-rule', 'Validation tests data against rules, so the rules must be written before data can pass or fail.'],

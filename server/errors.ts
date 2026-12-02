@@ -3,7 +3,7 @@ import { ZodError } from 'zod';
 /** An error whose message is safe and useful to show the user. */
 export class AppError extends Error {
   constructor(
-    public status: 400 | 404 | 409,
+    public status: 400 | 404 | 405 | 409,
     message: string,
     public fields?: Record<string, string>,
   ) {

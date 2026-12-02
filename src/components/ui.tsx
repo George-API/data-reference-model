@@ -1,7 +1,7 @@
 import { createElement, Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { onLinkClick } from '../lib/router.ts';
 import { dismiss, toast, useToasts } from '../lib/toast.ts';
-import { Icon, type IconName } from './Icon.tsx';
+import { Icon } from './Icon.tsx';
 import { entryIcon } from '../lib/entryIcons.ts';
 import { useQuery, type ApiError } from '../lib/api.ts';
 import { setSaved } from '../lib/actions.ts';
@@ -54,11 +54,14 @@ export function useMeta() {
   let byId = domainIndex.get(domains);
   if (!byId) domainIndex.set(domains, (byId = new Map(domains.map((d) => [d.id, d]))));
   const index = byId;
-  return { domains, domainById: (id: string) => index.get(id), error };
+  return { domains, domainById: (id: string) => index.get(id), readOnly: data ? data.readOnly === true : undefined, error };
 }
 
 /** Save toggle for an entry; shared by the inspector and the focus view. */
 export function SaveButton({ asset }: { asset: { id: string; saved: boolean } }) {
+  // Shown only once the edition is known to accept saves, so the public site never flashes it.
+  const { readOnly } = useMeta();
+  if (readOnly !== false) return null;
   return (
     <button className="btn btn-sm" aria-pressed={asset.saved} onClick={() => void setSaved(asset.id, !asset.saved)}>
       <Icon name="star" filled={asset.saved} /> {asset.saved ? 'Saved' : 'Save'}
@@ -91,21 +94,6 @@ export function TypeTag({ type }: { type: AssetType }) {
     </span>
   );
 }
-
-/** One glyph per domain of the frozen hierarchy (shared/hierarchy.ts). */
-const DOMAIN_ICON: Record<string, IconName> = {
-  governance: 'compass',
-  'security-privacy': 'lock',
-  'metadata-semantics': 'book',
-  'data-quality': 'check',
-  'data-modelling': 'map',
-  'architecture-systems': 'database',
-  'integration-processing': 'cycle',
-  'analytics-bi': 'target',
-  statistics: 'scale',
-  'machine-learning': 'spark',
-};
-export const domainIcon = (id: string): IconName => DOMAIN_ICON[id] ?? 'database';
 
 /** An entry's designated icon on a mint glass tile. Every starter entry has its own. */
 export function EntryIcon({ id, size = 'sm' }: { id: string; size?: 'sm' | 'lg' }) {

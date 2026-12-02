@@ -1,7 +1,7 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AuthorityBadge, EntryIcon, Link, TypeTag } from '../components/ui.tsx';
-import { DOMAIN_BY_ID, FRAMEWORK, HIERARCHY_VERSION, LIFECYCLE, PLACEMENT, SUBDOMAIN_BY_ID, refOf } from '../../shared/framework.ts';
+import { DOMAIN_BY_ID, FRAMEWORK, LIFECYCLE, MODEL_VERSION, PLACEMENT, SUBDOMAIN_BY_ID, refOf } from '../../shared/framework.ts';
 import { ASSET_TYPE_LABEL, LIFECYCLE_LABEL, RELATION_LABEL, type Domain, type ModelGraph } from '../../shared/vocab.ts';
 
 /*
@@ -21,7 +21,7 @@ type Column = (typeof COLUMNS)[number];
 const columnOf = (e: Entry) => e.lifecycle[0] ?? '';
 
 /** How to cite an entry of the standard. */
-export const citation = (e: { id: string; title: string }) => `${FRAMEWORK.name} ${HIERARCHY_VERSION}, ${refOf('entry', e.id) ?? e.id}: ${e.title}.`;
+export const citation = (e: { id: string; title: string }) => `${FRAMEWORK.name} v${MODEL_VERSION}, ${refOf('entry', e.id) ?? e.id}: ${e.title}.`;
 
 export function ReferenceView({ graph, domains, params, set }: { graph: ModelGraph; domains: Domain[]; params: URLSearchParams; set: (patch: Record<string, string | null>) => void }) {
   const pinned = params.get('node')?.startsWith('e:') ? params.get('node')!.slice(2) : null;

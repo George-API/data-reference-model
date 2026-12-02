@@ -752,7 +752,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'In an evasion attack the adversary generates adversarial examples (modified testing samples that induce misclassification at deployment); white-box and black-box attacks; mitigations', 'Appendix A, "adversarial example"; §2.1.1; §2.2; §2.2.1; §2.2.2', 'defines'],
+        ['nist-ai-100-2e2025', 'In an evasion attack the adversary generates adversarial examples (modified testing samples that induce misclassification at deployment); white-box and black-box attacks; mitigations', '§2.1.1; Appendix A, "adversarial example"; §2.2; §2.2.1; §2.2.2', 'defines'],
       ],
     },
     {
@@ -763,7 +763,7 @@ export const content: DomainContent = {
       definition:
         'An adversarial machine learning attack that exploits the joining of untrusted input with a prompt written by a higher-trust party, such as the application designer, so that a generative model follows the untrusted text as instructions.',
       scopeNote:
-        'Covers direct prompt injection, by the system’s own user, and indirect prompt injection, through content the system retrieves or reads. A jailbreak, a direct prompting attack meant to get round restrictions on a model’s outputs, is explained here.',
+        'Covers direct prompt injection, by the system’s own user, and indirect prompt injection, through content the system retrieves or reads. A jailbreak, a direct prompting attack meant to get round restrictions on a model’s outputs, counts as direct prompt injection.',
       explanation:
         'NIST AI 100-2 defines prompt injection as an attack which exploits the concatenation of untrusted input with a prompt constructed by a higher-trust party such as the application designer. Generative models combine the data and instruction channels, so text that arrives as data can act as instructions. In direct prompt injection, the primary user supplies instructions that are appended to higher-trust ones, such as the system prompt. In indirect prompt injection, a third party plants instructions in a resource the system consumes, such as a web page, an email, or a document in a retrieval-augmented generation knowledge base, and it is often the primary user who is harmed. Goals include enabling misuse, extracting the system prompt or private information, and, when models act as agents, manipulating tool use and API calls.',
       use: 'Assume prompt injection is possible whenever a model reads text that did not come from a trusted party. Give the model only the permissions its task needs, keep untrusted content clearly separated from instructions, require human approval for consequential actions, and test the system with injected instructions in every input it reads.',

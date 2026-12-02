@@ -615,7 +615,7 @@ export const content: DomainContent = {
       aliases: [{ term: 'WAL', type: 'abbreviation' }],
       definition: 'A recovery protocol in which every change is recorded in a log on stable storage before the changed data replace their previous version on disk, and a transaction’s commit record reaches the log before the commit is confirmed.',
       scopeNote:
-        'Covers the recovery protocol. A log-structured merge-tree (AS.SE) is a storage layout; an event log (IP.IC) is a channel data arrive through; log-based replication (AS.DS) ships this log to other nodes. Checkpoints that bound log replay are a section here, labelled checkpoint (database recovery).',
+        'Covers the recovery protocol. A log-structured merge-tree (AS.SE) is a storage layout; an event log (IP.IC) is a channel data arrive through; log-based replication (AS.DS) ships this log to other nodes.',
       explanation:
         'Hellerstein, Stonebraker, and Hamilton give the protocol as three rules: each change to a page generates a log record that is flushed before the page is; log records are flushed in order; and a commit record is flushed before the commit returns. The first rule lets the system undo the effects of transactions that did not commit; the others let it redo committed changes lost from memory in a crash, which together provide atomicity and durability. Mohan and colleagues, whose ARIES method is the canonical reference, state the core rule: log records for changes must be on stable storage before the changed data may overwrite the previous version on non-volatile storage.',
       use: 'Know where the log lives, how fast it can be written, and how long it is kept, because commit latency, recovery time, and replication all depend on it. Keep the log on reliable storage and back it up with the database if you need point-in-time recovery.',
@@ -645,7 +645,7 @@ export const content: DomainContent = {
       ],
       definition: 'A consistency model for replicated data that guarantees only that, if no new updates are made to an item, all replicas eventually agree and every read eventually returns the last updated value.',
       scopeNote:
-        'Covers a guarantee about replicas. ACID’s consistency (integrity rules kept by a transaction) and consistency (data quality) in DQ.DM are different concepts. The replication that creates the replicas is AS.DS. Session guarantees, such as read-your-writes and monotonic reads, are sections.',
+        'Covers a guarantee about replicas. ACID’s consistency (integrity rules kept by a transaction) and consistency (data quality) in DQ.DM are different concepts. The replication that creates the replicas is AS.DS.',
       explanation:
         'Vogels defines eventual consistency as a specific form of weak consistency: the storage system guarantees that if no new updates are made to an object, eventually all accesses return the last updated value. The period in which readers may see old values is the inconsistency window; without failures its size depends on communication delays, load, and the number of replicas. Bailis and colleagues call the same property convergence and note that it is usually achieved by anti-entropy protocols that periodically update neighbouring servers. Vogels shows how quorum settings decide it: with N replicas, W replicas per write, and R per read, W + R > N gives strong consistency, while W + R ≤ N allows reads to miss the latest write.',
       use: 'Accept it where a short window of stale reads does no harm, such as counters, feeds, or caches, and add session guarantees such as read-your-writes where users must see their own changes. Avoid it where a decision must see the latest value, such as stock that cannot be oversold.',
@@ -1143,6 +1143,7 @@ export const content: DomainContent = {
     },
   ],
   relations: [
+    ['transactional-database', 'requires', 'transaction', 'A transactional database is defined by the transactions it runs, so the transaction must be understood first.'],
     // AS.AP
     ['horizontal-scaling', 'contrasts_with', 'vertical-scaling', 'Both increase capacity, and an architect chooses between adding machines and making existing machines more powerful.'],
     ['replication', 'implements', 'fault-tolerance', 'Keeping copies on several nodes lets a system keep running when one node fails.'],

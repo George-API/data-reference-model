@@ -6,25 +6,28 @@ import { Library } from './views/Library.tsx';
 import { AssetPage } from './views/AssetPage.tsx';
 import { Manage } from './views/Manage.tsx';
 import { About } from './views/About.tsx';
+import { Evidence } from './views/Evidence.tsx';
 import { Landing } from './views/Landing.tsx';
 import { Explorer } from './views/Explorer.tsx';
 import { Reference } from './views/Reference.tsx';
 import { Help } from './views/Help.tsx';
 import { Redirect, retiredRoute } from './views/Redirect.tsx';
 import { PathsList, PathView } from './views/Paths.tsx';
-import { FRAMEWORK } from '../shared/framework.ts';
+import { FRAMEWORK, MODEL_VERSION } from '../shared/framework.ts';
 
-/** Primary destinations, in the order of the work: find, inspect the standard, connect, learn. */
+/** Primary destinations: home, then the order of the work (find, inspect the standard, connect, learn), then what it is and why to trust it. */
 const NAV: ReadonlyArray<{ href: string; label: string; active: (path: string) => boolean }> = [
-  { href: '/', label: 'Library', active: (p) => p === '/' || p.startsWith('/asset') },
+  { href: '/', label: 'Home', active: (p) => p === '/' },
+  { href: '/library', label: 'Library', active: (p) => p === '/library' || p.startsWith('/asset') },
   { href: '/index', label: 'Index', active: (p) => p === '/index' },
   { href: '/explore', label: 'Explorer', active: (p) => p === '/explore' },
   { href: '/paths', label: 'Paths', active: (p) => p.startsWith('/paths') },
+  { href: '/about', label: 'About', active: (p) => p === '/about' },
+  { href: '/evidence', label: 'Evidence', active: (p) => p === '/evidence' },
 ];
 /** System pages: quieter, at the far end of the bar. */
-const AUX: ReadonlyArray<{ href: string; label: string; icon: 'settings' | 'help' | 'info' }> = [
+const AUX: ReadonlyArray<{ href: string; label: string; icon: 'settings' | 'help' }> = [
   { href: '/manage', label: 'Data', icon: 'settings' },
-  { href: '/about', label: 'About', icon: 'info' },
   { href: '/help', label: 'Help', icon: 'help' },
 ];
 
@@ -34,7 +37,7 @@ export function App() {
   const [menuOpenAt, setMenuOpenAt] = useState<string | null>(null);
   const menuOpen = menuOpenAt === path;
   const setMenuOpen = (open: boolean) => setMenuOpenAt(open ? path : null);
-  const isLibrary = path === '/';
+  const isLibrary = path === '/library';
   // Focus search; where the bar is folded, open the menu first.
   // New pages start at the top; the Library restores its own scroll position.
   useEffect(() => {
@@ -44,10 +47,12 @@ export function App() {
   let view: React.ReactNode;
   let m: Record<string, string> | null;
   if (isLibrary) view = <Library />;
+  // The landing page; a root address with a query is an old Library link, so it follows the Library.
+  else if (path === '/') view = params.size ? <Redirect to={`/library?${params}`} /> : <Landing />;
   else if ((m = match('/asset/:id', path))) view = <AssetPage key={m.id} id={m.id!} />;
   else if (path === '/manage') view = <Manage />;
   else if (path === '/about') view = <About />;
-  else if (path === '/home') view = <Landing />;
+  else if (path === '/evidence') view = <Evidence />;
   else if (path === '/explore') view = <Explorer />;
   else if (path === '/index') view = <Reference />;
   else if (path === '/help') view = <Help />;
@@ -60,7 +65,7 @@ export function App() {
         <div className="empty">
           <h2>Page not found</h2>
           <p>That address doesn’t lead anywhere in {FRAMEWORK.name}.</p>
-          <Link className="btn" href="/">
+          <Link className="btn" href="/library">
             Go to the Library
           </Link>
         </div>
@@ -116,6 +121,9 @@ function Header({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => 
           ))}
         </nav>
         <nav className="hdr-aux" aria-label="System">
+          <span className="hdr-version">
+            {FRAMEWORK.name} v{MODEL_VERSION}
+          </span>
           {AUX.map((n) => (
             <Link key={n.href} href={n.href} aria-current={path === n.href ? 'page' : undefined} aria-label={n.label} title={n.label} className="hdr-icon">
               <Icon name={n.icon} />

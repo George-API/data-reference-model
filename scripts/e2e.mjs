@@ -1,5 +1,6 @@
 // End-to-end journey check against a production build, using a throwaway database.
 // Usage: npm run build && node scripts/e2e.mjs [screenshotDir]
+// Static website: npm run build:static && node scripts/e2e.mjs --static [screenshotDir] (served as vercel.json says, no API server)
 // Drives a locally installed Chrome or Edge (no browser download).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,8 +17,10 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const C = { id: 'data-profiling', title: 'data profiling', domain: 'Data quality' };
 const T = { id: 'data-cleansing', title: 'data cleansing' }; // requires C
 const EXAMPLE = { title: 'data quality' };
-const P = { id: 'data-steward', title: 'Data steward', steps: 14, first: 'data governance', firstWhy: 'Start here', second: 'metadata' }; // a role path (MODEL.md §7)
-const outDir = process.argv[2] ? path.resolve(process.argv[2]) : null;
+const P = { id: 'data-steward', title: 'Data steward', steps: 12, first: 'data governance', firstWhy: 'Start here', second: 'metadata' }; // a role path (MODEL.md §7)
+const STATIC = process.argv.includes('--static');
+const outArg = process.argv.slice(2).find((a) => a !== '--static');
+const outDir = outArg ? path.resolve(outArg) : null;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'drm-e2e-'));
 const BROWSERS = [
   process.env.CHROME_PATH,
@@ -31,7 +34,7 @@ const executablePath = BROWSERS.find((p) => fs.existsSync(p));
 if (!executablePath) throw new Error('No Chrome/Edge found; set CHROME_PATH');
 if (outDir) fs.mkdirSync(outDir, { recursive: true });
 
-const server = spawn('npx tsx server/main.ts', {
+const server = spawn(STATIC ? 'node scripts/serve-static.mjs' : 'npx tsx server/main.ts', {
   shell: true,
   env: { ...process.env, PORT: String(PORT), DRM_DB: path.join(tmp, 'drm.db') },
   stdio: ['ignore', 'pipe', 'inherit'],
@@ -44,6 +47,12 @@ await new Promise((resolve, reject) => {
 
 const browser = await puppeteer.launch({ executablePath, headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage();
+// The checks read expected values from the API; on the static site the same answers are files (server/static.ts).
+if (STATIC)
+  await page.evaluateOnNewDocument(() => {
+    const real = window.fetch.bind(window);
+    window.fetch = (u, ...rest) => real(typeof u === 'string' && (u === '/api/model' || u === '/api/meta') ? `${u}.json` : u, ...rest);
+  });
 const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('pageerror', (e) => errors.push(String(e)));
@@ -83,7 +92,7 @@ try {
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
 
   await check('library loads with starter content', async () => {
-    await page.goto(BASE, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
     const rows = await page.$$('[data-row]');
     assert(rows.length >= 2, `only ${rows.length} rows`);
@@ -124,7 +133,7 @@ try {
     await waitText('h1.card-title', T.title);
     await shot('03-focus');
     await clickText('.page-bar button', 'Back');
-    await page.waitForFunction(() => location.pathname === '/');
+    await page.waitForFunction(() => location.pathname === '/library');
     assert(url().searchParams.get('sel') === T.id && url().searchParams.get('q') === C.title, `state lost: ${page.url()}`);
     await waitText('.inspector .card-title', T.title);
   });
@@ -136,7 +145,7 @@ try {
   });
 
   await check('each entry shows its code, location, and details', async () => {
-    await page.goto(`${BASE}/?sel=${T.id}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?sel=${T.id}`, { waitUntil: 'networkidle0' });
     await waitText('.inspector .id-chip .id', 'ENT-');
     await waitText('.inspector .crumbs', C.domain);
     await clickText('.inspector [role="tab"]', 'Details');
@@ -171,11 +180,11 @@ try {
     await shot('13-map-focus');
     await clickText('.seg button', 'List');
     await clickText('[role="tab"]', 'Overview');
-    await page.goto(`${BASE}/?sel=${C.id}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?sel=${C.id}`, { waitUntil: 'networkidle0' });
   });
 
   await check('the library table groups entries by domain and sub-domain as labels, with no fold toggles', async () => {
-    await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.lt-l1');
     // Grouped as /index is: each domain with entries, then each of its sub-domains with entries, in framework order.
     const want = await page.evaluate(async () => {
@@ -219,26 +228,25 @@ try {
   });
 
   await check('table sorts by code', async () => {
-    await page.goto(`${BASE}/?sort=id`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?sort=id`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
     const ids = await page.$$eval('[data-row] .chip-id', (n) => n.map((x) => x.textContent));
     assert(ids.length >= 2 && ids.every((x, i) => i === 0 || ids[i - 1] <= x), 'rows not sorted by code');
   });
 
-  await check('about shows the information and data models and drills into domain links', async () => {
+  await check('about documents the framework in numbered sections, with live facets and the domain matrix', async () => {
     await page.goto(`${BASE}/model?view=guide`, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => location.pathname === '/help');
-    await waitText('.kinds', 'Techniques');
-    await waitText('.anatomy-example', EXAMPLE.title);
-    await page.goto(`${BASE}/model?view=data`, { waitUntil: 'networkidle0' });
-    await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('view') === 'data');
-    await waitText('.dm-entry .dm-rows', 'rows');
-    await page.waitForFunction(() => document.querySelectorAll('.dm-lines path').length === 5);
-    await clickText('.dm-entity', 'Connection');
-    await waitText('.dm-inspector h2', 'Connection');
-    await waitText('.dm-samples', 'REL-');
-    await shot('31-data-model');
-    await page.goto(`${BASE}/about?view=information`, { waitUntil: 'networkidle0' });
+    await waitText('.ab-main', 'Look up a term');
+    await waitText('.ab-main', EXAMPLE.title);
+    await page.goto(`${BASE}/about`, { waitUntil: 'networkidle0' });
+    const sections = await page.$$eval('.ab-section > h2', (h) => Array.from(h, (x) => x.textContent.replace(/^\d+/, '').trim()).join('|'));
+    assert(sections === 'Overview|Principles|Structure|Facets|The entry|Relations|Identifiers|Scope|Governance|Status|Citing and licence', `unexpected sections: ${sections}`);
+    const toc = await page.$$eval('.ab-toc a', (a) => a.length);
+    assert(toc === 11, `expected 11 contents links, got ${toc}`);
+    const facets = await page.$$eval('.ab-facet', (f) => f.length);
+    assert(facets === 3, `expected three facets, got ${facets}`);
+    assert(!(await page.$('.page-head .seg')), 'about has no tabs');
     const cells = await page.$$('.matrix .heat:not(.zero)');
     assert(cells.length >= 1, 'matrix has no cells');
     await page.click('.matrix button.heat:not(.zero)');
@@ -304,7 +312,7 @@ try {
   });
 
   await check('reference files every entry as an icon by sub-domain and kind, with a card on hover', async () => {
-    await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library`, { waitUntil: 'networkidle0' });
     await page.click('.hdr-nav a[href="/index"]');
     await page.waitForFunction(() => location.pathname === '/index');
     await waitText('.page-head h1', 'Index');
@@ -356,7 +364,7 @@ try {
     await page.waitForFunction(() => !document.querySelector('.rf-card'));
     await waitText('.fw-detail h2', C.title);
     // LOOSENED until minting: the citation names the slug where it will name the entry reference.
-    await waitText('.rf-cite', `Data Reference Model 1.0, ${C.id}: ${C.title}.`);
+    await waitText('.rf-cite', `Data Reference Model v1.0, ${C.id}: ${C.title}.`);
     await page.click('.rf-links button');
     await page.waitForFunction((id) => new URL(location.href).searchParams.get('node') !== `e:${id}`, {}, C.id);
   });
@@ -367,7 +375,9 @@ try {
       [`/catalogue?node=e:${C.id}`, '/index', `e:${C.id}`],
       ['/framework?as=rings', '/index', null],
       [`/experimental?view=rings&node=e:${T.id}`, '/index', `e:${T.id}`],
-      ['/discover', '/', null],
+      ['/discover', '/library', null],
+      ['/home', '/', null],
+      [`/?sel=${C.id}`, '/library', null],
       ['/reference', '/index', null],
       [`/reference?node=e:${C.id}`, '/index', `e:${C.id}`],
     ];
@@ -405,37 +415,35 @@ try {
   });
 
   await check('codes identify records and lead straight to them', async () => {
-    await page.goto(`${BASE}/?q=ENT-001`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?q=ENT-001`, { waitUntil: 'networkidle0' });
     const rows = await page.$$eval('[data-row] .chip-id', (n) => n.map((x) => x.textContent));
     // LOOSENED until minting: entry references are issued after independent review, so a row shows its record code.
     // Minting restores the check that ENT-001 finds the entry and its row shows its reference (DQ.DM-01 style).
     assert(rows.length === 1 && rows[0] === 'ENT-001', `expected one row showing its code, got ${rows}`);
-    await page.goto(`${BASE}/?domain=governance`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?domain=governance`, { waitUntil: 'networkidle0' });
     await waitText('.dt-note', 'Who decides about data');
     await shot('22-environment');
   });
 
-  await check('the information model opens on the knowledge map; old model and experimental links follow it there', async () => {
-    await page.goto(`${BASE}/experimental?view=map&part=lifecycle`, { waitUntil: 'networkidle0' });
-    await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('part') === 'lifecycle');
-    const parts = await page.$$eval('.km-part', (n) => n.length);
-    assert(parts === 8, `expected 8 parts, got ${parts}`);
-    await waitText('.km-detail h2', 'Lifecycle');
-    await clickText('.km-part', 'Paths');
-    await waitText('.km-detail h2', 'Paths');
-    await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('part') === 'paths');
-    const views = await page.$$eval('.page-head .seg button', (b) => b.map((x) => x.textContent.trim()).join('|'));
-    assert(views === 'Approach|Information model|Data model', `expected the three about tabs, got ${views}`);
+  await check('old information model, data model, and experimental links lead to About', async () => {
+    for (const from of ['/experimental?view=map&part=lifecycle', '/model?view=data', '/model?part=paths']) {
+      await page.goto(`${BASE}${from}`, { waitUntil: 'networkidle0' });
+      await page.waitForFunction(() => location.pathname === '/about' && !location.search);
+    }
+    await page.waitForSelector('.ab-section');
     const aux = await page.$$eval('.hdr-aux a', (a) => a.map((x) => `${x.getAttribute('href')}:${Boolean(x.querySelector('svg'))}`).join(' '));
-    assert(aux === '/manage:true /about:true /help:true', `expected data, about, and help icons, got ${aux}`);
-    await page.goto(`${BASE}/model?part=paths`, { waitUntil: 'networkidle0' });
-    await page.waitForFunction(() => location.pathname === '/about' && new URL(location.href).searchParams.get('view') === 'information' && new URL(location.href).searchParams.get('part') === 'paths');
+    assert(aux === '/manage:true /help:true', `expected data and help icons, got ${aux}`);
     assert(!(await page.$('.ar-zone')), 'no architecture map');
-    await shot('23-knowledge-map');
+    await shot('23-about');
   });
 
-  await check('save persists', async () => {
-    await page.goto(`${BASE}/?sel=${C.id}`, { waitUntil: 'networkidle0' });
+  await check(STATIC ? 'the static site offers no save' : 'save persists', async () => {
+    await page.goto(`${BASE}/library?sel=${C.id}`, { waitUntil: 'networkidle0' });
+    if (STATIC) {
+      await waitText('.inspector .card-title', C.title);
+      assert(!(await page.$$eval('.inspector button', (b) => b.some((x) => /^Save/.test(x.textContent.trim())))), 'no Save on the public site');
+      return;
+    }
     await clickText('.inspector button', 'Save');
     await waitText('.inspector button[aria-pressed="true"]', 'Saved');
     await page.reload({ waitUntil: 'networkidle0' });
@@ -443,7 +451,7 @@ try {
   });
 
   await check('domain filter narrows results; the library has no view presets, type filters, or new-entry button', async () => {
-    await page.goto(`${BASE}/?domain=governance`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?domain=governance`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
     // LOOSENED until minting: rows show record codes where they will show entry references.
     const refs = await page.$$eval('[data-row] .chip-id', (n) => n.slice(0, 20).map((x) => x.textContent));
@@ -455,7 +463,7 @@ try {
   });
 
   await check('empty search offers a useful next action', async () => {
-    await page.goto(`${BASE}/?q=zzqx`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?q=zzqx`, { waitUntil: 'networkidle0' });
     await waitText('.empty h2', 'No matches');
   });
 
@@ -463,7 +471,8 @@ try {
     await page.goto(`${BASE}/index`, { waitUntil: 'networkidle0' });
     assert(!(await page.$('.rail')), 'no sidebar');
     const links = await page.$$eval('.hdr-nav a', (a) => a.map((x) => x.textContent.trim()).join('|'));
-    assert(links === 'Library|Index|Explorer|Paths', `expected the primary nav, got ${links}`);
+    assert(links === 'Home|Library|Index|Explorer|Paths|About|Evidence', `expected the primary nav, got ${links}`);
+    await waitText('.hdr-version', 'Data Reference Model v1.0');
     assert(!/Practice/.test(await page.$eval('.hdr', (h) => h.textContent)), 'no Practice link');
     await waitText('.hdr-nav a[aria-current="page"]', 'Index');
     assert(!(await page.$('.hdr input[type="search"]')), 'no search in the header; it lives on the Library');
@@ -485,16 +494,16 @@ try {
     }
   });
 
-  await check('manage: integrity check passes', async () => {
+  await check('the data page offers export only; the integrity check is not exposed', async () => {
     await page.goto(`${BASE}/manage`, { waitUntil: 'networkidle0' });
-    await clickText('button', 'Run check');
-    await waitText('.integrity', 'All checks passed');
+    await waitText('.data-card h2', 'Export');
+    assert((await page.$$('.data-card')).length === 1, 'only the export card');
     await shot('07-manage');
   });
 
   await check('narrow screen: inspector becomes an accessible overlay', async () => {
     await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-    await page.goto(BASE, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     assert(!overflow, 'horizontal overflow on mobile');
@@ -517,32 +526,47 @@ try {
   await check('dark mode renders', async () => {
     await page.setViewport({ width: 1440, height: 900 });
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'dark' }]);
-    await page.goto(`${BASE}/?sel=${T.id}`, { waitUntil: 'networkidle0' });
+    await page.goto(`${BASE}/library?sel=${T.id}`, { waitUntil: 'networkidle0' });
     await waitText('.inspector .card-title', T.title);
     await shot('11-dark');
   });
 
   await check('the landing page states the model, shows a live record and figures, and leads into the Library', async () => {
     await page.setViewport({ width: 1440, height: 900 });
-    await page.goto(`${BASE}/home`, { waitUntil: 'networkidle0' });
-    await waitText('.ld-hero h1', 'The reference model for data work.');
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
+    await waitText('.ld-hero h1', 'The core data concepts.');
     await page.waitForFunction(() => document.querySelector('.ld-specimen h2')?.textContent?.trim().length > 0);
     const figures = await page.$$eval('.ld-spec-cell dd', (els) => Array.from(els, (e) => e.textContent?.trim()));
     assert(figures.length === 6 && figures.every((f) => /^[\d,]+$/.test(f ?? '')), `expected six live figures, got ${figures.join('|')}`);
     const rows = await page.$$eval('.ld-row', (els) => els.length);
     assert(rows === 10, `expected ten domain rows, got ${rows}`);
     await page.click('.ld-actions .btn-primary');
-    await page.waitForFunction(() => location.pathname === '/');
+    await page.waitForFunction(() => location.pathname === '/library');
   });
-  await check('about opens on the approach: the ratio and its six rules', async () => {
+  await check('evidence shows framework coverage, blind placement, authority, and the most cited sources', async () => {
     await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(`${BASE}/`, { waitUntil: 'networkidle0' });
+    await page.click('.ld-more a[href="/evidence"]');
+    await page.waitForFunction(() => location.pathname === '/evidence');
+    await waitText('.page-head h1', 'Evidence');
+    const rows = await page.$$eval('.ev-matrix tbody tr', (r) => r.length);
+    assert(rows === 10, `expected ten domain rows, got ${rows}`);
+    const rounds = await page.$$eval('#ev-blind-rounds tbody tr', (r) => r.length);
+    assert(rounds === 5, `expected five blind-placement rounds, got ${rounds}`);
+    assert(await page.$('.hdr-nav a[href="/evidence"][aria-current="page"]'), 'the header marks Evidence as the current page');
+    await shot('41-evidence');
+  });
+  await check('about is in the header, and its principles carry the ratio and six rules; old approach links lead there', async () => {
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(`${BASE}/library`, { waitUntil: 'networkidle0' });
+    await page.click('.hdr-nav a[href="/about"]');
+    await page.waitForFunction(() => location.pathname === '/about');
+    assert(await page.$('.hdr-nav a[href="/about"][aria-current="page"]'), 'the header marks About as the current page');
     await page.goto(`${BASE}/approach`, { waitUntil: 'networkidle0' });
-    await page.waitForFunction(() => location.pathname === '/about' && !location.search);
-    await waitText('.ap-formula', 'useful understanding delivered');
-    assert((await page.$$('.ap-rule')).length === 6, 'six rules');
-    await waitText('.page-head .seg button[aria-pressed="true"]', 'Approach');
-    assert(await page.$('.hdr-aux a[href="/about"][aria-current="page"]'), 'the about icon marks the current page');
-    await shot('40-approach');
+    await page.waitForFunction(() => location.pathname === '/about');
+    await waitText('.ab-formula', 'useful understanding delivered');
+    assert((await page.$$('.ab-rules tbody tr')).length === 6, 'six rules');
+    await shot('40-about-principles');
   });
 
   await check('no console errors', async () => {

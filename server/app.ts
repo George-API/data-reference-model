@@ -4,7 +4,7 @@ import { AppError } from './errors.ts';
 import * as assets from './assets.ts';
 import * as catalog from './catalog.ts';
 import * as paths from './paths.ts';
-import { checkIntegrity, exportLibrary } from './library.ts';
+import { exportLibrary } from './library.ts';
 import { ASSET_TYPES, type AssetType } from '../shared/schema.ts';
 import { FRAMEWORK } from '../shared/framework.ts';
 
@@ -20,8 +20,12 @@ const safeHostname = (url: string) => {
 /**
  * JSON API for the read-only catalogue. The only writes are personal state (saved, recently viewed).
  * All handlers are synchronous; SQLite calls are fast and local.
+ *
+ * Two perimeters. Local (the default): loopback only, and writes need JSON from a loopback origin.
+ * Public (`readOnly`, set by DRM_PUBLIC=1 for the website): any host may read, and every write is refused,
+ * so the site holds no per-visitor state and nothing a visitor sends can change it.
  */
-export function createApi(db: DB) {
+export function createApi(db: DB, { readOnly = false }: { readOnly?: boolean } = {}) {
   const api = new Hono();
 
   api.onError((err, c) => {
@@ -34,6 +38,10 @@ export function createApi(db: DB) {
   // to localhost, so writes require a JSON content type (forcing a CORS preflight we never
   // grant), a same-origin Origin header when present, and a loopback Host (DNS rebinding).
   api.use('*', async (c, next) => {
+    if (readOnly) {
+      if (c.req.method !== 'GET' && c.req.method !== 'HEAD') throw new AppError(405, 'This edition is read-only');
+      return next();
+    }
     const host = (c.req.header('host') ?? '').replace(/:\d+$/, '');
     if (!LOOPBACK.has(host)) throw new AppError(400, `${FRAMEWORK.name} only accepts local requests`);
     if (c.req.method !== 'GET' && c.req.method !== 'HEAD') {
@@ -48,7 +56,7 @@ export function createApi(db: DB) {
     await next();
   });
 
-  api.get('/meta', (c) => c.json(catalog.getMeta(db)));
+  api.get('/meta', (c) => c.json({ ...catalog.getMeta(db), readOnly }));
   api.get('/model', (c) => c.json(catalog.getModel(db)));
 
   // Assets
@@ -84,7 +92,6 @@ export function createApi(db: DB) {
     c.header('Content-Disposition', `attachment; filename="drm-library-${new Date().toISOString().slice(0, 10)}.json"`);
     return c.json(exportLibrary(db));
   });
-  api.get('/integrity', (c) => c.json(checkIntegrity(db)));
 
   api.notFound((c) => c.json({ error: 'Not found' }, 404));
   return api;

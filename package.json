@@ -1,7 +1,7 @@
 {
   "name": "data-reference-model",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "type": "module",
   "engines": {
     "node": ">=22.13"
@@ -9,12 +9,15 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "tsc --noEmit && vite build",
+    "build:static": "tsc --noEmit && vite build --mode static && tsx scripts/build-static.ts",
+    "preview:static": "node scripts/serve-static.mjs",
     "start": "tsx server/main.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "check": "npm run typecheck && npm run lint && npm test",
     "e2e": "npm run build && node scripts/e2e.mjs",
+    "e2e:static": "npm run build:static && node scripts/e2e.mjs --static",
     "db:reset": "tsx server/cli.ts reset",
     "db:check": "tsx server/cli.ts check",
     "db:export": "tsx server/cli.ts export",

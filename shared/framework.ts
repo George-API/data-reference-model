@@ -442,7 +442,7 @@ const PLACEMENTS: Record<string, Array<[id: string, why: string]>> = {
   'ml-operations': [
     ['mlops', 'The practice of releasing, serving, monitoring, and retiring models, which is this sub-domain\'s question'],
     ['concept-drift', 'The change in the world that degrades a deployed model; the scope names drift monitoring'],
-    ['adversarial-machine-learning', 'The class of attacks on deployed models, the genus of the attack entries; the scope names attacks on deployed models'],
+    ['adversarial-machine-learning', 'The class of attacks on machine learning models, at training or at deployment, and the genus of the attack entries'],
     ['data-poisoning', 'An attack on a model through its training data, defended as part of protecting the model'],
     ['evasion-attack', 'An attack on a deployed model through crafted inputs'],
     ['prompt-injection', 'An attack on a deployed generative system through untrusted text'],

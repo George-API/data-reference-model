@@ -258,6 +258,8 @@ export interface AssetDetail extends AssetData {
 export interface Meta {
   domains: Domain[];
   counts: { all: number; saved: number; recent: number };
+  /** The public website: no personal state, so nothing to save and no views recorded. */
+  readOnly?: boolean;
 }
 
 export interface IntegrityReport {

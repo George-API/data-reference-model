@@ -1,5 +1,5 @@
 import type { DB } from './db.ts';
-import { ENTRY_REFS, RETIRED_REFS } from '../shared/framework.ts';
+import { entryForRef, explainMatch, foldSuffix, tokenize } from '../shared/search.ts';
 import { AppError, notFound } from './errors.ts';
 import {
   HIERARCHICAL_RELATIONS,
@@ -15,7 +15,6 @@ import {
   type RelatedAsset,
   type RelationType,
   type RoleTag,
-  type SearchMatch,
   type SourceKind,
 } from '../shared/schema.ts';
 
@@ -228,33 +227,10 @@ interface ListQuery {
   view?: 'all' | 'recent' | 'saved';
 }
 
-/** Lowercased, accent-free word tokens. */
-function tokenize(q: string, limit = 8): string[] {
-  return q
-    .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, limit);
-}
-
-/** Light English suffix folding: "biases" → "bias", "studies" → "study", "loops" → "loop". */
-function foldSuffix(t: string): string {
-  if (t.length <= 4) return t;
-  if (t.endsWith('ies')) return `${t.slice(0, -3)}y`;
-  if (/(ss|x|z|ch|sh|s)es$/.test(t)) return t.slice(0, -2);
-  if (t.endsWith('s') && !t.endsWith('ss')) return t.slice(0, -1);
-  if (t.length > 5 && t.endsWith('ing')) return t.slice(0, -3);
-  if (t.length > 5 && t.endsWith('ed')) return t.slice(0, -2);
-  return t;
-}
-
 /**
  * Every token becomes quoted prefix terms (the token and its folded form), so
- * inflections match and user input can never inject FTS syntax.
+ * inflections match and user input can never inject FTS syntax. Terms join with an explicit AND: FTS5 rejects
+ * an implicit AND next to a parenthesised OR group, so "data studies" used to fail.
  */
 function toFtsQuery(tokens: string[]): string {
   return tokens
@@ -262,36 +238,7 @@ function toFtsQuery(tokens: string[]): string {
       const f = foldSuffix(t);
       return f === t || t.startsWith(f) ? `"${f}"*` : `("${t}"* OR "${f}"*)`;
     })
-    .join(' ');
-}
-
-/** Loose prefix check that tolerates simple inflections (e.g. "biases" ~ "bias"). */
-function fieldMatches(field: string, tokens: string[]): boolean {
-  const words = tokenize(field, Infinity);
-  return tokens.every((t) => {
-    const f = foldSuffix(t);
-    return words.some((w) => w.startsWith(t) || w.startsWith(f));
-  });
-}
-
-function highlight(text: string, tokens: string[]): string {
-  const stems = tokens.map(foldSuffix);
-  return text.replace(/[\p{L}\p{N}]+/gu, (w) => {
-    const plain = w.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-    return stems.some((s) => plain.startsWith(s)) ? `\u0002${w}\u0003` : w;
-  });
-}
-
-/** Permanent reference (DE.RR-03) to entry id. A retired reference resolves to the entry that now carries it. */
-const REF_ENTRY = new Map(Object.entries(ENTRY_REFS).map(([id, ref]) => [ref, id]));
-function entryForRef(ref: string): string | undefined {
-  let r: string | null | undefined = ref;
-  for (let hops = 0; r && hops < 8; hops++) {
-    const id = REF_ENTRY.get(r);
-    if (id) return id;
-    r = RETIRED_REFS[r];
-  }
-  return undefined;
+    .join(' AND ');
 }
 
 export function listAssets(db: DB, query: ListQuery): AssetListItem[] {
@@ -381,14 +328,6 @@ export function listAssets(db: DB, query: ListQuery): AssetListItem[] {
     if (tokens.length) item.match = explainMatch(r.title, r.definition, r.aliases ? r.aliases.split('\u001f') : [], r.excerpt, tokens);
     return item;
   });
-}
-
-function explainMatch(title: string, summary: string, aliases: string[], excerpt: string | null, tokens: string[]): SearchMatch {
-  if (fieldMatches(title, tokens)) return { field: 'title' };
-  const alias = aliases.find((a) => fieldMatches(a, tokens));
-  if (alias) return { field: 'alias', excerpt: highlight(alias, tokens) };
-  if (fieldMatches(summary, tokens)) return { field: 'summary' };
-  return { field: 'content', excerpt: excerpt ?? undefined };
 }
 
 export function getAsset(db: DB, id: string): AssetDetail {

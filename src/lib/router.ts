@@ -39,7 +39,7 @@ export function libraryHref(params: Record<string, string | undefined | null>) {
   const p = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) if (v) p.set(k, v);
   const s = p.toString();
-  return s ? `/?${s}` : '/';
+  return s ? `/library?${s}` : '/library';
 }
 
 export function match(pattern: string, path: string): Record<string, string> | null {

@@ -12,7 +12,11 @@ export class ApiError extends Error {
   }
 }
 
+/** The public website has no server: its build reads the API as static files (src/lib/staticApi.ts). */
+export const STATIC = import.meta.env.MODE === 'static';
+
 export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  if (STATIC) return (await import('./staticApi.ts')).staticApi<T>(path, init?.method);
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {

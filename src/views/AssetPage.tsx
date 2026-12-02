@@ -4,7 +4,7 @@ import { goBack, libraryHref } from '../lib/router.ts';
 import { recordView } from '../lib/actions.ts';
 import { Icon } from '../components/Icon.tsx';
 import { AssetCard } from '../components/AssetCard.tsx';
-import { ErrorNotice, Link, SaveButton, Skeleton } from '../components/ui.tsx';
+import { ErrorNotice, Link, SaveButton, Skeleton, useMeta } from '../components/ui.tsx';
 import type { AssetDetail } from '../../shared/vocab.ts';
 import { FRAMEWORK } from '../../shared/framework.ts';
 
@@ -13,10 +13,11 @@ export function AssetPage({ id }: { id: string }) {
   const { data, error, reload } = useQuery<AssetDetail>(`/assets/${id}`);
   // Keyed by id in App, so any data here is this entry's.
   const asset = data;
+  const { readOnly } = useMeta();
 
   useEffect(() => {
-    recordView(id);
-  }, [id]);
+    if (readOnly === false) recordView(id);
+  }, [id, readOnly]);
   useEffect(() => {
     if (asset) document.title = `${asset.title} · ${FRAMEWORK.name}`;
     return () => {
@@ -41,7 +42,7 @@ export function AssetPage({ id }: { id: string }) {
           <div className="empty">
             <h2>This entry isn’t available</h2>
             <p>It may have been deleted, or the link is out of date.</p>
-            <Link className="btn" href="/">
+            <Link className="btn" href="/library">
               Go to the Library
             </Link>
           </div>

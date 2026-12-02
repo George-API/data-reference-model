@@ -12,7 +12,7 @@ server/   db.ts (connection, versioned migrations, daily backup) · assets.ts (C
           and their side-A relations; sources.ts is the source registry; paths.ts the learning paths)
 shared/   framework.ts: the hierarchy, facets, placements, references, and retirements (the information model's code form)
           identifiers.ts: persistent identifiers (DRM-NNNN) and the rules for them and the references
-src/      lib/ (router, api cache, actions, toast, prefs) · components/ (AssetCard, Connections, RelationMap, ui) · views/ (Library, Inspector, AssetPage, Reference, FrameworkReference, Redirect, KnowledgeMap, DataModel, Explorer, Paths, About, Approach, Help, Manage)
+src/      lib/ (router, api cache, actions, toast, prefs) · components/ (AssetCard, Connections, RelationMap, ui) · views/ (Library, Inspector, AssetPage, Reference, FrameworkReference, Redirect, Landing, Explorer, Paths, About, Help, Manage)
 tests/    library.test.ts (data invariants, search) · curation.test.ts (references, retirement; fixture framework)
           api.test.ts (HTTP + request guard) · icons · design · blind · standard and model (the STANDARD.md gates)
           records.test.ts (identifiers on the real maps, mint, content layout, docs/records/)
@@ -55,7 +55,9 @@ scripts/  dev.mjs (API + Vite) · e2e.mjs (browser journeys on a throwaway DB) �
 | One design package in `src/styles.css` (tokens for colour, shape, depth; rules in `DESIGN.md`) | Earlier theme layers had drifted into ~30 one-off colours and 16 radii; one token set keeps the UI calm and consistent. Monochrome greys; hue only on the Explorer, where it encodes domains | A second theme is needed (extract tokens to a theme file) |
 | Entry icons from Lucide, statically imported (`src/lib/entryIcons.ts`) | Every starter entry has a unique, meaningful icon (enforced by `tests/icons.test.ts`); anything else gets one neutral fallback. Static named imports bundle only these icons | Entries need user-chosen icons (store an icon name on the entry) |
 | Migrations may run code (`run`) as well as SQL | Migration 4 repairs libraries that applied an early migration 3 by inspecting what exists; applied migrations are never edited | — |
-| Request guard on the API | Any website can send "simple" POSTs to localhost; writes require JSON + loopback Origin; Host must be loopback (DNS rebinding) | Server is exposed beyond loopback (don't) |
+| Request guard on the API | Any website can send "simple" POSTs to localhost; writes require JSON + loopback Origin; Host must be loopback (DNS rebinding) | Server is exposed beyond loopback (use the public perimeter) |
+| The website is static files (`npm run build:static`, `vercel.json`) | Nothing runs on a server in production: every API answer is a JSON file built from the checked-in content (`server/static.ts`), and search runs in the browser (`shared/search.ts`), replicating FTS5 bm25 with the same weights. `tests/search.test.ts` checks scores against SQLite on the real catalogue; `npm run e2e:static` runs every journey on the build. Security model: `SECURITY.md` | Visitors need server-side features (accounts, live data) |
+| Public server mode (`DRM_PUBLIC=1`, self-hosting) | Any host may read; every write is refused with 405, so the site keeps no per-visitor state and nothing sent can change it; the client hides Save and records no views (`/api/meta` `readOnly`); no backups. Strict headers on every built response (`server/security.ts`: CSP with no inline script or third-party origin, no framing, HSTS, nosniff), mirrored in `vercel.json`; `tests/security.test.ts` pins both | Visitors need accounts or saved state |
 
 ## Deliberately not built
 

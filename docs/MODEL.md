@@ -2,7 +2,7 @@
 
 **How knowledge is organised:** the organising principle, tiers, facets, the entry, relations, and identifiers. Every view, path, and entry follows this doc. The hierarchy itself lives in `shared/framework.ts`; this doc gives its rules and reasons.
 
-> **Version 1.2** (2026-11-26). Every decision below compares at least two options and cites `research/FRAMEWORKS.md` (cited as **F** plus section, for example F4.2 D1) or says why it departs from it. The hierarchy passed `STANDARD.md` M2 to M7, was signed off by the maintainer on 2026-11-25, and is **frozen as v1**: its codes are permanent (C1), and any change is a model change (C3).
+> **Version 1.0**, the first public release, carrying pre-release drafts 1.0 to 1.2 (§9). Every decision below compares at least two options and cites `research/FRAMEWORKS.md` (cited as **F** plus section, for example F4.2 D1) or says why it departs from it. The hierarchy passed `STANDARD.md` M2 to M7, was signed off by the maintainer on 2026-11-25, and is **frozen as v1**: its codes are permanent (C1), and any change is a model change (C3).
 
 ## 1. Principles
 
@@ -255,6 +255,8 @@ Decided by the maintainer on 2026-11-25:
 5. Re-review triggers: DMBOK 3.0 (expected 2027), and the facet-value shares after each wave (if one stage exceeds 40% of lifecycle values, the facet is not differentiating).
 
 ## 9. Changelog
+
+The first public release is numbered **1.0** and carries the three pre-release drafts below, numbered 1.0 to 1.2 while the model was drafted. Public versions count up from 1.0 under the rules in §6.
 
 - *1.2 (2026-11-26):* maintainer review and the Wave 1 verification. Authority now rests on recorded evidence: every source records its kind and every citation whether it defines the concept, gated by A1, with rulings on withdrawn and co-published standards (§3.4). The machine-learning domain answers *act* too: AI agents sit in `ML.OP`. Names shortened to one or two words for domains and one to three words (at most 20 characters) for sub-domains, parallel within each domain, with codes, ids, questions, and boundaries unchanged; the domains read as three layers (§2.3). The lifecycle facet loses its catch-all *cross-cutting* value and takes one-word stage labels; the 39 entries that used it now carry their primary stage (§3.3).
 - *1.1 (2026-11-25):* the *standard* authority level (§3.4) adds IETF standards-track RFCs, OASIS, OMG, and CCSDS, and binding legislation for the terms it defines, with the jurisdiction named; a third-party quotation of a standard never carries the level. Decided under the maintainer's delegation, prompted by the Phase 5 pilot review and the candidate inventory. Named languages and standards (SQL, GQL, SPARQL) stay individuals, not entries (§5): they appear as examples and aliases of the concept entries.
