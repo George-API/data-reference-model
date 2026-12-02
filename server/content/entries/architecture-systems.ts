@@ -772,7 +772,7 @@ export const content: DomainContent = {
       title: 'replication',
       type: 'technique',
       aliases: [{ term: 'data replication', type: 'synonym' }],
-      definition: 'A technique that keeps copies of the same data, called replicas, on several nodes and propagates each update to them, for availability, fault tolerance, or read performance.',
+      definition: 'A process that keeps copies of the same data, called replicas, on several nodes and propagates each update to them, for availability, fault tolerance, or read performance.',
       scopeNote:
         'Covers keeping copies of one database in step. Capturing source changes to move them into other systems is change data capture (IP.IC), though log-based replication reads the same log. A point-in-time copy kept for restore is a backup (AS.OP).',
       explanation:
@@ -804,7 +804,7 @@ export const content: DomainContent = {
         { term: 'horizontal partitioning', type: 'synonym' },
         { term: 'partitioning (data distribution)', type: 'synonym' },
       ],
-      definition: 'A technique that splits a data set or database across nodes by assigning each record to exactly one part, by a rule such as a hash or a range of a key, so that each node stores and serves only its part.',
+      definition: 'A process that splits a data set or database across nodes by assigning each record to exactly one part, by a rule such as a hash or a range of a key, so that each node stores and serves only its part.',
       scopeNote:
         'Each part is a shard. Splitting a table by columns, vertical partitioning, is a section of column-oriented storage (AS.SE). A network partition, a communication failure between nodes, is AS.TC. Partitions of a stream are IP.PM.',
       explanation:

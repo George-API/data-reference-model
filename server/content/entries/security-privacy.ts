@@ -15,7 +15,7 @@ export const content: DomainContent = {
       definition:
         'A form of protection of information and the systems that hold it against unauthorised access, use, disclosure, disruption, modification, or destruction, which preserves their confidentiality, integrity, and availability.',
       scopeNote:
-        'Covers the properties that protection preserves. Availability as a security property is covered here; availability as the uptime of a data system is AS. Running security as a management system (an ISMS) is GV.RC. Upholding the rights of the people in personal data is SP.PR.',
+        'Covers the protection and the three properties it preserves: confidentiality, integrity (security), and availability. Availability as a security property is covered here; the uptime of a data system is availability (system), AS. Running security as a management system (an ISMS) is GV.RC. Upholding people’s privacy rights is SP.PR.',
       explanation:
         'ISO/IEC 27000:2026 defines information security as the preservation of three properties of information: confidentiality (not disclosed to anyone unauthorised), integrity, and availability (accessible and usable on demand by an authorised entity). NIST SP 800-53, following OMB Circular A-130, defines it as the protection of information and systems from unauthorised access, use, disclosure, disruption, modification, or destruction, in order to provide the same three properties. FIPS 199 states what a loss of each means: unauthorised disclosure, unauthorised modification or destruction, and disruption of access or use. Classifying data, controlling access, and encryption are all ways of preserving one or more of the three.',
       use: 'When deciding how to protect a data set, ask which of the three properties matters, and how much harm a loss of each would cause. FIPS 199 rates each one separately as low, moderate, or high impact. Then choose controls for the properties that matter, rather than treating security as secrecy alone.',
@@ -27,10 +27,10 @@ export const content: DomainContent = {
       roles: [],
       foundation: true,
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['iso-iec-27000-2026', 'Information security as preservation of confidentiality, integrity, and availability; the three properties defined', 'cl. 3.1 to 3.4'],
-        ['nist-sp-800-53r5-2020', 'Information security, after OMB A-130, as protection from unauthorised access, use, disclosure, disruption, modification, or destruction; availability', 'App. A, information security; availability'],
+        ['iso-iec-27000-2026', 'Information security as preservation of confidentiality, integrity, and availability; the three properties defined', 'cl. 3.1 to 3.4', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Information security, after OMB A-130, as protection from unauthorised access, use, disclosure, disruption, modification, or destruction; availability', 'App. A, information security; availability', 'defines'],
         ['fips-199-2004', 'The three security objectives, what a loss of each means, and impact levels rated per objective', '§3 Security objectives; Potential impact'],
       ],
     },
@@ -41,7 +41,7 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A property of information that it is not made available or disclosed to unauthorised individuals, entities, or processes.',
       scopeNote:
-        'Confidentiality is one of the three properties of information security. Keeping personal data private needs more than confidentiality: privacy principles also limit what authorised parties may do with the data (SP.PR).',
+        'Confidentiality is one of the three properties of information security. Keeping data about people private needs more than confidentiality: privacy principles also limit what authorised parties may do with the data (SP.PR).',
       explanation:
         'ISO/IEC 27000:2026 defines confidentiality as the property that information is not made available or disclosed to unauthorised individuals, entities, or processes. The US federal definition (FISMA, quoted in NIST SP 800-53 and FIPS 199) frames it as preserving authorised restrictions on access and disclosure, including means for protecting personal privacy and proprietary information. FIPS 199 defines a loss of confidentiality as the unauthorised disclosure of information. NIST SP 800-57 applies the property to keys as well: the secrecy of key information must be kept. In data work it is provided by restricting who may read data, by making data unreadable without a key, and by removing what identifies people before data are shared.',
       use: 'Rate the confidentiality need of each data set from the harm its disclosure would cause. Then restrict access to those who need it, encrypt the data where they are stored and as they move, and share reduced forms (aggregates, de-identified extracts) when the full detail is not needed.',
@@ -60,12 +60,12 @@ export const content: DomainContent = {
         { role: 'data-analyst', level: 'adjacent' },
       ],
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['iso-iec-27000-2026', 'Defines confidentiality', 'cl. 3.2'],
-        ['nist-sp-800-53r5-2020', 'Confidentiality as preserving authorised restrictions on access and disclosure, including personal privacy (FISMA)', 'App. A, confidentiality'],
-        ['fips-199-2004', 'A loss of confidentiality is the unauthorised disclosure of information', '§3 Security objectives'],
-        ['nist-sp-800-57p1r5-2020', 'Confidentiality as sensitive information not disclosed to unauthorised entities, including key secrecy', '§2.1, Confidentiality'],
+        ['iso-iec-27000-2026', 'Defines confidentiality', 'cl. 3.2', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Confidentiality as preserving authorised restrictions on access and disclosure, including personal privacy (FISMA)', 'App. A, confidentiality', 'defines'],
+        ['fips-199-2004', 'A loss of confidentiality is the unauthorised disclosure of information', '§3 Security objectives', 'defines'],
+        ['nist-sp-800-57p1r5-2020', 'Confidentiality as sensitive information not disclosed to unauthorised entities, including key secrecy', '§2.1, Confidentiality', 'defines'],
       ],
     },
     {
@@ -93,12 +93,12 @@ export const content: DomainContent = {
         { role: 'information-records-manager', level: 'adjacent' },
       ],
       lifecycle: ['store'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-57p1r5-2020', 'Defines data integrity; integrity authentication by authentication code or digital signature', '§2.1, Data integrity; Integrity authentication'],
-        ['nist-sp-800-53r5-2020', 'Integrity as guarding against improper modification or destruction (FISMA); hash functions and WORM storage as integrity mechanisms', 'App. A, integrity; SC-8(1); SC-28'],
+        ['nist-sp-800-57p1r5-2020', 'Defines data integrity; integrity authentication by authentication code or digital signature', '§2.1, Data integrity; Integrity authentication', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Integrity as guarding against improper modification or destruction (FISMA); hash functions and WORM storage as integrity mechanisms', 'App. A, integrity; SC-8(1); SC-28', 'defines'],
         ['iso-iec-27000-2026', 'Defines integrity as the property of accuracy and completeness', 'cl. 3.3'],
-        ['fips-199-2004', 'A loss of integrity is the unauthorised modification or destruction of information', '§3 Security objectives'],
+        ['fips-199-2004', 'A loss of integrity is the unauthorised modification or destruction of information', '§3 Security objectives', 'defines'],
       ],
     },
     {
@@ -111,11 +111,11 @@ export const content: DomainContent = {
         { term: 'security categorization', type: 'variant' },
       ],
       definition:
-        'A technique that assigns data to the levels or categories of a defined scheme according to the harm their unauthorised disclosure, modification, or loss would cause, so that each level carries its required protection.',
+        'An assessment that assigns data to the levels or categories of a defined scheme according to the potential impact of a loss of their confidentiality, integrity, or availability, so that each level carries its required protection.',
       scopeNote:
         'Covers classifying data for protection. Classifying records by business activity (a business classification scheme) is GV.RR; classification as a machine learning task is ML.LP; describing data for discovery is MS.CD. The result is recorded on the data as a security label.',
       explanation:
-        'FIPS 199 bases security categories on the potential impact on an organisation should events occur that jeopardise its information. For each information type it rates the impact of losing confidentiality, integrity, and availability as low, moderate, high, or not applicable, written SC = {(confidentiality, impact), (integrity, impact), (availability, impact)}. NIST SP 800-53 calls the process security categorisation: determining the security category for information or a system. FIPS 199 notes that information types (such as privacy, medical, proprietary, or financial information) are defined by an organisation or, in some cases, by law. ISO/IEC 27002:2022 has controls titled Classification of information (5.12) and Labelling of information (5.13). The scheme is only half of the job: each level has to map to handling rules, such as who may access the data, whether encryption is required, and how the data are disposed of.',
+        'FIPS 199 bases security categories on the potential impact on an organisation should events occur that jeopardise its information. For each information type it rates the impact of losing confidentiality, integrity, and availability as low, moderate, or high, written SC = {(confidentiality, impact), (integrity, impact), (availability, impact)}. A fourth value, not applicable, is allowed only for confidentiality, as for public information. NIST SP 800-53 calls the process security categorisation: determining the security category for information or a system. FIPS 199 notes that information types (such as privacy, medical, proprietary, or financial information) are defined by an organisation or, in some cases, by law. ISO/IEC 27002:2022 has controls titled Classification of information (5.12) and Labelling of information (5.13). The scheme is only half of the job: each level has to map to handling rules, such as who may access the data, whether encryption is required, and how the data are disposed of.',
       use: 'Classify data when they are created or acquired, and before they are shared, at the level where protection differs: a data set, a table, or a column. Map every level to concrete handling rules that systems can enforce. Reclassify when the content or context changes, for example when two data sets are combined.',
       example:
         'A retailer uses four levels. Its product catalogue is public; unpublished sales figures are confidential; card data are restricted and must be encrypted, with named access only. A new data set joining loyalty records with location history is classified restricted, although each input was only confidential, because the combination could reveal where individual customers live.',
@@ -132,10 +132,10 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
       ],
       lifecycle: ['acquire', 'store'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
         ['fips-199-2004', 'Security categories based on potential impact; per-objective impact levels; the SC notation; information types', '§3, incl. footnote 1; Security categorization applied to information types'],
-        ['nist-sp-800-53r5-2020', 'Defines security categorization as determining the security category for information or a system', 'App. A, security categorization'],
+        ['nist-sp-800-53r5-2020', 'Defines security categorization as determining the security category for information or a system', 'App. A, security categorization', 'defines'],
         ['iso-iec-27002-2022', 'Controls titled Classification of information and Labelling of information (contents only read)', 'Contents, 5.12, 5.13'],
       ],
     },
@@ -147,7 +147,7 @@ export const content: DomainContent = {
       definition:
         'A machine-readable association of security attributes, such as a classification level, with an information object, held as part of the object’s data structure so that systems can enforce policy on it.',
       scopeNote:
-        'A security label is machine-readable; a security marking carries the same attributes in human-readable form, such as a banner on a document, and is covered here. Annotating training data with target values is data labelling (ML.FR); tags that help people find data are MS.CD.',
+        'A security label is machine-readable; a security marking carries the same information in human-readable form, such as a banner on a document, and is covered here. The decision that a label records is data classification (security). Annotating training data with target values is data labelling (ML.FR); tags that help people find data are MS.CD.',
       explanation:
         'NIST SP 800-53 defines a security label as the means used to associate a set of security attributes with a specific information object as part of the data structure for that object, and a security marking as the same association in human-readable form. A security attribute represents properties of an entity that matter for safeguarding information: it supports access control and flow control and can carry special dissemination, handling, or distribution instructions. Control AC-16 asks for the means to associate such attributes with information in storage, in process, and in transmission, and for the associations to be made and retained with the information. A label is how a classification decision reaches the systems that must act on it.',
       use: 'Attach labels when data are classified, at the granularity at which protection differs: file, table, or column. Make pipelines carry labels forward to derived data, and write access and sharing policies against the labels rather than against lists of objects.',
@@ -165,9 +165,9 @@ export const content: DomainContent = {
         { role: 'data-architect', level: 'adjacent' },
       ],
       lifecycle: ['acquire', 'store'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines security label, security marking, and security attribute; AC-16 binds attributes to information and retains them', 'App. A, security label; security marking; security attribute; AC-16'],
+        ['nist-sp-800-53r5-2020', 'Defines security label, security marking, and security attribute; AC-16 binds attributes to information and retains them', 'App. A, security label; security marking; security attribute; AC-16', 'defines'],
         ['iso-iec-27002-2022', 'A control titled Labelling of information (contents only read)', 'Contents, 5.13'],
       ],
     },
@@ -181,7 +181,7 @@ export const content: DomainContent = {
       definition:
         'A means of ensuring that physical and logical access to assets, including data, is authorised and restricted according to business and information security requirements.',
       scopeNote:
-        'Covers the whole function: establishing who is asking (authentication), what they may do (authorisation), and enforcing the decision at each request. Records of who accessed data are audit trails; records of how data were derived are lineage (MS.LP).',
+        'Covers the whole function: establishing who is asking (authentication), what they may do (authorisation), and enforcing the decision at each request. The rules it enforces come from policy (organisational), GV. Records of who accessed data are an audit trail; records of how data were derived are data lineage (MS.LP). Attacks that work through a model’s inputs rather than through access to data are adversarial machine learning (ML).',
       explanation:
         'ISO/IEC 27002:2022 defines access control as the means to ensure that physical and logical access to assets is authorised and restricted based on business and information security requirements. NIST SP 800-53, after FIPS 201-2, describes it as the process of granting or denying specific requests to obtain and use information and related services, and to enter physical facilities. Control AC-3 frames logical access between subjects (users, or processes acting for them) and objects (devices, files, records, domains). A request is first authenticated, then compared with the authorisations held, and then allowed or denied. Models differ in how authorisations are expressed: by lists of identities, by roles, or by attributes and policies, which NIST SP 800-162 compares.',
       use: 'For each data set, state who or what may read, change, or delete it, and why. Implement the rules through roles or attributes rather than grants to named people, enforce them on the platform that holds the data, and review them on a schedule and whenever people change jobs.',
@@ -193,10 +193,10 @@ export const content: DomainContent = {
       roles: [],
       foundation: true,
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['iso-iec-27002-2022', 'Defines access control', 'cl. 3.1.1'],
-        ['nist-sp-800-53r5-2020', 'Access control as granting or denying requests (FIPS 201-2); access enforcement between subjects and objects at system and application level', 'App. A, access control; AC-3'],
+        ['iso-iec-27002-2022', 'Defines access control', 'cl. 3.1.1', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Access control as granting or denying requests (FIPS 201-2); access enforcement between subjects and objects at system and application level', 'App. A, access control; AC-3', 'defines'],
         ['nist-sp-800-162-2014', 'Access lists, roles, and attribute-based policies compared; difficulty of updating list and role implementations', '§2'],
       ],
     },
@@ -208,9 +208,9 @@ export const content: DomainContent = {
         { term: 'identity authentication', type: 'synonym' },
         { term: 'entity authentication', type: 'synonym' },
       ],
-      definition: 'A technique that verifies the identity of a user, process, or device, often as a prerequisite to allowing access to resources in a system.',
+      definition: 'A verification of the identity of a user, process, or device, often as a prerequisite to allowing access to resources in a system.',
       scopeNote:
-        'Covers verifying who or what is asking. Deciding what the requester may do is authorisation, a separate step. Assurance that data came from a stated source unchanged (source and integrity authentication) is a cryptographic service of SP.CR.',
+        'Covers verifying who or what is asking. Deciding what the requester may do is authorisation, a separate step of access control. Assurance that data came from a stated source unchanged (source and integrity authentication) is a cryptographic service of SP.CR.',
       explanation:
         'NIST SP 800-53, after FIPS 200, defines authentication as verifying the identity of a user, process, or device, often as a prerequisite to allowing access to resources. The requester proves a claimed identity with an authenticator, something it possesses and controls, typically a cryptographic module or a password. Multi-factor authentication requires more than one authentication factor to succeed. NIST SP 800-57 uses the word more widely, for assurance of the source and integrity of information as well as of the identity of an entity, and calls the identity sense identity, or entity, authentication. In data platforms, processes authenticate as well as people: pipelines, services, and scheduled jobs each need their own identity.',
       use: 'Require every person and every process that touches data to authenticate with its own identity. Use multi-factor authentication for people with broad or privileged access. Give pipelines and services their own credentials, never a person’s, so their actions can be told apart.',
@@ -227,10 +227,10 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
       ],
       lifecycle: ['use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines authentication (FIPS 200), authenticator, and multi-factor authentication (SP 800-63-3)', 'App. A, authentication; authenticator; multi-factor authentication'],
-        ['nist-sp-800-57p1r5-2020', 'Authentication as assurance of source, integrity, or identity; identity (entity) authentication', '§2.1, Authentication; Identity authentication'],
+        ['nist-sp-800-53r5-2020', 'Defines authentication (FIPS 200), authenticator, and multi-factor authentication (SP 800-63-3)', 'App. A, authentication; authenticator; multi-factor authentication', 'after:fips-200-2006'],
+        ['nist-sp-800-57p1r5-2020', 'Authentication as assurance of source, integrity, or identity; identity (entity) authentication', '§2.1, Authentication; Identity authentication', 'defines'],
       ],
     },
     {
@@ -244,7 +244,7 @@ export const content: DomainContent = {
       ],
       definition: 'A grant of access privileges to a user, program, or process, or the act of making that grant.',
       scopeNote:
-        'Covers the privileges to act on data. Proving who the requester is comes first and is authentication: authentication answers who, authorisation answers what they may do. The formal approval for a system to operate (NIST authorisation to operate) is a different concept.',
+        'Covers the privileges to act on data, which access control enforces. Proving who the requester is comes first and is authentication: authentication answers who, authorisation answers what they may do. The formal approval for a system to operate (NIST authorisation to operate) is a different concept.',
       explanation:
         'NIST SP 800-53, after CNSSI 4009, defines authorisation as the access privileges granted to a user, program, or process, or the act of granting them. NIST SP 800-57 adds that the privileges convey an official sanction to perform a function or activity. ISO/IEC 27002:2022 treats them in a control titled Access rights (5.18). Authorisations are what access control enforces: control AC-3 requires approved authorisations to be enforced for logical access in line with access control policies. They are held as entries in access lists, as role memberships, or as attributes evaluated by policies.',
       use: 'Make every grant traceable to a reason and an approver. Grant to roles or groups rather than individuals, set an expiry on temporary access, and review grants periodically and whenever someone changes job, removing what is no longer needed.',
@@ -264,10 +264,10 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
       ],
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines authorization (CNSSI 4009) and authorization to operate; AC-3 enforces approved authorizations', 'App. A, authorization; authorization to operate; AC-3'],
-        ['nist-sp-800-57p1r5-2020', 'Authorization as access privileges that convey an official sanction', '§2.1, Authorization'],
+        ['nist-sp-800-53r5-2020', 'Defines authorization (CNSSI 4009) and authorization to operate; AC-3 enforces approved authorizations', 'App. A, authorization; authorization to operate; AC-3', 'defines'],
+        ['nist-sp-800-57p1r5-2020', 'Authorization as access privileges that convey an official sanction', '§2.1, Authorization', 'defines'],
         ['iso-iec-27002-2022', 'A control titled Access rights (contents only read)', 'Contents, 5.18'],
         ['nist-sp-800-162-2014', 'Failure to revoke access leads to users accumulating privileges', '§2'],
       ],
@@ -279,7 +279,7 @@ export const content: DomainContent = {
       aliases: [{ term: 'principle of least privilege', type: 'synonym' }],
       definition: 'A security design principle that each user, program, or process is given only the privileges it needs to perform its task, and no more.',
       scopeNote:
-        'Least privilege limits what an authorised party may access among data that exist; data minimisation limits what personal data are collected and kept in the first place (SP.PR). Need to know, the rule for classified information, is an example of this principle and is covered here.',
+        'Least privilege limits what an authorised party may access among data that exist; data minimisation limits what data about people are collected and kept in the first place (SP.PR). Need to know, the rule for classified information, is an example of this principle and is covered here.',
       explanation:
         'Saltzer and Schroeder (1975) state the principle: every program and every user of a system should operate using the least set of privileges necessary to complete the job. It limits the damage an accident or error can cause, and it reduces the number of privileged programs that must be audited if misuse is suspected; they give the military rule of need to know as an example. Ferraiolo and Kuhn (1992) require that a user be given no more privilege than necessary for the job, which means identifying the job, determining the minimum privileges it needs, and restricting the user to them; they show that role-based access control makes this practical. NIST SP 800-53 defines it as designing a security architecture so that each entity has the minimum resources and authorisations it needs, and control AC-6 applies it to processes as well as users.',
       use: 'Start every grant from nothing and add what the task needs. Separate read from write, production from development, and administration from everyday use. Give pipelines access only to the tables they read and write. Remove access when the task ends.',
@@ -298,11 +298,11 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
       ],
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['saltzer-schroeder-1975', 'States the principle; limits damage; need to know as an example', '§I.A.3, design principle f'],
-        ['ferraiolo-kuhn-1992', 'No more privilege than necessary for the job; enforced through roles', '§5 Principle of least privilege'],
-        ['nist-sp-800-53r5-2020', 'Defines least privilege (CNSSI 4009); control applied to users and processes', 'App. A, least privilege; AC-6'],
+        ['saltzer-schroeder-1975', 'States the principle; limits damage; need to know as an example', '§I.A.3, design principle f', 'defines'],
+        ['ferraiolo-kuhn-1992', 'No more privilege than necessary for the job; enforced through roles', '§5 Principle of least privilege', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines least privilege (CNSSI 4009); control applied to users and processes', 'App. A, least privilege; AC-6', 'defines'],
       ],
     },
     {
@@ -329,10 +329,10 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['ferraiolo-kuhn-1992', 'Role-based control as non-discretionary access control; roles as sets of transactions; least privilege and separation of duty', 'Abstract; §§2 to 6'],
-        ['nist-sp-800-53r5-2020', 'Defines role-based access control, with role hierarchies', 'App. A, role-based access control'],
+        ['ferraiolo-kuhn-1992', 'Role-based control as non-discretionary access control; roles as sets of transactions; least privilege and separation of duty', '§3 Formal description of RBAC; Abstract; §2; §§4 to 6', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines role-based access control, with role hierarchies', 'App. A, role-based access control', 'defines'],
         ['nist-sp-800-162-2014', 'A role as a subject attribute; reduced need for access lists; role explosion', '§2; §2.1'],
       ],
     },
@@ -361,9 +361,9 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-162-2014', 'Defines the model; attributes, environment conditions, policies; decision and enforcement points; access lists and roles as special cases', '§1.4; §2; §2.2'],
+        ['nist-sp-800-162-2014', 'Defines the model; attributes, environment conditions, policies; decision and enforcement points; access lists and roles as special cases', '§2.2 (definition); §1.4; §2', 'defines'],
       ],
     },
     {
@@ -374,7 +374,7 @@ export const content: DomainContent = {
       definition:
         'A chronological record of system activities from which the sequence of events surrounding an operation, such as an access to data or a change of data, can be reconstructed and examined.',
       scopeNote:
-        'An audit trail records who or what did what to data, and when. How data were derived from other data is lineage (MS.LP), which records transformations, not actors. A compliance audit is GV.RC.',
+        'An audit trail records who or what did what to data, and when. How data were derived from other data is data lineage (MS.LP), which records transformations, not actors; where data came from and who was responsible for them is provenance. Access control decides who may act; the trail records what they did. A compliance audit is GV.RC.',
       explanation:
         'NIST SP 800-53 defines an audit trail as a chronological record that reconstructs and examines the sequence of activities surrounding or leading to an operation, procedure, or event, from inception to result. It separates this from an audit log, a chronological record of system activities including accesses and operations in a given period, and an audit record, one entry in an audit log. Control AU-3 requires each record to establish what type of event occurred, when, where, its source, its outcome, and the identity of the individuals, subjects, or entities involved. A trail is assembled from records, often across several logs, to answer a question about one operation.',
       use: 'Decide which events to record for sensitive data: reads, exports, changes to privileges, deletions, and failed attempts. Send records to a store that the people being recorded cannot alter, keep them for a set period, and review them, both routinely and after incidents.',
@@ -392,9 +392,9 @@ export const content: DomainContent = {
         { role: 'data-architect', level: 'adjacent' },
       ],
       lifecycle: ['store', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines audit trail, audit log, and audit record; required contents of audit records; privacy risk in audit records', 'App. A, audit log; audit record; audit trail; AU-3'],
+        ['nist-sp-800-53r5-2020', 'Defines audit trail, audit log, and audit record; required contents of audit records; privacy risk in audit records', 'App. A, audit log; audit record; audit trail; AU-3', 'defines'],
         ['iso-iec-27002-2022', 'A control titled Logging (contents only read)', 'Contents, 8.15'],
       ],
     },
@@ -406,9 +406,9 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A technique that transforms plaintext into ciphertext with a cryptographic algorithm and a key, so that the original can be recovered only by using the right key.',
+        'A cryptographic transformation of plaintext into ciphertext using an algorithm and a key, so that the plaintext can be recovered only by using the right key.',
       scopeNote:
-        'Covers making data unreadable without a key, at rest and in transit. Replacing values with surrogates, and encryption schemes used to de-identify (such as format-preserving or homomorphic encryption), are SP.DI. Encoding, which changes representation without a key, is DM.SE. A cryptographic hash function is one-way and has no key that reverses it, so hashing is not encryption.',
+        'Covers making data unreadable without a key, at rest and in transit. Replacing values with surrogates, and encryption schemes used for de-identification (such as format-preserving or homomorphic encryption), are SP.DI. Encoding, which changes representation without a key, is DM.SE. A cryptographic hash function is one-way and has no key that reverses it, so hashing is not encryption.',
       explanation:
         'NIST SP 800-57 defines encryption as changing plaintext (intelligible data) into ciphertext (data in encrypted form) using a cryptographic algorithm and key, and decryption as the reverse. Symmetric-key algorithms use the same secret key for an operation and its complement; public-key algorithms use a related public and private key, where deriving the private key from the public one is computationally infeasible. NIST SP 800-53 applies encryption to data at rest (SC-28: information not in process or in transit and located on system components; SC-28(1) allows encrypting media, files, records, or fields) and in transmission (SC-8(1), with TLS and IPsec as examples). Protection rests on the key: anyone who holds it can reverse the operation.',
       use: 'Encrypt sensitive data on every storage layer and on every network connection. Choose the layer by the threat: storage encryption protects lost or discarded media; field-level encryption also protects specific values from administrators and from anyone who reaches the database. Use approved algorithms and keep keys apart from the data they protect.',
@@ -425,9 +425,9 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
       lifecycle: ['store'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-57p1r5-2020', 'Defines encryption, decryption, plaintext, ciphertext, and symmetric-key and public-key algorithms', '§2.1'],
+        ['nist-sp-800-57p1r5-2020', 'Defines encryption, decryption, plaintext, ciphertext, and symmetric-key and public-key algorithms', '§2.1, Encryption; Decryption; Plaintext; Ciphertext', 'defines'],
         ['nist-sp-800-53r5-2020', 'Information at rest and its cryptographic protection; cryptographic protection in transmission', 'SC-28, SC-28(1); SC-8(1)'],
       ],
     },
@@ -438,7 +438,8 @@ export const content: DomainContent = {
       aliases: [{ term: 'key (cryptography)', type: 'synonym' }],
       definition:
         'A parameter used with a cryptographic algorithm that determines its operation, so that an entity that knows it can reproduce, reverse, or verify the operation while an entity that does not cannot.',
-      scopeNote: 'Covers keys used with cryptographic algorithms. Primary, foreign, and candidate keys in data models are a different concept (DM.RD).',
+      scopeNote:
+        'Covers keys used with cryptographic algorithms. Primary, foreign, and candidate keys that identify rows are a different concept (DM.RD). Destroying keys to make data unreadable is cryptographic erase; disposition of records in general is GV.RR.',
       explanation:
         'NIST SP 800-57 defines a cryptographic key by what it controls: with the key, an entity can encrypt or decrypt, compute or verify a digital signature or authentication code, or compute a shared secret; without it, it cannot. A symmetric (secret) key is used with a symmetric-key algorithm and is kept secret; a public key may be made public, and its matching private key is not. A data-encryption key encrypts data; a key-encrypting key, also called a key-wrapping key, protects other keys. Each key has a cryptoperiod, the time span during which it is authorised for use, which limits how much data it protects and how much is exposed if it is compromised.',
       use: 'Treat keys as the most sensitive data you hold. Keep them apart from the data, restrict and log their use, give each a purpose and a cryptoperiod, and protect data keys under key-encrypting keys so that keys can be rotated or destroyed without re-encrypting everything.',
@@ -454,9 +455,9 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
       ],
       lifecycle: ['store'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-57p1r5-2020', 'Defines cryptographic key, symmetric, public, and private keys, data-encryption and key-encrypting keys, and cryptoperiod', '§2.1; §5.3'],
+        ['nist-sp-800-57p1r5-2020', 'Defines cryptographic key, symmetric, public, and private keys, data-encryption and key-encrypting keys, and cryptoperiod', '§2.1, Cryptographic key; §5.3', 'defines'],
         ['nist-sp-800-88r2-2025', 'Key-encryption key; keys escrowed, backed up, or stored elsewhere', 'App. A; §3.2.5'],
       ],
     },
@@ -468,7 +469,7 @@ export const content: DomainContent = {
       definition:
         'A set of activities that handle cryptographic keys and their related information through their whole lifecycle, including generation, storage, establishment, entry and output, use, and destruction.',
       scopeNote:
-        'Covers the activities performed on keys, including rotation at the end of a cryptoperiod. A key management system is the system that carries them out and is covered here, not as an alias.',
+        'Covers the activities performed on keys, including rotation at the end of a cryptoperiod. The software or hardware that carries them out is covered here, not as an alias.',
       explanation:
         'NIST SP 800-57 defines key management as the activities involving the handling of cryptographic keys and related information during their entire lifecycle, and a key management system as a system for managing keys and their metadata: generation, distribution, storage, backup, archive, recovery, use, revocation, and destruction. A key passes through states such as pre-activation, active, deactivated (no longer used to protect data, but possibly still to decrypt), compromised, and destroyed. Each key may be used only during its cryptoperiod. Keys at rest are protected by key wrapping, a method that uses a symmetric key to give both confidentiality and integrity protection. NIST SP 800-53 control SC-12 requires keys to be established and managed under stated requirements for generation, distribution, storage, access, and destruction.',
       use: 'For each key, record its owner, purpose, cryptoperiod, where it is stored, how it is backed up and recovered, who may use it, and how it will be destroyed. Automate rotation, log every use, and store keys in hardware-protected or dedicated key stores.',
@@ -484,9 +485,9 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
       lifecycle: ['store'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-57p1r5-2020', 'Defines key management, key management system, key states, key update, and key wrapping', '§2.1'],
+        ['nist-sp-800-57p1r5-2020', 'Defines key management, key management system, key states, key update, and key wrapping', '§2.1, Key management; Key-management system', 'defines'],
         ['nist-sp-800-53r5-2020', 'Key establishment and management requirements', 'SC-12; SC-28(3)'],
         ['nist-sp-800-88r2-2025', 'Key copies to account for when keys are destroyed', '§3.2.5'],
       ],
@@ -515,9 +516,9 @@ export const content: DomainContent = {
         { role: 'data-scientist', level: 'adjacent' },
       ],
       lifecycle: ['store', 'transform'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-57p1r5-2020', 'Defines hash function with one-way and collision-resistant properties; hash value; HMAC', '§2.1, Hash function; Hash value; HMAC'],
+        ['nist-sp-800-57p1r5-2020', 'Defines hash function with one-way and collision-resistant properties; hash value; HMAC', '§2.1, Hash function; Hash value; HMAC', 'defines'],
         ['nist-sp-800-53r5-2020', 'Hash functions in signatures, checksums, and message authentication codes protect integrity', 'SC-8(1)'],
       ],
     },
@@ -533,7 +534,7 @@ export const content: DomainContent = {
       definition:
         'A sanitisation technique that destroys the keys protecting encrypted data, so that the data can no longer be decrypted and their recovery becomes infeasible.',
       scopeNote:
-        'Covers destroying data by destroying keys. Disposal of records in general and non-cryptographic media sanitisation are GV.RR; deletion as a person’s right is SP.PR.',
+        'Covers destroying data by destroying keys. Disposition of records in general and non-cryptographic media sanitisation are GV.RR; deletion as a person’s right is SP.PR.',
       explanation:
         'NIST SP 800-88 Rev. 2 defines it as a purge sanitisation technique in which key sanitisation (overwriting the target keys with zeros, ones, or random data) is applied to the keys that give confidentiality to encrypted data, making recovery of the decrypted data infeasible. Purge means recovery is infeasible even with state-of-the-art laboratory techniques. It rests on symmetric-key encryption and key management, and it is much faster than overwriting, because only keys are destroyed. SP 800-88 asks for evidence that matches: which areas of the media were encrypted and which were not, whether keys were wrapped and which wrapping key was sanitised, and whether any key was escrowed or injected.',
       use: 'Use it where overwriting is slow or impossible: self-encrypting drives, cloud storage, backups, and append-only logs. Design for it in advance: encrypt from the first write, and use separate keys for data that will be deleted separately, such as one key per tenant or per customer.',
@@ -550,9 +551,9 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
       lifecycle: ['retire'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-88r2-2025', 'Defines cryptographic erase, key sanitisation, and purge; basis in symmetric encryption; evidence for CE operations', 'App. A; §3.2; §3.2.5'],
+        ['nist-sp-800-88r2-2025', 'Defines cryptographic erase, key sanitisation, and purge; basis in symmetric encryption; evidence for CE operations', 'App. A; §3.2; §3.2.5', 'defines'],
         ['nist-sp-800-53r5-2020', 'Media sanitisation techniques include cryptographic erase', 'MP-6'],
       ],
     },
@@ -563,9 +564,9 @@ export const content: DomainContent = {
       title: 'de-identification',
       type: 'technique',
       aliases: [{ term: 'deidentification', type: 'variant' }],
-      definition: 'A technique that removes the association between a set of identifying data and the data subject.',
+      definition: 'A transformation of data that removes the association between a set of identifying data and the data subject.',
       scopeNote:
-        'De-identification is the general term; pseudonymisation and anonymisation are kinds of it. Differential privacy is a mathematical definition that a release can satisfy, not a process applied to data. Keeping stored data unreadable without a key is encryption (SP.CR).',
+        'De-identification is the general term; pseudonymisation and anonymisation are kinds of it. Differential privacy is a mathematical definition that a release can satisfy, not a process applied to data. k-anonymity is a property of a table that de-identification can reach. Keeping stored data unreadable without a key is encryption (SP.CR).',
       explanation:
         'NIST SP 800-188 and SP 800-53 (control SI-19) both define it, after ISO/TS 25237, as a general term for any process of removing the association between a set of identifying data and the data subject. SP 800-188 is concerned with techniques that limit disclosure while still allowing aggregate statistics: removing values (suppression or redaction), adding noise, producing synthetic data, or answering queries under a privacy guarantee. Re-identification risk, the likelihood that a third party can re-identify data subjects in a de-identified data set, is what the process reduces. ISO/IEC 20889:2018 classifies de-identification techniques and their applicability for reducing that risk, and ISO/IEC 27559:2022 gives a framework for identifying and mitigating re-identification risk across the lifecycle of de-identified data.',
       use: 'Apply it before data are used or shared beyond their original purpose. Remove direct identifiers, treat quasi-identifiers (generalise, suppress, add noise), assess re-identification risk for the intended release (public, or to a controlled recipient), document what was done, and re-evaluate on a schedule, as SI-19 requires.',
@@ -585,10 +586,10 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
       ],
       lifecycle: ['transform', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines de-identification and re-identification risk; techniques and release models; reversibility; accumulated leakage', '§2.2; App. C'],
-        ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19'],
+        ['nist-sp-800-188-2023', 'Defines de-identification and re-identification risk; techniques and release models; reversibility; accumulated leakage', 'App. C, de-identification; §2.2', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19', 'defines'],
         ['iso-iec-20889-2018', 'Classifies de-identification techniques and their applicability for reducing re-identification risk', 'cl. 1'],
         ['iso-iec-27559-2022', 'Framework for identifying and mitigating re-identification risks of de-identified data', 'cl. 1'],
         ['nist-sp-800-226-2025', 'Differential privacy as a definition, unlike de-identification techniques', '§1.2'],
@@ -602,7 +603,7 @@ export const content: DomainContent = {
       definition:
         'A de-identification technique that replaces a person’s identifiers with pseudonyms, so that records about the same person stay linkable but cannot be attributed to that person without additional information kept separately.',
       scopeNote:
-        'Jurisdiction: the legal definition used here is the EU GDPR’s (Art. 4(5)). Pseudonymised data can be re-attributed with the additional information; anonymised data cannot. In the EU, pseudonymised data remain personal data.',
+        'Jurisdiction: the legal definition used here is the EU GDPR’s (Art. 4(5)). It is a kind of de-identification. Pseudonymised data can be re-attributed with the additional information; after anonymisation they cannot. In the EU, pseudonymised data remain personal data.',
       explanation:
         'NIST SP 800-188, using the ISO/IEC 20889 wording, defines it as a de-identification technique that replaces an identifier (or identifiers) for a data principal with a pseudonym, to hide that person’s identity. After ISO/TS 25237, it both removes the association with the data subject and adds an association with one or more pseudonyms; healthcare often calls such data coded. The GDPR defines it as processing personal data so they can no longer be attributed to a specific data subject without additional information, which is kept separately under technical and organisational measures. Pseudonyms may be random values held in a separate lookup table, or values computed with a keyed cryptographic hash function; the table or the key is the additional information.',
       use: 'Use it when analysis must follow the same person across records or over time without knowing who they are: cohort studies, customer analytics, model features. Keep the table or key apart from the data, restrict and log access to it, and keep treating the output as personal data.',
@@ -621,10 +622,10 @@ export const content: DomainContent = {
         { role: 'data-analyst', level: 'adjacent' },
       ],
       lifecycle: ['transform'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines pseudonymization (ISO/IEC 20889 wording) and pseudonym; ISO 25237 sense; coded data; residual risk', '§2.2; App. C'],
-        ['eu-gdpr-2016', 'Legal definition of pseudonymisation; pseudonymised data as information on an identifiable person', 'Art. 4(5); Recital 26'],
+        ['nist-sp-800-188-2023', 'Defines pseudonymization (ISO/IEC 20889 wording) and pseudonym; ISO 25237 sense; coded data; residual risk', 'App. C, pseudonymization; pseudonym; §2.2', 'after:iso-iec-20889-2018'],
+        ['eu-gdpr-2016', 'Legal definition of pseudonymisation; pseudonymised data as information on an identifiable person', 'Art. 4(5); Recital 26', 'defines'],
       ],
     },
     {
@@ -635,7 +636,7 @@ export const content: DomainContent = {
       definition:
         'A de-identification technique that alters personal data irreversibly, so that the person they describe can no longer be identified directly or indirectly by the controller alone or together with any other party.',
       scopeNote:
-        'Anonymisation is irreversible by definition; pseudonymisation keeps a way back. Its output is anonymised data, covered here. Jurisdiction: in EU law (GDPR Recital 26), anonymous information falls outside the regulation.',
+        'A kind of de-identification. Anonymisation is irreversible by definition; pseudonymisation keeps a way back. Its output is anonymised data, covered here. Jurisdiction: in EU law (GDPR Recital 26), anonymous information falls outside the regulation.',
       explanation:
         'ISO/IEC 29100:2024 defines anonymisation as the process by which personally identifiable information is irreversibly altered so that the PII principal can no longer be identified directly or indirectly, by the PII controller alone or with any other party, and anonymised data as its output. NIST SP 800-188, after ISO/TS 25237, defines it as a process that removes the association between the identifying data set and the data subject, and reserves the term for processes that cannot be reversed. GDPR Recital 26 judges identifiability by all the means reasonably likely to be used, such as singling out, taking account of cost, time, the technology available at the time of processing, and technological developments.',
       use: 'Claim that data are anonymised only after testing them against the means reasonably likely to be used, including linkage with other available data. Aggregation, suppression of small counts, noise, synthetic data, and differentially private releases are the usual routes. Reassess as technology and available data change.',
@@ -653,9 +654,9 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
       ],
       lifecycle: ['transform', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['iso-iec-29100-2024', 'Defines anonymity, anonymization, and anonymized data', 'cl. 3.1 to 3.3'],
+        ['iso-iec-29100-2024', 'Defines anonymity, anonymization, and anonymized data', 'cl. 3.2, 3.3', 'defines'],
         ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2; App. C'],
         ['eu-gdpr-2016', 'Means reasonably likely to be used; anonymous information outside the regulation', 'Recital 26'],
       ],
@@ -685,10 +686,10 @@ export const content: DomainContent = {
         { role: 'data-governance-lead', level: 'adjacent' },
       ],
       lifecycle: ['transform', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines quasi-identifier and direct identifier; all information potentially identifying', 'App. C; §2.2'],
-        ['sweeney-2002', 'Formal definition; the ZIP, gender, and date of birth finding; re-identification by linking; the data holder’s assumption', '§1, Example 1; Definition 2; Assumption'],
+        ['nist-sp-800-188-2023', 'Defines quasi-identifier and direct identifier; all information potentially identifying', 'App. C; §2.2', 'defines'],
+        ['sweeney-2002', 'Formal definition; the ZIP, gender, and date of birth finding; re-identification by linking; the data holder’s assumption', 'Definition 2; §1, Example 1; Assumption', 'defines'],
       ],
     },
     {
@@ -715,10 +716,10 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
       ],
       lifecycle: ['transform', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['sweeney-2002', 'Defines k-anonymity; generalised example table; attacks', 'Definition 3; §4.1 to §4.3'],
-        ['nist-sp-800-188-2023', 'Defines k-anonymity and l-diversity; reversibility in some instances', 'App. C'],
+        ['sweeney-2002', 'Defines k-anonymity; generalised example table; attacks', 'Definition 3; §4.1 to §4.3', 'defines'],
+        ['nist-sp-800-188-2023', 'Defines k-anonymity and l-diversity; reversibility in some instances', 'App. C', 'after:sweeney-2002'],
         ['nist-sp-800-226-2025', 'Releases that are not differentially private cannot bound privacy risk', '§1.2'],
       ],
     },
@@ -730,9 +731,9 @@ export const content: DomainContent = {
       definition:
         'A mathematical definition of privacy for data analyses, under which the probability of any outcome changes by at most a bounded factor whether or not any one individual’s data are included.',
       scopeNote:
-        'Covers the definition, its privacy parameter, and the privacy budget. It is a guarantee that a release can satisfy, not a de-identification process. Training machine learning models under it is ML.LP; the attacks it bounds, such as membership inference, are ML.OP.',
+        'Covers the definition, its privacy parameter, and the privacy budget. It is a guarantee that a release can satisfy, not a de-identification process, and not a property of a table such as k-anonymity. Training machine learning models under it is ML.LP; the attacks it bounds, such as membership inference, are ML.OP.',
       explanation:
-        'NIST SP 800-226 defines it as a mathematical framework that quantifies privacy risk to individuals as a consequence of data collection and release. A mechanism M satisfies ε-differential privacy if, for any two neighbouring data sets that differ in one individual’s data and any set of outcomes, the probability of an outcome under one is at most e to the power ε times its probability under the other. ε is the privacy parameter, also called the privacy loss or privacy budget. Mechanisms such as the Laplace mechanism add calibrated noise. Guarantees compose: ten analyses at ε = 0.1 have a total budget of 1. The unit of privacy, the choice of what counts as neighbouring data sets, decides whom the guarantee protects. SP 800-188 calls it a rigorous mathematical definition of disclosure.',
+        'NIST SP 800-226 defines it as a mathematical framework that quantifies privacy risk to individuals as a consequence of data collection and release. A mechanism M satisfies ε-differential privacy if, for any two neighbouring data sets that differ in one individual’s data and any set of outcomes, the probability of an outcome under one is at most e to the power ε times its probability under the other. ε is the privacy parameter: it bounds the privacy loss of one analysis, and a privacy budget bounds the total loss across all analyses of a data set. Mechanisms such as the Laplace mechanism add calibrated noise. Guarantees compose: ten analyses at ε = 0.1 have a total budget of 1. The unit of privacy, the choice of what counts as neighbouring data sets, decides whom the guarantee protects. SP 800-188 calls it a rigorous mathematical definition of disclosure.',
       use: 'Use it when statistics, models, or synthetic data are released from sensitive data, especially repeatedly. Fix the unit of privacy (a person, not a record), set a total budget, allocate it across releases, and use vetted libraries rather than writing mechanisms yourself.',
       example:
         'A ministry publishes monthly counts of benefit claimants by district, adding noise to each count for ε = 0.1. Over a year the twelve releases spend a total of 1.2, which the ministry reports with the figures.',
@@ -747,10 +748,10 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
       ],
       lifecycle: ['use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-226-2025', 'Defines differential privacy, privacy loss, privacy budget, unit of privacy; formal definition; composition; definition not technique', '§1.2; §2.1; App. A'],
-        ['nist-sp-800-188-2023', 'Differential privacy as a rigorous mathematical definition of disclosure', 'App. C'],
+        ['nist-sp-800-226-2025', 'Defines differential privacy, privacy loss, privacy budget, unit of privacy; formal definition; composition; definition not technique', 'App. A, differential privacy; privacy loss; privacy budget; unit of privacy; §1.2; §2.1', 'defines'],
+        ['nist-sp-800-188-2023', 'Differential privacy as a rigorous mathematical definition of disclosure', 'App. C', 'defines'],
       ],
     },
 
@@ -759,14 +760,10 @@ export const content: DomainContent = {
       id: 'personal-data',
       title: 'personal data',
       type: 'concept',
-      aliases: [
-        { term: 'personally identifiable information', type: 'synonym' },
-        { term: 'PII', type: 'abbreviation' },
-        { term: 'personal information', type: 'synonym' },
-      ],
+      aliases: [{ term: 'personal information', type: 'synonym' }],
       definition: 'An item of information that relates to an identified or identifiable natural person.',
       scopeNote:
-        'Jurisdiction: the adopted definition is the EU GDPR’s (Art. 4(1)). US federal usage, followed by NIST, says personally identifiable information (OMB A-130), and ISO/IEC 29100 says PII; each regime’s text sets its own scope. Data that are sensitive for other reasons, such as trade secrets, are SP.CL.',
+        'Jurisdiction: the adopted definition is the EU GDPR’s (Art. 4(1)). US federal usage, followed by NIST, says personally identifiable information (OMB A-130), and ISO/IEC 29100 says PII; these are not aliases, because each regime’s text sets its own scope. Pseudonymisation does not take data out of this category in the EU. Data that are sensitive for other reasons, such as trade secrets, are SP.CL.',
       explanation:
         'The GDPR defines personal data as any information relating to an identified or identifiable natural person, the data subject. A person is identifiable if they can be identified directly or indirectly, in particular by an identifier such as a name, an identification number, location data, or an online identifier, or by factors specific to their physical, physiological, genetic, mental, economic, cultural, or social identity. Recital 26 judges identifiability by the means reasonably likely to be used. NIST SP 800-53 and SP 800-188, after OMB A-130, define personally identifiable information as information that can be used to distinguish or trace an individual’s identity, alone or combined with other information that is linked or linkable to a specific individual. Every privacy principle and right applies to data in this category.',
       use: 'Inventory which data sets and fields are personal data, including indirect identifiers and derived data such as device identifiers and inferred attributes. Recheck when data sets are combined, because a join can make data identifiable that were not before.',
@@ -778,11 +775,11 @@ export const content: DomainContent = {
       roles: [],
       foundation: true,
       lifecycle: ['acquire', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['eu-gdpr-2016', 'Legal definition of personal data and identifiability; means reasonably likely to be used', 'Art. 4(1); Recital 26'],
+        ['eu-gdpr-2016', 'Legal definition of personal data and identifiability; means reasonably likely to be used', 'Art. 4(1); Recital 26', 'defines'],
         ['nist-sp-800-53r5-2020', 'Defines personally identifiable information (OMB A-130)', 'App. A, personally identifiable information'],
-        ['nist-sp-800-188-2023', 'Defines personally identifiable information (A-130) and personal data (ISO/TS 25237)', 'App. C'],
+        ['nist-sp-800-188-2023', 'Defines personally identifiable information (A-130) and personal data (ISO/TS 25237)', 'App. C', 'defines'],
       ],
     },
     {
@@ -810,10 +807,10 @@ export const content: DomainContent = {
         { role: 'data-product-manager', level: 'adjacent' },
       ],
       lifecycle: ['acquire'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['eu-gdpr-2016', 'Data subject defined within the definition of personal data; chapter III rights of the data subject', 'Art. 4(1); ch. III heading'],
-        ['nist-sp-800-188-2023', 'Defines data subjects as persons to whom data refer (ISO/TS 25237)', 'App. C'],
+        ['eu-gdpr-2016', 'Data subject defined within the definition of personal data; chapter III rights of the data subject', 'Art. 4(1); ch. III heading', 'defines'],
+        ['nist-sp-800-188-2023', 'Defines data subjects as persons to whom data refer (ISO/TS 25237)', 'App. C', 'defines'],
         ['iso-iec-29100-2024', 'Uses PII principal for the person the PII relates to', 'cl. 3.1 to 3.4'],
       ],
     },
@@ -824,7 +821,7 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A freely given, specific, and informed agreement by a person to the processing of their personal data.',
       scopeNote:
-        'Covers agreement to the processing of personal data. Informed consent to take part in research is a related but separate concept (GV.ET). Jurisdiction: in the EU GDPR, consent is one of several lawful bases for processing (Art. 6(1)), not always required.',
+        'Covers a person’s agreement to the processing of data about them. Informed consent to take part in research is a related but separate concept (GV.ET). Jurisdiction: in the EU GDPR, consent is one of several lawful bases for processing (Art. 6(1)), not always required.',
       explanation:
         'ISO/IEC 29100:2024 defines consent as a PII principal’s freely given, specific, and informed agreement to the processing of their PII. The GDPR adds that it must be an unambiguous indication of the data subject’s wishes, given by a statement or a clear affirmative action (Art. 4(11)). Article 7 requires the controller to be able to demonstrate consent, a request clearly distinguishable from other matters when consent is given in a written declaration that also covers them, and a right to withdraw at any time that is as easy as giving consent. NIST SP 800-53 control PT-4 asks for mechanisms for individuals to consent before collection, and its discussion says consent transfers some privacy risk to the individual, so organisations should consider whether people can understand the risks they accept and whether they can revoke consent.',
       use: 'Rely on consent only where the person has a real choice. Ask separately for each purpose, record what was agreed, when, and how, make withdrawal as easy as agreement, and make sure a withdrawal reaches every downstream copy and process.',
@@ -842,10 +839,10 @@ export const content: DomainContent = {
         { role: 'data-scientist', level: 'adjacent' },
       ],
       lifecycle: ['acquire', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['iso-iec-29100-2024', 'Defines consent', 'cl. 3.4'],
-        ['eu-gdpr-2016', 'Legal definition of consent; conditions for consent; withdrawal; consent as one lawful basis', 'Art. 4(11); Art. 6(1); Art. 7'],
+        ['iso-iec-29100-2024', 'Defines consent', 'cl. 3.4', 'defines'],
+        ['eu-gdpr-2016', 'Legal definition of consent; conditions for consent; withdrawal; consent as one lawful basis', 'Art. 4(11); Art. 6(1); Art. 7', 'defines'],
         ['nist-sp-800-53r5-2020', 'Consent mechanisms before collection; risk transfer; revocation', 'PT-4'],
       ],
     },
@@ -857,7 +854,7 @@ export const content: DomainContent = {
       definition:
         'A privacy principle that personal data are limited to what is adequate, relevant, and necessary for the purposes for which they are processed.',
       scopeNote:
-        'Jurisdiction: the adopted wording is the EU GDPR’s (Art. 5(1)(c)). Data minimisation limits what personal data are collected and kept; least privilege limits who may access data that exist (SP.AC). Retention schedules in general are GV.RR.',
+        'Jurisdiction: the adopted wording is the EU GDPR’s (Art. 5(1)(c)). Data minimisation limits how much data about people are collected and kept; purpose limitation limits what they may be used for; least privilege limits who may access data that exist (SP.AC). Setting retention periods in general is GV.RR.',
       explanation:
         'The GDPR requires personal data to be adequate, relevant, and limited to what is necessary in relation to the purposes for which they are processed. NIST SP 800-53 (SA-8(33)) states the principle of minimisation as processing only personally identifiable information that is directly relevant and necessary to an authorised purpose, and keeping it only as long as necessary. ISO/IEC 29100:2024 lists data minimisation among its privacy principles (6.5). GDPR Art. 25 asks controllers to build measures such as pseudonymisation into processing to implement principles such as data minimisation, and SP 800-53 SI-19(1) describes de-identifying a data set at collection by not collecting the identifying data.',
       use: 'For each field, name the purpose that needs it, and drop the field if there is none. Collect less precise forms where they suffice (a year of birth, not a date), remove fields that downstream uses do not need, aggregate early, and delete when the purpose is met.',
@@ -877,10 +874,10 @@ export const content: DomainContent = {
         { role: 'ml-engineer', level: 'adjacent' },
       ],
       lifecycle: ['plan', 'acquire'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['eu-gdpr-2016', 'Legal statement of data minimisation; storage limitation; design measures to implement it', 'Art. 5(1)(c), 5(1)(e); Art. 25(1)'],
-        ['nist-sp-800-53r5-2020', 'Principle of minimisation, including retention; de-identification at collection', 'SA-8(33); SI-19(1)'],
+        ['eu-gdpr-2016', 'Legal statement of data minimisation; storage limitation; design measures to implement it', 'Art. 5(1)(c), 5(1)(e); Art. 25(1)', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Principle of minimisation, including retention; de-identification at collection', 'SA-8(33); SI-19(1)', 'defines'],
         ['iso-iec-29100-2024', 'Data minimization listed as a privacy principle (contents only read)', 'Contents, 6.5'],
       ],
     },
@@ -911,9 +908,9 @@ export const content: DomainContent = {
         { role: 'information-records-manager', level: 'adjacent' },
       ],
       lifecycle: ['acquire', 'use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['eu-gdpr-2016', 'Legal statement of purpose limitation; compatible further processing', 'Art. 5(1)(b); Art. 89(1)'],
+        ['eu-gdpr-2016', 'Legal statement of purpose limitation; compatible further processing', 'Art. 5(1)(b); Art. 89(1)', 'defines'],
         ['nist-sp-800-53r5-2020', 'Identify, document, and restrict processing purposes; data tagging of purposes', 'PT-3; PT-3(1)'],
         ['iso-iec-29100-2024', 'A principle titled purpose legitimacy and specification (contents only read)', 'Contents, 6.3'],
       ],
@@ -928,9 +925,9 @@ export const content: DomainContent = {
         { term: 'DPIA', type: 'abbreviation' },
       ],
       definition:
-        'A technique that analyses how a system, project, or process will handle personal data, to check that the handling conforms to privacy requirements and to identify and treat its privacy risks before processing begins.',
+        'An analysis of how a system, project, or process will handle personal data, to check that the handling conforms to privacy requirements and to determine and treat its privacy risks before processing begins.',
       scopeNote:
-        'Covers assessing privacy impact. Jurisdiction: data protection impact assessment is the EU GDPR’s name (Art. 35). Assessing the wider impact of an algorithmic or AI system on people is GV.ET; tracing the downstream effect of a change to data is impact analysis (MS.LP).',
+        'Covers assessing privacy impact. Jurisdiction: data protection impact assessment is the EU GDPR’s name (Art. 35). Assessing the wider impact of an AI system on people is AI system impact assessment (GV.ET); tracing the downstream effect of a change to data is impact analysis (MS.LP).',
       explanation:
         'NIST SP 800-53, after OMB A-130, defines it as an analysis of how information is handled to ensure the handling conforms to applicable legal, regulatory, and policy requirements regarding privacy, and to determine the risks and effects of collecting, using, storing, disclosing, and disposing of information in identifiable form. Control RA-8 requires one before developing or procuring technology that processes such information, and notes that it is both an analysis and a formal document. ISO/IEC 29134:2023 gives guidelines for the assessment process and for the structure and content of its report. The GDPR requires a data protection impact assessment, before processing, wherever processing is likely to result in a high risk to people’s rights and freedoms; it must contain at least a description of the processing and its purposes, an assessment of necessity and proportionality, an assessment of the risks, and the measures to address them.',
       use: 'Start while the design can still change. Describe the data flows and purposes, test each element for necessity, identify risks to the people concerned, choose measures such as minimisation, de-identification, or restricted access, record the decision, and revisit it when the processing changes.',
@@ -948,9 +945,9 @@ export const content: DomainContent = {
         { role: 'data-engineer', level: 'adjacent' },
       ],
       lifecycle: ['plan'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines privacy impact assessment (OMB A-130); when required; analysis and document', 'App. A, privacy impact assessment; RA-8'],
+        ['nist-sp-800-53r5-2020', 'Defines privacy impact assessment (OMB A-130); when required; analysis and document', 'App. A, privacy impact assessment; RA-8', 'defines'],
         ['iso-iec-29134-2023', 'Guidelines for the assessment process and the report', 'cl. 1'],
         ['eu-gdpr-2016', 'Data protection impact assessment: when required and minimum content', 'Art. 35(1), 35(7)'],
       ],
@@ -958,8 +955,8 @@ export const content: DomainContent = {
   ],
   relations: [
     // SP.CL
-    ['confidentiality', 'part_of', 'information-security', 'Confidentiality is one of the three properties that information security preserves.'],
-    ['integrity-security', 'part_of', 'information-security', 'Integrity is one of the three properties that information security preserves.'],
+    ['information-security', 'requires', 'confidentiality', 'Information security is defined as preserving confidentiality, so it cannot be understood without it.'],
+    ['information-security', 'requires', 'integrity-security', 'Information security is defined as preserving integrity, so it cannot be understood without it.'],
     ['data-classification-security', 'requires', 'information-security', 'A classification rates the harm of losing confidentiality, integrity, or availability, so those properties come first.'],
     ['security-label', 'requires', 'data-classification-security', 'A label records a classification decision on the data, so the scheme and the decision come first.'],
     // SP.AC
@@ -1027,6 +1024,8 @@ export const content: DomainContent = {
     ['data-subject', 'requires', 'personal-data', 'A data subject is defined as the person that personal data relate to.'],
     ['consent', 'requires', 'data-subject', 'Consent is an agreement given by the data subject.'],
     ['data-minimisation', 'requires', 'purpose-limitation', 'What is necessary can only be judged against specified purposes.'],
+    ['data-minimisation', 'requires', 'personal-data', 'The principle limits the personal data that are collected and kept.'],
+    ['pseudonymisation', 'implements', 'data-minimisation', 'GDPR Art. 25 names pseudonymisation as a measure that implements data minimisation.'],
     ['purpose-limitation', 'requires', 'personal-data', 'The principle governs the purposes for which personal data are processed.'],
     ['privacy-impact-assessment', 'requires', 'personal-data', 'The assessment analyses how personal data will be handled.'],
     // Cross-domain links (scripts/link-batch.ts)

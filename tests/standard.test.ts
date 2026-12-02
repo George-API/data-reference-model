@@ -160,10 +160,15 @@ describe('the standard', () => {
   it('fails M4c when a written sub-domain holds fewer than 3 real entries, and ignores empty ones', () => {
     const c = base();
     expect(gate(c, 'M4c').pass).toBe(true);
-    const placed = new Set([...PLACEMENT.values()].map((p) => p.subdomainId));
-    const empty = DOMAINS.flatMap((d) => d.subdomains.map((s) => ({ domainId: d.id, subdomainId: s.id }))).find((s) => !placed.has(s.subdomainId))!;
+    // Empty one sub-domain (the library may have written them all), then put a single real entry in it.
+    const empty = { domainId: DOMAINS[0]!.id, subdomainId: DOMAINS[0]!.subdomains[0]!.id };
+    const kept = [...PLACEMENT].filter(([, p]) => p.subdomainId !== empty.subdomainId);
+    c.entries = c.entries.filter((e) => kept.some(([id]) => id === e.id) || e.id === CONCEPT);
+    c.relations = c.relations.filter((r) => c.entries.some((e) => e.id === r.fromId) && c.entries.some((e) => e.id === r.toId));
+    c.placement = new Map(kept);
+    expect(gate(c, 'M4c').pass).toBe(true);
     c.entries.push({ ...entry(c, CONCEPT), id: 'real-entry', title: 'Real entry', aliases: [] });
-    c.placement = new Map([...PLACEMENT, ['real-entry', empty]]);
+    c.placement = new Map([...kept, ['real-entry', empty]]);
     expect(gate(c, 'M4c').pass).toBe(false);
   });
 

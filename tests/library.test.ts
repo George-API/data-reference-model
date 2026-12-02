@@ -20,7 +20,7 @@ const CONCEPT_TITLE = 'data quality';
 const TECHNIQUE = 'data-quality-assessment'; // a technique that requires CONCEPT, with no other link between the two
 const TECHNIQUE_TITLE = 'data quality assessment';
 const TECHNIQUE_ALIAS = 'DQ assessment';
-const CONTENT_WORD = 'reachable'; // in CONCEPT's body only: no other entry has a word that starts with it
+const CONTENT_WORD = 'absolute'; // in CONCEPT's body, not its labels or definition; one other entry uses it too
 const INFLECTED = 'purposes'; // CONCEPT's body says "purpose"
 const PREFIX = 'qualit';
 const SOURCE = 'wang-strong-1996'; // CONCEPT's first source
@@ -161,9 +161,10 @@ describe('search', () => {
 
   it('finds content matches with an excerpt', () => {
     const hits = assets.listAssets(db, { q: CONTENT_WORD });
-    expect(hits.map((r) => r.id)).toEqual([CONCEPT]);
-    expect(hits[0]?.match?.field).toBe('content');
-    expect(hits[0]?.match?.excerpt?.toLowerCase()).toContain(`\u0002${CONTENT_WORD}\u0003`);
+    const hit = hits.find((r) => r.id === CONCEPT);
+    expect(hits.length).toBeLessThan(5);
+    expect(hit?.match?.field).toBe('content');
+    expect(hit?.match?.excerpt?.toLowerCase()).toContain(`\u0002${CONTENT_WORD}\u0003`);
   });
 
   it('is safe against FTS syntax in user input', () => {

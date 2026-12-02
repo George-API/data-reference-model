@@ -614,7 +614,7 @@ export const content: DomainContent = {
       type: 'practice',
       aliases: [{ term: 'machine learning operations', type: 'synonym' }],
       definition:
-        'A practice that combines machine learning, software engineering (especially DevOps), and data engineering to put machine learning models into production and keep them working there through automated, monitored, and repeatable workflows.',
+        'A set of practices that combines machine learning, software engineering (especially DevOps), and data engineering to put machine learning models into production and keep them working there through automated, monitored, and repeatable workflows.',
       scopeNote: 'Covers operating machine learning models. Running data pipelines in general is DataOps (IP.DO).',
       explanation:
         'Kreuzberger and colleagues define MLOps as a paradigm, including best practices, sets of concepts, and a development culture, for the end-to-end conceptualisation, implementation, monitoring, deployment, and scalability of machine learning products; above all an engineering practice that draws on machine learning, software engineering (especially DevOps), and data engineering, and bridges development and operations. Symeonidis and colleagues describe it as the techniques and tools for deploying models in production, combining DevOps with machine learning and adding continuous training to continuous integration and delivery. Kreuzberger and colleagues name nine principles: CI/CD automation, workflow orchestration, reproducibility, versioning of data, code, and model, collaboration, continuous training and evaluation, metadata tracking, continuous monitoring, and feedback loops. They describe components such as a feature store, a model registry, a model serving component, and a monitoring component, and a multidisciplinary team of roles that includes the data scientist, data engineer, and ML engineer.',
@@ -1044,8 +1044,6 @@ export const content: DomainContent = {
     ],
     ['retrieval-augmented-generation', 'requires', 'information-retrieval', 'A retrieval-augmented system depends on a separate retrieval step to find what the model is given.'],
     // Cross-domain links (scripts/link-batch.ts)
-    ['concept-drift', 'related_to', 'data-drift', 'The defining sources count an input-only change (data drift) as virtual concept drift; this reference gives it its own entry, so each names the other.'],
-    ['anomaly-detection', 'related_to', 'outlier', 'Anomaly detection is the method; an outlier is the kind of observation it flags, and the two scope notes name each other.'],
     ['class-imbalance', 'related_to', 'data-quality-dimension', 'ISO/IEC 5259-2 lists balance among the data quality characteristics for analytics and machine learning; class imbalance is that property of target labels.'],
     ['recall', 'related_to', 'statistical-power', 'James and colleagues list power as a synonym of the true positive rate, but power belongs to a hypothesis test, not a classifier.'],
     ['regularisation', 'related_to', 'regression-analysis', 'Ridge and lasso are regularised forms of regression; the regression models themselves are ST.MR.'],

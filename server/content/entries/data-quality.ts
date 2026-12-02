@@ -336,7 +336,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A technique that examines an existing data set to derive metadata about it, such as data types, value ranges and frequencies, null counts, and dependencies between columns.',
+        'A process that examines an existing data set to derive metadata about it, such as data types, value ranges and frequencies, null counts, and dependencies between columns.',
       scopeNote:
         'Profiling describes what the data contain; judging that against the requirements of a use is data quality assessment. Exploring data to answer a business question is exploratory data analysis (AB.ED). Profiling of people, in the data protection sense, is a different concept (GV.ET).',
       explanation:
@@ -371,7 +371,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'DQ assessment', type: 'abbreviation' }],
       definition:
-        'A technique that measures data along chosen quality dimensions and evaluates the results against the requirements of a use, to conclude how fit the data are at that point.',
+        'A process that measures data along chosen quality dimensions and evaluates the results against the requirements of a use, to conclude how fit the data are at that point.',
       scopeNote:
         'Assessment judges one data set against the requirements of a use; data quality is the property being judged. Data profiling only describes what the data contain; assessment draws a conclusion from measures against requirements.',
       explanation:
@@ -406,7 +406,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'RCA', type: 'abbreviation' }],
       definition:
-        'A technique that traces a problem back to the underlying causes that produced it, so that it can be corrected where it arises rather than where it shows.',
+        'A method that traces a problem back to the underlying causes that produced it, so that it can be corrected where it arises rather than where it shows.',
       scopeNote:
         'Covers the general method as data quality work uses it. The written record of an operational incident and the practice around it, the postmortem, is IP.DO.',
       explanation:
@@ -441,7 +441,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A technique that checks whether data, or the process that collects them, are acceptable according to a predefined set of tests, so that data that fail can be rejected, flagged, or corrected before use.',
+        'A process that checks whether data, or the process that collects them, are acceptable according to a predefined set of tests, so that data that fail can be rejected, flagged, or corrected before use.',
       scopeNote:
         'Validation applies tests at a point in the data’s flow and gives a pass or fail. Measuring quality repeatedly over time is data quality monitoring. Checking input to software to resist attack, in the security sense, is not covered here.',
       explanation:
@@ -477,7 +477,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'DQ monitoring', type: 'abbreviation' }],
       definition:
-        'A technique that measures the quality of data repeatedly over time and compares each result with thresholds and with earlier results, so that a deterioration is noticed as it happens.',
+        'A process that measures the quality of data repeatedly over time and compares each result with thresholds and with earlier results, so that a deterioration is noticed as it happens.',
       scopeNote:
         'Monitoring measures quality on and on; data validation tests data at one point in their flow and passes or fails them. Watching pipeline jobs run is job monitoring (IP.DO), and watching a deployed model’s performance is model monitoring (ML.OP).',
       explanation:
@@ -552,7 +552,7 @@ export const content: DomainContent = {
         { term: 'data cleaning', type: 'synonym' },
         { term: 'data scrubbing', type: 'synonym' },
       ],
-      definition: 'A technique that detects and removes or corrects errors and inconsistencies in data in order to improve their quality.',
+      definition: 'A process that detects and removes or corrects errors and inconsistencies in data in order to improve their quality.',
       scopeNote:
         'Covers correcting defects in data. Reshaping data for a use is transformation (IP.TR), and the statistical treatment of missing values, such as imputation, is ST.SD.',
       explanation:
@@ -629,7 +629,7 @@ export const content: DomainContent = {
         { term: 'merge-purge', type: 'synonym' },
       ],
       definition:
-        'A technique that determines which records, within one data set or across several, refer to the same real-world entity, even when the records are not identical.',
+        'A process that determines which records, within one data set or across several, refer to the same real-world entity, even when the records are not identical.',
       scopeNote:
         'Covers deciding which records refer to the same entity. Merging those records into one agreed version, with survivorship rules, is master data management (MS.MR). Matching the columns of two schemas is schema matching (IP.TR).',
       explanation:
@@ -664,7 +664,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A technique that divides the records to be compared in entity resolution into groups that share the value of a key, so that only records within the same group are compared.',
+        'A method that divides the records to be compared in entity resolution into groups that share the value of a key, so that only records within the same group are compared.',
       scopeNote:
         'Covers the record linkage technique. Blocking in the design of experiments, grouping similar experimental units, is a different concept (ST.EC). Blocking is the traditional form of indexing for record linkage; other indexing methods, such as the sorted neighbourhood method, form candidate pairs differently.',
       explanation:
@@ -899,7 +899,6 @@ export const content: DomainContent = {
     // Cross-domain links (scripts/link-batch.ts)
     ['data-validation', 'related_to', 'integrity-constraint', 'An integrity constraint is a rule declared in the schema and enforced by the database; validation applies such rules, and others, as tests on data in flow.'],
     ['data-cleansing', 'related_to', 'imputation', 'Imputation, the statistical replacement of missing values, is often run alongside cleansing but is a statistical method, not a defect correction.'],
-    ['entity-resolution', 'related_to', 'golden-record', 'Entity resolution finds the records of one entity; the golden record merges them into one agreed version. The lead may store this as golden record requires entity resolution.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['data-profiling', 'confused_with', 'exploratory-data-analysis', 'Profiling derives metadata about a data set\'s content and structure; exploratory analysis explores the content to answer a question.'],
     // Cross-domain links (scripts/link-batch.ts)

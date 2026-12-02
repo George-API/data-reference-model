@@ -452,7 +452,7 @@ export const content: DomainContent = {
       title: 'vocabulary mapping',
       type: 'technique',
       aliases: [{ term: 'vocabulary alignment', type: 'synonym' }],
-      definition: 'A technique that states correspondences between the concepts of two vocabularies, as exact, close, broader, narrower, or related matches, so that content described with one can be found or used with the other.',
+      definition: 'A process that states correspondences between the concepts of two vocabularies, as exact, close, broader, narrower, or related matches, so that content described with one can be found or used with the other.',
       scopeNote:
         'Vocabulary mapping links concepts or terms; a crosswalk links metadata elements (fields) between schemas.',
       explanation:
@@ -889,7 +889,7 @@ export const content: DomainContent = {
       title: 'subject indexing',
       type: 'technique',
       aliases: [],
-      definition: 'A technique in which a person or a program selects terms from a controlled vocabulary to represent the concepts in, or the attributes of, a document or other content object.',
+      definition: 'A process in which a person or a program selects terms from a controlled vocabulary to represent the concepts in, or the attributes of, a document or other content object.',
       scopeNote:
         'This is describing content with vocabulary terms. An index as a data structure for fast lookup is AS.SE; building a search index and ranking results is ML.RS.',
       explanation:
@@ -1006,7 +1006,7 @@ export const content: DomainContent = {
       title: 'data fusion (integration)',
       type: 'technique',
       aliases: [{ term: 'survivorship', type: 'synonym' }],
-      definition: 'A technique that combines several records known to describe the same real-world entity into one consistent representation, resolving the conflicts between their values.',
+      definition: 'A process that combines several records known to describe the same real-world entity into one consistent representation, resolving the conflicts between their values.',
       scopeNote:
         'Covers combining matched records and resolving their conflicting values. Deciding which records match is DQ.CR. Combining readings from several sensors about one situation is a different sense of the phrase.',
       explanation:
@@ -1041,7 +1041,7 @@ export const content: DomainContent = {
         { term: 'dataset search', type: 'synonym' },
         { term: 'data discovery', type: 'synonym' },
       ],
-      definition: 'A technique that finds, within a collection of datasets, those that meet a user’s data need, either by matching a query against their descriptions or by relating their contents to an example table.',
+      definition: 'A process that finds, within a collection of datasets, those that meet a user’s data need, either by matching a query against their descriptions or by relating their contents to an example table.',
       scopeNote:
         'Covers finding whole datasets for a need. How any search ranks its results is ML.RS; locating sensitive data in order to protect it is SP.CL; exploring data visually is AB.ED.',
       explanation:

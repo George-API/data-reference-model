@@ -204,7 +204,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A technique that combines data residing in different sources and gives their users a single, unified view of them through one shared schema.',
+        'A process that combines data residing in different sources and gives their users a single, unified view of them through one shared schema.',
       scopeNote:
         'Covers combining sources into one view, whether queries are translated to the sources or the data are copied. Matching records that refer to the same real-world entity is DQ.CR; agreeing the authoritative version of core entities is MS.MR; federation as a named architecture is AS.AA.',
       explanation:
@@ -457,7 +457,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A technique that slices a data set into finite groups, usually by time, so that grouping operations such as aggregations and joins can produce results over data that do not end.',
+        'A process that slices a data set into finite groups, usually by time, so that grouping operations such as aggregations and joins can produce results over data that do not end.',
       scopeNote:
         'Window functions in SQL, which compute over a frame of rows in a query, are a different concept (AS.QP). When the result of a window is emitted is decided by a trigger, described here.',
       explanation:
@@ -704,7 +704,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'IaC', type: 'abbreviation' }],
       definition:
-        'A technique that defines computing and network infrastructure in source files that are versioned, tested, and executed to create and change that infrastructure automatically.',
+        'A method that defines computing and network infrastructure in source files that are versioned, tested, and executed to create and change that infrastructure automatically.',
       explanation:
         'Fowler defines it as defining computing and network infrastructure through source code that can then be treated like any software system: kept in source control for auditability and reproducible builds, tested, and released through continuous delivery. Its first practice is to define all configuration in executable definition files, so that nobody adjusts a server by hand. Rahman, Mahdavi-Hezaveh, and Williams describe it as the practice of automatically configuring system dependencies and provisioning local and remote instances, and note that it underpins automated deployment. For data platforms the same applies to warehouses, storage, clusters, and access roles.',
       use: 'Define the storage, compute, networking, and access roles of a data platform in files, review changes to them like code, and apply them through the same automated path in every environment, so that test and production stay alike.',
@@ -800,7 +800,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'data dissemination', type: 'synonym' }],
       definition:
-        'A technique that delivers processed data from a data platform to the applications and people that consume them, by answering their requests or pushing data to them.',
+        'A process that delivers processed data from a data platform to the applications and people that consume them, by answering their requests or pushing data to them.',
       scopeNote:
         'Covers the mechanics of delivery out of a platform. Providing data to another party under an agreement or a law is data sharing; the interface used is a data service; ownership of a published data product is GV.OA; reports and dashboards are AB.RB.',
       explanation:
@@ -921,6 +921,10 @@ export const content: DomainContent = {
     },
   ],
   relations: [
+    ['extract-load-transform', 'kind_of', 'data-pipeline', 'ELT is a data pipeline that loads data into the target store before it transforms them there.'],
+    ['extract-load-transform', 'confused_with', 'extract-transform-load', 'ETL transforms data before loading them into the target; ELT loads them first and transforms them inside the target.'],
+    ['incremental-loading', 'related_to', 'change-data-capture', 'Change data capture is one way to find the changes an incremental load propagates; audit columns and snapshot comparison are others.'],
+    ['dataops', 'related_to', 'data-pipeline', 'DataOps is the practice of building, testing, and running data pipelines with automation and DevOps methods.'],
     // IP.IC
     ['change-data-capture', 'kind_of', 'data-ingestion', 'Change data capture is the ingestion technique that moves only what changed in a source.'],
     ['message-broker', 'implements', 'publish-subscribe', 'A store-and-forward broker is the usual way to realise publish-subscribe with persistence and delivery guarantees.'],

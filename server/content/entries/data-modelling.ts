@@ -442,7 +442,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'normalization (relational)', type: 'variant' }],
       definition:
-        'A design procedure that decomposes and regroups the attributes of relations until each one meets a chosen normal form, removing redundancy without losing information.',
+        'A procedure that decomposes and regroups the attributes of relations until each one meets a chosen normal form, removing redundancy without losing information.',
       scopeNote:
         'Covers the relational design procedure. Rescaling numeric features to a common range (ML.FR) and bringing values into a standard format (DQ.CR) are different techniques that share the word.',
       explanation:
@@ -1103,11 +1103,9 @@ export const content: DomainContent = {
     ['normalisation-relational', 'confused_with', 'data-standardisation', 'Relational normalisation restructures tables; standardisation brings values into a common format (DQ.CR).'],
     ['dimension-table', 'confused_with', 'data-quality-dimension', 'A dimension table holds descriptive context in a dimensional model; a data quality dimension is an aspect of data quality. The DQ.DM entry\'s scope note already states the difference.'],
     ['dimensional-model', 'related_to', 'data-warehouse', 'Data warehouses commonly hold dimensional models (AS.AA).'],
-    ['key-value-model', 'related_to', 'key-value-store', 'A key-value store is the system category that implements the key-value model (AS.DT, C-AS6).'],
     ['wide-column-model', 'confused_with', 'column-oriented-storage', 'The wide-column model groups data by row key into column families; columnar storage lays data out on disk column by column (AS.SE, C-DM16).'],
     ['schema-on-read', 'related_to', 'data-lake', 'A data lake is an architecture that relies on schema-on-read (AS.AA, C-AS17).'],
     ['schema-evolution', 'related_to', 'data-contract', 'A data contract between producer and consumers may fix which schema changes are allowed (GV.OA, C-DM23).'],
     // Cross-domain links (scripts/link-batch.ts)
-    ['star-schema', 'related_to', 'data-cube', 'The Kimball Group notes OLAP cubes are often derived from a relational star schema (AB.RB).'],
   ],
 };
