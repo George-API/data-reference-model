@@ -65,8 +65,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['vassiliadis-simitsis-2009', 'The extraction step is usually also called change data capture; only changed data extracted; snapshot, trigger, and log methods; trigger overhead', 'Definition; Scientific fundamentals, Part II'],
-        ['andreakis-2020-dblog', 'Capturing changed rows from the transaction log and delivering them downstream; full-state capture needed; low and high watermarks', 'Abstract; §1; §3'],
+        ['vassiliadis-simitsis-2009', 'The extraction step is usually also called change data capture; only changed data extracted; snapshot, trigger, and log methods; trigger overhead', '| names the extraction step \'change data capture\' and describes snapshot comparison; no definition'],
+        ['andreakis-2020-dblog', 'Capturing changed rows from the transaction log and delivering them downstream; full-state capture needed; low and high watermarks', '| presents a CDC framework; no definition of the concept'],
         ['vassiliadis-2009', 'Snapshot difference as an extraction method; the delta relation loaded incrementally', 'Individual operators and tasks: data extraction tasks; data loading tasks'],
       ],
     },
@@ -97,7 +97,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-6r2-2019', 'Point-to-point and store-and-forward models; multicast through a broker frequently referred to as pub/sub; multicast without guaranteed receipt', '§4.2.3.4.1'],
-        ['eugster-2003', 'Subscribers register interest and are notified asynchronously; space, time, and synchronisation decoupling; topic- and content-based schemes; message queuing as one-of-n', '§1; §2; §3.5; §4.1, §4.2'],
+        ['eugster-2003', 'Subscribers register interest and are notified asynchronously; space, time, and synchronisation decoupling; topic- and content-based schemes; message queuing as one-of-n', '§1; §2; §3.5; §4.1, §4.2', 'defines'],
       ],
     },
     {
@@ -155,8 +155,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['kreps-2013', 'A log as an append-only, totally ordered sequence of records ordered by time, with sequential entry numbers', 'Part One: What Is a Log?'],
-        ['kleppmann-2019-olep', 'Durable, append-only, sequentially read, fault-tolerant, partitioned log; per-partition order; at-least-once subscribers; retention and compaction', 'Building upon event logs'],
+        ['kreps-2013', 'A log as an append-only, totally ordered sequence of records ordered by time, with sequential entry numbers', 'Part One: What Is a Log?', 'defines'],
+        ['kleppmann-2019-olep', 'Durable, append-only, sequentially read, fault-tolerant, partitioned log; per-partition order; at-least-once subscribers; retention and compaction', '| describes the log pattern without defining the term'],
       ],
     },
 
@@ -191,9 +191,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['vassiliadis-simitsis-2009', 'Definition: extraction, transformation and cleansing in the staging area, loading to the warehouse; synonyms; periodic refresh; staging to resume failures', 'Synonyms; Definition; Scientific fundamentals, Part II'],
-        ['vassiliadis-2009', 'ETL processes as the loading and periodic refreshment of warehouse contents; initial and incremental loading', 'Abstract; data loading tasks'],
-        ['beyer-2018-srw', 'ETL as extracting from one or more sources, transforming, and loading into another data source', 'ch. 13, Extract Transform Load'],
+        ['vassiliadis-simitsis-2009', 'Definition: extraction, transformation and cleansing in the staging area, loading to the warehouse; synonyms; periodic refresh; staging to resume failures', 'Definition', 'defines'],
+        ['vassiliadis-2009', 'ETL processes as the loading and periodic refreshment of warehouse contents; initial and incremental loading', 'Abstract', 'defines'],
+        ['beyer-2018-srw', 'ETL as extracting from one or more sources, transforming, and loading into another data source', 'ch. 13, Extract Transform Load', 'defines'],
         ['nist-sp-1500-6r2-2019', 'Extraction in collection, transformation in preparation, within the ETL/ELT cycle', '§4.1.2.1, §4.1.2.2'],
         ['nist-sp-1500-1r2-2019', 'Warehouses persist after preparation; volume systems store data in original form and prepare on read', '§5.3.1'],
       ],
@@ -225,9 +225,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['lenzerini-2002', 'Defines it as combining data residing at different sources and providing a unified view; global schema, sources, and mapping; inconsistent sources', 'Abstract; §1; §2; §6'],
-        ['halevy-2006', 'Querying across multiple autonomous, heterogeneous sources through a mediated schema; mappings as a bottleneck; products', '§1; §2; §3.1; §4'],
-        ['vassiliadis-simitsis-2009', 'ETL as a typical integration problem combined with data cleaning', 'Historical background'],
+        ['lenzerini-2002', 'Defines it as combining data residing at different sources and providing a unified view; global schema, sources, and mapping; inconsistent sources', 'Abstract; §1', 'defines'],
+        ['halevy-2006', 'Querying across multiple autonomous, heterogeneous sources through a mediated schema; mappings as a bottleneck; products', '§1', 'defines'],
+        ['vassiliadis-simitsis-2009', 'ETL as a typical integration problem combined with data cleaning', '| ETL mentioned as a data-integration task'],
       ],
     },
     {
@@ -257,8 +257,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['lenzerini-2002', 'The mapping as a set of assertions between source and global queries; GAV and LAV and their trade-offs', '§2; §3'],
-        ['halevy-2006', 'Mappings as semantic relationships between mediated and source schemas; semi-automatic schema mapping, AI-complete', '§2; §3.1'],
+        ['lenzerini-2002', 'The mapping as a set of assertions between source and global queries; GAV and LAV and their trade-offs', '§2', 'defines'],
+        ['halevy-2006', 'Mappings as semantic relationships between mediated and source schemas; semi-automatic schema mapping, AI-complete', '| describes semantic mappings between sources and a mediated schema; no definition'],
       ],
     },
     // IP.TR top-up (2026-11-25)
@@ -356,7 +356,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'The batch to streaming continuum by latency; batch suits strategic decisions; lines between categories not solid; batch frameworks mature, a general programming model, distributed', '§4.2.3.3; §4.2.3.3.1'],
         ['carbone-2015', 'Processing finite data sets, often referred to as batch processing; a bounded data set as a special case of an unbounded stream', '§1; §5'],
-        ['akidau-2015', 'Batch and streaming as engine terms; unbounded data processed by repeated batch runs; batch output correct only if input complete', '§1.1; §2.3 (note 10)'],
+        ['akidau-2015', 'Batch and streaming as engine terms; unbounded data processed by repeated batch runs; batch output correct only if input complete', '| prefers bounded/unbounded and declines to define batch or streaming'],
       ],
     },
     {
@@ -388,7 +388,7 @@ export const content: DomainContent = {
         ['nist-sp-1500-6r2-2019', 'Streaming frameworks process data as fast or faster than they arrive to reduce latency; CEP; events; ordering, state, and partitioning', '§4.2.3.3.2; §4.2.3.3.2.1'],
         ['carbone-2015', 'Data-stream processing as a unifying model; continuous sources; durable, replayable queues', '§1'],
         ['zaharia-2013', 'Continuous operator model and its recovery; a stream as a series of deterministic batch computations on small intervals', '§1; §2; §3'],
-        ['akidau-2015', 'Streaming systems can process bounded data', '§1.1'],
+        ['akidau-2015', 'Streaming systems can process bounded data', '| same'],
       ],
     },
     {
@@ -417,7 +417,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['akidau-2015', 'Unbounded and bounded for infinite and finite data sets; never knowing whether all data have been seen; windowing needed for grouping', 'Abstract; §1; §1.1; §1.2'],
+        ['akidau-2015', 'Unbounded and bounded for infinite and finite data sets; never knowing whether all data have been seen; windowing needed for grouping', '§1.2', 'defines'],
         ['carbone-2015', 'A possibly unbounded stream of elements; a bounded data set as a special case of an unbounded stream', '§4; §5'],
       ],
     },
@@ -447,8 +447,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['akidau-2015', 'Event time as when the event occurred; processing time; skew between the domains', '§1.3'],
-        ['carbone-2015', 'Event time as when an event originates; processing time; ingestion time; replay consistency and latency', '§4.1'],
+        ['akidau-2015', 'Event time as when the event occurred; processing time; skew between the domains', '§1.3', 'defines'],
+        ['carbone-2015', 'Event time as when an event originates; processing time; ingestion time; replay consistency and latency', '§4.1', 'defines'],
       ],
     },
     {
@@ -477,7 +477,7 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['akidau-2015', 'Windowing slices a data set into finite chunks; fixed, sliding, and session windows; aligned and unaligned; triggers and panes', '§1.2; §2.2; §2.3'],
+        ['akidau-2015', 'Windowing slices a data set into finite chunks; fixed, sliding, and session windows; aligned and unaligned; triggers and panes', '§1.2', 'defines'],
         ['carbone-2015', 'Windows as evolving logical views over unbounded streams; assigner, trigger, evictor; time, count, and session windows', '§4.3'],
       ],
     },
@@ -506,9 +506,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['akidau-2015', 'A lower bound, often heuristic, on event times processed; too fast and too slow; late data', '§1.3; §2.2 (note 8); §2.3'],
-        ['carbone-2015', 'Low watermarks as events marking progress; propagation from sources; minimum of several inputs', '§4.1'],
-        ['andreakis-2020-dblog', 'Low and high watermarks as log positions in a change data capture method', '§3'],
+        ['akidau-2015', 'A lower bound, often heuristic, on event times processed; too fast and too slow; late data', '§1.3', 'defines'],
+        ['carbone-2015', 'Low watermarks as events marking progress; propagation from sources; minimum of several inputs', '§4.1', 'defines'],
+        ['andreakis-2020-dblog', 'Low and high watermarks as log positions in a change data capture method', '| its watermarks are markers in the log, a different concept'],
       ],
     },
     {
@@ -539,7 +539,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'At-most-once, at-least-once, and exactly-once classes; unique keys; per-partition enforcement; only within the framework', '§4.2.3.3.2.1'],
         ['carbone-2015', 'Exactly-once processing through checkpointing; persistent, replayable sources assumed', '§3.3'],
-        ['kleppmann-2019-olep', 'Exactly-once as an effect; at-least-once when writing to external storage', 'Building upon event logs (Aside: exactly-once semantics)'],
+        ['kleppmann-2019-olep', 'Exactly-once as an effect; at-least-once when writing to external storage', '| explains exactly-once semantics only'],
       ],
     },
 
@@ -560,7 +560,7 @@ export const content: DomainContent = {
         'A weekly sales pipeline loads orders from the shop database, loads returns from a file drop, joins and totals them, and publishes a table. The totals step waits for both loads, and a failed returns load stops the run instead of publishing partial numbers.',
       watchOut:
         'Fact: Foidl and colleagues note that pipelines are often unreliable and deliver poor-quality data, and identify 41 factors that influence their ability to deliver quality data. Fact: the SRE workbook notes that when a pipeline fails some data must be reprocessed, and gives data freshness targets such as a share of data processed within a stated time. Inference: a run that completes without error can still deliver wrong data, so job success is not evidence of correct output (DQ.VM).',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -571,9 +571,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['beyer-2018-srw', 'Multiple stages, each a separate process with dependencies; reprocessing after failure; freshness and correctness targets', 'ch. 13, Pipeline Applications; Pipeline Best Practices'],
-        ['foidl-2023', 'A directed acyclic graph of processing nodes from sources to sinks; software that moves data from sources to destinations; components; workflow management', '§2.1'],
-        ['vassiliadis-simitsis-2009', 'An ETL process as a directed acyclic graph of activities and record sets', 'Scientific fundamentals, Part I'],
+        ['beyer-2018-srw', 'Multiple stages, each a separate process with dependencies; reprocessing after failure; freshness and correctness targets', 'ch. 13, Pipeline Applications; Pipeline Best Practices', 'defines'],
+        ['foidl-2023', 'A directed acyclic graph of processing nodes from sources to sinks; software that moves data from sources to destinations; components; workflow management', '§2.1', 'defines'],
+        ['vassiliadis-simitsis-2009', 'An ETL process as a directed acyclic graph of activities and record sets', '| ETL workflow as a graph, not a general data pipeline definition'],
       ],
     },
     {
@@ -600,8 +600,8 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['beyer-2018-srw', 'An idempotent mutation can be applied multiple times with the same result; reprocessing; two-phase mutation', 'ch. 13, Idempotent and Two-Phase Mutations'],
-        ['eip-site', 'An idempotent receiver can safely receive the same message multiple times; de-duplication or message semantics', 'Idempotent Receiver'],
+        ['beyer-2018-srw', 'An idempotent mutation can be applied multiple times with the same result; reprocessing; two-phase mutation', 'ch. 13, Idempotent and Two-Phase Mutations', 'defines'],
+        ['eip-site', 'An idempotent receiver can safely receive the same message multiple times; de-duplication or message semantics', 'Idempotent Receiver', 'defines'],
       ],
     },
     {
@@ -629,9 +629,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['beyer-2018-srw', 'Checkpointing lets long-running processes periodically save partial state to resume later', 'ch. 13, Checkpointing'],
+        ['beyer-2018-srw', 'Checkpointing lets long-running processes periodically save partial state to resume later', 'ch. 13, Checkpointing', 'defines'],
         ['carbone-2015', 'Consistent snapshots of operator state and input positions at regular intervals; recovery from the last snapshot', '§3.3'],
-        ['kleppmann-2019-olep', 'Subscribers checkpoint the latest processed position and resume from it; at-least-once processing', 'Building upon event logs'],
+        ['kleppmann-2019-olep', 'Subscribers checkpoint the latest processed position and resume from it; at-least-once processing', '| describes subscriber checkpoints of the log position'],
         ['zaharia-2013', 'Upstream backup since a checkpoint; recomputation of lost state from lineage', '§2; §3'],
         ['nist-sp-1500-6r2-2019', 'State management by persistence; the latency trade-off', '§4.2.3.3.2.2'],
       ],
@@ -664,8 +664,8 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['fowler-ci-2024', 'Defines it: merging into a shared codebase at least daily, each integration verified by an automated build with tests; semi-integration', 'Opening definition; sidebar Semi-Integration'],
-        ['shahin-2017', 'Team members integrate and merge work frequently; the foundation for continuous delivery; definitions debated', '§II Foundations'],
+        ['fowler-ci-2024', 'Defines it: merging into a shared codebase at least daily, each integration verified by an automated build with tests; semi-integration', 'Opening definition', 'defines'],
+        ['shahin-2017', 'Team members integrate and merge work frequently; the foundation for continuous delivery; definitions debated', '§I Introduction', 'defines'],
       ],
     },
     {
@@ -694,8 +694,8 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['fowler-cd-2013', 'Defines it: software that can be released to production at any time; indicators; deployment pipeline; contrast with continuous deployment', 'Full article'],
-        ['shahin-2017', 'Continuous delivery keeps an application production-ready; continuous deployment goes further; definitions debated', '§II Foundations'],
+        ['fowler-cd-2013', 'Defines it: software that can be released to production at any time; indicators; deployment pipeline; contrast with continuous deployment', 'Full article', 'defines'],
+        ['shahin-2017', 'Continuous delivery keeps an application production-ready; continuous deployment goes further; definitions debated', '§I Introduction', 'defines'],
       ],
     },
     {
@@ -722,8 +722,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fowler-iac-2016', 'Defines it: infrastructure defined through source code treated like software; definition files; snowflake servers', 'Full article'],
-        ['rahman-2018-iac', 'The practice of automatically configuring dependencies and provisioning instances; research gaps on defects and security', 'Abstract; §I'],
+        ['fowler-iac-2016', 'Defines it: infrastructure defined through source code treated like software; definition files; snowflake servers', 'Full article', 'defines'],
+        ['rahman-2018-iac', 'The practice of automatically configuring dependencies and provisioning instances; research gaps on defects and security', 'Abstract', 'defines'],
       ],
     },
     {
@@ -755,8 +755,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['sato-canary-2014', 'Defines it: rolling out to a small subset of users first; routing, rollback, capacity testing; phased or incremental rollout', 'Full article'],
-        ['beyer-2018-srw', 'Canarying partially deploys a pipeline and monitors results; skipping production writes; waiting for a full cycle', 'ch. 13, Canarying'],
+        ['sato-canary-2014', 'Defines it: rolling out to a small subset of users first; routing, rollback, capacity testing; phased or incremental rollout', 'Full article', 'defines'],
+        ['beyer-2018-srw', 'Canarying partially deploys a pipeline and monitors results; skipping production writes; waiting for a full cycle', 'ch. 13, Canarying', 'defines'],
       ],
     },
     // IP.DO top-up (2026-11-25)
@@ -881,8 +881,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dcat-3-2024', 'Defines the class Data Service; serves dataset, endpoint URL, endpoint description, type', '§6.9'],
-        ['w3c-dwbp-2017', 'Offer an API to serve data; Web standards; documentation; avoid breaking changes; bulk download', 'BP 17, BP 23 to BP 26'],
+        ['w3c-dcat-3-2024', 'Defines the class Data Service; serves dataset, endpoint URL, endpoint description, type', '§6.9 dcat:DataService', 'defines'],
+        ['w3c-dwbp-2017', 'Offer an API to serve data; Web standards; documentation; avoid breaking changes; bulk download', 'BP 17, BP 23-26'],
       ],
     },
     {
@@ -904,7 +904,7 @@ export const content: DomainContent = {
         'A group of farms sells hourly soil-moisture readings through a platform. An insurer subscribes to one region’s readings at a monthly price; the platform handles the listing, licence terms, access, and payment, and passes a share to each farm.',
       watchOut:
         'Fact: Spiekermann notes that some marketplaces are run by data providers themselves rather than a neutral operator, and that closed marketplaces limit who can join. Fact: Castro Fernandez and colleagues treat market design, the rules that lead to desired outcomes, as an open research problem. Fact: the EU Data Governance Act sets conditions for services that create commercial relationships between data holders and users. Inference: a price and a licence say nothing about quality; buyers still need metadata and quality evidence.',
-      authority: 'emerging',
+      authority: 'established',
       roles: [
         { role: 'data-product-manager', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -914,8 +914,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['fernandez-2020', 'Data market platforms: owners rewarded for sharing, consumers pay for needs; internal and external markets; market design', 'Abstract; §1'],
-        ['spiekermann-2019', 'A digital platform on which data products are traded; neutral intermediary; operators and openness', 'Data marketplaces section; taxonomy'],
+        ['fernandez-2020', 'Data market platforms: owners rewarded for sharing, consumers pay for needs; internal and external markets; market design', 'Abstract; §1', 'defines'],
+        ['spiekermann-2019', 'A digital platform on which data products are traded; neutral intermediary; operators and openness', 'Data marketplaces section', 'defines'],
         ['eu-dga-2022', 'Data intermediation service as a legal category (EU law)', 'Art. 2(11)'],
       ],
     },

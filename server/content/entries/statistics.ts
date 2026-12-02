@@ -60,7 +60,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Density with location and scale parameters; standard normal; importance; link to the central limit theorem; normality to be tested', '§1.3.6.6.1 Normal Distribution'],
+        ['nist-ehandbook', 'Density with location and scale parameters; standard normal; importance; link to the central limit theorem; normality to be tested', '§1.3.6.6.1 Normal Distribution', 'defines'],
       ],
     },
     {
@@ -87,9 +87,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pishro-nik-2014', 'Definition P(A|B) = P(A ∩ B) / P(B) for P(B) > 0; disease-test example of the gap between P(D|T) and P(T|D)', '§1.4.0 Conditional Probability; §1.4.3 Bayes’ Rule'],
-        ['illowsky-dean-2023', 'P(A|B) as the probability that A occurs given that B has occurred', '§3.1 Terminology'],
-        ['joyce-2003-sep-bayes', 'Conditional probability as the ratio of the probability of the conjunction to the probability of the condition', '§1.1'],
+        ['pishro-nik-2014', 'Definition P(A|B) = P(A ∩ B) / P(B) for P(B) > 0; disease-test example of the gap between P(D|T) and P(T|D)', '§1.4.0 Conditional Probability; §1.4.3 Bayes’ Rule', 'defines'],
+        ['illowsky-dean-2023', 'P(A|B) as the probability that A occurs given that B has occurred', '§3.1 Terminology', 'defines'],
+        ['joyce-2003-sep-bayes', 'Conditional probability as the ratio of the probability of the conjunction to the probability of the condition', '§1.1', 'defines'],
       ],
     },
     {
@@ -109,7 +109,7 @@ export const content: DomainContent = {
         'A disease affects 1 person in 10,000. A test detects 99% of cases and falsely flags 2% of healthy people. Among a million people, about 99 true positives and 19,998 false positives occur, so a positive result means only about a 0.49% chance of disease, as Pishro-Nik works out.',
       watchOut:
         'Fact: the theorem itself is not disputed. Fact: what is disputed is how to set prior probabilities when it is used for inference; the NIST handbook notes that prior information may be inaccurate and that different ways of setting it can give different results. Inference: ignoring the base rate is the usual failure, and it makes rare events look far more likely after a positive signal than they are, as in fraud and anomaly alerts.',
-      authority: 'established',
+      authority: 'standard',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -118,9 +118,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pishro-nik-2014', 'Statement for two events and for a partition; disease-test example', '§1.4.3 Bayes’ Rule'],
-        ['joyce-2003-sep-bayes', 'A formula for calculating conditional probabilities; simple form of the theorem', 'opening; §1.2'],
-        ['nist-ehandbook', 'Bayes formula combines prior knowledge with current data; disadvantages of priors', '§8.1.10'],
+        ['pishro-nik-2014', 'Statement for two events and for a partition; disease-test example', '§1.4.3 Bayes’ Rule', 'defines'],
+        ['joyce-2003-sep-bayes', 'A formula for calculating conditional probabilities; simple form of the theorem', 'opening; §1.2', 'defines'],
+        ['nist-ehandbook', 'Bayes formula combines prior knowledge with current data; disadvantages of priors', '§8.1.10', 'defines'],
       ],
     },
     {
@@ -152,8 +152,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pishro-nik-2014', 'Definition as a probability-weighted sum; notation; long-run average; linearity', '§3.2.2 Expectation'],
-        ['illowsky-dean-2023', 'The mean of a discrete probability function is the expected value, the long-term average; standard deviation as the square root of the variance', '§4.2 Mean or Expected Value and Standard Deviation'],
+        ['pishro-nik-2014', 'Definition as a probability-weighted sum; notation; long-run average; linearity', '§3.2.2 Expectation', 'defines'],
+        ['illowsky-dean-2023', 'The mean of a discrete probability function is the expected value, the long-term average; standard deviation as the square root of the variance', '§4.2', 'defines'],
       ],
     },
     {
@@ -170,7 +170,7 @@ export const content: DomainContent = {
         'Revenue per order is strongly skewed: most orders are small and a few are very large. The average of 5,000 orders drawn independently, however, varies from sample to sample in a nearly normal way, so a normal-based confidence interval for average revenue per order is reasonable.',
       watchOut:
         'Fact: Pishro-Nik gives 30 as a common threshold for a very good approximation but says the answer depends on the distribution of the variables. Fact: the theorem requires finite variance and independent, identically distributed variables. Inference: heavy tails, as with revenue, and dependence, as with repeated sessions from the same user, slow or break the convergence, so a fixed threshold such as 30 can be far too small. Fact: it concerns means and sums, not the individual values, which keep their own distribution.',
-      authority: 'established',
+      authority: 'standard',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -179,9 +179,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pishro-nik-2014', 'Statement for i.i.d. variables with finite variance; how large n must be; importance', '§7.1.2 Central Limit Theorem'],
-        ['illowsky-dean-2023', 'Sample means tend to a normal distribution as n grows; standard error of the mean', '§7.1 The Central Limit Theorem for Sample Means'],
-        ['nist-ehandbook', 'Sampling distribution of the mean becomes approximately normal, centred at the population mean', '§1.3.6.6.1 Normal Distribution'],
+        ['pishro-nik-2014', 'Statement for i.i.d. variables with finite variance; how large n must be; importance', '§7.1.2 Central Limit Theorem', 'defines'],
+        ['illowsky-dean-2023', 'Sample means tend to a normal distribution as n grows; standard error of the mean', '§7.1', 'defines'],
+        ['nist-ehandbook', 'Sampling distribution of the mean becomes approximately normal, centred at the population mean', '§1.3.6.6.1 Normal Distribution', 'defines'],
       ],
     },
 
@@ -212,8 +212,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-f98-2008', 'Probability sampling: known, non-zero, calculable chance; stages; why it matters; non-probability methods; weights', 'Table 3.1; §3.2.1, §3.2.1.3, §3.2.2'],
-        ['illowsky-dean-2023', 'Random sampling with an equal chance for each member; simple random, stratified, cluster, and systematic samples', '§1.2 Data, Sampling, and Variation in Data and Sampling'],
+        ['un-f98-2008', 'Probability sampling: known, non-zero, calculable chance; stages; why it matters; non-probability methods; weights', 'Table 3.1 glossary', 'defines'],
+        ['illowsky-dean-2023', 'Random sampling with an equal chance for each member; simple random, stratified, cluster, and systematic samples', '| describes random sampling with equal chance; no known non-zero chance definition'],
       ],
     },
     {
@@ -232,7 +232,7 @@ export const content: DomainContent = {
         'A bank checks loan files for documentation errors. Small, medium, and large loans are processed differently, so it samples 200 files from each size band instead of 600 at random overall, and weights each band by its share of all files when estimating the overall error rate.',
       watchOut:
         'Fact: the UN handbook notes that proper representation does not require proportionate allocation, and that both proportionate and disproportionate designs are legitimate. Inference: with disproportionate allocation, an unweighted overall estimate over-represents the oversampled strata. Fact: Pearl uses stratifying on a set of variables to remove confounding bias, which is adjustment in analysis, not sample selection, so qualify the word.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -241,8 +241,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-f98-2008', 'Stratified sampling as internally homogeneous subgroups; independent selection; controlled stratum sizes; allocation', 'Table 3.1; §3.4, §3.4.1'],
-        ['illowsky-dean-2023', 'Divide the population into strata and take a proportionate number from each', '§1.2'],
+        ['un-f98-2008', 'Stratified sampling as internally homogeneous subgroups; independent selection; controlled stratum sizes; allocation', 'Table 3.1; §3.4', 'defines'],
+        ['illowsky-dean-2023', 'Divide the population into strata and take a proportionate number from each', '§1.2', 'defines'],
         ['pearl-2009-overview', 'Stratifying on an admissible set removes confounding bias (the analysis sense)', '§3.3.1'],
       ],
     },
@@ -271,8 +271,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-f98-2008', 'Sampling error (standard error) as random error from surveying a sample; non-sampling error; factors in its size; estimable under probability sampling', 'Table 3.1; §3.1, §3.2.1'],
-        ['illowsky-dean-2023', 'Sampling causes sampling errors; larger samples give smaller sampling error; nonsampling errors', '§1.2'],
+        ['un-f98-2008', 'Sampling error (standard error) as random error from surveying a sample; non-sampling error; factors in its size; estimable under probability sampling', '| glossary row \'sampling error (standard error)\' not an explicit definition in the text read'],
+        ['illowsky-dean-2023', 'Sampling causes sampling errors; larger samples give smaller sampling error; nonsampling errors', '| discusses sampling errors informally; no definition'],
       ],
     },
     {
@@ -301,7 +301,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-ehandbook', 'Sample size depends on α, β, and the standard deviation, assumed in advance; known and unknown σ; worked example', '§7.2.2.2 Sample sizes required'],
-        ['un-f98-2008', 'Factors in survey sample size; adjustment for anticipated nonresponse', '§3.3, §3.3.6'],
+        ['un-f98-2008', 'Factors in survey sample size; adjustment for anticipated nonresponse', '§3.3'],
       ],
     },
     {
@@ -333,8 +333,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['vanbuuren-fimd-2018', 'Missing data mechanism or response mechanism; MCAR, MAR, MNAR (NMAR) with examples; simple fixes need MCAR', '§1.2 Concepts of MCAR, MAR and MNAR'],
-        ['gelman-hill-2007', 'Four missingness mechanisms; impossibility of proving MAR', 'ch. 25, §25.1'],
+        ['vanbuuren-fimd-2018', 'Missing data mechanism or response mechanism; MCAR, MAR, MNAR (NMAR) with examples; simple fixes need MCAR', '§1.2', 'defines'],
+        ['gelman-hill-2007', 'Four missingness mechanisms; impossibility of proving MAR', 'ch. 25, §25.1', 'defines'],
       ],
     },
     {
@@ -364,8 +364,8 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['gelman-hill-2007', 'Imputation keeps the full sample; mean imputation distorts; single imputation understates standard errors; random and multiple imputation', 'ch. 25, §25.3, §25.4, §25.7'],
-        ['vanbuuren-fimd-2018', 'Multiple imputation creates m completed data sets, analysed and pooled; ad hoc methods and their biases', '§1.3 Ad-hoc solutions; §1.4 Multiple imputation in a nutshell'],
+        ['gelman-hill-2007', 'Imputation keeps the full sample; mean imputation distorts; single imputation understates standard errors; random and multiple imputation', 'ch. 25, §25.3, §25.4, §25.7', 'defines'],
+        ['vanbuuren-fimd-2018', 'Multiple imputation creates m completed data sets, analysed and pooled; ad hoc methods and their biases', '§1.4', 'defines'],
       ],
     },
 
@@ -399,8 +399,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'A statistical test as a mechanism for quantitative decisions; null and alternative hypotheses; test statistic; α and β risks', '§7.1.3 What are statistical tests?; §7.1.3.1'],
-        ['illowsky-dean-2023', 'Type I and Type II errors', '§9.2 Outcomes and the Type I and Type II Errors'],
+        ['nist-ehandbook', 'A statistical test as a mechanism for quantitative decisions; null and alternative hypotheses; test statistic; α and β risks', '§7.1.3 What are statistical tests?; §7.1.3.1', 'defines'],
+        ['illowsky-dean-2023', 'Type I and Type II errors', '| refers to hypothesis tests without defining them'],
       ],
     },
     {
@@ -429,7 +429,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition of the p-value; critical values and regions', '§7.1.3.1 Critical values and p values'],
+        ['nist-ehandbook', 'Definition of the p-value; critical values and regions', '§7.1.3.1 Critical values and p values', 'defines'],
         ['johari-2015', 'Standard p-values become unreliable under continuous monitoring of A/B tests', 'abstract'],
       ],
     },
@@ -461,8 +461,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'The risk α of rejecting a true null hypothesis is the significance level; α = 0.05 meaning; choice somewhat arbitrary', '§7.1.3; §7.1.3.1'],
-        ['illowsky-dean-2023', 'α as the probability of a Type I error', '§9.2'],
+        ['nist-ehandbook', 'The risk α of rejecting a true null hypothesis is the significance level; α = 0.05 meaning; choice somewhat arbitrary', '§7.1.3; §7.1.3.1', 'defines'],
+        ['illowsky-dean-2023', 'α as the probability of a Type I error', '§9.2', 'defines'],
       ],
     },
     {
@@ -489,7 +489,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition; confidence level as long-run coverage; one- and two-sided intervals; link to significance level; no probability statements about a fixed parameter in the classical approach; Bayesian credibility intervals', '§7.1.4 What are confidence intervals?; §8.1.10'],
+        ['nist-ehandbook', 'Definition; confidence level as long-run coverage; one- and two-sided intervals; link to significance level; no probability statements about a fixed parameter in the classical approach; Bayesian credibility intervals', '§7.1.4 What are confidence intervals?; §8.1.10', 'defines'],
       ],
     },
     {
@@ -517,8 +517,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['illowsky-dean-2023', 'Standard error of the mean as the standard deviation of the sample means, σ / √n', '§7.1'],
-        ['un-f98-2008', 'Standard error as the square root of sampling variance; relative standard error; design effect; standard errors under probability sampling', 'Table 3.1; §3.2.2'],
+        ['illowsky-dean-2023', 'Standard error of the mean as the standard deviation of the sample means, σ / √n', '§7.1', 'defines'],
+        ['un-f98-2008', 'Standard error as the square root of sampling variance; relative standard error; design effect; standard errors under probability sampling', '| glossary row unclear; no explicit definition found'],
       ],
     },
     {
@@ -537,7 +537,7 @@ export const content: DomainContent = {
         'An A/B test is planned to detect a lift in conversion from 5.0% to 5.5%. With 2,000 users per variant its power is low, so a real lift of that size would usually be missed; the team enlarges the test until the power for that lift reaches 80%.',
       watchOut:
         'Fact: β, and so power, is defined at a particular value of the alternative (NIST). Inference: a statement such as “the test has 80% power” is incomplete without the effect size it refers to. Inference: a non-significant result from a low-power study is weak evidence of no effect. Inference: power computed after the fact from the observed effect adds nothing beyond the p-value.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -546,8 +546,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['illowsky-dean-2023', 'β and the power of the test, 1 − β; larger samples increase power', '§9.2'],
-        ['nist-osac-lexicon', 'Statistical power as the probability that a test leads to rejection of the null hypothesis (quoting ASB Standard 216)', 'term “statistical power”'],
+        ['illowsky-dean-2023', 'β and the power of the test, 1 − β; larger samples increase power', '§9.2', 'defines'],
+        ['nist-osac-lexicon', 'Statistical power as the probability that a test leads to rejection of the null hypothesis (quoting ASB Standard 216)', 'term “statistical power”', 'defines'],
         ['nist-ehandbook', 'β as the risk of accepting a false null hypothesis when a particular alternative is true', '§7.2.2.2'],
       ],
     },
@@ -607,7 +607,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Parameters as random; prior from old information or judgement; posterior via Bayes formula; credibility intervals; advantages and disadvantages', '§8.1.10 How can Bayesian methodology be used for reliability evaluation?'],
+        ['nist-ehandbook', 'Parameters as random; prior from old information or judgement; posterior via Bayes formula; credibility intervals; advantages and disadvantages', '§8.1.10 How can Bayesian methodology be used for reliability evaluation?', 'defines'],
       ],
     },
 
@@ -669,7 +669,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Linear in the parameters; least squares estimation; advantages and disadvantages', '§4.1.4.1 Linear Least Squares Regression'],
+        ['nist-ehandbook', 'Linear in the parameters; least squares estimation; advantages and disadvantages', '§4.1.4.1 Linear Least Squares Regression', 'defines'],
       ],
     },
     {
@@ -697,8 +697,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition; uses; methods', '§6.4.1 Definitions, Applications and Techniques'],
-        ['hyndman-fpp3', 'Trend, seasonal, and cyclic patterns', '§2.3 Time series patterns'],
+        ['nist-ehandbook', 'Definition; uses; methods', '§6.4.1 Definitions, Applications and Techniques', 'defines'],
+        ['hyndman-fpp3', 'Trend, seasonal, and cyclic patterns', '§2.3'],
       ],
     },
     {
@@ -725,8 +725,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Constant mean, variance, and autocorrelation structure; working sense; differencing and trend fitting', '§6.4.4.2 Stationarity'],
-        ['hyndman-fpp3', 'Properties independent of observation time; trend and seasonality make a series non-stationary; cycles; differencing', '§9.1 Stationarity and differencing'],
+        ['nist-ehandbook', 'Constant mean, variance, and autocorrelation structure; working sense; differencing and trend fitting', '§6.4.4.2 Stationarity', 'defines'],
+        ['hyndman-fpp3', 'Properties independent of observation time; trend and seasonality make a series non-stationary; cycles; differencing', '§9.1', 'defines'],
       ],
     },
     {
@@ -754,8 +754,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Seasonality as periodic fluctuations; detection plots; must be incorporated into the model', '§6.4.4.3 Seasonality'],
-        ['hyndman-fpp3', 'Seasonal pattern of fixed and known period; cycles distinguished', '§2.3 Time series patterns'],
+        ['nist-ehandbook', 'Seasonality as periodic fluctuations; detection plots; must be incorporated into the model', '§6.4.4.3 Seasonality', 'defines'],
+        ['hyndman-fpp3', 'Seasonal pattern of fixed and known period; cycles distinguished', '§2.3', 'defines'],
       ],
     },
 
@@ -786,7 +786,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'DOE as an efficient procedure for planning experiments; experiment, factors, responses, uncontrolled factors', '§5.1.1 What is experimental design?'],
+        ['nist-ehandbook', 'DOE as an efficient procedure for planning experiments; experiment, factors, responses, uncontrolled factors', '§5.1.1 What is experimental design?', 'defines'],
         ['kohavi-2009', 'Controlled experiments as the best scientific design for establishing a causal relationship', 'abstract'],
       ],
     },
@@ -820,7 +820,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['fabijan-2019', 'Online controlled experiments, aka A/B tests; random assignment to control and treatment; sample ratio mismatch', 'abstract; §1; §2.1; §2.3.1'],
+        ['fabijan-2019', 'Online controlled experiments, aka A/B tests; random assignment to control and treatment; sample ratio mismatch', '§2.1', 'defines'],
         ['kohavi-2009', 'Controlled experiments also called randomized experiments, A/B tests, split tests; best design for causality; randomisation and hashing', 'abstract'],
         ['johari-2015', 'A/B tests analysed with p-values and confidence intervals; unreliable under continuous monitoring', 'abstract'],
       ],
@@ -851,8 +851,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pearl-2009-overview', 'Associational versus causal concepts; P(y | do(x)) called the causal effect; equivalence with potential outcomes; randomised experiments', '§2.2; §3.2.2 and footnote 4; §4'],
-        ['vanderweele-shpitser-2013', 'Potential outcome Y_a; average causal effect E(Y_1) − E(Y_0)', '§2 Notation and framework'],
+        ['pearl-2009-overview', 'Associational versus causal concepts; P(y | do(x)) called the causal effect; equivalence with potential outcomes; randomised experiments', '§3.2.2 and footnote 4', 'defines'],
+        ['vanderweele-shpitser-2013', 'Potential outcome Y_a; average causal effect E(Y_1) − E(Y_0)', '§2', 'defines'],
       ],
     },
     {
@@ -879,8 +879,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['vanderweele-shpitser-2013', 'No confounding given S as independence of potential outcomes and exposure; proposed definition of a confounder; critique of the associational definition', '§1; §2; §5'],
-        ['pearl-2009-overview', 'Confounding as a causal concept; back-door criterion; stratifying on an admissible set removes confounding bias; associational definition fails', '§2.2 and footnote 2; §3.3.1'],
+        ['vanderweele-shpitser-2013', 'No confounding given S as independence of potential outcomes and exposure; proposed definition of a confounder; critique of the associational definition', '§2', 'defines'],
+        ['pearl-2009-overview', 'Confounding as a causal concept; back-door criterion; stratifying on an admissible set removes confounding bias; associational definition fails', '§3.3', 'defines'],
       ],
     },
   ],

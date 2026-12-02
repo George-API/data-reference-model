@@ -34,8 +34,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Latency as the delay in processing or in availability; low-latency processing and inexpensive servers', '§2; §4.1.3'],
-        ['beyer-2016', 'Request latency as how long it takes to return a response; throughput as a separate indicator; aggregation into averages and percentiles; load and latency', 'ch. 4, Indicators'],
+        ['nist-sp-1500-1r2-2019', 'Latency as the delay in processing or in availability; low-latency processing and inexpensive servers', '§2', 'defines'],
+        ['beyer-2016', 'Request latency as how long it takes to return a response; throughput as a separate indicator; aggregation into averages and percentiles; load and latency', 'ch. 4, Indicators', 'defines'],
       ],
     },
     {
@@ -66,8 +66,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Definition; the shift from vertical to horizontal scaling; linear scalability as the ideal', '§2; §3.1; §4.4.1'],
-        ['cattell-2010', 'Horizontal scalability as distributing data and load over many servers sharing no RAM or disk; contrast with vertical scaling; partitioning is unrelated', '§1, §1.1'],
+        ['nist-sp-1500-1r2-2019', 'Definition; the shift from vertical to horizontal scaling; linear scalability as the ideal', '§2', 'defines'],
+        ['cattell-2010', 'Horizontal scalability as distributing data and load over many servers sharing no RAM or disk; contrast with vertical scaling; partitioning is unrelated', '§1, §1.1', 'defines'],
         ['hellerstein-2007', 'Coordination costs and partitioning burden in shared-nothing clusters', '§3.2'],
       ],
     },
@@ -97,8 +97,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Definition, including improvements to algorithms (aka optimization); adding power to existing machines; limits of components', '§2; §3.1; §4.4.1'],
-        ['cattell-2010', 'Vertical scaling as using many cores and CPUs that share RAM and disks; the limit on shared-memory cores', '§1.1'],
+        ['nist-sp-1500-1r2-2019', 'Definition, including improvements to algorithms (aka optimization); adding power to existing machines; limits of components', '§3.1', 'defines'],
+        ['cattell-2010', 'Vertical scaling as using many cores and CPUs that share RAM and disks; the limit on shared-memory cores', '§1.1', 'defines'],
       ],
     },
     {
@@ -126,7 +126,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Definition; replication to further nodes and inconsistent reads', '§2; §4.1.6'],
+        ['nist-sp-1500-1r2-2019', 'Definition; replication to further nodes and inconsistent reads', '§2', 'defines'],
         ['ongaro-ousterhout-2014', 'Availability while a majority of servers work; fail-stop assumption', '§2'],
         ['hellerstein-2007', 'Three approaches to node failure in shared-nothing systems', '§3.2'],
       ],
@@ -161,8 +161,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Definition quoting Inmon; separate from operational databases; OLAP versus OLTP; enterprise warehouse versus data marts', '§1'],
-        ['hellerstein-2007', 'Large historical databases for decision support loaded periodically; reasons for separation; specialised query support', '§4.6'],
+        ['chaudhuri-dayal-1997', 'Definition quoting Inmon; separate from operational databases; OLAP versus OLTP; enterprise warehouse versus data marts', 'Abstract; §1', 'defines'],
+        ['hellerstein-2007', 'Large historical databases for decision support loaded periodically; reasons for separation; specialised query support', '§4.6', 'defines'],
         ['fowler-datalake-2015', 'Schema problems of warehouse initiatives', 'body'],
       ],
     },
@@ -181,7 +181,7 @@ export const content: DomainContent = {
         'A hospital group lands device logs, scanned forms, and nightly database extracts in one object store, each in its source format. A research team later reads a year of device logs to train a model, while a finance team reads only the extracts.',
       watchOut:
         'Fact: the defining sources differ on the genus (S2): Nargesian and colleagues define a collection of data sets, Armbrust and colleagues a kind of storage system. Fact: Fowler records the criticism that a lake becomes a dumping ground of varying quality, a data swamp; in his opinion it is valid and irrelevant, since analysts expect to handle quality. Fact: Nargesian and colleagues note that data sets in a lake may lack useful metadata, which makes discovery a central problem. Inference: a lake moves the cost of understanding data from the writer to every reader. Fowler contrasts the lake with the warehouse: the lake stores raw data, the warehouse integrated, cleaned data.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -194,9 +194,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nargesian-2019', 'Definition as a massive collection of data sets with four properties; decoupling producers from consumers; metadata and discovery problems', 'Abstract; §1'],
+        ['nargesian-2019', 'Definition as a massive collection of data sets with four properties; decoupling producers from consumers; metadata and discovery problems', '§1', 'defines'],
         ['armbrust-2021', 'Lakes as low-cost storage with a file API in open formats; a schema-on-read architecture', '§1'],
-        ['fowler-datalake-2015', 'A single store for raw data in source form; no schema assumption; data swamp criticism; contrast with the warehouse', 'body'],
+        ['fowler-datalake-2015', 'A single store for raw data in source form; no schema assumption; data swamp criticism; contrast with the warehouse', 'body', 'defines'],
       ],
     },
     {
@@ -223,8 +223,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Departmental subsets focused on selected subjects; faster roll out; long-run integration problems; marts alongside the warehouse', '§1; §2'],
-        ['fowler-datalake-2015', 'A mart is for a single department; opinions differ on marts and the warehouse', 'note 1'],
+        ['chaudhuri-dayal-1997', 'Departmental subsets focused on selected subjects; faster roll out; long-run integration problems; marts alongside the warehouse', '§1; §2', 'defines'],
+        ['fowler-datalake-2015', 'A mart is for a single department; opinions differ on marts and the warehouse', 'note 1', 'defines'],
       ],
     },
     {
@@ -252,7 +252,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Definition of a federated database system; distinct from distributing one data set across nodes', '§2; §4.2.2'],
+        ['nist-sp-1500-1r2-2019', 'Definition of a federated database system; distinct from distributing one data set across nodes', '§2', 'defines'],
         ['cattell-2010', 'No federated database concept in the data stores surveyed', '§1'],
       ],
     },
@@ -286,7 +286,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'OLTP applications, their transactions, and their requirements; operational databases; analytical queries against them', '§1'],
-        ['stonebraker-2005', 'Row stores as write-optimised systems effective for OLTP-style applications', 'Abstract; §1'],
+        ['stonebraker-2005', 'Row stores as write-optimised systems effective for OLTP-style applications', '| describes write-optimised row stores; no definition'],
         ['hellerstein-2007', 'OLTP response time; separating warehouses from OLTP systems', '§4.6'],
       ],
     },
@@ -318,8 +318,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'The decision-support workload: ad hoc complex queries over historical, consolidated data', '§1'],
-        ['stonebraker-2005', 'Read-optimised versus write-optimised systems; column storage for read-optimised systems', 'Abstract; §1'],
-        ['abadi-2013', 'Column-stores and analytic queries that scan and aggregate a few columns', 'Abstract; §1'],
+        ['stonebraker-2005', 'Read-optimised versus write-optimised systems; column storage for read-optimised systems', '| describes read-optimised systems; no definition'],
+        ['abadi-2013', 'Column-stores and analytic queries that scan and aggregate a few columns', '| mentions OLAP workloads only'],
       ],
     },
     {
@@ -351,8 +351,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Non-relational models (NoSQL) defined; distribution as the fundamental characteristic; criticism of the label; kinds of store', '§2; §4.2.2'],
-        ['cattell-2010', 'Six key features; not agreed definition; BASE; system groups; weaker concurrency', '§1'],
+        ['nist-sp-1500-1r2-2019', 'Non-relational models (NoSQL) defined; distribution as the fundamental characteristic; criticism of the label; kinds of store', '§2', 'defines'],
+        ['cattell-2010', 'Six key features; not agreed definition; BASE; system groups; weaker concurrency', '§1', 'defines'],
       ],
     },
     {
@@ -383,7 +383,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Key-value structure: a key and data in the value, retrieved through the key; the document store as a variant', '§4.2.2'],
-        ['cattell-2010', 'Key-value stores store values and an index to find them by a programmer-defined key', '§1'],
+        ['cattell-2010', 'Key-value stores store values and an index to find them by a programmer-defined key', '§1', 'defines'],
         ['nist-sp-1500-6r2-2019', 'Complexity in values handled by the application', '§4.2.3.2.3.2'],
       ],
     },
@@ -415,7 +415,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['comer-1979', 'An index speeds retrieval by directing the searcher to the small part of the file; integrated or separate; usually a file', 'Introduction'],
+        ['comer-1979', 'An index speeds retrieval by directing the searcher to the small part of the file; integrated or separate; usually a file', 'Introduction', 'defines'],
         ['selinger-1979', 'Indexes on separate pages, implemented as B-trees with key and tuple identifiers; matching predicates', '§3, §4'],
         ['hellerstein-2007', 'Kinds of index: B+-tree, hash, R-tree, bitmap', '§4.5, §4.6.1'],
         ['nist-sp-1500-6r2-2019', 'Indexing so data elements are located without scanning the whole data set', '§4.2.3.2.3'],
@@ -445,7 +445,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['comer-1979', 'The B-tree as the standard index organisation; nodes of order d; balance on insertion and deletion; path length; name origin', 'Abstract; Introduction; §1'],
+        ['comer-1979', 'The B-tree as the standard index organisation; nodes of order d; balance on insertion and deletion; path length; name origin', 'Abstract; Introduction; §1', 'defines'],
         ['hellerstein-2007', 'All major commercial systems implement B+-tree indexes', '§4.5'],
         ['oneil-1996', 'B-tree I/O cost at high insert rates', 'Abstract'],
       ],
@@ -474,8 +474,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['oneil-1996', 'Definition: a disk-based structure for low-cost indexing under high insert rates; memory and disk components; rolling merge', 'Abstract; §2'],
-        ['chang-2006', 'Memtable, SSTables, minor, merging, and major compactions; Bloom filters to reduce disk reads', '§4, §5.3, §5.4, §6'],
+        ['oneil-1996', 'Definition: a disk-based structure for low-cost indexing under high insert rates; memory and disk components; rolling merge', 'Abstract; §2', 'defines'],
+        ['chang-2006', 'Memtable, SSTables, minor, merging, and major compactions; Bloom filters to reduce disk reads', '§5.3; §5.4'],
       ],
     },
     {
@@ -506,9 +506,9 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['abadi-2013', 'Definition: each attribute stored in a separate file or region; reading only needed columns', 'Abstract; §1'],
+        ['abadi-2013', 'Definition: each attribute stored in a separate file or region; reading only needed columns', 'Abstract; §1', 'defines'],
         ['hellerstein-2007', 'Efficiency for wide tables and few columns; compression; row position consistency problem', '§4.6.6'],
-        ['stonebraker-2005', 'Row versus column storage; write-optimised versus read-optimised; writeable store and tuple mover (shares authors with abadi-2013)', 'Abstract; §1'],
+        ['stonebraker-2005', 'Row versus column storage; write-optimised versus read-optimised; writeable store and tuple mover (shares authors with abadi-2013)', '| describes the C-Store design'],
         ['nist-sp-1500-6r2-2019', 'BigTable-style stores grouped under columnar storage', '§4.2.3.2.3.3'],
       ],
     },
@@ -538,9 +538,9 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['berenson-1995', 'A transaction groups actions that transform the database from one consistent state to another', '§2.1'],
-        ['gray-1981', 'A transformation of state with atomicity, durability, and consistency; origin in contract law; open problems', 'Abstract; Introduction'],
-        ['haerder-reuter-1983', 'Indivisible execution between begin and commit; three outcomes', '§1.1'],
+        ['berenson-1995', 'A transaction groups actions that transform the database from one consistent state to another', '§2.1', 'defines'],
+        ['gray-1981', 'A transformation of state with atomicity, durability, and consistency; origin in contract law; open problems', 'Abstract', 'defines'],
+        ['haerder-reuter-1983', 'Indivisible execution between begin and commit; three outcomes', '§1.1', 'defines'],
       ],
     },
     {
@@ -571,8 +571,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['haerder-reuter-1983', 'The four properties and the ACID acronym', '§1.1'],
-        ['hellerstein-2007', 'Each guarantee and how systems implement it; not formally defined', '§6.1'],
+        ['haerder-reuter-1983', 'The four properties and the ACID acronym', '§1.1', 'defines'],
+        ['hellerstein-2007', 'Each guarantee and how systems implement it; not formally defined', '§6.1', 'defines'],
         ['cattell-2010', 'NoSQL systems generally do not provide ACID; BASE', '§1'],
         ['beyer-2016', 'Durability as the likelihood that data will be retained over a long period', 'ch. 4, Indicators'],
       ],
@@ -601,8 +601,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['berenson-1995', 'Levels characterised by forbidden phenomena; ANSI levels; ambiguity; lost update; snapshot isolation', '§1, §2.2, §4.1, §4.2'],
-        ['hellerstein-2007', 'ANSI isolation levels and their locking implementations; degrees of consistency; MVCC and serialisability', '§6.2, §6.3.1'],
+        ['berenson-1995', 'Levels characterised by forbidden phenomena; ANSI levels; ambiguity; lost update; snapshot isolation', '§1; §2.2', 'defines'],
+        ['hellerstein-2007', 'ANSI isolation levels and their locking implementations; degrees of consistency; MVCC and serialisability', '§6.3.1', 'defines'],
       ],
     },
     {
@@ -629,8 +629,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['hellerstein-2007', 'The three WAL rules; undo and redo; log manager duties; complexity', '§6.4'],
-        ['mohan-1992', 'The WAL protocol; ARIES; shadow paging as the alternative', 'Abstract; §1.1'],
+        ['hellerstein-2007', 'The three WAL rules; undo and redo; log manager duties; complexity', '§6.4', 'defines'],
+        ['mohan-1992', 'The WAL protocol; ARIES; shadow paging as the alternative', 'Abstract; §1.1', 'defines'],
       ],
     },
     {
@@ -651,7 +651,7 @@ export const content: DomainContent = {
         'A user changes their display name. For about a second, some replicas still show the old name to other users; after that every replica returns the new name.',
       watchOut:
         'Fact: Bailis and colleagues show that highly available systems cannot prevent concurrent updates to the same item and cannot guarantee that a read sees a recent write. Fact: Vogels notes that relational systems with asynchronous replication, such as log shipping, are eventually consistent when reads go to a backup. Fact: Cattell notes that many systems calling themselves eventually consistent offer some stronger mechanisms. Inference: the guarantee says nothing about which of two conflicting writes wins; the system’s conflict rule, such as last writer wins, decides.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -661,8 +661,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['vogels-2009', 'Definition; weak and strong consistency; inconsistency window; N, W, R; session and monotonic guarantees; asynchronous replication', 'Client-side Consistency; Server-side Consistency'],
-        ['bailis-2013', 'Convergence as eventual consistency; anti-entropy; limits of highly available systems', 'Abstract; §1; Convergence'],
+        ['vogels-2009', 'Definition; weak and strong consistency; inconsistency window; N, W, R; session and monotonic guarantees; asynchronous replication', 'Client-side Consistency (definition under \'Eventual consistency\')', 'defines'],
+        ['bailis-2013', 'Convergence as eventual consistency; anti-entropy; limits of highly available systems', 'Convergence (§5)', 'defines'],
         ['cattell-2010', 'Eventually consistent NoSQL systems with additional mechanisms', '§1'],
       ],
     },
@@ -695,8 +695,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['selinger-1979', 'Non-procedural requests; choosing access paths for simple and join queries; cost formulas and selectivity factors', 'Abstract; §1; §4; §5'],
-        ['chaudhuri-1998', 'Search space, cost estimation, and enumeration; number of operator trees; System R linear join sequences; statistics', '§2; §3; §5'],
+        ['selinger-1979', 'Non-procedural requests; choosing access paths for simple and join queries; cost formulas and selectivity factors', 'Abstract; §4'],
+        ['chaudhuri-1998', 'Search space, cost estimation, and enumeration; number of operator trees; System R linear join sequences; statistics', '§2', 'defines'],
         ['hellerstein-2007', 'The optimiser transforms an internal query representation into an efficient plan', '§4.3'],
       ],
     },
@@ -729,8 +729,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['hellerstein-2007', 'A query plan as a dataflow diagram through a graph of operators', '§4.3'],
-        ['chaudhuri-1998', 'The physical operator tree, or execution plan; physical operators; edges as data flow', '§2'],
-        ['graefe-1994', 'Dynamic query evaluation plans', 'Abstract'],
+        ['chaudhuri-1998', 'The physical operator tree, or execution plan; physical operators; edges as data flow', '§2', 'defines'],
+        ['graefe-1994', 'Dynamic query evaluation plans', '| uses dynamic query evaluation plans; no definition'],
       ],
     },
     {
@@ -761,8 +761,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['gupta-mumick-1995', 'View as a derived relation; materialisation like a cache; view maintenance; incremental maintenance as a heuristic; applications', '§1'],
-        ['hellerstein-2007', 'Materialised views as tables over a view expression; three aspects; refresh trade-off', '§4.6.3'],
+        ['gupta-mumick-1995', 'View as a derived relation; materialisation like a cache; view maintenance; incremental maintenance as a heuristic; applications', '§1', 'defines'],
+        ['hellerstein-2007', 'Materialised views as tables over a view expression; three aspects; refresh trade-off', '§4.6.3', 'defines'],
       ],
     },
 
@@ -791,7 +791,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['gray-1996', 'Replication for performance and availability; eager and lazy; group and master; instability at scale; reconciliation', '§1, §2'],
+        ['gray-1996', 'Replication for performance and availability; eager and lazy; group and master; instability at scale; reconciliation', '§1', 'defines'],
         ['hellerstein-2007', 'Physical, trigger-based, and log-based replication; warm standby; distributed functionality', '§7.4'],
         ['vogels-2009', 'Synchronous and asynchronous replication in relational systems', 'Server-side Consistency'],
       ],
@@ -823,9 +823,9 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Sharding as the splitting of a data set or database across nodes', '§4.2.3'],
+        ['nist-sp-1500-1r2-2019', 'Sharding as the splitting of a data set or database across nodes', '| term not defined'],
         ['hellerstein-2007', 'Horizontal data partitioning by hash, range, round-robin, or hybrid; local responsibility; coordination; burden of good partitioning', '§3.2'],
-        ['cattell-2010', 'Partitioning is unrelated to horizontal and vertical scaling', '§1.1'],
+        ['cattell-2010', 'Partitioning is unrelated to horizontal and vertical scaling', '§1.1', 'defines'],
       ],
     },
     {
@@ -854,8 +854,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['lamport-2001', 'The consensus problem; safety requirements; majorities; asynchronous, non-Byzantine model', '§1, §2.1, §2.2'],
-        ['ongaro-ousterhout-2014', 'Consensus algorithms keep a group working through failures; replicated state machines and logs; majority availability; Paxos difficulty', 'Abstract; §1; §2; §3; §5.2'],
+        ['lamport-2001', 'The consensus problem; safety requirements; majorities; asynchronous, non-Byzantine model', '§2', 'defines'],
+        ['ongaro-ousterhout-2014', 'Consensus algorithms keep a group working through failures; replicated state machines and logs; majority availability; Paxos difficulty', 'Abstract; §1; §2; §3; §5.2', 'defines'],
       ],
     },
     {
@@ -882,7 +882,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Definition; distinct from a federated database; inconsistent reads from replicas', '§2; §4.1.6; §4.2.2'],
+        ['nist-sp-1500-1r2-2019', 'Definition; distinct from a federated database; inconsistent reads from replicas', '§2', 'defines'],
         ['hellerstein-2007', 'Shared-nothing parallel databases; partial failure; replication as pragmatic distribution', '§3.2; §7.4'],
       ],
     },
@@ -913,7 +913,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-34r1-2010', 'Definition; full, incremental, and differential backups; offsite storage, labelling, testing; replication among strategies', 'App. G; §3.4.1; §3.4.2; §5.1.2'],
+        ['nist-sp-800-34r1-2010', 'Definition; full, incremental, and differential backups; offsite storage, labelling, testing; replication among strategies', 'App. G glossary', 'defines'],
       ],
     },
     {
@@ -940,7 +940,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-34r1-2010', 'Definition; set in the business impact analysis; not part of MTD; tolerance of data loss; glossary definition', '§3.2, §3.2.1; App. G'],
+        ['nist-sp-800-34r1-2010', 'Definition; set in the business impact analysis; not part of MTD; tolerance of data loss; glossary definition', '§3.2.1', 'defines'],
       ],
     },
     {
@@ -967,7 +967,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-34r1-2010', 'Definition; relation to MTD; choice of technologies and alternate sites; glossary wording; plan of action', '§3.2.1; §3.4.1; App. G'],
+        ['nist-sp-800-34r1-2010', 'Definition; relation to MTD; choice of technologies and alternate sites; glossary wording; plan of action', '§3.2.1', 'defines'],
       ],
     },
     {
@@ -993,10 +993,10 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Definition of failover', 'App. A, Glossary'],
-        ['nist-sp-800-34r1-2010', 'High availability with redundancy and failover; failover in functional exercises', '§3.5.4; §5.1.6'],
+        ['nist-sp-800-53r5-2020', 'Definition of failover', 'App. A Glossary', 'defines'],
+        ['nist-sp-800-34r1-2010', 'High availability with redundancy and failover; failover in functional exercises', '| only mentioned in tests and high availability'],
         ['hellerstein-2007', 'Full database failover versus finer-grained redundancy', '§3.2'],
-        ['nist-sp-1500-1r2-2019', 'Switching to a replica and inconsistent results', '§4.1.6'],
+        ['nist-sp-1500-1r2-2019', 'Switching to a replica and inconsistent results', '| term not found'],
       ],
     },
 
@@ -1033,7 +1033,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['selinger-1979', 'Requests in a high-level query language such as SQL are stated non-procedurally, without reference to access paths, and the system chooses them', 'Abstract'],
-        ['abiteboul-hull-vianu-1995', 'Declarative defined: specified in a high-level manner, execution need not follow it; navigational DMLs versus declarative relational languages; results are tables; the algebra as a high-level specification', '§1.4; ch. 3, introduction; §3.1; §4.4'],
+        ['abiteboul-hull-vianu-1995', 'Declarative defined: specified in a high-level manner, execution need not follow it; navigational DMLs versus declarative relational languages; results are tables; the algebra as a high-level specification', 'ch. 3, introduction', 'defines'],
         ['hellerstein-2007', 'A declarative SQL statement validated, optimised into a procedural dataflow plan, and executed', '§4, introduction'],
       ],
     },
@@ -1063,8 +1063,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['codd-1970', 'Join of two relations with a common domain; natural join; points of ambiguity and several possible joins', '§2.1.3'],
-        ['abiteboul-hull-vianu-1995', 'Equi-join as cross-product with selection; natural join on common attributes; associative and commutative; cross-product when no attributes are shared', '§4.4'],
+        ['codd-1970', 'Join of two relations with a common domain; natural join; points of ambiguity and several possible joins', '§2.1.3', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Equi-join as cross-product with selection; natural join on common attributes; associative and commutative; cross-product when no attributes are shared', '§4.4', 'defines'],
         ['selinger-1979', 'Join predicates and join columns; nested loops and merging scans; join order changes cost, not result', '§5'],
         ['hellerstein-2007', 'Nested-loops, merge, and hash joins as executor operators', '§4.4'],
       ],
@@ -1086,7 +1086,7 @@ export const content: DomainContent = {
         'A target of 99.9% over 30 days allows about 43 minutes of downtime in the month; 99.99% allows about 4 minutes. A restore from backup takes an hour, so the second target needs a standby that takes over automatically.',
       watchOut:
         'Fact: Beyer and colleagues note that 100% availability is impossible and that insisting on meeting a target all of the time is unrealistic and undesirable; they allow an error budget instead. Fact: Avizienis and colleagues note that systems are never totally available, so the attribute is relative and probabilistic. Fact: the defining sources differ in form (S2): Avizienis and colleagues define a readiness, Beyer and colleagues a fraction; this entry adopts the readiness, measured as the fraction. Inference: availability is often confused with reliability and with durability; a service can be reachable yet lose data, or keep data safe while unreachable. Inference: time-based and request-based measures disagree when an outage falls in a quiet hour.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'database-administrator', level: 'core' },
@@ -1097,8 +1097,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['beyer-2016', 'Availability as the fraction of time a service is usable; yield; nines; 100% impossible; error budget; durability as a separate indicator', 'ch. 4, Indicators; Objectives'],
-        ['avizienis-2004', 'Availability as readiness for correct service; attributes of dependability and security; fault tolerance as a means; never totally available', '§2.3; §2.4; §4.3'],
+        ['beyer-2016', 'Availability as the fraction of time a service is usable; yield; nines; 100% impossible; error budget; durability as a separate indicator', 'ch. 4, Indicators; Objectives', 'defines'],
+        ['avizienis-2004', 'Availability as readiness for correct service; attributes of dependability and security; fault tolerance as a means; never totally available', '§2.3; §2.4; §4.3', 'defines'],
       ],
     },
 
@@ -1132,8 +1132,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['armbrust-2021', 'Two-tier lake and warehouse architecture and its problems; definition; transactional metadata layer over an object store; loss of data independence; performance', '§1; §2; §3; §3.1'],
-        ['schneider-groeger-2024', 'Definition as an integrated platform with one storage type and data format for reporting and OLAP, data mining and machine learning, and streaming; no accepted definition; competing views', 'Concepts and Definitions for Lakehouses; Definition and Requirements for Lakehouses (Definition 1)'],
+        ['armbrust-2021', 'Two-tier lake and warehouse architecture and its problems; definition; transactional metadata layer over an object store; loss of data independence; performance', 'Abstract; §1', 'defines'],
+        ['schneider-groeger-2024', 'Definition as an integrated platform with one storage type and data format for reporting and OLAP, data mining and machine learning, and streaming; no accepted definition; competing views', 'Definition 1', 'defines'],
       ],
     },
   ],

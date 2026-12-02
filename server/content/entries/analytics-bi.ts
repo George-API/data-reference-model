@@ -35,7 +35,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['crisp-dm-2000', 'Business understanding: determine business objectives, assess situation, determine data mining goals; business and technical success criteria; right answers to the wrong questions', 'Part II §1.1 to §1.3; Part III §1.1, §1.3'],
+        ['crisp-dm-2000', 'Business understanding: determine business objectives, assess situation, determine data mining goals; business and technical success criteria; right answers to the wrong questions', 'Part II 1.1-1.3'],
         ['informs-cap-blueprint', 'Business problem framing and analytics problem framing as two domains, with their tasks', 'Domain I tasks 1.1 to 1.6; Domain II tasks 2.1 to 2.7'],
       ],
     },
@@ -64,9 +64,9 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['tradecraft-2009', 'Definition of a key assumption and of the technique; when to use it; value added', 'Diagnostic techniques: Key Assumptions Check (pp. 7 to 8)'],
-        ['mod-red-teaming-2021', 'Assumptions check: steps for finding explicit and implicit assumptions and testing their validity and impact', 'ch. 5, paras 5.23 to 5.24'],
-        ['crisp-dm-2000', 'List checkable assumptions about the data and non-checkable assumptions about the business', 'Part II §1.2; Part III §1.2'],
+        ['tradecraft-2009', 'Definition of a key assumption and of the technique; when to use it; value added', 'Diagnostic techniques: Key Assumptions Check (pp. 7 to 8)', 'defines'],
+        ['mod-red-teaming-2021', 'Assumptions check: steps for finding explicit and implicit assumptions and testing their validity and impact', 'ch. 5, paras 5.23 to 5.24', 'defines'],
+        ['crisp-dm-2000', 'List checkable assumptions about the data and non-checkable assumptions about the business', 'Part III 1.2'],
       ],
     },
     {
@@ -95,9 +95,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['heuer-1999', 'Definition as a tool to aid judgement among alternative explanations; the eight-step procedure; when the full procedure is needed', 'ch. 8'],
-        ['mod-red-teaming-2021', 'Analysis of competing hypotheses: process of testing each hypothesis against consistent and inconsistent information', 'ch. 9, paras 9.5 to 9.7'],
-        ['tradecraft-2009', 'ACH as a matrix of hypotheses against evidence, most effective with a small team', 'Diagnostic techniques: Analysis of Competing Hypotheses'],
+        ['heuer-1999', 'Definition as a tool to aid judgement among alternative explanations; the eight-step procedure; when the full procedure is needed', 'ch. 8', 'defines'],
+        ['mod-red-teaming-2021', 'Analysis of competing hypotheses: process of testing each hypothesis against consistent and inconsistent information', 'ch. 9, paras 9.5 to 9.7', 'defines'],
+        ['tradecraft-2009', 'ACH as a matrix of hypotheses against evidence, most effective with a small team', 'Diagnostic techniques: Analysis of Competing Hypotheses', 'defines'],
         ['dhami-2019', 'Features ACH requires; experimental evidence on its use and effects; base-rate neglect', '§1; §5; §6'],
       ],
     },
@@ -128,7 +128,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['heuer-1999', 'Definition of cognitive biases as mental errors from simplified information processing; distinct from other biases; awareness does not remove them', 'ch. 9'],
+        ['heuer-1999', 'Definition of cognitive biases as mental errors from simplified information processing; distinct from other biases; awareness does not remove them', 'ch. 9', 'defines'],
         ['tversky-kahneman-1974', 'Heuristics are economical and usually effective but lead to systematic and predictable errors; not motivational; experts prone too', 'Summary; Discussion'],
         ['dhami-2019', 'Confirmation bias in intelligence analysis and mixed evidence for its reduction', '§1; §6'],
       ],
@@ -163,7 +163,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition of EDA and its purposes; how it differs from classical analysis in the order of model and analysis', '§1.1.1; §1.1.2'],
+        ['nist-ehandbook', 'Definition of EDA and its purposes; how it differs from classical analysis in the order of model and analysis', 'Â§1.1.1', 'defines'],
         ['nist-sp-1500-1r2-2019', 'Exploring data without a preconceived hypothesis; browsing data described pejoratively as data dredging', '§5; §5.1'],
       ],
     },
@@ -199,7 +199,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-28-2025', 'Descriptive and sample statistics defined; summaries need centre and dispersion; range sensitive to extremes', 'Primer 2A: Descriptive and Inferential Statistics; Glossary'],
+        ['nist-sp-1500-28-2025', 'Descriptive and sample statistics defined; summaries need centre and dispersion; range sensitive to extremes', '| defines descriptive statistics, not summary statistic'],
         ['nist-ehandbook', 'Quantitative techniques grouped as location, scale, skewness and kurtosis, randomness, distributional measures, and outliers', '§1.3.5'],
       ],
     },
@@ -230,7 +230,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-ehandbook', 'A typical or central value; mean, median, mode, midrange, trimmed mean; robustness; skewed data', '§1.3.5.1'],
-        ['nist-sp-1500-28-2025', 'Measure of central tendency as a single point at the centre of the data; mean, median, midrange, mode; multimodal data', 'Primer 2A: Measure of Central Tendency; Glossary'],
+        ['nist-sp-1500-28-2025', 'Measure of central tendency as a single point at the centre of the data; mean, median, midrange, mode; multimodal data', 'Measure of Central Tendency', 'defines'],
       ],
     },
     {
@@ -262,8 +262,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Spread or variability; variance, standard deviation, range, median absolute deviation, interquartile range; robustness', '§1.3.5.6'],
-        ['nist-sp-1500-28-2025', 'Measure of dispersion; standard deviation with the mean; interquartile range of the middle 50%; sample standard deviation', 'Primer 2A: Measure of Dispersion; Glossary'],
+        ['nist-ehandbook', 'Spread or variability; variance, standard deviation, range, median absolute deviation, interquartile range; robustness', '§1.3.5.6', 'defines'],
+        ['nist-sp-1500-28-2025', 'Measure of dispersion; standard deviation with the mean; interquartile range of the middle 50%; sample standard deviation', 'Measure of Dispersion', 'defines'],
       ],
     },
     {
@@ -293,7 +293,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Definition; causes; when to delete; robust techniques; box plot fences at 1.5 and 3 times the interquartile range', '§1.3.5.17; §1.3.3.7'],
+        ['nist-ehandbook', 'Definition; causes; when to delete; robust techniques; box plot fences at 1.5 and 3 times the interquartile range', 'Â§1.3.5.17', 'defines'],
       ],
     },
     {
@@ -324,7 +324,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ehandbook', 'Purpose, construction, questions answered, and the fence variant for outliers', '§1.3.3.7'],
+        ['nist-ehandbook', 'Purpose, construction, questions answered, and the fence variant for outliers', '§1.3.3.7', 'defines'],
       ],
     },
     {
@@ -351,7 +351,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['use'],
       reviewed: '2026-11-25',
-      sources: [['nist-ehandbook', 'Purpose, construction, questions answered, class width, and relative, density, and cumulative variants', '§1.3.3.14']],
+      sources: [['nist-ehandbook', 'Purpose, construction, questions answered, class width, and relative, density, and cumulative variants', '§1.3.3.14', 'defines']],
     },
 
     // AB.MS Metrics and semantic models
@@ -384,7 +384,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Numeric measures as the objects of analysis, each depending on dimensions that provide context; aggregation as a key operation', '§4 Conceptual model and front end tools'],
+        ['chaudhuri-dayal-1997', 'Numeric measures as the objects of analysis, each depending on dimensions that provide context; aggregation as a key operation', '§4 Conceptual model and front end tools', 'defines'],
         ['pedersen-jensen-2001', 'A measure as a numerical property plus an aggregation formula defined in metadata; additive, semi-additive, and non-additive measures', 'Measures'],
         ['kimball-group-techniques', 'Ratios are non-additive: store their additive components and compute the ratio afterwards', 'Additive, semi-additive, non-additive facts'],
       ],
@@ -415,8 +415,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pedersen-jensen-2001', 'Additive, semi-additive, and non-additive measures, with the inventory example', 'Measures'],
-        ['kimball-group-techniques', 'Additive, semi-additive (balances across time), and non-additive facts (ratios)', 'Additive, semi-additive, non-additive facts'],
+        ['pedersen-jensen-2001', 'Additive, semi-additive, and non-additive measures, with the inventory example', 'Measures', 'defines'],
+        ['kimball-group-techniques', 'Additive, semi-additive (balances across time), and non-additive facts (ratios)', 'Additive, semi-additive, non-additive facts', 'defines'],
         ['gray-1997', 'Distributive, algebraic, and holistic aggregate functions', '§5 Computing cubes and roll-ups'],
       ],
     },
@@ -447,8 +447,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['hurtado-mendelzon-2002', 'Summarisability as whether an aggregate view can be correctly derived from precomputed views; formal definition and characterisation', 'Abstract; §1.2; §3.3 (Definition 6, Theorem 1)'],
-        ['pedersen-jensen-2001', 'Non-summarisable data give wrong results from lower-level aggregates; distributive functions and strict, onto, covering hierarchies', 'Complex multidimensional data'],
+        ['hurtado-mendelzon-2002', 'Summarisability as whether an aggregate view can be correctly derived from precomputed views; formal definition and characterisation', '§3.3', 'defines'],
+        ['pedersen-jensen-2001', 'Non-summarisable data give wrong results from lower-level aggregates; distributive functions and strict, onto, covering hierarchies', 'Complex multidimensional data', 'defines'],
       ],
     },
 
@@ -480,9 +480,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['few-2004', 'Definition; defined by display and purpose, not information type; supporting attributes; drill-down optional', 'Dashboard differences; Additional characteristics'],
+        ['few-2004', 'Definition; defined by display and purpose, not information type; supporting attributes; drill-down optional', 'A Working Definition', 'defines'],
         ['kitchin-2015', 'Dashboards collect and display indicators through a common graphic interface; they frame rather than mirror', 'Real-time dashboards; Governing the city'],
-        ['bach-2022', 'Against a strict definition; curated dashboards and data collections', '§2.1; §5.1; §8'],
+        ['bach-2022', 'Against a strict definition; curated dashboards and data collections', '§2.1'],
       ],
     },
     {
@@ -516,9 +516,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4'],
+        ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4', 'defines'],
         ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'Introduction; history sidebar; Cubes'],
-        ['codd-1993', 'Defines the OLAP category as dynamic multidimensional enterprise analysis; evaluates a commercial product', 'Introduction'],
+        ['codd-1993', 'Defines the OLAP category as dynamic multidimensional enterprise analysis; evaluates a commercial product', 'Introduction', 'defines'],
       ],
     },
     {
@@ -551,7 +551,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['gray-1997', 'Defines the data cube operator and structure; super-aggregates and the ALL value; size', 'Abstract; §3; §3.3; §5'],
+        ['gray-1997', 'Defines the data cube operator and structure; super-aggregates and the ALL value; size', 'Abstract; §3; §3.3; §5', 'defines'],
         ['pedersen-jensen-2001', 'Cubes generalise spreadsheets to many dimensions; cells, facts, and measures; sparsity; practical pre-aggregation', 'Cubes; Facts; sidebar Achieving Fast Query Response Time'],
       ],
     },
@@ -581,9 +581,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Drill-down as decreasing the level of aggregation; the converse of rollup', '§1; §4'],
-        ['pedersen-jensen-2001', 'Drill-down and roll-up as inverse operations along hierarchies; drill-across', 'Querying'],
-        ['gray-1997', 'Going down the levels of a report is drilling down', '§2'],
+        ['chaudhuri-dayal-1997', 'Drill-down as decreasing the level of aggregation; the converse of rollup', '§1; §4', 'defines'],
+        ['pedersen-jensen-2001', 'Drill-down and roll-up as inverse operations along hierarchies; drill-across', 'Querying', 'defines'],
+        ['gray-1997', 'Going down the levels of a report is drilling down', '§2', 'defines'],
         ['few-2004', 'Drill-down from a dashboard is common but not required', 'Additional characteristics'],
       ],
     },
@@ -614,9 +614,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Rollup as increasing the level of aggregation by a further group-by; roll-up from partial aggregates depends on the function', '§1; §4; §6 (materialised views)'],
-        ['pedersen-jensen-2001', 'Rolling up to the top value omits the dimension; city to country example; summarisability', 'Querying; Complex multidimensional data'],
-        ['gray-1997', 'Going up the levels of a report is rolling up; subtotals', '§2'],
+        ['chaudhuri-dayal-1997', 'Rollup as increasing the level of aggregation by a further group-by; roll-up from partial aggregates depends on the function', '§1; §4; §6 (materialised views)', 'defines'],
+        ['pedersen-jensen-2001', 'Rolling up to the top value omits the dimension; city to country example; summarisability', 'Querying', 'defines'],
+        ['gray-1997', 'Going up the levels of a report is rolling up; subtotals', '§2', 'defines'],
       ],
     },
     {
@@ -643,8 +643,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Slice and dice as selection and projection, reducing dimensionality for selected values of other dimensions', '§1; §4'],
-        ['pedersen-jensen-2001', 'Slice-and-dice queries make selections to reduce a cube', 'Querying'],
+        ['chaudhuri-dayal-1997', 'Slice and dice as selection and projection, reducing dimensionality for selected values of other dimensions', '§1; §4', 'defines'],
+        ['pedersen-jensen-2001', 'Slice-and-dice queries make selections to reduce a cube', 'Querying', 'defines'],
       ],
     },
     {
@@ -676,9 +676,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Pivot as re-orienting the multidimensional view; values become row and column headers', '§1; §4'],
-        ['gray-1997', 'The pivot operator transposes a spreadsheet; N times M columns', '§2'],
-        ['pedersen-jensen-2001', 'Rotating a cube to group by other dimensions; how many dimensions a view shows', 'Querying; Cubes'],
+        ['chaudhuri-dayal-1997', 'Pivot as re-orienting the multidimensional view; values become row and column headers', '§1; §4', 'defines'],
+        ['gray-1997', 'The pivot operator transposes a spreadsheet; N times M columns', '§2', 'defines'],
+        ['pedersen-jensen-2001', 'Rotating a cube to group by other dimensions; how many dimensions a view shows', '| uses \'rotating a cube\'; pivot table only mentioned'],
       ],
     },
 
@@ -712,7 +712,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Visualisation as a life cycle step and its definition; exploratory, evaluative, and explanatory types; limits of human processing', '§5.3; §5.4.4; §3.3.5'],
+        ['nist-sp-1500-1r2-2019', 'Visualisation as a life cycle step and its definition; exploratory, evaluative, and explanatory types; limits of human processing', '| visualization introduced in §5.4.4 as a step; only exploratory and explanatory types are defined'],
       ],
     },
     {
@@ -741,8 +741,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['cleveland-mcgill-1986', 'Encoding by the graph maker and decoding by the viewer as graphical perception; ranking of six basic judgements', '§1; Table 1; Abstract'],
-        ['heer-bostock-2010', 'Visual variables such as position, length, area, shape, and colour as visual encodings; replication; separable and integral dimensions', 'Graphical perception; Experiment 1A'],
-        ['wickham-2010', 'Aesthetics and the mapping from data to aesthetics controlled by scales; components of the layered grammar; local scaling of facets', 'Abstract; §2; §3.2'],
+        ['heer-bostock-2010', 'Visual variables such as position, length, area, shape, and colour as visual encodings; replication; separable and integral dimensions', 'Graphical perception'],
+        ['wickham-2010', 'Aesthetics and the mapping from data to aesthetics controlled by scales; components of the layered grammar; local scaling of facets', '§2; §3 scales', 'defines'],
       ],
     },
     {
@@ -772,8 +772,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Exploratory visualisation defined as browsing original data sets to understand distributions; summarising large data; interactive exploratory discovery', '§5.4.4; §5.3'],
-        ['shneiderman-1996', 'Visual information-seeking mantra: overview first, zoom and filter, then details on demand; only a starting point', 'Abstract; §2'],
+        ['nist-sp-1500-1r2-2019', 'Exploratory visualisation defined as browsing original data sets to understand distributions; summarising large data; interactive exploratory discovery', '§5.4.4', 'defines'],
+        ['shneiderman-1996', 'Visual information-seeking mantra: overview first, zoom and filter, then details on demand; only a starting point', '| does not define the term'],
       ],
     },
     {
@@ -801,9 +801,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Explanatory visualisation defined; communicating probabilistic accuracy; formerly called information visualisation', '§5.4.4'],
+        ['nist-sp-1500-1r2-2019', 'Explanatory visualisation defined; communicating probabilistic accuracy; formerly called information visualisation', '§5.4.4', 'defines'],
         ['segel-heer-2010', 'Narrative visualisation; seven genres; author-driven and reader-driven balance', 'Abstract; §1; §4'],
-        ['shneiderman-1996', 'Information visualisations as interfaces for information seeking', 'Abstract; §1'],
+        ['shneiderman-1996', 'Information visualisations as interfaces for information seeking', '| does not define the term'],
       ],
     },
 
@@ -905,7 +905,7 @@ export const content: DomainContent = {
       sources: [
         ['zhou-hansen-2016', 'Colour map defined as a mapping from data values to colours; Brewer’s qualitative, binary, sequential, and diverging schemes; order and uniformity criteria; no single best colour map', '§1; §3.1; §3.3'],
         ['moreland-2009', 'The mapping of numbers to colours and the viewer’s reverse mapping; problems of the rainbow map; diverging maps with two colour components through an unsaturated midpoint', '§1; §2.1; §4'],
-        ['crameri-2020', 'Perceptual uniformity and order; classes of colour map; choosing a class from the data; colour-vision deficiency; the colour bar', 'pp. 1 to 2 and 5 to 6 (The importance of colour to prevent data distortion); Figs. 5 and 6'],
+        ['crameri-2020', 'Perceptual uniformity and order; classes of colour map; choosing a class from the data; colour-vision deficiency; the colour bar', 'pp. 1 to 2, 5 to 6'],
       ],
     },
     // AB.AF
@@ -935,7 +935,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['tradecraft-2009', 'Purposes of structured analytic techniques; diagnostic, contrarian, and imaginative thinking groups and their techniques; no guarantee of accuracy', 'Front matter; Introduction; How to use these techniques; Contents'],
+        ['tradecraft-2009', 'Purposes of structured analytic techniques; diagnostic, contrarian, and imaginative thinking groups and their techniques; no guarantee of accuracy', 'Front matter; Introduction; How to use these techniques; Contents', 'defines'],
         ['mandel-tetlock-2018', 'The techniques as judgement-support methods analysts self-apply to debias judgements; spread by endorsement; loosely defined steps and inconsistency', 'pp. 1 to 3'],
         ['dhami-2019', 'The techniques help analysts think critically and avoid cognitive bias; ACH-trained analysts less consistent than untrained ones', 'Summary; §1; §6.1'],
       ],

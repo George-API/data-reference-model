@@ -31,7 +31,7 @@ export const content: DomainContent = {
       sources: [
         ['iso-iec-27000-2026', 'Information security as preservation of confidentiality, integrity, and availability; the three properties defined', 'cl. 3.1 to 3.4', 'defines'],
         ['nist-sp-800-53r5-2020', 'Information security, after OMB A-130, as protection from unauthorised access, use, disclosure, disruption, modification, or destruction; availability', 'App. A, information security; availability', 'defines'],
-        ['fips-199-2004', 'The three security objectives, what a loss of each means, and impact levels rated per objective', '§3 Security objectives; Potential impact'],
+        ['fips-199-2004', 'The three security objectives, what a loss of each means, and impact levels rated per objective', '§3 Security objectives; Potential impact', 'defines'],
       ],
     },
     {
@@ -97,7 +97,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines data integrity; integrity authentication by authentication code or digital signature', '§2.1, Data integrity; Integrity authentication', 'defines'],
         ['nist-sp-800-53r5-2020', 'Integrity as guarding against improper modification or destruction (FISMA); hash functions and WORM storage as integrity mechanisms', 'App. A, integrity; SC-8(1); SC-28', 'defines'],
-        ['iso-iec-27000-2026', 'Defines integrity as the property of accuracy and completeness', 'cl. 3.3'],
+        ['iso-iec-27000-2026', 'Defines integrity as the property of accuracy and completeness', 'cl. 3.3', 'defines'],
         ['fips-199-2004', 'A loss of integrity is the unauthorised modification or destruction of information', '§3 Security objectives', 'defines'],
       ],
     },
@@ -134,7 +134,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-12-02',
       sources: [
-        ['fips-199-2004', 'Security categories based on potential impact; per-objective impact levels; the SC notation; information types', '§3, incl. footnote 1; Security categorization applied to information types'],
+        ['fips-199-2004', 'Security categories based on potential impact; per-objective impact levels; the SC notation; information types', '§3, incl. footnote 1; Security categorization applied to information types', 'defines'],
         ['nist-sp-800-53r5-2020', 'Defines security categorization as determining the security category for information or a system', 'App. A, security categorization', 'defines'],
         ['iso-iec-27002-2022', 'Controls titled Classification of information and Labelling of information (contents only read)', 'Contents, 5.12, 5.13'],
       ],
@@ -197,7 +197,7 @@ export const content: DomainContent = {
       sources: [
         ['iso-iec-27002-2022', 'Defines access control', 'cl. 3.1.1', 'defines'],
         ['nist-sp-800-53r5-2020', 'Access control as granting or denying requests (FIPS 201-2); access enforcement between subjects and objects at system and application level', 'App. A, access control; AC-3', 'defines'],
-        ['nist-sp-800-162-2014', 'Access lists, roles, and attribute-based policies compared; difficulty of updating list and role implementations', '§2'],
+        ['nist-sp-800-162-2014', 'Access lists, roles, and attribute-based policies compared; difficulty of updating list and role implementations', 'Â§2 (text under Understanding ABAC: access control/authorization = decision to permit or deny)', 'defines'],
       ],
     },
     {
@@ -269,7 +269,7 @@ export const content: DomainContent = {
         ['nist-sp-800-53r5-2020', 'Defines authorization (CNSSI 4009) and authorization to operate; AC-3 enforces approved authorizations', 'App. A, authorization; authorization to operate; AC-3', 'defines'],
         ['nist-sp-800-57p1r5-2020', 'Authorization as access privileges that convey an official sanction', '§2.1, Authorization', 'defines'],
         ['iso-iec-27002-2022', 'A control titled Access rights (contents only read)', 'Contents, 5.18'],
-        ['nist-sp-800-162-2014', 'Failure to revoke access leads to users accumulating privileges', '§2'],
+        ['nist-sp-800-162-2014', 'Failure to revoke access leads to users accumulating privileges', '§2', 'defines'],
       ],
     },
     {
@@ -333,7 +333,7 @@ export const content: DomainContent = {
       sources: [
         ['ferraiolo-kuhn-1992', 'Role-based control as non-discretionary access control; roles as sets of transactions; least privilege and separation of duty', '§3 Formal description of RBAC; Abstract; §2; §§4 to 6', 'defines'],
         ['nist-sp-800-53r5-2020', 'Defines role-based access control, with role hierarchies', 'App. A, role-based access control', 'defines'],
-        ['nist-sp-800-162-2014', 'A role as a subject attribute; reduced need for access lists; role explosion', '§2; §2.1'],
+        ['nist-sp-800-162-2014', 'A role as a subject attribute; reduced need for access lists; role explosion', 'Â§2 (RBAC paragraph)', 'defines'],
       ],
     },
     {
@@ -458,7 +458,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines cryptographic key, symmetric, public, and private keys, data-encryption and key-encrypting keys, and cryptoperiod', '§2.1, Cryptographic key; §5.3', 'defines'],
-        ['nist-sp-800-88r2-2025', 'Key-encryption key; keys escrowed, backed up, or stored elsewhere', 'App. A; §3.2.5'],
+        ['nist-sp-800-88r2-2025', 'Key-encryption key; keys escrowed, backed up, or stored elsewhere', 'App. A'],
       ],
     },
     {
@@ -488,7 +488,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines key management, key management system, key states, key update, and key wrapping', '§2.1, Key management; Key-management system', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Key establishment and management requirements', 'SC-12; SC-28(3)'],
+        ['nist-sp-800-53r5-2020', 'Key establishment and management requirements', 'SC-12'],
         ['nist-sp-800-88r2-2025', 'Key copies to account for when keys are destroyed', '§3.2.5'],
       ],
     },
@@ -592,7 +592,7 @@ export const content: DomainContent = {
         ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19', 'defines'],
         ['iso-iec-20889-2018', 'Classifies de-identification techniques and their applicability for reducing re-identification risk', 'cl. 1'],
         ['iso-iec-27559-2022', 'Framework for identifying and mitigating re-identification risks of de-identified data', 'cl. 1'],
-        ['nist-sp-800-226-2025', 'Differential privacy as a definition, unlike de-identification techniques', '§1.2'],
+        ['nist-sp-800-226-2025', 'Differential privacy as a definition, unlike de-identification techniques', '§1.2', 'defines'],
       ],
     },
     {
@@ -657,7 +657,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['iso-iec-29100-2024', 'Defines anonymity, anonymization, and anonymized data', 'cl. 3.2, 3.3', 'defines'],
-        ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2; App. C'],
+        ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2', 'defines'],
         ['eu-gdpr-2016', 'Means reasonably likely to be used; anonymous information outside the regulation', 'Recital 26'],
       ],
     },
@@ -720,7 +720,7 @@ export const content: DomainContent = {
       sources: [
         ['sweeney-2002', 'Defines k-anonymity; generalised example table; attacks', 'Definition 3; §4.1 to §4.3', 'defines'],
         ['nist-sp-800-188-2023', 'Defines k-anonymity and l-diversity; reversibility in some instances', 'App. C', 'after:sweeney-2002'],
-        ['nist-sp-800-226-2025', 'Releases that are not differentially private cannot bound privacy risk', '§1.2'],
+        ['nist-sp-800-226-2025', 'Releases that are not differentially private cannot bound privacy risk', '| term not found in the text read'],
       ],
     },
     {
@@ -778,7 +778,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['eu-gdpr-2016', 'Legal definition of personal data and identifiability; means reasonably likely to be used', 'Art. 4(1); Recital 26', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Defines personally identifiable information (OMB A-130)', 'App. A, personally identifiable information'],
+        ['nist-sp-800-53r5-2020', 'Defines personally identifiable information (OMB A-130)', 'App. A Glossary, personally identifiable information', 'defines'],
         ['nist-sp-800-188-2023', 'Defines personally identifiable information (A-130) and personal data (ISO/TS 25237)', 'App. C', 'defines'],
       ],
     },
@@ -948,7 +948,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['nist-sp-800-53r5-2020', 'Defines privacy impact assessment (OMB A-130); when required; analysis and document', 'App. A, privacy impact assessment; RA-8', 'defines'],
-        ['iso-iec-29134-2023', 'Guidelines for the assessment process and the report', 'cl. 1'],
+        ['iso-iec-29134-2023', 'Guidelines for the assessment process and the report', 'Introduction (first paragraph); cl. 1 only gives scope', 'defines'],
         ['eu-gdpr-2016', 'Data protection impact assessment: when required and minimum content', 'Art. 35(1), 35(7)'],
       ],
     },

@@ -23,16 +23,16 @@ export const content: DomainContent = {
         'A customer address list can be fit for a regional sales report that counts customers by city, yet unfit for posting parcels. Posting needs every house number and postcode to be correct; the report needs only the city.',
       watchOut:
         'Fact: the standards and the research define quality relative to requirements, not as a fixed score. Fact: Pipino, Lee, and Wang warn that a single aggregate quality index rests on subjective weights and mixes scale types. Fact: the UK Government framework notes that dimensions trade off against each other, so perfect quality may not be reachable. Inference: an organisation-wide quality score hides which use is failing. Opinion: treat a claim that data are simply good or bad as incomplete until the use is stated.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [],
       foundation: true,
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['wang-strong-1996', 'Defines data quality as data that are fit for use by data consumers', 'Related research'],
+        ['wang-strong-1996', 'Defines data quality as data that are fit for use by data consumers', 'Related research', 'defines'],
         ['taleb-2021', 'Data quality as fitness for use, or the capability of data to satisfy stated and implied needs, after its references [20] and [21]', 'Data quality, quality dimensions, and metrics'],
         ['iso-8000-2-2022', 'Quality as the conformance of characteristics to requirements; data can be of high quality for one purpose and not another (the term entry 3.8.1 was not opened)', 'Introduction'],
-        ['gov-uk-dqf-2020', 'Data quality as fitness for purpose; dimensions can trade off', 'Why do we need a data quality framework?; User needs and trade-offs'],
+        ['gov-uk-dqf-2020', 'Data quality as fitness for purpose; dimensions can trade off', 'Why do we need a data quality framework?', 'defines'],
         ['pipino-2002', 'Limits of a single aggregate data quality index', 'Assessments in practice'],
       ],
     },
@@ -54,7 +54,7 @@ export const content: DomainContent = {
         'A school records an emergency contact number for each student. Completeness asks whether every student has one. Validity asks whether each is a well-formed phone number. Accuracy asks whether it reaches the right parent. Timeliness asks whether a change is recorded within the agreed two days.',
       watchOut:
         'Fact: there is no single agreed list. DAMA UK notes that even quality professionals do not agree on the key dimensions, and ISO/IEC 25012, ISO/IEC 5259-2, and DAMA UK each list different ones (validity and uniqueness are DAMA UK dimensions, not ISO/IEC 25012 characteristics). Fact: ISO/IEC 25012 conformance requires each of its characteristics to be addressed, or a mapping from your own categories to them. Inference: map whatever list you use to one reference model, so results stay comparable. DAMA UK also warns not to confuse the quality sense with a data warehouse dimension.',
-      authority: 'established',
+      authority: 'standard',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -68,13 +68,13 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['wang-strong-1996', 'Defines a dimension as a set of attributes that represent a single aspect of data quality; four categories', 'Related research; Toward a hierarchical framework'],
+        ['wang-strong-1996', 'Defines a dimension as a set of attributes that represent a single aspect of data quality; four categories', 'Related research', 'defines'],
         ['ehrlinger-woss-2022', 'Each dimension refers to a specific aspect of the quality of data', '§2.2'],
-        ['dama-uk-dqd-2013', 'A dimension as a feature of data measured or assessed against defined standards; six core dimensions; weighting; homonym warning', 'pp. 3, 5, 7'],
+        ['dama-uk-dqd-2013', 'A dimension as a feature of data measured or assessed against defined standards; six core dimensions; weighting; homonym warning', 'p. 3', 'defines'],
         ['iso-iec-25012-2008', 'Names them data quality characteristics; conformance needs each addressed or mapped', 'cl. 1, 2'],
         ['iso-iec-5259-2-2024', 'Characteristics grouped by point of view, and additional characteristics for analytics and ML', 'Contents, §6.2 to §6.5'],
         ['iso25000-25012', 'Secondary: a third-party page quoting ISO/IEC 25012 on inherent and system-dependent points of view', 'Inherent and system dependent data quality'],
-        ['w3c-dqv-2016', 'A dimension as a quality-related characteristic of a dataset relevant to the consumer, with one or more metrics', '§3, §4.3'],
+        ['w3c-dqv-2016', 'A dimension as a quality-related characteristic of a dataset relevant to the consumer, with one or more metrics', '§3', 'defines'],
       ],
     },
     {
@@ -92,7 +92,7 @@ export const content: DomainContent = {
         'A European school admits children who are five by 31 August. A parent writes a date of birth month first, the school reads it day first, and a child who is too young is admitted. The value was a valid date, but it was not accurate.',
       watchOut:
         'Fact: authorities draw the line with validity differently. ISO/IEC 25012 includes syntactic accuracy within accuracy; DAMA UK treats conformance to syntax as validity, and says values must be valid to be accurate. State which reading a measure uses. Fact: the UK Government framework warns not to confuse accuracy with completeness: a field can be filled and wrong. Fact: DAMA UK notes that data can be consistent without being accurate: two systems can agree on the same wrong value. Inference: checks that run only inside the data, such as format or cross-field rules, show validity or consistency, not accuracy. Fact: DAMA UK notes that accuracy decays with time, which links it to timeliness.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -108,11 +108,11 @@ export const content: DomainContent = {
       sources: [
         ['wang-strong-1996', 'Accuracy as the extent to which data are correct, reliable, and certified free of error', 'Appendix D1'],
         ['ehrlinger-woss-2022', 'Accuracy as the closeness between an information system and the part of the real world it models, after Batini and Scannapieco', '§2.2.1'],
-        ['schelter-2018', 'Accuracy as the correctness of the data, measured as syntactic and semantic accuracy', '§2'],
-        ['dama-uk-dqd-2013', 'Definition; assessed against the real world or trusted reference data; validity as a related dimension; decays with time; date of birth example', 'pp. 5, 10, 12, 13'],
-        ['gov-uk-dqf-2020', 'Accuracy as the degree to which data match reality; completeness not to be confused with accuracy', 'Core data quality dimensions'],
+        ['schelter-2018', 'Accuracy as the correctness of the data, measured as syntactic and semantic accuracy', '§2', 'defines'],
+        ['dama-uk-dqd-2013', 'Definition; assessed against the real world or trusted reference data; validity as a related dimension; decays with time; date of birth example', 'p. 12', 'defines'],
+        ['gov-uk-dqf-2020', 'Accuracy as the degree to which data match reality; completeness not to be confused with accuracy', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
         ['pipino-2002', 'The free-of-error dimension represents data correctness; simple-ratio metric', 'Functional forms: simple ratio'],
-        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definitions of accuracy, syntactic accuracy, and semantic accuracy', 'Accuracy'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definitions of accuracy, syntactic accuracy, and semantic accuracy', 'Accuracy', 'defines'],
       ],
     },
     {
@@ -143,12 +143,12 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['wang-strong-1996', 'Completeness as sufficient breadth, depth, and scope for the task at hand; a contextual dimension', 'Appendix D1; Summary and conclusions'],
-        ['schelter-2018', 'Completeness as the degree to which an entity includes the data required to describe a real-world object; measured only where an attribute applies', '§2'],
-        ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Functional forms: simple ratio'],
-        ['dama-uk-dqd-2013', 'Proportion of stored data against 100% complete; absence of blank values; related to validity and accuracy; school example', 'p. 8'],
-        ['gov-uk-dqf-2020', 'Completeness as the degree to which records are present; not to be confused with accuracy', 'Core data quality dimensions'],
-        ['abedjan-2015', 'Explicit missing data as null or default values; disguised missing values', '§3.4'],
-        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of completeness', 'Completeness'],
+        ['schelter-2018', 'Completeness as the degree to which an entity includes the data required to describe a real-world object; measured only where an attribute applies', '§2', 'defines'],
+        ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Functional forms: simple ratio', 'defines'],
+        ['dama-uk-dqd-2013', 'Proportion of stored data against 100% complete; absence of blank values; related to validity and accuracy; school example', 'p. 8', 'defines'],
+        ['gov-uk-dqf-2020', 'Completeness as the degree to which records are present; not to be confused with accuracy', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
+        ['abedjan-2015', 'Explicit missing data as null or default values; disguised missing values', '| term not found in the manuscript'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of completeness', 'Completeness', 'defines'],
       ],
     },
     {
@@ -166,7 +166,7 @@ export const content: DomainContent = {
         'A student’s date of birth is 4 March 2014 in the school register and 3 April 2014 in the student database. The two values contradict each other, so at least one is wrong, but the check alone cannot say which.',
       watchOut:
         'Fact: DAMA UK notes that data can be consistent without being valid or accurate: two systems can agree on the same wrong value. Fact: the word is a homonym; transaction and replica consistency in databases mean something else, so qualify it. Inference: a consistency failure shows that something is wrong but not what; resolving it needs a rule for which source is authoritative, which is a master data question (MS.MR).',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -181,12 +181,12 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['ehrlinger-woss-2022', 'Consistency as the violation of semantic rules over data items, after Batini and Scannapieco', '§2.2.3'],
-        ['schelter-2018', 'Consistency as the degree to which a set of semantic rules is violated; intra- and inter-relation constraints', '§2'],
-        ['dama-uk-dqd-2013', 'Absence of difference between representations of a thing; consistency possible without validity or accuracy; school example', 'p. 13'],
+        ['schelter-2018', 'Consistency as the degree to which a set of semantic rules is violated; intra- and inter-relation constraints', '§2', 'defines'],
+        ['dama-uk-dqd-2013', 'Absence of difference between representations of a thing; consistency possible without validity or accuracy; school example', 'p. 13', 'defines'],
         ['pipino-2002', 'Consistency as a simple ratio of violations to checks; referential integrity as an instance', 'Functional forms: simple ratio'],
-        ['gov-uk-dqf-2020', 'Consistency as values that do not contradict other values for the same entity', 'Core data quality dimensions'],
+        ['gov-uk-dqf-2020', 'Consistency as values that do not contradict other values for the same entity', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
         ['wang-strong-1996', 'Representational consistency as a separate representational dimension', 'Appendix D1'],
-        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of consistency, within one entity and across comparable entities', 'Consistency'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of consistency, within one entity and across comparable entities', 'Consistency', 'defines'],
       ],
     },
     {
@@ -204,7 +204,7 @@ export const content: DomainContent = {
         'A parent gives a new emergency contact number on 1 June, and the school enters it on 4 June. The agreed limit for changes is two days, so the three-day delay breaches the timeliness requirement.',
       watchOut:
         'Fact: authorities differ. Wang and Strong, and Batini and Scannapieco as cited by Ehrlinger and Wöß, make timeliness relative to the task; DAMA UK frames it against a required point in time and measures delay. Inference: keep timeliness apart from currency, since data can be fully up to date and still arrive too late for a decision. Fact: DAMA UK relates timeliness to accuracy, because accuracy decays with time.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -220,9 +220,9 @@ export const content: DomainContent = {
       sources: [
         ['wang-strong-1996', 'Timeliness as the extent to which the age of the data is appropriate for the task at hand', 'Appendix D1'],
         ['ehrlinger-woss-2022', 'Timeliness as how current the data are for the task at hand, after Batini and Scannapieco', '§2.2.4'],
-        ['pipino-2002', 'Timeliness relative to the task; the currency and volatility measure of Ballou and colleagues', 'Functional forms: min or max operation'],
-        ['dama-uk-dqd-2013', 'Data representing reality from the required point in time; measured as a time difference; related to accuracy', 'p. 10'],
-        ['gov-uk-dqf-2020', 'Timeliness as an accurate reflection of the period represented; lag suited to the use', 'Core data quality dimensions'],
+        ['pipino-2002', 'Timeliness relative to the task; the currency and volatility measure of Ballou and colleagues', 'Functional forms: min or max operation', 'defines'],
+        ['dama-uk-dqd-2013', 'Data representing reality from the required point in time; measured as a time difference; related to accuracy', 'p. 10', 'defines'],
+        ['gov-uk-dqf-2020', 'Timeliness as an accurate reflection of the period represented; lag suited to the use', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
       ],
     },
     {
@@ -255,9 +255,9 @@ export const content: DomainContent = {
       lifecycle: ['store', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Null as a condition where a value of an attribute is not applicable or not known for an entity instance; the clear-window example', '§2.45; §3.4.1'],
-        ['abiteboul-hull-vianu-1995', 'Null values for unknown values; nonexisting and no-information nulls', 'ch. 19, §19.1 and §19.5 (Other nulls in brief)'],
-        ['iso-iec-9075-1992', 'Supporting only (draft text): null value as a special value, or mark, that indicates the absence of any data value; one null in every data type', '§3.1.3 r); §4.1'],
+        ['fips-184-1993', 'Null as a condition where a value of an attribute is not applicable or not known for an entity instance; the clear-window example', '§2.45', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Null values for unknown values; nonexisting and no-information nulls', 'ch. 19, §19.1'],
+        ['iso-iec-9075-1992', 'Supporting only (draft text): null value as a special value, or mark, that indicates the absence of any data value; one null in every data type', '§3.1.3 r); §4.1', 'defines'],
         ['libkin-peterfreund-2023', 'Three-valued logic and the different treatments of nulls in conditions, constraints, and grouping', '§1'],
         ['dama-uk-dqd-2013', 'Completeness measured as the absence of blank (null or empty string) values', 'p. 8'],
       ],
@@ -277,7 +277,7 @@ export const content: DomainContent = {
         'For an emergency contact field, a completeness measure is one minus the share of blank values: 6 blanks in 300 records gives 0.98. With a threshold of 0.99 for that field, the data fail for this use, although most records are fine.',
       watchOut:
         'Fact: ISO/IEC 25024 deliberately sets no ranges or grades, because acceptable values depend on the system and its users; thresholds are always local. Fact: Pipino, Lee, and Wang find that objective measures can disagree with users’ subjective assessments, and recommend running both and investigating the gap. Inference: a measure that is easy to compute, such as a count of nulls, can stand in for a dimension it only partly covers. Fact: ISO/IEC 25024 speaks of measures where many authors, such as Ehrlinger and Wöß, speak of metrics. Opinion: the difference is one of wording, so this entry treats the two as one concept.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -290,8 +290,8 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dqv-2016', 'A metric gives a procedure for measuring a dimension; a measurement evaluates a data set against a metric', '§3, §4.1, §4.2'],
-        ['ehrlinger-woss-2022', 'A metric maps a dimension to a numerical value', '§1, §2.2'],
+        ['w3c-dqv-2016', 'A metric gives a procedure for measuring a dimension; a measurement evaluates a data set against a metric', '§3 (Metric)', 'defines'],
+        ['ehrlinger-woss-2022', 'A metric maps a dimension to a numerical value', '§2.2'],
         ['pipino-2002', 'Simple ratio, min or max, and weighted average; subjective and objective assessments', 'Functional forms; Assessments in practice'],
         ['iso-iec-25024-2015', 'A basic set of measures for each characteristic; no ranges or grades defined', 'cl. 1'],
         ['dama-uk-dqd-2013', 'Dimension thresholds and weights chosen by business context', 'p. 5'],
@@ -311,7 +311,7 @@ export const content: DomainContent = {
         'A sign-up form pre-fills the date of birth with 1 January. Months later, 9% of customers appear to share that birthday, far above the 0.3% expected, and an age analysis that treats those dates as real is skewed.',
       watchOut:
         'Fact: Pearson names the lack of standard codes for missing data as one of the leading causes. Fact: Hua and Pei note that disguised missing data can bias statistics, hypothesis tests, correlation analyses, and regressions, and that a data set widely used in machine learning studies was presumed complete though it contains them. Fact: some records that carry the disguise value are true: some people are born on 1 January. Inference: detection gives candidates, not proof, so confirm with the data’s owners before cleaning. The statistical treatment of the missing values afterwards is ST.SD.',
-      authority: 'emerging',
+      authority: 'established',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -323,9 +323,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['pearson-2006', 'Names disguised missing data: unknown, inapplicable, or unspecified responses encoded as valid data values; lack of standard missing-data codes as a leading cause', 'Abstract'],
-        ['hua-pei-2007', 'Missing values that appear as potentially valid data values; formal definition of a disguised missing entry and disguise value; defaults and January 1 examples; effects on analysis; frequent disguise values', 'Abstract; §1; §2'],
-        ['abedjan-2015', 'Disguised missing values from pre-populated form fields and placeholders such as 99999; detection by unbiased-sample heuristic', '§3.4'],
+        ['pearson-2006', 'Names disguised missing data: unknown, inapplicable, or unspecified responses encoded as valid data values; lack of standard missing-data codes as a leading cause', 'Abstract', 'defines'],
+        ['hua-pei-2007', 'Missing values that appear as potentially valid data values; formal definition of a disguised missing entry and disguise value; defaults and January 1 examples; effects on analysis; frequent disguise values', 'Abstract; §1; §2', 'defines'],
+        ['abedjan-2015', 'Disguised missing values from pre-populated form fields and placeholders such as 99999; detection by unbiased-sample heuristic', '| only a cited reference title'],
       ],
     },
 
@@ -360,9 +360,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['abedjan-2015', 'Profiling as determining metadata about a given data set; single-column statistics and multi-column dependencies', 'Abstract'],
-        ['rahm-do-2000', 'Data profiling as the instance analysis of individual attributes, within the data analysis step of data cleaning', '§3; §3.1'],
-        ['ehrlinger-woss-2022', 'Profiling as collecting metadata about a data set, essential before measurement or monitoring; no sharp line with data mining', '§2.1.1; §3 (requirements catalogue)'],
+        ['abedjan-2015', 'Profiling as determining metadata about a given data set; single-column statistics and multi-column dependencies', 'Abstract; §1', 'defines'],
+        ['rahm-do-2000', 'Data profiling as the instance analysis of individual attributes, within the data analysis step of data cleaning', '§3; §3.1', 'defines'],
+        ['ehrlinger-woss-2022', 'Profiling as collecting metadata about a data set, essential before measurement or monitoring; no sharp line with data mining', '§2.1.1', 'after:abedjan-2015'],
       ],
     },
     {
@@ -429,7 +429,7 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-30r1-2012', 'Root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks', 'Appendix B, Glossary'],
+        ['nist-sp-800-30r1-2012', 'Root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks', 'Appendix B, Glossary (adapted from CNSSI 4009)', 'defines'],
         ['gov-uk-dqf-guidance-2020', 'Root cause analysis applied to data quality: its steps, systemic versus one-off causes, fixing at source; maturity level 2 cleanses rather than fixing root causes', 'Data quality action planning, step 7; Data quality root cause analysis; Data maturity models and quality'],
       ],
     },
@@ -465,8 +465,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-55v1-2024', 'Data validation as the process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and their results', 'Appendix A, Glossary; §3.1.5, Table 3'],
-        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', '§2'],
+        ['nist-sp-800-55v1-2024', 'Data validation as the process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and their results', 'Appendix A, Glossary', 'defines'],
+        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', 'Â§1 Introduction (also Abstract)', 'defines'],
         ['schelter-2018', 'Declarative quality checks as unit tests for data, raising errors or warnings', 'Abstract; §1; §3.1'],
         ['breck-2019', 'Validation against a schema of expectations; the -1 example; ignored alerts; statistical tests too sensitive', '§1'],
       ],
@@ -502,7 +502,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['ehrlinger-woss-2022', 'Data quality monitoring as the ongoing measurement of data quality, separate from data monitoring; no established definition; automation limited to syntactic and semantic aspects', '§2.1.4'],
-        ['taleb-2021', 'Quality monitoring as a continuous quality control process that closes the quality management loop', 'Big data quality management framework: Quality monitoring (p. 31)'],
+        ['taleb-2021', 'Quality monitoring as a continuous quality control process that closes the quality management loop', 'Quality monitoring', 'defines'],
         ['schelter-2018', 'Anomaly detection on the time series of data quality metrics; the three standard deviations example', 'Abstract; §3.1'],
         ['gov-uk-dqf-2020', 'Data subject to change should be regularly monitored to ensure it stays fit for purpose', 'The data lifecycle'],
       ],
@@ -537,9 +537,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['webb-2016', 'Covariate drift, commonly called virtual concept drift, as a change over time in the distribution of the non-class attributes P(X)', '§4.2.2'],
+        ['webb-2016', 'Covariate drift, commonly called virtual concept drift, as a change over time in the distribution of the non-class attributes P(X)', '§4.2.2 Covariate Drift', 'defines'],
         ['lu-2020', 'A change in P(X) with P(y|X) unchanged as one source of concept drift (virtual drift); concept drift as any change in the joint distribution', '§2.1'],
-        ['breck-2019', 'Drift between consecutive batches checked with distribution distances; some drift always expected; chi-squared test too sensitive', '§1; §4; Appendix B'],
+        ['breck-2019', 'Drift between consecutive batches checked with distribution distances; some drift always expected; chi-squared test too sensitive', '§4; App. B'],
       ],
     },
 
@@ -576,11 +576,11 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['rahm-do-2000', 'Data cleaning, cleansing, or scrubbing as detecting and removing errors and inconsistencies to improve quality; problem classes; phases; cleaning transformations', '§1; §2; §3; §3.3'],
+        ['rahm-do-2000', 'Data cleaning, cleansing, or scrubbing as detecting and removing errors and inconsistencies to improve quality; problem classes; phases; cleaning transformations', '§1; §2; §3; §3.3', 'defines'],
         ['ehrlinger-woss-2022', 'Cleansing as correcting erroneous data or data glitches, after Dasu and Johnson; automated cleansing can insert new errors', '§2.1.3'],
         ['gov-uk-dqf-guidance-2020', 'Cleansing rather than fixing root causes at maturity level 2 of a quoted model', 'Data maturity models and quality'],
         ['christen-2012-tkde', 'Data cleaning and data cleansing listed as names used for record linkage', '§1'],
-        ['winkler-2006', 'Record linkage also referred to as data cleaning', 'Abstract; §2'],
+        ['winkler-2006', 'Record linkage also referred to as data cleaning', '| says record linkage is also called data cleaning; no definition of data cleansing'],
       ],
     },
     {
@@ -611,10 +611,10 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['elmagarmid-2007', 'Data standardisation as standardising field values to a specific content format; parsing; part of data preparation before duplicate detection', '§2'],
-        ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', '§3.3'],
-        ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '§3.2'],
-        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '§3.1.5, Table 3; Appendix A'],
+        ['elmagarmid-2007', 'Data standardisation as standardising field values to a specific content format; parsing; part of data preparation before duplicate detection', '§2', 'defines'],
+        ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', 'Â§3.3 (Standardization bullet)', 'defines'],
+        ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '| describes name and address standardisation within record linkage'],
+        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '| unit-based standardisation mentioned, no definition'],
       ],
     },
     {
@@ -652,10 +652,10 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', '§1; §2'],
-        ['getoor-2012', 'Entity resolution as extracting, matching, and resolving entity mentions; its other names', '§1'],
-        ['christen-2012-tkde', 'The record linkage process from cleaning and standardisation to indexing, comparison, classification, clerical review, and evaluation; linkage versus deduplication; names including data cleansing', '§1; §1.1, Fig. 1'],
-        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', 'Abstract; §2'],
+        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', 'Â§1 (duplicate record detection)', 'defines'],
+        ['getoor-2012', 'Entity resolution as extracting, matching, and resolving entity mentions; its other names', 'Abstract; §1', 'defines'],
+        ['christen-2012-tkde', 'The record linkage process from cleaning and standardisation to indexing, comparison, classification, clerical review, and evaluation; linkage versus deduplication; names including data cleansing', 'Abstract; §1', 'defines'],
+        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', '| defines record linkage; entity resolution not used'],
       ],
     },
     {
@@ -684,9 +684,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['christen-2012-tkde', 'Blocking as the traditional indexing technique that splits databases into non-overlapping blocks; blocking keys; quadratic number of pairs', '§1.1'],
-        ['elmagarmid-2007', 'Blocking as subdividing files into mutually exclusive blocks under the assumption that no matches cross blocks; increased false mismatches', '§5.1.1'],
-        ['sadinle-fienberg-2013', 'Partitioning data files into a common set of blocks so that records in different blocks need not be compared', '§2.1'],
+        ['christen-2012-tkde', 'Blocking as the traditional indexing technique that splits databases into non-overlapping blocks; blocking keys; quadratic number of pairs', '§1.1', 'defines'],
+        ['elmagarmid-2007', 'Blocking as subdividing files into mutually exclusive blocks under the assumption that no matches cross blocks; increased false mismatches', 'Â§5.1.1 / blocking passage', 'defines'],
+        ['sadinle-fienberg-2013', 'Partitioning data files into a common set of blocks so that records in different blocks need not be compared', '§2.1', 'defines'],
       ],
     },
     {
@@ -703,7 +703,7 @@ export const content: DomainContent = {
         'A health registry links cancer records to death records. A pair that agrees on surname, date of birth, and postcode scores a weight of 18; a pair that agrees only on surname and year of birth scores 4. With thresholds of 12 and 6, the first is accepted, the second rejected, and pairs scoring between 6 and 12 go to a registrar.',
       watchOut:
         'Fact: Elmagarmid and colleagues note that the Fellegi-Sunter approach dominated the field for more than two decades before supervised and other learning methods spread. Fact: they also describe the common assumption that field agreements are conditionally independent, and Winkler’s use of the EM algorithm when it does not hold. Fact: the model decides each pair on its own; Sadinle and Fienberg generalise it to link several files at once while keeping the links consistent across them. Inference: correlated fields, such as town and postcode, count twice under the independence assumption and inflate weights. Opinion: review a sample of automatic matches, not only the possible matches.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -715,9 +715,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['elmagarmid-2007', 'Probabilistic matching models after Newcombe and Fellegi-Sunter; the reject region and clerical review; conditional independence; dominance for two decades', '§4.2; §4.2.1; §4.2.3; §4.3'],
+        ['elmagarmid-2007', 'Probabilistic matching models after Newcombe and Fellegi-Sunter; the reject region and clerical review; conditional independence; dominance for two decades', '§4.2; §4.2.1; §4.2.3; §4.3', 'defines'],
         ['sadinle-fienberg-2013', 'Fellegi-Sunter likelihood ratios as weights to assign record pairs as matched or unmatched; generalisation to several files; EM estimation', 'Abstract; §1; §6'],
-        ['winkler-2006', 'The Fellegi-Sunter model: M and U, the likelihood ratio as matching weight, the decision rule with clerical review, frequency-based weights', '§3.1'],
+        ['winkler-2006', 'The Fellegi-Sunter model: M and U, the likelihood ratio as matching weight, the decision rule with clerical review, frequency-based weights', '§3.1 Fellegi-Sunter model', 'defines'],
       ],
     },
 
@@ -753,11 +753,11 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['fuerber-hepp-2011', 'Defines a data quality rule as an externally given directive or consensual agreement that defines the content and structure of high-quality data instances and values; executable definitions that identify and measure data quality problems; rule classes; confidence and validity period', 'Abstract; §4.1; §4.2.1'],
-        ['van-der-loo-de-jonge-2021', 'Validation rules as logical restrictions on variables, records, or data sets that should be satisfied before data are used; the age, employment, and unemployed-share rule set; rules as reusable objects with metadata', 'Abstract; §1; §2.1'],
-        ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality rule as one of the specific conditions a data asset must meet to be fit for an intended purpose, defined in one dimension; target as the share that must pass', 'What data quality rules and issues are; Glossary'],
-        ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2'],
-        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', 'Abstract; §1'],
+        ['fuerber-hepp-2011', 'Defines a data quality rule as an externally given directive or consensual agreement that defines the content and structure of high-quality data instances and values; executable definitions that identify and measure data quality problems; rule classes; confidence and validity period', 'Abstract; §4.1', 'defines'],
+        ['van-der-loo-de-jonge-2021', 'Validation rules as logical restrictions on variables, records, or data sets that should be satisfied before data are used; the age, employment, and unemployed-share rule set; rules as reusable objects with metadata', 'Abstract (validation rules)', 'defines'],
+        ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality rule as one of the specific conditions a data asset must meet to be fit for an intended purpose, defined in one dimension; target as the share that must pass', 'What data quality rules and issues are; Glossary', 'defines'],
+        ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2', 'defines'],
+        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', '| proposes discovery of rules; no definition'],
       ],
     },
 
@@ -791,9 +791,9 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '§4.3; §4.4'],
-        ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality issue as a problem with the fitness for purpose of a data asset, identified by its failure to hit a rule target; non-conforming data; targets from importance and impact; performance bands; priority; timescales in measurement cycles', 'What data quality rules and issues are; Set a data quality target; performance bands; issue priority; Glossary'],
-        ['taleb-2021', 'Data quality issues appear when quality requirements are not met on data values, after Fürber and Hepp; source, generation, and process levels', 'Data quality issues (p. 8); Table 4'],
+        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '| models data quality problems and their classes; no explicit definition'],
+        ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality issue as a problem with the fitness for purpose of a data asset, identified by its failure to hit a rule target; non-conforming data; targets from importance and impact; performance bands; priority; timescales in measurement cycles', 'What data quality rules and issues are; Set a data quality target; performance bands; issue priority; Glossary', 'defines'],
+        ['taleb-2021', 'Data quality issues appear when quality requirements are not met on data values, after Fürber and Hepp; source, generation, and process levels', 'Data quality issues', 'defines'],
         ['gov-uk-dqf-guidance-2020', 'For checks that do not meet the data quality rules, a root cause analysis identifies how the errors arose', 'Data quality action planning, step 7'],
       ],
     },
@@ -813,7 +813,7 @@ export const content: DomainContent = {
         'A team preparing a churn model scans a customer table. The age column holds 999 for 2% of customers, the region column holds both “NY” and “New York”, and contract value is text with a currency sign. None breaks a rule the table has, but each is checked with the sales system’s owners before the data are used.',
       watchOut:
         'Fact: the two catalogues differ in scope. Foidl and colleagues count missing and duplicate values as obvious issues rather than smells, and limit smells to single columns; Shome and colleagues include missing values and data set-level smells such as correlated features and imbalanced examples. Fact: Foidl and colleagues propose detecting smells offline, apart from data validation, because smell detection raises many alerts that need human judgement, while validation aims at precise, actionable alerts about real errors. Inference: many smells will prove harmless in context, so a smell count is not a quality score. A data smell is often confused with a data quality issue: a smell is only a suspicion that a latent problem may cause trouble later, while an issue is an established failure to meet a stated requirement.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -825,8 +825,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['foidl-2022', 'Defines data smells as context-independent, data value-based indications of latent data quality issues caused by poor practices that may lead to future problems; New York and 999 examples; 36 smells in three categories; offline detection apart from validation', 'Abstract; §3.1; §3.2; §4.2.1; §6.1'],
-        ['shome-2022', 'Defines data smells as anti-patterns in data sets that indicate early signs of problems or technical debt; 14 smells found in 25 public data sets, in five groups', 'Abstract; §1; §4, Table 4'],
+        ['foidl-2022', 'Defines data smells as context-independent, data value-based indications of latent data quality issues caused by poor practices that may lead to future problems; New York and 999 examples; 36 smells in three categories; offline detection apart from validation', 'Abstract; §3.1; §3.2; §4.2.1; §6.1', 'defines'],
+        ['shome-2022', 'Defines data smells as anti-patterns in data sets that indicate early signs of problems or technical debt; 14 smells found in 25 public data sets, in five groups', '§1', 'defines'],
       ],
     },
   ],

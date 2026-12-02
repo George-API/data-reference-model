@@ -34,9 +34,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines supervised learning as a model learning to predict explicit (often human-generated) labels or output values; training minimises a loss; classification versus regression', 'Appendix A, "supervised learning"; §2.1.1'],
-        ['goodfellow-2016', 'Supervised learning observes x and an associated y and learns to predict y from x, usually by estimating p(y | x)', '§5.1.3'],
-        ['murphy-2022', 'Learning a mapping from inputs to outputs; "glorified curve fitting"', '§1.2; §1.3'],
+        ['nist-ai-100-2e2025', 'Defines supervised learning as a model learning to predict explicit (often human-generated) labels or output values; training minimises a loss; classification versus regression', 'Â§2.1.1', 'defines'],
+        ['goodfellow-2016', 'Supervised learning observes x and an associated y and learns to predict y from x, usually by estimating p(y | x)', '§5.1.3', 'defines'],
+        ['murphy-2022', 'Learning a mapping from inputs to outputs; "glorified curve fitting"', '§1.2', 'defines'],
         ['iso-iec-23053-2022', 'Supervised machine learning as a named approach (heading read in the preview contents)', 'Contents, §7.2'],
       ],
     },
@@ -65,8 +65,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines self-supervised learning (implicit labels generated from the data; true labels inferred automatically); pre-training; GPT pre-trained by it', 'Appendix A, "self-supervised learning", "pre-training", "generative pre-trained transformer"'],
-        ['murphy-2022', 'Self-supervised learning as an approach to unsupervised learning that creates proxy supervised tasks from unlabelled data', '§1.3.3'],
+        ['nist-ai-100-2e2025', 'Defines self-supervised learning (implicit labels generated from the data; true labels inferred automatically); pre-training; GPT pre-trained by it', 'Appendix A, "self-supervised learning", "pre-training", "generative pre-trained transformer"', 'defines'],
+        ['murphy-2022', 'Self-supervised learning as an approach to unsupervised learning that creates proxy supervised tasks from unlabelled data', '§1.3.3', 'defines'],
         ['iso-iec-23053-2022', 'Self-supervised machine learning as a named approach (heading read in the preview contents)', 'Contents, §7.5'],
       ],
     },
@@ -95,9 +95,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines reinforcement learning as a model optimising its behaviour according to a reward function by interacting with an environment; an agent learning an optimal policy', 'Appendix A, "reinforcement learning"; §2.1.1'],
-        ['sutton-barto-2018', 'Learning how to map situations to actions to maximise a numerical reward signal; trial-and-error search and delayed reward; exploration versus exploitation', '§1.1'],
-        ['murphy-2022', 'An agent learning how to interact with its environment through a policy', '§1.4'],
+        ['nist-ai-100-2e2025', 'Defines reinforcement learning as a model optimising its behaviour according to a reward function by interacting with an environment; an agent learning an optimal policy', 'Appendix A, "reinforcement learning"; §2.1.1', 'defines'],
+        ['sutton-barto-2018', 'Learning how to map situations to actions to maximise a numerical reward signal; trial-and-error search and delayed reward; exploration versus exploitation', '§1', 'defines'],
+        ['murphy-2022', 'An agent learning how to interact with its environment through a policy', '§1.4', 'defines'],
         ['iso-iec-23053-2022', 'Reinforcement machine learning as a named approach (heading read in the preview contents)', 'Contents, §7.6'],
       ],
     },
@@ -126,8 +126,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines fine-tuning as adapting a pre-trained model to specific tasks or a domain by further training on task-specific data; fine-tuning circumvention; RAG changes knowledge without retraining', 'Appendix A, "fine-tuning", "fine-tuning circumvention", "retrieval-augmented generation"'],
-        ['murphy-2022', 'Pre-training then fine-tuning as the two phases of transfer learning; new output layer, other layers updated with a small learning rate', '§19.2; §19.2.1, Figure 19.2'],
+        ['nist-ai-100-2e2025', 'Defines fine-tuning as adapting a pre-trained model to specific tasks or a domain by further training on task-specific data; fine-tuning circumvention; RAG changes knowledge without retraining', 'Appendix A, "fine-tuning", "fine-tuning circumvention", "retrieval-augmented generation"', 'defines'],
+        ['murphy-2022', 'Pre-training then fine-tuning as the two phases of transfer learning; new output layer, other layers updated with a small learning rate', '§19.2.1', 'defines'],
         ['goodfellow-2016', 'Transfer learning: what was learned in one setting is exploited to improve generalisation in another', '§15.2'],
       ],
     },
@@ -156,9 +156,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['goodfellow-2016', 'Defines regularisation as any modification to a learning algorithm intended to reduce its generalisation error but not its training error; strategies in ch. 7', '§5.2.2; ch. 7 introduction and contents (§7.1, §7.4, §7.8, §7.12)'],
-        ['bishop-2006', 'Regularisation as adding a penalty term to the error function to discourage large coefficients and control over-fitting', '§1.1'],
-        ['murphy-2022', 'Regularisation as adding a complexity penalty to the empirical risk, weighted by a regularisation parameter', '§4.5'],
+        ['goodfellow-2016', 'Defines regularisation as any modification to a learning algorithm intended to reduce its generalisation error but not its training error; strategies in ch. 7', '§5.2.2; ch. 7 introduction and contents (§7.1, §7.4, §7.8, §7.12)', 'defines'],
+        ['bishop-2006', 'Regularisation as adding a penalty term to the error function to discourage large coefficients and control over-fitting', '§1.1', 'defines'],
+        ['murphy-2022', 'Regularisation as adding a complexity penalty to the empirical risk, weighted by a regularisation parameter', '| describes regularisation as a penalty or prior; no matching definition'],
       ],
     },
 
@@ -188,9 +188,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines unsupervised learning as a model learning based on patterns in unlabelled data, such as learning to cluster or group data points', 'Appendix A, "unsupervised learning"; §2.1.1'],
-        ['goodfellow-2016', 'Unsupervised algorithms learn useful properties of the structure of a data set, often its probability distribution', '§5.1.3'],
-        ['murphy-2022', 'Fitting an unconditional model p(x); unsupervised output is very hard to evaluate without ground truth', '§1.3; §1.3.4'],
+        ['nist-ai-100-2e2025', 'Defines unsupervised learning as a model learning based on patterns in unlabelled data, such as learning to cluster or group data points', 'Appendix A, "unsupervised learning"; §2.1.1', 'defines'],
+        ['goodfellow-2016', 'Unsupervised algorithms learn useful properties of the structure of a data set, often its probability distribution', '§5.1.3', 'defines'],
+        ['murphy-2022', 'Fitting an unconditional model p(x); unsupervised output is very hard to evaluate without ground truth', '§1.3', 'defines'],
         ['iso-iec-23053-2022', 'Unsupervised machine learning as a named approach (heading read in the preview contents)', 'Contents, §7.3'],
       ],
     },
@@ -221,8 +221,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['james-isl-2023', 'Clustering as a broad set of techniques for finding subgroups so that observations within a group are similar; dendrogram; practical issues', '§12.4 introduction; §12.4.3'],
-        ['murphy-2022', 'Clustering as a very common form of unsupervised learning, from data points or pairwise dissimilarities', '§21.1'],
-        ['bishop-2006', 'The problem of identifying groups, or clusters, of data points in a multidimensional space', '§9.1'],
+        ['murphy-2022', 'Clustering as a very common form of unsupervised learning, from data points or pairwise dissimilarities', '§1.3.1', 'defines'],
+        ['bishop-2006', 'The problem of identifying groups, or clusters, of data points in a multidimensional space', '§9.1', 'defines'],
         ['iso-iec-23053-2022', 'Clustering as a machine learning task (heading read in the preview contents)', 'Contents, §6.2.4'],
       ],
     },
@@ -250,7 +250,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['james-isl-2023', 'Partitioning a data set into K distinct, non-overlapping clusters; Algorithm 12.2; local optimum and multiple random starts; KNN classifier', '§12.4.1; §2.2.3'],
-        ['bishop-2006', 'K-means objective as a distortion measure, the sum of squared distances of points to their assigned cluster centres', '§9.1'],
+        ['bishop-2006', 'K-means objective as a distortion measure, the sum of squared distances of points to their assigned cluster centres', '§9.1', 'defines'],
       ],
     },
     {
@@ -277,7 +277,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['james-isl-2023', 'PCA derives a low-dimensional set of features; principal components as normalised linear combinations of maximal variance, each uncorrelated with the earlier ones; scaling; PCR drawback', '§6.3.1; §12.2.1; §12.2.4'],
-        ['bishop-2006', 'PCA as the orthogonal projection onto a lower-dimensional space maximising projected variance, or minimising projection error; uses', '§12.1'],
+        ['bishop-2006', 'PCA as the orthogonal projection onto a lower-dimensional space maximising projected variance, or minimising projection error; uses', '§12.1', 'defines'],
       ],
     },
     {
@@ -296,7 +296,7 @@ export const content: DomainContent = {
         'A card issuer models each customer’s normal spending by time, place, and amount. A purchase of electronics abroad at 3 a.m., minutes after a local grocery payment, scores far outside that pattern, and the card is paused until the customer confirms it.',
       watchOut:
         'Fact: Pang and colleagues stress rarity and class imbalance: anomalies are typically a tiny share of the data, and misclassifying one usually costs much more than misclassifying a normal instance. Fact: they note that unsupervised detectors have no prior knowledge of true anomalies and depend on their assumptions about the data. Fact: usage of novelty detection varies; Pang and colleagues treat it as a synonym, while Murphy uses it for recognising inputs from a class not seen in training, so it is not an alias here. Inference: a detector flags what is unusual, not what is wrong, so new but legitimate behaviour raises alarms while a common fraud pattern may not.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -307,9 +307,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['pang-2021', 'Defines anomaly detection, a.k.a. outlier or novelty detection, as detecting instances that significantly deviate from the majority; rarity and class imbalance; unsupervised focus', '§1; §2.1; §2.2; §5.1'],
-        ['goodfellow-2016', 'Anomaly detection as a task that flags some events or objects as unusual or atypical; credit card fraud example', '§5.1.1'],
-        ['murphy-2022', 'Novelty detection used for recognising inputs from a class not seen in training', 'ch. 16, p. 551'],
+        ['pang-2021', 'Defines anomaly detection, a.k.a. outlier or novelty detection, as detecting instances that significantly deviate from the majority; rarity and class imbalance; unsupervised focus', '§1; §2.1; §2.2; §5.1', 'defines'],
+        ['goodfellow-2016', 'Anomaly detection as a task that flags some events or objects as unusual or atypical; credit card fraud example', '§5.1.1', 'defines'],
+        ['murphy-2022', 'Novelty detection used for recognising inputs from a class not seen in training', '| term not defined'],
         ['iso-iec-23053-2022', 'Anomaly detection as a machine learning task (heading read in the preview contents)', 'Contents, §6.2.5'],
       ],
     },
@@ -343,7 +343,7 @@ export const content: DomainContent = {
       sources: [
         ['goodfellow-2016', 'Word embeddings place words in a lower-dimensional feature space where semantically related words are close; one-hot vectors are all equally distant', '§12.4.2; §15.1.1'],
         ['mikolov-2013', 'Architectures for computing continuous vector representations of words; quality measured on word similarity', 'Abstract; §1'],
-        ['karpukhin-2020', 'Dense embeddings of questions and passages learned by a dual encoder; paraphrases mapped to nearby vectors', 'Abstract; §1'],
+        ['karpukhin-2020', 'Dense embeddings of questions and passages learned by a dual encoder; paraphrases mapped to nearby vectors', '| uses dense representations; no definition'],
       ],
     },
     {
@@ -373,8 +373,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kaufman-2011', 'Defines leakage as the introduction of information about the target that should not be legitimately available to mine from; usually unintentional and hard to detect', 'Abstract; §1'],
-        ['kapoor-narayanan-2023', 'Defines data leakage as a spurious relationship between features and target arising from collection, sampling, or pre-processing; taxonomy L1 to L3; prevalence', 'Introduction ("Leakage"); taxonomy of leakage, L1.1 to L3.1; Highlights'],
+        ['kaufman-2011', 'Defines leakage as the introduction of information about the target that should not be legitimately available to mine from; usually unintentional and hard to detect', 'Abstract; §1', 'defines'],
+        ['kapoor-narayanan-2023', 'Defines data leakage as a spurious relationship between features and target arising from collection, sampling, or pre-processing; taxonomy L1 to L3; prevalence', 'Introduction ("Leakage"); taxonomy of leakage, L1.1 to L3.1; Highlights', 'defines'],
       ],
     },
     {
@@ -403,8 +403,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chawla-2002', 'A data set is imbalanced if the classification categories are not approximately equally represented; undersampling and SMOTE oversampling; evaluation by ROC AUC', 'Abstract'],
-        ['krawczyk-2016', 'Skewed class distributions bias learners towards the majority; data-level, algorithm-level, and hybrid methods; imbalance ratio not the sole difficulty', 'Abstract; §1; §3.1'],
+        ['chawla-2002', 'A data set is imbalanced if the classification categories are not approximately equally represented; undersampling and SMOTE oversampling; evaluation by ROC AUC', 'Abstract', 'defines'],
+        ['krawczyk-2016', 'Skewed class distributions bias learners towards the majority; data-level, algorithm-level, and hybrid methods; imbalance ratio not the sole difficulty', '§1', 'defines'],
       ],
     },
 
@@ -435,8 +435,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-23053-2022', 'Defines generalization as the ability of a trained model to make correct predictions on previously unseen input data; notes 1 and 2', '3.1.3'],
-        ['goodfellow-2016', 'Generalization as performing well on previously unobserved inputs; generalization error as expected error on a new input, estimated on a test set', '§5.2'],
+        ['iso-iec-23053-2022', 'Defines generalization as the ability of a trained model to make correct predictions on previously unseen input data; notes 1 and 2', '3.1.3', 'defines'],
+        ['goodfellow-2016', 'Generalization as performing well on previously unobserved inputs; generalization error as expected error on a new input, estimated on a test set', '§5.2', 'defines'],
       ],
     },
     {
@@ -464,7 +464,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['goodfellow-2016', 'Overfitting occurs when the gap between training and test error is too large; underfitting; capacity', '§5.2'],
+        ['goodfellow-2016', 'Overfitting occurs when the gap between training and test error is too large; underfitting; capacity', '§5.2', 'defines'],
         ['james-isl-2023', 'Overfitting as following the errors, or noise, too closely; a less flexible model would have yielded a smaller test MSE', '§2.1.2; §2.2.1'],
         ['bishop-2006', 'Over-fitting in polynomial curve fitting; reduced by a larger data set', '§1.1'],
         ['iso-iec-23053-2022', 'An overfit model will not generalize well', '3.1.3, Note 2 to entry'],
@@ -496,9 +496,9 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['goodfellow-2016', 'Training, validation, and test sets; validation set split from training data to choose hyperparameters; test set never used for choices', '§5.3'],
+        ['goodfellow-2016', 'Training, validation, and test sets; validation set split from training data to choose hyperparameters; test set never used for choices', '§5.3', 'defines'],
         ['james-isl-2023', 'The validation set approach: a random split into training and validation (hold-out) sets; variable estimate', '§5.1.1'],
-        ['bishop-2006', 'Validation (hold-out) set to optimise model complexity; a third test set kept aside', '§1.1; §1.3'],
+        ['bishop-2006', 'Validation (hold-out) set to optimise model complexity; a third test set kept aside', '§1.1; §1.3', 'defines'],
         ['kapoor-narayanan-2023', 'No test set, and pre-processing on training and test data together, as leakage types L1.1 and L1.2', 'Taxonomy of leakage, L1'],
       ],
     },
@@ -531,7 +531,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['james-isl-2023', 'k-fold CV: k folds, each held out once, k estimates averaged; LOOCV; k = 5 or 10 in practice', '§5.1.2; §5.1.3'],
-        ['bishop-2006', 'S-fold cross-validation; the number of training runs increased by a factor of S', '§1.3'],
+        ['bishop-2006', 'S-fold cross-validation; the number of training runs increased by a factor of S', '§1.3', 'defines'],
         ['kapoor-narayanan-2023', 'Pre-processing and feature selection on training and test data as leakage types L1.2 and L1.3', 'Taxonomy of leakage, L1'],
       ],
     },
@@ -566,8 +566,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['james-isl-2023', 'Positive predictive value TP/P*, with synonyms precision and 1 minus false discovery proportion', '§4.4.2, Table 4.7'],
-        ['croft-2015', 'Precision as the proportion of retrieved documents that are relevant; precision at 10 and 20', '§1.2; §8.4'],
-        ['manning-2008', 'Precision as the fraction of retrieved documents that are relevant, P(relevant | retrieved); the F measure', '§8.3'],
+        ['croft-2015', 'Precision as the proportion of retrieved documents that are relevant; precision at 10 and 20', '§1.2', 'defines'],
+        ['manning-2008', 'Precision as the fraction of retrieved documents that are relevant, P(relevant | retrieved); the F measure', '§8.3', 'defines'],
       ],
     },
     {
@@ -602,8 +602,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['james-isl-2023', 'True positive rate TP/P, with synonyms power, sensitivity, recall', '§4.4.2, Table 4.7'],
-        ['croft-2015', 'Recall as the proportion of relevant documents that are retrieved; assumes all relevant documents are known', '§1.2; §8.4'],
-        ['manning-2008', 'Recall as the fraction of relevant documents that are retrieved, P(retrieved | relevant)', '§8.3'],
+        ['croft-2015', 'Recall as the proportion of relevant documents that are retrieved; assumes all relevant documents are known', '§1.2', 'defines'],
+        ['manning-2008', 'Recall as the fraction of relevant documents that are retrieved, P(retrieved | relevant)', '§8.3', 'defines'],
       ],
     },
 
@@ -623,7 +623,7 @@ export const content: DomainContent = {
         'A retailer’s demand model was retrained by hand each quarter from a data scientist’s notebook. Now a scheduled pipeline pulls versioned data, retrains, compares the new model with the current one, and deploys it only if it is better, while monitoring alerts the team when forecast error rises after a promotion.',
       watchOut:
         'Fact: Kreuzberger and colleagues report organisational challenges: a needed shift from model-driven to product-oriented work, a lack of highly skilled experts, and teams working in silos; they note that data scientists alone cannot achieve the goals of MLOps. Fact: Symeonidis and colleagues note that a model is not independent but part of a wider system of code and data, which is why continuous training is needed. Inference: buying tools does not create the practice; agreements on versioning, review, and ownership do.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'ml-engineer', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -635,8 +635,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', '§4.1; §4.2; §4.3; §6; §7'],
-        ['symeonidis-2022', 'MLOps as the techniques and tools for deploying ML models in production, combining DevOps and ML; continuous training', '§III'],
+        ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', 'Â§6 definition', 'defines'],
+        ['symeonidis-2022', 'MLOps as the techniques and tools for deploying ML models in production, combining DevOps and ML; continuous training', '§III', 'defines'],
       ],
     },
     {
@@ -655,7 +655,7 @@ export const content: DomainContent = {
         'A fraud model learned that large foreign purchases signal fraud. After a travel boom such purchases become common among genuine customers, so the same inputs now usually mean a legitimate payment. The relation between inputs and target has changed, and false alarms triple until the model is retrained on recent months.',
       watchOut:
         'Fact: terms differ. Lu and colleagues and Webb and colleagues count a change in the inputs alone as concept drift (virtual or covariate drift); this reference also gives that case its own entry, data drift (DQ.VM). Fact: Lu and colleagues report that machine learning in a drifting environment gives poor learning results unless the drift is handled. Inference: the term is often used for the relation-change case alone, so say which is meant. Inference: a model can fail from drift while every input looks normal, because only the relation to the target has changed, so input monitoring alone is not enough.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -666,8 +666,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['lu-2020', 'Concept drift as unforeseeable change in the distribution of streaming data; formal definition on the joint distribution; virtual and actual drift; detection, understanding, adaptation', 'Abstract; §2.1'],
-        ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2; §4.2.1; §4.2.2'],
+        ['lu-2020', 'Concept drift as unforeseeable change in the distribution of streaming data; formal definition on the joint distribution; virtual and actual drift; detection, understanding, adaptation', 'Abstract; §2.1', 'defines'],
+        ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2', 'defines'],
         ['kreuzberger-2022', 'The monitoring component detects concept drift and triggers retraining', '§5'],
       ],
     },
@@ -697,7 +697,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines adversarial machine learning as attacks exploiting the statistical, data-based nature of ML systems; taxonomy by stage, goal, capability, knowledge; defences broken by stronger attacks', 'Appendix A, "adversarial machine learning"; §2.1; §2.2; §3.1'],
+        ['nist-ai-100-2e2025', 'Defines adversarial machine learning as attacks exploiting the statistical, data-based nature of ML systems; taxonomy by stage, goal, capability, knowledge; defences broken by stronger attacks', 'Appendix A, "adversarial machine learning"; §2.1; §2.2; §3.1', 'defines'],
       ],
     },
     {
@@ -725,7 +725,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines data poisoning as a poisoning attack in which an adversary controls part of the training data; model poisoning; availability, targeted, and backdoor poisoning; label flipping; trojan', 'Appendix A, "data poisoning", "label flipping", "trojan"; §2.1.1; §2.1.2; §2.3'],
+        ['nist-ai-100-2e2025', 'Defines data poisoning as a poisoning attack in which an adversary controls part of the training data; model poisoning; availability, targeted, and backdoor poisoning; label flipping; trojan', 'Appendix A, "data poisoning", "label flipping", "trojan"; §2.1.1; §2.1.2; §2.3', 'defines'],
       ],
     },
     {
@@ -752,7 +752,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'In an evasion attack the adversary generates adversarial examples (modified testing samples that induce misclassification at deployment); white-box and black-box attacks; mitigations', 'Appendix A, "adversarial example"; §2.1.1; §2.2; §2.2.1; §2.2.2'],
+        ['nist-ai-100-2e2025', 'In an evasion attack the adversary generates adversarial examples (modified testing samples that induce misclassification at deployment); white-box and black-box attacks; mitigations', 'Appendix A, "adversarial example"; §2.1.1; §2.2; §2.2.1; §2.2.2', 'defines'],
       ],
     },
     {
@@ -781,7 +781,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines prompt injection as exploiting the concatenation of untrusted input with a prompt from a higher-trust party; direct and indirect forms; jailbreak; mitigations not complete', 'Appendix A, "prompt injection", "jailbreak", "system prompt"; §3.3; §3.4; §3.4.4'],
+        ['nist-ai-100-2e2025', 'Defines prompt injection as exploiting the concatenation of untrusted input with a prompt from a higher-trust party; direct and indirect forms; jailbreak; mitigations not complete', 'Appendix A, "prompt injection", "jailbreak", "system prompt"; §3.3; §3.4; §3.4.4', 'defines'],
       ],
     },
 
@@ -814,8 +814,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['manning-2008', 'Defines information retrieval as finding material of an unstructured nature that satisfies an information need from within large collections; information need versus query', '§1 (chapter opening); §1.1'],
-        ['croft-2015', 'Salton’s definition of information retrieval; relevance, evaluation, and users as the core issues; retrieval model as the basis of ranking', '§1.1; §1.2'],
+        ['manning-2008', 'Defines information retrieval as finding material of an unstructured nature that satisfies an information need from within large collections; information need versus query', '§1 (chapter opening); §1.1', 'defines'],
+        ['croft-2015', 'Salton’s definition of information retrieval; relevance, evaluation, and users as the core issues; retrieval model as the basis of ranking', '§1.1'],
       ],
     },
     {
@@ -845,8 +845,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['manning-2008', 'A document is relevant if the user perceives it as containing information of value with respect to their personal information need', '§1.1'],
-        ['croft-2015', 'Relevance as a fundamental concept; topical versus user relevance; Kansas tornado example', '§1.2'],
+        ['manning-2008', 'A document is relevant if the user perceives it as containing information of value with respect to their personal information need', '§1.1', 'defines'],
+        ['croft-2015', 'Relevance as a fundamental concept; topical versus user relevance; Kansas tornado example', '§1.2', 'defines'],
       ],
     },
     {
@@ -878,9 +878,9 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['manning-2008', 'BM25 weighting (Okapi weighting): a probabilistic model sensitive to term frequency and document length; k1 and b; tf-idf weighting', '§11.4.3; §6.2.2'],
-        ['croft-2015', 'BM25 extends the binary independence model with document and query term weights; k1 typical value 1.2; TREC performance', '§7.2.2'],
-        ['karpukhin-2020', 'TF-IDF and BM25 as sparse keyword-matching methods; a dense retriever outperforming BM25', 'Abstract; §1'],
+        ['manning-2008', 'BM25 weighting (Okapi weighting): a probabilistic model sensitive to term frequency and document length; k1 and b; tf-idf weighting', '§11.4.3; §6.2.2', 'defines'],
+        ['croft-2015', 'BM25 extends the binary independence model with document and query term weights; k1 typical value 1.2; TREC performance', '§7.2.2', 'defines'],
+        ['karpukhin-2020', 'TF-IDF and BM25 as sparse keyword-matching methods; a dense retriever outperforming BM25', '| uses BM25 as a baseline'],
       ],
     },
     {
@@ -910,8 +910,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['zhao-2022', 'Dense retrieval: representations of queries and texts in a latent space, matched over dense vectors (embeddings); bi-encoders and cross-encoders; ANN search', 'Abstract; §4.2.3'],
-        ['karpukhin-2020', 'Retrieval using dense representations alone, learned by a dual encoder; 9% to 19% better top-20 accuracy than BM25; complementary to sparse', 'Abstract; §1'],
+        ['zhao-2022', 'Dense retrieval: representations of queries and texts in a latent space, matched over dense vectors (embeddings); bi-encoders and cross-encoders; ANN search', 'Abstract; §4.2.3', 'defines'],
+        ['karpukhin-2020', 'Retrieval using dense representations alone, learned by a dual encoder; 9% to 19% better top-20 accuracy than BM25; complementary to sparse', '| proposes and evaluates dense retrieval; no definition of the concept'],
       ],
     },
     {
@@ -941,8 +941,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-2e2025', 'Defines retrieval-augmented generation as a GenAI system pairing a model with a separate information retrieval system that supplies relevant information in context; knowledge changed without retraining; privacy compromise', 'Appendix A, "retrieval-augmented generation (RAG)", "privacy compromise"; §3.4'],
-        ['lewis-2020', 'RAG models combine parametric and non-parametric memory; dense vector index of Wikipedia; 100-word chunks; more factual generation', 'Abstract; §3'],
+        ['nist-ai-100-2e2025', 'Defines retrieval-augmented generation as a GenAI system pairing a model with a separate information retrieval system that supplies relevant information in context; knowledge changed without retraining; privacy compromise', 'Appendix A, "retrieval-augmented generation (RAG)", "privacy compromise"; §3.4', 'defines'],
+        ['lewis-2020', 'RAG models combine parametric and non-parametric memory; dense vector index of Wikipedia; 100-word chunks; more factual generation', 'Abstract; §1', 'defines'],
       ],
     },
   ],

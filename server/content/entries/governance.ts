@@ -31,10 +31,10 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1; Introduction; Contents (cl. 7 to 9)'],
-        ['iso-iec-38500-2015', 'Principles, definitions, and a model for governing bodies evaluating, directing, and monitoring IT; governance distinct from management', 'Introduction; cl. 1'],
-        ['iso-37301-2021', 'Defines governing body', '3.21'],
-        ['nist-csrc-glossary', 'Data governance as a set of processes that ensures data assets are formally managed (CNSSI 4009-2022, from NSA/CSS Policy 11-1)', 'Term: data governance'],
+        ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1', 'defines'],
+        ['iso-iec-38500-2015', 'Principles, definitions, and a model for governing bodies evaluating, directing, and monitoring IT; governance distinct from management', 'cl. 1'],
+        ['iso-37301-2021', 'Defines governing body', '| 3.21 defines governing body only'],
+        ['nist-csrc-glossary', 'Data governance as a set of processes that ensures data assets are formally managed (CNSSI 4009-2022, from NSA/CSS Policy 11-1)', 'Term: data governance', 'defines'],
       ],
     },
     {
@@ -64,7 +64,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-38507-2022', 'Guidance for the governing body to enable and govern the use of AI for its effective, efficient, and acceptable use; governance done by humans; use of AI defined broadly', 'cl. 1; Introduction'],
-        ['nist-ai-100-1-2023', 'The Govern function: policies, accountability structures, and roles for human-AI configurations and oversight; the framework alone does not create accountability or culture', '§1.2.4; §5.1 (GOVERN 1.2, 2, 3.2)'],
+        ['nist-ai-100-1-2023', 'The Govern function: policies, accountability structures, and roles for human-AI configurations and oversight; the framework alone does not create accountability or culture', '| describes governance actors and GOVERN function; no definition'],
       ],
     },
     {
@@ -94,8 +94,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-37301-2021', 'Defines policy; procedure as the specified way to carry out an activity', '3.5; 3.31'],
-        ['iso-iec-42001-2023', 'The same harmonised definition of policy', '3.5'],
+        ['iso-37301-2021', 'Defines policy; procedure as the specified way to carry out an activity', '3.5', 'defines'],
+        ['iso-iec-42001-2023', 'The same harmonised definition of policy', '3.5', 'defines'],
         ['iso-iec-38507-2022', 'Purpose and ethics reflected in policies; operational aspects implemented through management', 'Introduction'],
         ['iso-iec-38505-1-2017', 'Strategies and policies directed by the governing body', 'Introduction'],
       ],
@@ -132,8 +132,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-200-2006', 'Defines information owner: authority for specified information and responsibility for its controls', 'App. A, Terms and definitions'],
-        ['dehghani-2020', 'Domain-oriented decentralised data ownership as the first principle of data mesh', 'Domain Ownership'],
+        ['fips-200-2006', 'Defines information owner: authority for specified information and responsibility for its controls', 'App. A, INFORMATION OWNER', 'defines'],
+        ['dehghani-2020', 'Domain-oriented decentralised data ownership as the first principle of data mesh', '| domain ownership principle, not a definition of data ownership'],
       ],
     },
     {
@@ -154,7 +154,7 @@ export const content: DomainContent = {
         'A product data steward agrees with sales and logistics on one definition of “active product”, sets a rule that every product needs a weight before it can be sold, and works through a weekly list of products that break it.',
       watchOut:
         'Fact: sources disagree on accountability (S2). CNSSI 4009-2022 calls data stewards legally accountable for the data in their subject area; in FIPS 200 that authority sits with the information owner. Fact: Peng and colleagues note that stewardship has largely been treated as a subset of data management. Inference: when the steward and owner roles are not separated, stewards are blamed for decisions they had no authority to make. Stewardship is often confused with ownership: the steward maintains definitions and quality day to day, the owner holds authority and sets controls.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -166,8 +166,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward'],
-        ['peng-2018', 'Stewards as domain experts who continuously improve data assets produced by others; stewardship treated as a subset of data management', '§1; Table 3'],
+        ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward', 'defines'],
+        ['peng-2018', 'Stewards as domain experts who continuously improve data assets produced by others; stewardship treated as a subset of data management', '| frames stewardship as a subset of data management; no definition found'],
         ['iso-iec-27559-2022', 'Defines custodian as having custody, control, or possession of electronically stored information', '3.1'],
         ['fips-200-2006', 'Authority and responsibility for controls sit with the information owner', 'App. A, Terms and definitions'],
       ],
@@ -202,7 +202,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines data use agreement; the data use agreement model and its typical terms', 'App. C, Glossary; §3.4'],
+        ['nist-sp-800-188-2023', 'Defines data use agreement; the data use agreement model and its typical terms', '| mentions data-sharing agreements and DUAs; no glossary definition'],
       ],
     },
     {
@@ -232,9 +232,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['odcs-v3-2', 'Defines a data contract as the agreement between a data producer and consumers; its sections', 'README, What is a Data Contract?'],
-        ['datacontract-spec', 'Defines a data contract by structure, format, semantics, quality, and terms of use; deprecation in favour of ODCS', 'Home page'],
-        ['goedegebuure-2024', 'Data contracts used to represent the interface of a data product', '§3.1, Elements of a Data Product'],
+        ['odcs-v3-2', 'Defines a data contract as the agreement between a data producer and consumers; its sections', 'README, What is a Data Contract?', 'defines'],
+        ['datacontract-spec', 'Defines a data contract by structure, format, semantics, quality, and terms of use; deprecation in favour of ODCS', 'Home page', 'defines'],
+        ['goedegebuure-2024', 'Data contracts used to represent the interface of a data product', '§3.1', 'defines'],
       ],
     },
     {
@@ -264,8 +264,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['dehghani-2020', 'The four principles; data product as architectural quantum; federated computational governance; data product owner', 'Core principles; Domain Ownership; Data as a product; Logical architecture; Federated computational governance'],
-        ['goedegebuure-2024', 'Data mesh as a domain-oriented decentralised architecture for analytical data at scale; lack of academic definitions; differing views of a data product', 'Abstract; §1; §3.1'],
+        ['dehghani-2020', 'The four principles; data product as architectural quantum; federated computational governance; data product owner', 'Core principles', 'defines'],
+        ['goedegebuure-2024', 'Data mesh as a domain-oriented decentralised architecture for analytical data at scale; lack of academic definitions; differing views of a data product', 'Abstract; §3.1', 'defines'],
       ],
     },
 
@@ -296,8 +296,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'The seven characteristics of trustworthy AI; balancing them for the context of use; trade-offs', '§3, Fig. 4'],
-        ['nist-sp-1270-2022', 'Characteristics needed to cultivate trust in AI systems, including that harmful biases are mitigated or controlled', '§1'],
+        ['nist-ai-100-1-2023', 'The seven characteristics of trustworthy AI; balancing them for the context of use; trade-offs', '§3', 'defines'],
+        ['nist-sp-1270-2022', 'Characteristics needed to cultivate trust in AI systems, including that harmful biases are mitigated or controlled', '| uses the term; characteristics are defined in AI 100-1'],
       ],
     },
     {
@@ -326,7 +326,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'Fairness in AI as concerns for equality and equity, addressing harmful bias and discrimination; cultural differences; mitigated bias not necessarily fair', '§3.7'],
+        ['nist-ai-100-1-2023', 'Fairness in AI as concerns for equality and equity, addressing harmful bias and discrimination; cultural differences; mitigated bias not necessarily fair', '§3.7', 'defines'],
       ],
     },
     {
@@ -355,7 +355,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1270-2022', 'Systemic, statistical and computational, and human biases; statistical bias as systematic distortion; proxies; zero risk not achievable', 'Abstract; §1; §2; §3.1.1'],
+        ['nist-sp-1270-2022', 'Systemic, statistical and computational, and human biases; statistical bias as systematic distortion; proxies; zero risk not achievable', '§2.1.2', 'defines'],
         ['nist-ai-100-1-2023', 'Three major categories of AI bias, each possible without discriminatory intent', '§3.7'],
       ],
     },
@@ -384,7 +384,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'Defines transparency; meaningful transparency; scope; accountability presupposes transparency; transparent not necessarily accurate or fair', '§3.4'],
+        ['nist-ai-100-1-2023', 'Defines transparency; meaningful transparency; scope; accountability presupposes transparency; transparent not necessarily accurate or fair', '§3.4', 'defines'],
       ],
     },
     {
@@ -413,8 +413,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-42001-2023', 'Defines AI system impact assessment; separate clauses for impact assessment in planning and operation', '3.24; Contents (6.1.4, 8.4)'],
-        ['nist-ai-100-1-2023', 'Impact assessment approaches help understand potential impacts or harms in context', '§1.2.1'],
+        ['iso-iec-42001-2023', 'Defines AI system impact assessment; separate clauses for impact assessment in planning and operation', '3.24; Contents (6.1.4, 8.4)', 'defines'],
+        ['nist-ai-100-1-2023', 'Impact assessment approaches help understand potential impacts or harms in context', '| mentions impact assessment approaches only'],
       ],
     },
 
@@ -444,7 +444,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'Risk management as coordinated activities to direct and control an organisation with regard to risk (quoting ISO 31000:2018); risk as probability and magnitude; four functions; integration with enterprise risk', '§1.1; §1.2.1; §1.2.4; §5'],
+        ['nist-ai-100-1-2023', 'Risk management as coordinated activities to direct and control an organisation with regard to risk (quoting ISO 31000:2018); risk as probability and magnitude; four functions; integration with enterprise risk', '| quotes ISO 31000 definition of risk management, not AI risk management'],
         ['iso-iec-23894-2023', 'Guidance on managing risk specifically related to AI; principles, framework, and processes mirroring ISO 31000', 'Introduction; cl. 1; cl. 4'],
       ],
     },
@@ -474,8 +474,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-42001-2023', 'Defines control <risk> after ISO 31000:2018 3.8; notes; statement of applicability', '3.21; 3.26'],
-        ['nist-sp-800-188-2023', 'Control as a measure that is modifying risk (ISO/IEC 27000:2014)', 'App. C, Glossary'],
+        ['iso-iec-42001-2023', 'Defines control <risk> after ISO 31000:2018 3.8; notes; statement of applicability', '3.21; 3.26', 'defines'],
+        ['nist-sp-800-188-2023', 'Control as a measure that is modifying risk (ISO/IEC 27000:2014)', 'App. C Glossary', 'defines'],
       ],
     },
     {
@@ -503,9 +503,9 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-37301-2021', 'Defines management system and its elements; harmonised structure', '3.4; Introduction'],
-        ['iso-iec-42001-2023', 'The same definition; harmonised structure; adopting an AI management system as a strategic decision', '3.4; Introduction'],
-        ['iso-15489-1-2016', 'The management system for records of the ISO 30300 series', 'Introduction, Relationship to other standards'],
+        ['iso-37301-2021', 'Defines management system and its elements; harmonised structure', '3.4', 'defines'],
+        ['iso-iec-42001-2023', 'The same definition; harmonised structure; adopting an AI management system as a strategic decision', '3.4; Introduction', 'defines'],
+        ['iso-15489-1-2016', 'The management system for records of the ISO 30300 series', 'Introduction'],
       ],
     },
     {
@@ -533,7 +533,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-37301-2021', 'Defines compliance obligations, compliance, noncompliance, compliance risk; nonconformity not necessarily noncompliance; compliance as an ongoing process', '3.25; 3.26; 3.27; 3.24; 3.16; Introduction'],
+        ['iso-37301-2021', 'Defines compliance obligations, compliance, noncompliance, compliance risk; nonconformity not necessarily noncompliance; compliance as an ongoing process', '3.25', 'defines'],
       ],
     },
     {
@@ -561,7 +561,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['eu-ai-act-2024', 'Defines conformity assessment for high-risk AI systems; human oversight requirement', 'Art. 3(20); Art. 14(1), (2)'],
+        ['eu-ai-act-2024', 'Defines conformity assessment for high-risk AI systems; human oversight requirement', 'Art. 3(20)', 'defines'],
         ['iso-iec-42001-2023', 'Conformity as fulfilment of a requirement', '3.15'],
       ],
     },
@@ -593,8 +593,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines record(s) and evidence; records as evidence and information assets; any information can be a record; characteristics of authoritative records', '3.14; 3.10; Introduction; §5.1; §5.2.2'],
-        ['iso-14721-2025', 'Authenticity as the degree to which an object is regarded as what it is purported to be, judged on evidence', '§1.6.2, Authenticity'],
+        ['iso-15489-1-2016', 'Defines record(s) and evidence; records as evidence and information assets; any information can be a record; characteristics of authoritative records', '3.14', 'defines'],
+        ['iso-14721-2025', 'Authenticity as the degree to which an object is regarded as what it is purported to be, judged on evidence', '§1.6.2'],
       ],
     },
     {
@@ -625,7 +625,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines records management and records system; principles for managing records', '3.15; 3.16; cl. 4'],
+        ['iso-15489-1-2016', 'Defines records management and records system; principles for managing records', '3.15', 'defines'],
       ],
     },
     {
@@ -659,8 +659,8 @@ export const content: DomainContent = {
       lifecycle: ['retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines disposition authority', '3.9'],
-        ['saa-dictionary', 'Defines retention schedule and its synonyms; retention period, how it is set, and longer retention for litigation', 'Entries: retention schedule; retention period'],
+        ['iso-15489-1-2016', 'Defines disposition authority', '3.9', 'defines'],
+        ['saa-dictionary', 'Defines retention schedule and its synonyms; retention period, how it is set, and longer retention for litigation', 'Entries: retention schedule; retention period', 'defines'],
       ],
     },
     {
@@ -688,7 +688,7 @@ export const content: DomainContent = {
       lifecycle: ['retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines disposition and destruction', '3.8; 3.7'],
+        ['iso-15489-1-2016', 'Defines disposition and destruction', '3.8', 'defines'],
       ],
     },
     {
@@ -716,7 +716,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines business classification scheme, classification, function, activity, and transaction', '3.4; 3.5; 3.11; 3.2; 3.18'],
+        ['iso-15489-1-2016', 'Defines business classification scheme, classification, function, activity, and transaction', '3.4', 'defines'],
       ],
     },
     {
@@ -744,7 +744,7 @@ export const content: DomainContent = {
       lifecycle: ['retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', '§1.6.2'],
+        ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', 'Glossary, Long Term Preservation (§1.7.2)', 'defines'],
       ],
     },
     // GV.SM Strategy (added 2026-11-25; sidecar data/pipeline/batch/governance-sm.json)
@@ -773,8 +773,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', '§II.A paras 6 to 7; §III para 25; §IV paras 51 to 56; §V para 62'],
-        ['uk-gda-data-strategies-2020', 'A data strategy should describe how an organisation wants to manage its data; components; alignment with the business strategy often overlooked', 'Whole post'],
+        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', 'Â§II.A para 6', 'defines'],
+        ['uk-gda-data-strategies-2020', 'A data strategy should describe how an organisation wants to manage its data; components; alignment with the business strategy often overlooked', 'What is a data strategy?', 'defines'],
       ],
     },
     {
@@ -802,8 +802,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['michener-2015', 'Defines a data management plan as a document describing how data are treated during a project and after it ends; funder requirements; ten rules on content; living document', 'Introduction; Rules 1 to 10; Rule 9; Conclusion'],
-        ['miksa-2019', 'Plans as documents accompanying research proposals and outputs that describe the data used and produced, archiving, licences, and credit; seen as an administrative exercise; machine-actionable plans', 'Abstract; Introduction'],
+        ['michener-2015', 'Defines a data management plan as a document describing how data are treated during a project and after it ends; funder requirements; ten rules on content; living document', 'Introduction', 'defines'],
+        ['miksa-2019', 'Plans as documents accompanying research proposals and outputs that describe the data used and produced, archiving, licences, and credit; seen as an administrative exercise; machine-actionable plans', 'Abstract; Introduction', 'defines'],
       ],
     },
     {
@@ -834,8 +834,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['roglinger-2012', 'Maturity models as a sequence of levels forming an anticipated, desired, or logical path from an initial state to maturity; stages-of-growth models; purposes of use; criticism; maturity seldom defined', '§1 (p. 3); §2.1 (p. 4); §3.2 (Ad DP 1.2, p. 10)'],
-        ['mettler-2011', 'Maturity assessment models combine state descriptions (levels) with key practices; process, object, and people maturity; lack a clear definition; not maturity grids', '§2.1; §3.1'],
+        ['roglinger-2012', 'Maturity models as a sequence of levels forming an anticipated, desired, or logical path from an initial state to maturity; stages-of-growth models; purposes of use; criticism; maturity seldom defined', '§1', 'defines'],
+        ['mettler-2011', 'Maturity assessment models combine state descriptions (levels) with key practices; process, object, and people maturity; lack a clear definition; not maturity grids', '| discusses design of maturity assessment models; no definition found in the text read'],
       ],
     },
     {
@@ -865,7 +865,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['wolff-2016', 'Proposed definition of data literacy: asking and answering real-world questions from data through an inquiry process, with ethical use; core skills; scenario-bound definitions; distinct from statistical literacy', 'pp. 10 to 11 (Definitions of data literacy and statistical literacy); p. 23 (A definition of data literacy)'],
-        ['calzada-prado-marzal-2013', 'Defines data literacy as the component of information literacy enabling individuals to access, interpret, critically assess, manage, handle, and ethically use data; statistical literacy a component; some equate the two', 'pp. 125 to 126 (Data Literacy)'],
+        ['calzada-prado-marzal-2013', 'Defines data literacy as the component of information literacy enabling individuals to access, interpret, critically assess, manage, handle, and ethically use data; statistical literacy a component; some equate the two', 'pp. 125 to 126 (Data Literacy)', 'defines'],
       ],
     },
     {
@@ -893,7 +893,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['eu-ai-act-2024', 'Defines AI literacy; the original duty on providers and deployers; the notions it covers; Chapter I applies from 2 February 2025', 'Art. 3(56); Art. 4; recital 20; Art. 113(a)'],
+        ['eu-ai-act-2024', 'Defines AI literacy; the original duty on providers and deployers; the notions it covers; Chapter I applies from 2 February 2025', 'Art. 3(56)', 'defines'],
         ['eu-ai-omnibus-2026', 'Replaces Article 4: measures to support AI literacy, no specific level guaranteed, support by the Commission, Member States, and the Board; reasons for the change; Article 3 amendments limited to points (14) to (14b)', 'Art. 1(4) and (5); recital 8'],
       ],
     },
@@ -922,8 +922,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['faroukhi-2020', 'Data monetisation as using an organisation’s data to generate profit, directly by selling or indirectly; explicit and implicit monetisation; little academic research; strategy for data to be monetised', 'Abstract; Introduction (p. 3); Towards Big Data monetization (pp. 15 to 18); Conclusion'],
-        ['ofulue-benyoucef-2022', 'Defines data monetisation as the commercialisation of data and information assets; goes beyond selling; internal and external monetisation; models; security and privacy as obstacles', 'Introduction; Operating model; Security and privacy'],
+        ['faroukhi-2020', 'Data monetisation as using an organisation’s data to generate profit, directly by selling or indirectly; explicit and implicit monetisation; little academic research; strategy for data to be monetised', 'Abstract; Introduction (p. 3); Towards Big Data monetization (pp. 15 to 18); Conclusion', 'defines'],
+        ['ofulue-benyoucef-2022', 'Defines data monetisation as the commercialisation of data and information assets; goes beyond selling; internal and external monetisation; models; security and privacy as obstacles', 'Introduction', 'defines'],
       ],
     },
   ],

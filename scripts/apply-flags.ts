@@ -11,10 +11,13 @@ import { AUTHORITY_LEVELS } from '../shared/vocab.ts';
 type Verdict = { flag: 'defines' | 'none' | 'unverified' | `after:${string}`; section?: string };
 const q = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
+type Cite = [string, string, string, string?];
 const verdicts = new Map<string, Verdict>();
+const additions = new Map<string, Cite[]>();
 for (const name of process.argv.slice(2)) {
-  const r = JSON.parse(readFileSync(`data/pipeline/batch/${name}-revision.json`, 'utf8')) as { flags?: Record<string, Verdict> };
+  const r = JSON.parse(readFileSync(`data/pipeline/batch/${name}-revision.json`, 'utf8')) as { flags?: Record<string, Verdict>; addCites?: Record<string, Cite[]> };
   for (const [k, v] of Object.entries(r.flags ?? {})) verdicts.set(k, v);
+  for (const [k, v] of Object.entries(r.addCites ?? {})) additions.set(k, [...(additions.get(k) ?? []), ...v]);
 }
 const registry = new Map(sources.map((s) => [s.id, s] as const)) as unknown as Parameters<typeof backs>[2];
 const problems: string[] = [];
@@ -40,7 +43,7 @@ for (const d of DOMAIN_CONTENT) {
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   let changed = 0;
   for (const e of d.entries) {
-    const touched = e.sources.some(([s]) => verdicts.has(`${e.id}|${s}`));
+    const touched = additions.has(e.id) || e.sources.some(([s]) => verdicts.has(`${e.id}|${s}`));
     if (!touched) continue;
     const start = text.indexOf(`id: '${e.id}',`);
     const next = text.indexOf(`${eol}      id: '`, start + 1);
@@ -68,6 +71,24 @@ for (const d of DOMAIN_CONTENT) {
       tuple[2] = sec;
       tuple[3] = nextFlag;
       if (flag !== nextFlag || sec !== section) changed++;
+    }
+    // New citations go at the end of the entry's sources array.
+    for (const add of additions.get(e.id) ?? []) {
+      const [id, supports, section, flag] = add;
+      if (!registry.has(id)) problems.push(`${e.id}: added citation of unknown source ${id}`);
+      if (e.sources.some(([s]) => s === id)) problems.push(`${e.id}: already cites ${id}`);
+      if (!section || section.length > 120 || !supports || supports.length > 300) problems.push(`${e.id}|${id}: section (1-120) or supports (1-300) missing or too long`);
+      const open = block.indexOf('sources: [');
+      const close = open < 0 ? -1 : arrayEnd(block, open + 9) - 1;
+      if (close < 0) {
+        problems.push(`${e.id}: no sources array`);
+        continue;
+      }
+      const lineStart = block.lastIndexOf(eol, close) + eol.length;
+      const tuple = `        [${[id, supports, section, ...(flag ? [flag] : [])].map((x) => q(String(x))).join(', ')}],${eol}`;
+      block = block.slice(0, lineStart) + tuple + block.slice(lineStart);
+      e.sources.push([id, supports, section, flag as never]);
+      changed++;
     }
     const cites = e.sources.map(([sourceId, , , f]) => ({ sourceId, defines: Boolean(f), after: f?.startsWith('after:') ? f.slice(6) : undefined }));
     const level = AUTHORITY_LEVELS.find((l) => backs(l, cites, registry));

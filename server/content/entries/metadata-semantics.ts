@@ -28,12 +28,12 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-11179-3-2023', 'Characteristics of data known as metadata, "data that describes data"', 'Introduction'],
-        ['iso-iec-11179-1-2023', 'Descriptive data are known as metadata; the series covers metadata that describe data, not a general treatment', 'Introduction; cl. 1'],
-        ['nist-pf-1-0-2020', 'Metadata as information describing the characteristics of data; structural and descriptive metadata', 'Appendix B, Glossary: Metadata'],
-        ['nist-sp-1500-1r2-2019', 'Metadata as data that annotate other data; metadata to be tracked and managed as data', '§2; §5.4.6'],
-        ['niso-um-2017', 'Descriptive, administrative, and structural metadata; the metadata and data distinction is one of semantics', 'Metadata in Everyday Life; Types of Metadata'],
-        ['getty-intrometadata-2016', 'Administrative, descriptive, preservation, technical, and use metadata', 'Gilliland, Setting the Stage, Table 2'],
-        ['van-gils-2023', 'Business, technical, and operational metadata', 'ch. 16, abstract'],
+        ['iso-iec-11179-1-2023', 'Descriptive data are known as metadata; the series covers metadata that describe data, not a general treatment', 'cl. 1 and Introduction', 'defines'],
+        ['nist-pf-1-0-2020', 'Metadata as information describing the characteristics of data; structural and descriptive metadata', 'Appendix B, Glossary: Metadata', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Metadata as data that annotate other data; metadata to be tracked and managed as data', '§2 (definition list)', 'defines'],
+        ['niso-um-2017', 'Descriptive, administrative, and structural metadata; the metadata and data distinction is one of semantics', 'Metadata in Everyday Life; Types of Metadata', 'defines'],
+        ['getty-intrometadata-2016', 'Administrative, descriptive, preservation, technical, and use metadata', '| chapter text read gives no definition of metadata in the part reached'],
+        ['van-gils-2023', 'Business, technical, and operational metadata', 'ch. 16, abstract', 'defines'],
       ],
     },
     {
@@ -63,9 +63,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Metadata element sets as collections of predefined properties; schemas add rules for syntax, form, structure, and encoding', '§5.5'],
-        ['getty-intrometadata-2016', 'Schema, also called scheme: organisation, structure, and encoding rules for a community', 'Glossary: schema'],
-        ['niso-um-2017', 'XML metadata vocabularies are known as schemas, element sets, or formats', 'Standardizing Metadata'],
+        ['niso-z39-19-2005', 'Metadata element sets as collections of predefined properties; schemas add rules for syntax, form, structure, and encoding', '| §5.5 describes metadata schemas for vocabularies; no definition'],
+        ['getty-intrometadata-2016', 'Schema, also called scheme: organisation, structure, and encoding rules for a community', 'Glossary: schema', 'defines'],
+        ['niso-um-2017', 'XML metadata vocabularies are known as schemas, element sets, or formats', '§Standardizing Metadata'],
       ],
     },
     {
@@ -93,9 +93,9 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dcat-3-2024', 'A DCAT profile adds constraints to DCAT; the Dublin Core community calls these application profiles', '§4 Conformance and its note'],
-        ['dcmi-dcap-2009', 'A DCAP specifies and describes the metadata used in a particular application', 'What is a Dublin Core Application Profile'],
-        ['getty-intrometadata-2016', 'Elements, policies, and guidelines for an application, drawn from one or more element sets', 'Glossary: application profile'],
+        ['w3c-dcat-3-2024', 'A DCAT profile adds constraints to DCAT; the Dublin Core community calls these application profiles', '§4 (DCAT profile definition)', 'defines'],
+        ['dcmi-dcap-2009', 'A DCAP specifies and describes the metadata used in a particular application', 'What is a Dublin Core Application Profile', 'defines'],
+        ['getty-intrometadata-2016', 'Elements, policies, and guidelines for an application, drawn from one or more element sets', 'Glossary: application profile', 'defines'],
       ],
     },
     {
@@ -125,9 +125,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-11179-1-2023', 'A system for maintaining a database of metadata; registration for identification, provenance, and monitoring quality', 'Introduction'],
-        ['iso-iec-11179-3-2023', 'Registry items for data elements and value domains; metamodel clauses for identification, registration, classification, mapping', 'Introduction; §1.1'],
-        ['getty-intrometadata-2016', 'A schema registry as an authoritative source of names, semantics, and syntaxes for schemas', 'Glossary: schema registry'],
+        ['iso-iec-11179-1-2023', 'A system for maintaining a database of metadata; registration for identification, provenance, and monitoring quality', 'Introduction', 'defines'],
+        ['iso-iec-11179-3-2023', 'Registry items for data elements and value domains; metamodel clauses for identification, registration, classification, mapping', 'Introduction', 'defines'],
+        ['getty-intrometadata-2016', 'A schema registry as an authoritative source of names, semantics, and syntaxes for schemas', 'Glossary: schema registry', 'defines'],
       ],
     },
     {
@@ -156,9 +156,9 @@ export const content: DomainContent = {
       lifecycle: ['use', 'retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['doi-foundation-2026', 'A long-lasting reference to an object or to information about it; persistence is a function of organisations', 'What is a DOI?'],
-        ['wilkinson-2016', 'Principle F1: a globally unique and persistent identifier; A2: metadata accessible when data are not', 'Box 2'],
-        ['w3c-dcat-3-2024', 'DCAT relies on persistent HTTP IRIs; DOIs and ORCIDs as dereferenceable identifiers', '§8'],
+        ['doi-foundation-2026', 'A long-lasting reference to an object or to information about it; persistence is a function of organisations', 'What is a DOI?', 'defines'],
+        ['wilkinson-2016', 'Principle F1: a globally unique and persistent identifier; A2: metadata accessible when data are not', '| principle F1 uses the term; no definition'],
+        ['w3c-dcat-3-2024', 'DCAT relies on persistent HTTP IRIs; DOIs and ORCIDs as dereferenceable identifiers', '| mentions DOIs only'],
       ],
     },
     {
@@ -190,8 +190,8 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['getty-intrometadata-2016', 'Crosswalk, also called field mapping; metadata mapping as identification of equivalent elements', 'Glossary: crosswalk; metadata mapping'],
-        ['niso-z39-19-2005', 'Mapping as a set of correspondences between categories, schema element names, or controlled terms', 'Glossary: mapping'],
+        ['getty-intrometadata-2016', 'Crosswalk, also called field mapping; metadata mapping as identification of equivalent elements', 'Glossary: crosswalk; metadata mapping', 'defines'],
+        ['niso-z39-19-2005', 'Mapping as a set of correspondences between categories, schema element names, or controlled terms', '| mapping defined for vocabularies, not metadata schema crosswalk'],
       ],
     },
     // MS.VO Vocabularies and definitions
@@ -222,8 +222,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Definition; five purposes; list, synonym ring, taxonomy, and thesaurus as types', '§4.1; §5.1; §5.4'],
-        ['getty-intrometadata-2016', 'An organised arrangement of words and phrases used to index and retrieve content; ontology uses controlled vocabularies', 'Glossary: controlled vocabulary; ontology'],
+        ['niso-z39-19-2005', 'Definition; five purposes; list, synonym ring, taxonomy, and thesaurus as types', '§4.1', 'defines'],
+        ['getty-intrometadata-2016', 'An organised arrangement of words and phrases used to index and retrieve content; ontology uses controlled vocabularies', 'Glossary: controlled vocabulary; ontology', 'defines'],
         ['w3c-skos-2009', 'Thesauri, taxonomies, classification schemes, and subject heading systems as knowledge organisation systems', 'Abstract'],
       ],
     },
@@ -253,9 +253,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Taxonomy as controlled vocabulary terms in a hierarchy or polyhierarchy', '§4.1; §5.4.3'],
-        ['getty-intrometadata-2016', 'An orderly classification expressing usually hierarchical relationships', 'Glossary: taxonomy'],
-        ['uk-gdac-glossary-2020', 'Objects placed in one and only one category; commonly confused with ontology', 'Taxonomy'],
+        ['niso-z39-19-2005', 'Taxonomy as controlled vocabulary terms in a hierarchy or polyhierarchy', '§4.1', 'defines'],
+        ['getty-intrometadata-2016', 'An orderly classification expressing usually hierarchical relationships', 'Glossary: taxonomy', 'defines'],
+        ['uk-gdac-glossary-2020', 'Objects placed in one and only one category; commonly confused with ontology', 'Taxonomy', 'defines'],
         ['nist-sp-1500-1r2-2019', 'Taxonomy as a hierarchical relationship between entities', '§5.4.6'],
       ],
     },
@@ -282,7 +282,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Definition; reciprocal relationship indicators; equivalence, hierarchical, and associative relationships', '§4.1; §5.4.4; §8.2 to §8.4'],
+        ['niso-z39-19-2005', 'Definition; reciprocal relationship indicators; equivalence, hierarchical, and associative relationships', '§4.1', 'defines'],
         ['w3c-skos-2009', 'Thesauri as knowledge organisation systems shared through SKOS', 'Abstract'],
       ],
     },
@@ -312,10 +312,10 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-owl2-2012', 'Ontologies as formalised vocabularies of terms shared by a community, defining terms by their relationships', '§1 Introduction'],
-        ['gruber-1993', 'An ontology is an explicit specification of a conceptualisation', '§1 (KSL 92-71, revised April 1993)'],
-        ['getty-intrometadata-2016', 'Formal, machine-readable specification of a conceptual model; uses controlled vocabularies', 'Glossary: ontology'],
-        ['uk-gdac-glossary-2020', 'Ontology listed as commonly confused with taxonomy', 'Taxonomy: common misunderstandings'],
+        ['w3c-owl2-2012', 'Ontologies as formalised vocabularies of terms shared by a community, defining terms by their relationships', '§1 Introduction', 'defines'],
+        ['gruber-1993', 'An ontology is an explicit specification of a conceptualisation', '§1', 'defines'],
+        ['getty-intrometadata-2016', 'Formal, machine-readable specification of a conceptual model; uses controlled vocabularies', 'Glossary: ontology', 'defines'],
+        ['uk-gdac-glossary-2020', 'Ontology listed as commonly confused with taxonomy', '| only listed as a confusable term'],
       ],
     },
     {
@@ -345,7 +345,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['uk-gdac-glossary-2020', 'Definition; purpose; commonly confused concepts', 'Business Glossary'],
+        ['uk-gdac-glossary-2020', 'Definition; purpose; commonly confused concepts', 'Business Glossary', 'defines'],
         ['omg-sbvr-1-5-2019', 'Business vocabulary as a vocabulary under business jurisdiction; jurisdiction as authority to change', '§19.2.1; §16.1.2 note'],
       ],
     },
@@ -377,7 +377,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['uk-gdac-glossary-2020', 'Definition; technical articulation of data; commonly confused concepts', 'Data Dictionary'],
+        ['uk-gdac-glossary-2020', 'Definition; technical articulation of data; commonly confused concepts', 'Data Dictionary', 'defines'],
         ['ieee-sevocab', 'ISO/IEC 25024:2015 definition of data dictionary as a collection of information about data', 'data dictionary (ISO/IEC 25024:2015, as given in SEVOCAB)'],
       ],
     },
@@ -409,7 +409,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-pf-1-0-2020', 'The smallest named item of data that conveys meaningful information', 'Appendix B, Glossary: Data Element'],
+        ['nist-pf-1-0-2020', 'The smallest named item of data that conveys meaningful information', 'Appendix B, Glossary: Data Element', 'defines'],
         ['iso-iec-11179-3-2023', 'Registry keeps data elements, data element concepts, conceptual domains, and value domains', 'Introduction'],
         ['iso-iec-11179-1-2023', 'Names and definitions convey limited information about an object', 'Introduction'],
         ['iso-iec-11179-31-2023', 'Value domain metamodel region for data specification registration', 'Contents, §7.4'],
@@ -443,8 +443,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', '§16.1.2; §17.1.2; §18.1.2'],
-        ['brg-2000', 'A statement that defines or constrains some aspect of the business; term definitions are business rules', 'Definition of a business rule; Categories of business rule'],
+        ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', 'Â§7 Vocabulary (Business Rule: rule that is under business jurisdiction)', 'defines'],
+        ['brg-2000', 'A statement that defines or constrains some aspect of the business; term definitions are business rules', 'Definition of a business rule; Categories of business rule', 'defines'],
       ],
     },
     {
@@ -472,9 +472,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-skos-2009', 'Mapping properties link concepts in different concept schemes; closeMatch not transitive', '§10.1'],
-        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', 'Glossary: mapping; §10.1'],
-        ['getty-intrometadata-2016', 'Mapping as correspondences between terms used to translate from one vocabulary to another', 'Glossary: mapping'],
+        ['w3c-skos-2009', 'Mapping properties link concepts in different concept schemes; closeMatch not transitive', '§10 Mapping Properties', 'defines'],
+        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', '§4.1', 'defines'],
+        ['getty-intrometadata-2016', 'Mapping as correspondences between terms used to translate from one vocabulary to another', 'Glossary: mapping', 'defines'],
       ],
     },
     // MS.CD Catalogue and discovery
@@ -506,8 +506,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dcat-3-2024', 'A curated collection of metadata about resources; catalogue records', '§6.3; §6.5; §5.1'],
-        ['uk-gdac-glossary-2020', 'An inventory of available data assets supported by metadata; commonly confused concepts', 'Data Catalogue'],
+        ['w3c-dcat-3-2024', 'A curated collection of metadata about resources; catalogue records', '§6.3 dcat:Catalog', 'defines'],
+        ['uk-gdac-glossary-2020', 'An inventory of available data assets supported by metadata; commonly confused concepts', 'Data Catalogue', 'defines'],
       ],
     },
     {
@@ -531,7 +531,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dcat-3-2024', 'Definition and usage notes; dataset series; distributions should contain the same data', '§6.6; §6.7; §6.8 note'],
+        ['w3c-dcat-3-2024', 'Definition and usage notes; dataset series; distributions should contain the same data', '§6.6 dcat:Dataset', 'defines'],
       ],
     },
     {
@@ -559,7 +559,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dcat-3-2024', 'Definition; ways distributions differ; examples; equivalence and fidelity; dataset as conceptual entity', '§6.8; §5.1; §2'],
+        ['w3c-dcat-3-2024', 'Definition; ways distributions differ; examples; equivalence and fidelity; dataset as conceptual entity', '§6.8 dcat:Distribution', 'defines'],
       ],
     },
     {
@@ -590,8 +590,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['wilkinson-2016', 'Four foundational principles; F1 to R1.3; not a standard or specification; apply to tools and workflows', 'Box 2; The Principles precede implementation'],
-        ['ec-turning-fair-2018', 'Making data FAIR requires changed practices and infrastructure; FAIR applies to other digital objects', 'Executive summary, footnote 1'],
+        ['wilkinson-2016', 'Four foundational principles; F1 to R1.3; not a standard or specification; apply to tools and workflows', 'Box 2', 'defines'],
+        ['ec-turning-fair-2018', 'Making data FAIR requires changed practices and infrastructure; FAIR applies to other digital objects', 'Executive summary', 'defines'],
       ],
     },
     // MS.LP Lineage and provenance
@@ -623,11 +623,11 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-prov-dm-2013', 'Definition; entity, activity, agent; derivation; provenance as a record for trust judgements', 'Abstract; §1; §2.1.1 to §2.1.3'],
-        ['nist-pf-1-0-2020', 'Metadata pertaining to the origination or source of specified data', 'Appendix B, Glossary: Provenance'],
-        ['buneman-2001', 'Where a piece of data came from and the process by which it arrived in the database', 'Abstract'],
-        ['cheney-2009', 'Provenance describes the origins and history of data; also called lineage', '§1'],
-        ['nist-sp-1500-1r2-2019', 'Provenance as a type of metadata that provides the history of the data', '§5.4.6'],
+        ['w3c-prov-dm-2013', 'Definition; entity, activity, agent; derivation; provenance as a record for trust judgements', '§1; §2.1', 'defines'],
+        ['nist-pf-1-0-2020', 'Metadata pertaining to the origination or source of specified data', 'Appendix B, Glossary: Provenance', 'defines'],
+        ['buneman-2001', 'Where a piece of data came from and the process by which it arrived in the database', 'Â§1 Introduction (also Abstract)', 'defines'],
+        ['cheney-2009', 'Provenance describes the origins and history of data; also called lineage', '§1', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Provenance as a type of metadata that provides the history of the data', '§5.4.6', 'defines'],
       ],
     },
     {
@@ -658,8 +658,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-pf-1-0-2020', 'The history of processing of a data element, including data flows and data actions', 'Appendix B, Glossary: Lineage'],
-        ['cheney-2009', 'Provenance also called lineage; Cui and colleagues’ lineage of an output tuple', '§1; §1.1.1'],
+        ['nist-pf-1-0-2020', 'The history of processing of a data element, including data flows and data actions', 'Appendix B, Glossary: Lineage', 'defines'],
+        ['cheney-2009', 'Provenance also called lineage; Cui and colleagues’ lineage of an output tuple', '§1', 'defines'],
         ['van-gils-2023', 'Horizontal and vertical lineage', 'ch. 16, abstract'],
       ],
     },
@@ -691,7 +691,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['ieee-sevocab', 'ISO/IEC/IEEE 24765:2017 definition of impact analysis and its note', 'impact analysis (ISO/IEC/IEEE 24765:2017, as given in SEVOCAB)'],
-        ['nist-pf-1-0-2020', 'Lineage as the history of processing, which impact analysis follows forwards', 'Appendix B, Glossary: Lineage'],
+        ['nist-pf-1-0-2020', 'Lineage as the history of processing, which impact analysis follows forwards', 'not in the Privacy Framework glossary'],
       ],
     },
     // MS.MR Master and reference data
@@ -722,9 +722,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['gualo-2023', 'ISO/IEC 25024 definition of master data; parties, places, things; features against transaction data', '§2.1'],
+        ['gualo-2023', 'ISO/IEC 25024 definition of master data; parties, places, things; features against transaction data', '§2.1', 'after:iso-iec-25024-2015'],
         ['ieee-sevocab', 'ISO/IEC 25024:2015 definition under "primary data"; "master data" deprecated', 'primary data (ISO/IEC 25024:2015, as given in SEVOCAB)'],
-        ['smith-mckeen-2008', 'Core data entities such as customer and product; inconsistent definitions, formats, and values', 'Abstract'],
+        ['smith-mckeen-2008', 'Core data entities such as customer and product; inconsistent definitions, formats, and values', '| abstract does not define master data'],
       ],
     },
     {
@@ -754,9 +754,9 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['van-gils-2023', 'Reference data as data that helps make sense of other data; lists or hierarchies of codes', 'ch. 13, abstract'],
-        ['gualo-2023', 'Reference data as a list of acceptable values or a procedure to build them', '§2.1'],
-        ['eu-op-reference-data', 'Reference data such as code lists and authority tables, used to characterise or relate to other data', 'About reference data'],
+        ['van-gils-2023', 'Reference data as data that helps make sense of other data; lists or hierarchies of codes', 'ch. 13, abstract', 'defines'],
+        ['gualo-2023', 'Reference data as a list of acceptable values or a procedure to build them', '§2.1', 'defines'],
+        ['eu-op-reference-data', 'Reference data such as code lists and authority tables, used to characterise or relate to other data', 'About reference data', 'defines'],
       ],
     },
     {
@@ -785,8 +785,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['smith-mckeen-2008', 'A discipline and technologies for a consistent set of identifiers and attributes of core entities; vague use by vendors', 'Abstract'],
-        ['hikmawati-2021', 'Maintaining, integrating, and harmonising master data; profiling, consolidation, cleansing, synchronisation', 'Abstract; §II.B'],
+        ['smith-mckeen-2008', 'A discipline and technologies for a consistent set of identifiers and attributes of core entities; vague use by vendors', 'Abstract', 'defines'],
+        ['hikmawati-2021', 'Maintaining, integrating, and harmonising master data; profiling, consolidation, cleansing, synchronisation', 'Abstract; §II.B', 'defines'],
         ['van-gils-2023', 'Organising a golden copy, the single version of the truth', 'ch. 13, abstract'],
         ['gualo-2023', 'Master data management needs processes, data governance, and technology together', '§2.1'],
       ],
@@ -817,8 +817,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['gualo-2023', 'Golden record as a superset of master data attributes integrated from all sources for one entity, after Loshin', '§2.1'],
-        ['van-gils-2023', 'Golden copy, a source believed to be the single version of the truth', 'ch. 13, abstract'],
+        ['gualo-2023', 'Golden record as a superset of master data attributes integrated from all sources for one entity, after Loshin', '§2.1', 'defines'],
+        ['van-gils-2023', 'Golden copy, a source believed to be the single version of the truth', 'ch. 13, abstract (\'golden copy\')', 'defines'],
         ['hikmawati-2021', 'Single truth or single customer view of customer records', '§II.B'],
       ],
     },
@@ -851,8 +851,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['aiim-ecm', 'Systematic collection and organisation of information; capture, manage, store, preserve, deliver; document management subsumed', 'What is Enterprise Content Management (ECM)?'],
-        ['munkvold-2006', 'Integrated enterprise-wide management of the life cycles of recorded content and their metadata', 'Abstract'],
+        ['aiim-ecm', 'Systematic collection and organisation of information; capture, manage, store, preserve, deliver; document management subsumed', 'What is ECM', 'defines'],
+        ['munkvold-2006', 'Integrated enterprise-wide management of the life cycles of recorded content and their metadata', 'Abstract', 'defines'],
         ['oasis-cmis-1-1-2013', 'Content management systems and commercial ECM repositories', '§1; §2.1.1.1'],
       ],
     },
@@ -880,7 +880,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Document as any item amenable to cataloguing and indexing; content object', '§4.1: document; content object'],
+        ['niso-z39-19-2005', 'Document as any item amenable to cataloguing and indexing; content object', '§4.1', 'defines'],
         ['oasis-cmis-1-1-2013', 'Document objects as the elementary information entities managed by a repository', '§2.1.4'],
       ],
     },
@@ -908,8 +908,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Indexing as selecting controlled vocabulary terms to represent a content object; terms need not occur in it', '§4.1: indexing; §5.2'],
-        ['getty-intrometadata-2016', 'Automatic indexing by algorithms that analyse text or other content', 'Glossary: automatic indexing'],
+        ['niso-z39-19-2005', 'Indexing as selecting controlled vocabulary terms to represent a content object; terms need not occur in it', '§4.1', 'defines'],
+        ['getty-intrometadata-2016', 'Automatic indexing by algorithms that analyse text or other content', '| only automatic indexing defined, as text analysis by algorithms'],
       ],
     },
     {
@@ -936,7 +936,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['oasis-cmis-1-1-2013', 'Version as a deep copy preserving state; version series; latest and major versions; check-out', '§2.1.13 to §2.1.13.5.1; §2.1.4'],
+        ['oasis-cmis-1-1-2013', 'Version as a deep copy preserving state; version series; latest and major versions; check-out', '§2.1.13 to §2.1.13.5.1; §2.1.4', 'defines'],
       ],
     },
     // Top-up (model 1.2): MS.LP, MS.MR, MS.CD. Sidecar: data/pipeline/batch/metadata-semantics-topup.json.
@@ -967,7 +967,7 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-prov-dm-2013', 'Definition; examples; usage and generation necessary but not sufficient; levels of precision; revision, quotation, and primary source as kinds', '§2.1.2; §5.2.1 to §5.2.4'],
+        ['w3c-prov-dm-2013', 'Definition; examples; usage and generation necessary but not sufficient; levels of precision; revision, quotation, and primary source as kinds', '§2.1.2; §5.2.1', 'defines'],
       ],
     },
     {
@@ -996,8 +996,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-prov-dm-2013', 'Definition; secondary sources should reference primary sources; a relation, not an entity subtype; a kind of derivation; interpretation by domain convention', '§5.2.4'],
-        ['saa-dictionary', 'Material containing firsthand accounts created at the time or recalled by an eyewitness; examples; secondary source', 'primary source; secondary source'],
+        ['w3c-prov-dm-2013', 'Definition; secondary sources should reference primary sources; a relation, not an entity subtype; a kind of derivation; interpretation by domain convention', '§5.2.4', 'defines'],
+        ['saa-dictionary', 'Material containing firsthand accounts created at the time or recalled by an eyewitness; examples; secondary source', 'primary source; secondary source', 'defines'],
       ],
     },
     // MS.MR Master and reference data
@@ -1027,9 +1027,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['bleiholder-naumann-2009', 'Data fusion as fusing multiple records representing the same real-world object into one consistent, clean representation', 'Abstract'],
-        ['dong-2013', 'Data fusion as resolving conflicts and discovering values that reflect the real world; naive voting fails when sources copy', 'Abstract; §1'],
-        ['dong-naumann-2009', 'Fusion as the third integration task; uncertainty and contradiction; ignoring, avoiding, and resolving strategies; limits of simple strategies', '§2.1; §2.2, Fig. 2, Table 2; §2.3'],
+        ['bleiholder-naumann-2009', 'Data fusion as fusing multiple records representing the same real-world object into one consistent, clean representation', 'Abstract', 'defines'],
+        ['dong-2013', 'Data fusion as resolving conflicts and discovering values that reflect the real world; naive voting fails when sources copy', 'Abstract; §1', 'defines'],
+        ['dong-naumann-2009', 'Fusion as the third integration task; uncertainty and contradiction; ignoring, avoiding, and resolving strategies; limits of simple strategies', '§2.1; §2.2, Fig. 2, Table 2; §2.3', 'defines'],
       ],
     },
     // MS.CD Catalogue and discovery
@@ -1063,8 +1063,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chapman-2020', 'Dataset search matches a data need against a collection of datasets and returns datasets; basic and constructive search; keyword search over metadata and its limits', 'Abstract; §1; §2'],
-        ['bogatu-2020', 'Dataset discovery as finding the datasets in a lake most related to a target table, by unionability and joinability; little metadata assumed', 'Abstract; §I; §III'],
+        ['chapman-2020', 'Dataset search matches a data need against a collection of datasets and returns datasets; basic and constructive search; keyword search over metadata and its limits', 'Abstract; §1', 'defines'],
+        ['bogatu-2020', 'Dataset discovery as finding the datasets in a lake most related to a target table, by unionability and joinability; little metadata assumed', '| frames discovery as finding datasets related to a target table; no definition'],
       ],
     },
   ],

@@ -29,11 +29,11 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Data model as a representation that identifies the entities, attributes, and relationships an organisation needs', '§2.17'],
-        ['chen-1976', 'The entity-relationship model and the view that the real world consists of entities and relationships; levels of logical views of data', 'Abstract; §1; §2.1'],
+        ['fips-184-1993', 'Data model as a representation that identifies the entities, attributes, and relationships an organisation needs', '§2.17', 'defines'],
+        ['chen-1976', 'The entity-relationship model and the view that the real world consists of entities and relationships; levels of logical views of data', '| proposes the ER model; no general definition of data model'],
         ['abiteboul-hull-vianu-1995', 'A database model as the means for specifying data structures, constraints, and manipulation; the relational model as one such model', 'ch. 3, introduction'],
         ['codd-1970', 'The relational model contrasted with the tree and network models of data', '§1.1'],
-        ['fips-withdrawal-2008', 'FIPS 184 among ten FIPS withdrawn, effective 2 September 2008', 'Summary; list of withdrawn FIPS'],
+        ['fips-withdrawal-2008', 'FIPS 184 among ten FIPS withdrawn, effective 2 September 2008', '| lists FIPS 184 among withdrawn standards; no definition'],
       ],
     },
     {
@@ -68,8 +68,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Entity as the representation of a set of things of the same type; entity instance', '§2.21; §2.25'],
-        ['chen-1976', 'An entity is a thing which can be distinctly identified; entity sets, which may overlap', '§2.1; §2.2.1'],
+        ['fips-184-1993', 'Entity as the representation of a set of things of the same type; entity instance', '§2.21', 'defines'],
+        ['chen-1976', 'An entity is a thing which can be distinctly identified; entity sets, which may overlap', '§2', 'defines'],
       ],
     },
     {
@@ -102,8 +102,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Attribute as a property common to some or all instances of an entity; defined on one domain; optional attributes and null', '§2.3; §2.7; §2.19; §2.45'],
-        ['chen-1976', 'Attribute as a function from an entity set or relationship set into a value set', '§2.2.3'],
+        ['fips-184-1993', 'Attribute as a property common to some or all instances of an entity; defined on one domain; optional attributes and null', '§2.3', 'defines'],
+        ['chen-1976', 'Attribute as a function from an entity set or relationship set into a value set', '§2.2.3', 'defines'],
         ['codd-1970', 'Attribute and repeating group roughly analogous to simple and nonsimple domain', '§1.3'],
       ],
     },
@@ -138,8 +138,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Relationship as an association between entities or instances of one entity; relationship name; identifying relationship', '§2.46; §2.50; §2.52'],
-        ['chen-1976', 'A relationship is an association among entities; relationship sets and roles', '§2.1; §2.2.2'],
+        ['fips-184-1993', 'Relationship as an association between entities or instances of one entity; relationship name; identifying relationship', '| 2.46 not found as a definition; only relationship name and subtypes defined'],
+        ['chen-1976', 'A relationship is an association among entities; relationship sets and roles', '§2', 'defines'],
         ['codd-1970', 'Relations and their domain-unordered counterparts, relationships', '§1.3'],
       ],
     },
@@ -174,8 +174,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Cardinality constraint and relationship cardinality; specific connection relationships between child and parent', '§2.14; §2.47; §2.57'],
-        ['chen-1976', '1:n and m:n mappings between entity sets', '§3.1'],
+        ['fips-184-1993', 'Cardinality constraint and relationship cardinality; specific connection relationships between child and parent', '§2.14; §2.47', 'defines'],
+        ['chen-1976', '1:n and m:n mappings between entity sets', '§2.2 (mapping cardinalities 1:n, m:n)', 'defines'],
       ],
     },
     {
@@ -209,7 +209,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'The conceptual schema as a single integrated definition independent of storage and access; its three required characteristics; the ANSI/SPARC conceptual schema', 'Background; §2.59 a)'],
+        ['fips-184-1993', 'The conceptual schema as a single integrated definition independent of storage and access; its three required characteristics; the ANSI/SPARC conceptual schema', '§2.59 a) conceptual schema', 'defines'],
         ['chen-1976', 'Levels of logical views of data; the first level of entities and relationships', '§2.1'],
       ],
     },
@@ -243,8 +243,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['codd-1970', 'Users protected from internal representation; data dependencies removed; relations, keys, normal form; time-varying relations', 'Abstract; §1.2; §1.3; §1.4'],
-        ['abiteboul-hull-vianu-1995', 'The relational model narrowly in Codd’s sense and broadly as models with relations as the data structure', 'ch. 3, introduction; §3.1'],
+        ['codd-1970', 'Users protected from internal representation; data dependencies removed; relations, keys, normal form; time-varying relations', 'Abstract; §1.2; §1.3; §1.4', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'The relational model narrowly in Codd’s sense and broadly as models with relations as the data structure', 'ch. 3, introduction; §3.1', 'defines'],
       ],
     },
     {
@@ -274,8 +274,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['codd-1970', 'Relation in the mathematical sense; domains and degree; array properties; relationships as domain-unordered counterparts', '§1.3'],
-        ['abiteboul-hull-vianu-1995', 'Relations, attributes, tuples, domains; schema versus instance', '§3.1'],
+        ['codd-1970', 'Relation in the mathematical sense; domains and degree; array properties; relationships as domain-unordered counterparts', '§1.3', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Relations, attributes, tuples, domains; schema versus instance', '§3.1', 'defines'],
       ],
     },
     {
@@ -305,9 +305,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Candidate, alternate, composite, and primary keys; instances identified by the primary key', '§2.25; §2.34; §2.35; §2.36; §2.41'],
-        ['codd-1970', 'A domain or combination whose values uniquely identify each tuple; nonredundant primary keys', '§1.3'],
-        ['chen-1976', 'Entity keys, and an artificial attribute where no one-to-one mapping exists', '§2.3.1'],
+        ['fips-184-1993', 'Candidate, alternate, composite, and primary keys; instances identified by the primary key', '§2.41', 'defines'],
+        ['codd-1970', 'A domain or combination whose values uniquely identify each tuple; nonredundant primary keys', '§1.3', 'defines'],
+        ['chen-1976', 'Entity keys, and an artificial attribute where no one-to-one mapping exists', '§2.3.1', 'defines'],
       ],
     },
     {
@@ -339,8 +339,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['codd-1970', 'Foreign key as a domain whose elements are values of the primary key of some relation', '§1.3'],
-        ['fips-184-1993', 'Foreign key from key migration; migrated key as a synonym; parent key contributed to the child', '§2.38; §2.39; §2.40; §2.57'],
+        ['codd-1970', 'Foreign key as a domain whose elements are values of the primary key of some relation', '§1.3', 'defines'],
+        ['fips-184-1993', 'Foreign key from key migration; migrated key as a synonym; parent key contributed to the child', '§2.38', 'defines'],
       ],
     },
     {
@@ -370,8 +370,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Constraint as a rule that specifies a valid condition of data; cardinality, existence, identifier, and functional dependency constraints', '§2.13; §2.14; §2.27; §2.29; §2.33'],
-        ['codd-1970', 'Constraint statements; a state is consistent when it satisfies them; inconsistency from omission', '§2.3'],
+        ['fips-184-1993', 'Constraint as a rule that specifies a valid condition of data; cardinality, existence, identifier, and functional dependency constraints', '§2.13 constraint', 'defines'],
+        ['codd-1970', 'Constraint statements; a state is consistent when it satisfies them; inconsistency from omission', '§2.3 only discusses redundancy and consistency; no constraint definition'],
       ],
     },
     {
@@ -399,9 +399,9 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Functional dependency as a special kind of integrity constraint within a single entity', '§2.29'],
-        ['abiteboul-hull-vianu-1995', 'Formal definition of a functional dependency and key dependency; anomalies from redundancy', 'ch. 8, Definition 8.2.1; §8.1'],
-        ['kent-1983', 'A non-key field must provide a fact about the key, the whole key, and nothing but the key', '§3'],
+        ['fips-184-1993', 'Functional dependency as a special kind of integrity constraint within a single entity', '§2.29', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Formal definition of a functional dependency and key dependency; anomalies from redundancy', 'ch. 8, Definition 8.2.1', 'defines'],
+        ['kent-1983', 'A non-key field must provide a fact about the key, the whole key, and nothing but the key', '§3.3', 'defines'],
       ],
     },
     {
@@ -430,10 +430,10 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Normal form as the condition of an entity relative to normalisation constraints; 1NF to 3NF', '§2.43'],
-        ['kent-1983', 'Conditions for first to fifth normal form; purpose; retrieval trade-off; warehouse example', '§1; §2; §3; §3.1; §4'],
-        ['abiteboul-hull-vianu-1995', 'A normal form restricts the dependencies allowed to hold; BCNF', 'ch. 11, §11.2, Definition 11.2.1'],
-        ['codd-1970', 'Normal form for relations with simple domains', '§1.4'],
+        ['fips-184-1993', 'Normal form as the condition of an entity relative to normalisation constraints; 1NF to 3NF', '§2.43', 'defines'],
+        ['kent-1983', 'Conditions for first to fifth normal form; purpose; retrieval trade-off; warehouse example', '§2; §3.2; §4', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'A normal form restricts the dependencies allowed to hold; BCNF', 'ch. 11, Definition 11.2.1'],
+        ['codd-1970', 'Normal form for relations with simple domains', '§1.4 defines only first normal form (removal of nonsimple domains), not normal form in general'],
       ],
     },
     {
@@ -463,10 +463,10 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Normalisation as refining and regrouping attributes according to the normal forms', '§2.44'],
-        ['codd-1970', 'Normalisation as an elimination procedure for nonsimple domains', '§1.4'],
-        ['kent-1983', 'Normalisation rules prevent update anomalies and inconsistencies; performance trade-off', '§1'],
-        ['abiteboul-hull-vianu-1995', 'A relation satisfying a functional dependency can be stored as two projections and rebuilt by a join', 'ch. 8, §8.2, Proposition 8.2.2'],
+        ['fips-184-1993', 'Normalisation as refining and regrouping attributes according to the normal forms', '§2.44', 'defines'],
+        ['codd-1970', 'Normalisation as an elimination procedure for nonsimple domains', '§1.4 normalisation removes nonsimple domains only (first normal form)'],
+        ['kent-1983', 'Normalisation rules prevent update anomalies and inconsistencies; performance trade-off', '§3.1', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'A relation satisfying a functional dependency can be stored as two projections and rebuilt by a join', 'ch. 8, §8.2'],
         ['chaudhuri-dayal-1997', 'Normalisation inappropriate for decision support designs', '§5'],
       ],
     },
@@ -500,8 +500,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['kimball-group-techniques', 'Dimensional models divide data into measurements and descriptive context; instantiated as star schemas or OLAP cubes; four-step design', 'Star Schemas and OLAP Cubes; Four-Step Dimensional Design Process'],
-        ['chaudhuri-dayal-1997', 'The multidimensional data model: numeric measures, dimensions, attributes, hierarchies; mapping to relations', '§4; §5'],
+        ['kimball-group-techniques', 'Dimensional models divide data into measurements and descriptive context; instantiated as star schemas or OLAP cubes; four-step design', 'Star Schemas and OLAP Cubes; Four-Step Dimensional Design Process', 'defines'],
+        ['chaudhuri-dayal-1997', 'The multidimensional data model: numeric measures, dimensions, attributes, hierarchies; mapping to relations', '§4; §5', 'defines'],
       ],
     },
     {
@@ -529,8 +529,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['chaudhuri-dayal-1997', 'Star schema as one fact table and one table per dimension; snowflake schemas; fact constellations', '§5'],
-        ['kimball-group-techniques', 'Star schemas as fact tables linked to dimension tables by primary and foreign keys; snowflaked dimensions', 'Star Schemas and OLAP Cubes; Snowflaked Dimensions'],
+        ['chaudhuri-dayal-1997', 'Star schema as one fact table and one table per dimension; snowflake schemas; fact constellations', '§5', 'defines'],
+        ['kimball-group-techniques', 'Star schemas as fact tables linked to dimension tables by primary and foreign keys; snowflaked dimensions', 'Star Schemas and OLAP Cubes; Snowflaked Dimensions', 'defines'],
       ],
     },
     {
@@ -558,8 +558,8 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kimball-group-techniques', 'Fact table structure; grain and atomic grain; facts for measurement; kinds of fact table', 'Fact Table Structure; Grain; Facts for Measurements; techniques index'],
-        ['chaudhuri-dayal-1997', 'Each fact tuple holds foreign keys to its dimensions and the numeric measures', '§5'],
+        ['kimball-group-techniques', 'Fact table structure; grain and atomic grain; facts for measurement; kinds of fact table', 'Fact Table Structure; Grain; Facts for Measurements; techniques index', 'defines'],
+        ['chaudhuri-dayal-1997', 'Each fact tuple holds foreign keys to its dimensions and the numeric measures', '§5', 'defines'],
       ],
     },
     {
@@ -589,7 +589,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kimball-group-techniques', 'Dimension table structure; dimensions for descriptive context; dimension surrogate keys', 'Dimension Table Structure; Dimensions for Descriptive Context; Dimension Surrogate Keys'],
+        ['kimball-group-techniques', 'Dimension table structure; dimensions for descriptive context; dimension surrogate keys', 'Dimension Table Structure; Dimensions for Descriptive Context; Dimension Surrogate Keys', 'defines'],
         ['chaudhuri-dayal-1997', 'Dimension tables as columns for a dimension’s attributes; attribute hierarchies', '§4; §5'],
       ],
     },
@@ -618,7 +618,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['kimball-group-techniques', 'Slowly changing dimension types 0, 1, 2, and 3; further types listed; durable keys', 'Type 0; Type 1; Type 2; Type 3; techniques index; Natural, Durable, and Supernatural Keys'],
+        ['kimball-group-techniques', 'Slowly changing dimension types 0, 1, 2, and 3; further types listed; durable keys', 'Type 0; Type 1; Type 2; Type 3; techniques index; Natural, Durable, and Supernatural Keys', 'defines'],
       ],
     },
     {
@@ -647,8 +647,8 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['jensen-1998', 'Valid time, transaction time, valid-time, transaction-time, and bitemporal relations', '§3.1; §3.2; §3.5; §3.6; §3.8'],
-        ['kulkarni-michels-2012', 'Application-time period and system-versioned tables in SQL:2011; bitemporal tables combine both; queries on both periods; no SQL:2011 term', '§2.1; §2.2; §2.4'],
+        ['jensen-1998', 'Valid time, transaction time, valid-time, transaction-time, and bitemporal relations', '§3.8 Bitemporal Relation', 'defines'],
+        ['kulkarni-michels-2012', 'Application-time period and system-versioned tables in SQL:2011; bitemporal tables combine both; queries on both periods; no SQL:2011 term', '§2.1; §2.2; §2.4', 'defines'],
       ],
     },
 
@@ -684,8 +684,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-39075-2024', 'Property graphs as nodes and edges with labels and properties; RDF and property graph as the two major graph data models; SQL/PGQ', 'Introduction; cl. 1'],
-        ['angles-2017', 'Formal definition of a property graph as an extension of an edge-labelled graph; single- and multi-valued variants', '§2, Definitions 2.1 and 2.3'],
+        ['iso-iec-39075-2024', 'Property graphs as nodes and edges with labels and properties; RDF and property graph as the two major graph data models; SQL/PGQ', 'Introduction', 'defines'],
+        ['angles-2017', 'Formal definition of a property graph as an extension of an edge-labelled graph; single- and multi-valued variants', '§2, Definitions 2.1 and 2.3', 'defines'],
       ],
     },
     {
@@ -718,9 +718,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-rdf11-2014', 'Triples of subject, predicate, and object; RDF graph; IRIs, literals, and blank nodes; serialisation syntaxes', '§1; §1.1; §1.2; §3; §3.1'],
-        ['angles-2017', 'RDF graphs as a special type of edge-labelled graph; limits of edge-labelled graphs for edge information', '§2'],
-        ['iso-iec-39075-2024', 'RDF and the property graph model as the two major graph data models', 'Introduction'],
+        ['w3c-rdf11-2014', 'Triples of subject, predicate, and object; RDF graph; IRIs, literals, and blank nodes; serialisation syntaxes', '§1; §1.1; §1.2; §3; §3.1', 'defines'],
+        ['angles-2017', 'RDF graphs as a special type of edge-labelled graph; limits of edge-labelled graphs for edge information', '§2', 'defines'],
+        ['iso-iec-39075-2024', 'RDF and the property graph model as the two major graph data models', '| notes RDF is standardised by W3C; GQL addresses the property graph model'],
       ],
     },
     {
@@ -750,8 +750,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Document store as a key-value variant whose value can be indexed and searched; JSON and XML as semi-structured', '§4.2.2; §3.2.5'],
-        ['cattell-2010', 'Document as nested values with per-document attribute names; document stores', '§1.3; §3'],
+        ['nist-sp-1500-1r2-2019', 'Document store as a key-value variant whose value can be indexed and searched; JSON and XML as semi-structured', '| describes record types in §4.2.2 only'],
+        ['cattell-2010', 'Document as nested values with per-document attribute names; document stores', '§1.3; §3', 'defines'],
       ],
     },
     {
@@ -780,9 +780,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Key-value structure: a record of a key and a value, retrieved through the key', '§4.2.2'],
-        ['cattell-2010', 'Key-value stores hold values and an index on a programmer-defined key; no secondary indexes', '§1.3; §2'],
-        ['decandia-2007', 'Query model: reads and writes of an item identified by a key; values as blobs; no relational schema', '§1; §2.1; §4.1'],
+        ['nist-sp-1500-1r2-2019', 'Key-value structure: a record of a key and a value, retrieved through the key', '| described, not defined'],
+        ['cattell-2010', 'Key-value stores hold values and an index on a programmer-defined key; no secondary indexes', '§1.3; §2', 'defines'],
+        ['decandia-2007', 'Query model: reads and writes of an item identified by a key; values as blobs; no relational schema', '| describes the Dynamo interface'],
       ],
     },
     {
@@ -810,8 +810,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['chang-2006', 'Sparse, distributed, persistent multidimensional sorted map indexed by row key, column key, and timestamp; column families; row atomicity', '§2'],
-        ['cattell-2010', 'Extensible records with schema-defined attribute families; extensible record stores, also called wide column stores', '§1.3; §4'],
+        ['chang-2006', 'Sparse, distributed, persistent multidimensional sorted map indexed by row key, column key, and timestamp; column families; row atomicity', '§2', 'defines'],
+        ['cattell-2010', 'Extensible records with schema-defined attribute families; extensible record stores, also called wide column stores', '§1.3; §4', 'defines'],
       ],
     },
 
@@ -836,7 +836,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Structured data defined; datatyping and navigation known in advance; records in a relational model; focus of enterprise analytics', '§2; §3; §3.2.5; §3.3.1'],
+        ['nist-sp-1500-1r2-2019', 'Structured data defined; datatyping and navigation known in advance; records in a relational model; focus of enterprise analytics', '§2', 'defines'],
       ],
     },
     {
@@ -868,8 +868,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '§3.2.5; §3.3.1'],
-        ['buneman-1997', 'Schema information contained within the data (self-describing); loose or absent schema; also called unstructured', 'Abstract; §1'],
+        ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '| not defined in §2; structured and unstructured only'],
+        ['buneman-1997', 'Schema information contained within the data (self-describing); loose or absent schema; also called unstructured', 'Abstract; §1', 'defines'],
       ],
     },
     {
@@ -901,8 +901,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Unstructured data defined; neither datatyping nor navigation known; text, image, and video; limits of relational support', '§2; §3.2.5; §3.3.1'],
-        ['buneman-1997', 'Semistructured data also called unstructured data', '§1'],
+        ['nist-sp-1500-1r2-2019', 'Unstructured data defined; neither datatyping nor navigation known; text, image, and video; limits of relational support', '§2', 'defines'],
+        ['buneman-1997', 'Semistructured data also called unstructured data', '| notes semistructured data is also called unstructured; no definition'],
       ],
     },
     {
@@ -927,8 +927,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Schema as a definition of data structure; conceptual, external, and internal schemas; database organised according to a schema', '§2.16; §2.59'],
-        ['abiteboul-hull-vianu-1995', 'Database schema versus database instance', '§3.1'],
+        ['fips-184-1993', 'Schema as a definition of data structure; conceptual, external, and internal schemas; database organised according to a schema', '§2.59', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Database schema versus database instance', '§3.1', 'defines'],
       ],
     },
     {
@@ -958,7 +958,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Schema on read defined; data stored in original form and prepared on read, unlike a warehouse', '§2; §5.3.1'],
+        ['nist-sp-1500-1r2-2019', 'Schema on read defined; data stored in original form and prepared on read, unlike a warehouse', '§2', 'defines'],
       ],
     },
     {
@@ -989,7 +989,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['jensen-1998', 'Schema evolution and schema versioning defined and distinguished', '§3.23; §3.24'],
+        ['jensen-1998', 'Schema evolution and schema versioning defined and distinguished', '§3.23', 'defines'],
         ['curino-2008', 'What schema evolution involves; schema modification operators; Wikipedia’s schema history', 'Abstract; §1; §3'],
       ],
     },
