@@ -1,7 +1,7 @@
 // Enforces the entry gates of docs/STANDARD.md §7 on the starter content, and proves each gate fails when its
 // rule is broken, so a passing run means something. Model gates live in tests/model.test.ts.
 import { describe, expect, it } from 'vitest';
-import { findCycle, genusOf, measure, pathProblems, type Content } from '../scripts/metrics.ts';
+import { findCycle, genusOf, measure, pathGaps, pathProblems, type Content } from '../scripts/metrics.ts';
 import { starterBundle } from '../server/content/index.ts';
 import { DOMAINS, PLACEMENT } from '../shared/framework.ts';
 
@@ -190,6 +190,21 @@ describe('the standard', () => {
     const c = base();
     c.paths = [];
     expect(gate(c, 'M8').pass).toBe(false);
+  });
+
+  it('reports M8b when a path step’s direct prerequisite is not on the path, with its standing for the role', () => {
+    const e = (id: string, foundation: boolean, level?: 'core' | 'adjacent') =>
+      ({ ...entry(base(), CONCEPT), id, foundation, roles: level ? [{ role: 'data-steward', level }] : [] }) as Content['entries'][number];
+    const world = [e('f', true), e('b', false, 'core'), e('c', false, 'core'), e('a', false, 'adjacent')];
+    const links: Content['relations'] = [
+      { fromId: 'c', toId: 'b', type: 'requires' },
+      { fromId: 'c', toId: 'a', type: 'requires' },
+      { fromId: 'b', toId: 'f', type: 'requires' },
+    ];
+    const steward = (...ids: string[]) => [{ id: 'data-steward', steps: ids.map((assetId) => ({ assetId })) }];
+    expect(pathGaps(steward('f', 'b', 'c'), world, links)).toEqual(['data-steward: c needs a (adjacent)']);
+    expect(pathGaps(steward('c'), world, links)).toEqual(['data-steward: c needs b (core)', 'data-steward: c needs a (adjacent)']);
+    expect(pathGaps(steward('b'), world, links)).toEqual(['data-steward: b needs f (foundation)']);
   });
 
   it('finds cycles of any length, and none in a chain', () => {

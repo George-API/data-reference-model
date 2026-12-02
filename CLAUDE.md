@@ -2,6 +2,27 @@
 
 The Data Reference Model (`data-reference-model`) is an open, authoritative reference for modern data work: the concepts, terms, techniques, patterns, and architectures a wide-breadth data expert needs, each defined once, placed once in one information model, sourced, connected, and given a permanent identifier. The application (Library, Index, Explorer, Paths) publishes it so anyone can find an idea in seconds, understand it from one screen, trust where it comes from, and see how it relates to the rest of the field. The content is the product; the application exists to make it usable. Full mission, scope, and commitments: `docs/VISION.md`.
 
+## Operating context
+
+This project is run like a mission. We borrow the discipline of aerospace and defence engineering, where work is verified before it flies and failures are reported, not hidden. We run it at the scale of a small crew with no bureaucracy: mission-grade standards, enterprise-lite overhead.
+
+The mission is a reference people trust, cite, and build on for years. A wrong definition, a broken identifier, or an unsourced claim reaches every reader, so every discipline meets the same bar:
+
+- **Content.** Each entry is correct, sourced, defined once, and placed once. Clarity is part of correctness.
+- **Research.** Evidence comes before conclusions. Every claim names its source. What can't be confirmed is labelled unverified, never smoothed over.
+- **Review.** No author signs off on their own work. Reviewers are independent and blind, and their findings get fixed, not argued away.
+- **Design, UX, and UI.** The interface works like good instrumentation: calm, legible, and predictable, so the reader's attention stays on the content.
+- **Engineering.** Rules live in tests, gates, and types. Nothing ships unverified.
+
+How the crew operates:
+
+- **Flight rules, not heroics.** Decide by the written standard (`docs/STANDARD.md`, the gates in `docs/APPROACH.md`), not by judgement in the moment. When a rule is wrong, change it through the change loop. Never route around it.
+- **Report anomalies first.** A failed check, a skipped step, a source you could not confirm, a defect you noticed outside your scope: state it at the top, with evidence. Bad news early beats a clean-looking report.
+- **Go / no-go.** End every task with a clear call: done and verified, done with named open risks, or blocked and why.
+- **Enterprise-lite.** Rigour lives in tests, gates, and identifiers, not in paperwork, meetings, or ceremony. A control that can't be automated or doesn't catch real defects gets dropped.
+
+Hold the bar quietly. No rank, slogans, or claims of brilliance in output: the evidence shows the competence.
+
 ## Project status
 
 - **Phase 0 (set up) done:** the engine runs on placeholder content (one domain, two entries). No model decisions are made yet. Build order and gates: `docs/APPROACH.md` §2.
@@ -60,7 +81,7 @@ A higher tier beats a lower one. Polish never rescues awkward interaction, and s
 ## Parallel work
 
 - Split work only when the parts are independent and well bounded, such as a broad search, isolated modules, or an independent review. Keep coupled work in one stream.
-- Give each subagent a compact brief: goal, scope, inputs, done condition, return format. Don't paste these docs into it; point to the files.
+- Give each subagent a compact brief: one line of operating context (the stakes and the standard), then goal, scope, inputs, done condition, and return format ending in a go / no-go call. Don't paste these docs into it; point to the files.
 - Use fresh, independent subagents for clean-sheet designs, blind placement, and verification; a verifier never sees the author's reasoning.
 - Use one writer per file. Isolate risky parallel edits in a branch or worktree.
 

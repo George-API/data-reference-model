@@ -153,6 +153,27 @@ export function pathProblems(paths: PathRecord[], entries: Entry[], relations: L
   return problems;
 }
 
+/**
+ * M8b (reported): a path step whose direct prerequisite is not on the path, so a reader meets the step without
+ * the idea it rests on. M8 cannot see this, since a prerequisite that never appears is never out of order.
+ * Each line names the prerequisite's standing for the role: foundation, core, adjacent, or none.
+ */
+export function pathGaps(paths: PathRecord[], entries: Entry[], relations: Link[]): string[] {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const gaps: string[] = [];
+  for (const p of paths) {
+    const ids = new Set(p.steps.map((s) => s.assetId));
+    for (const id of ids)
+      for (const r of relations) {
+        if (r.type !== 'requires' || r.fromId !== id || ids.has(r.toId)) continue;
+        const q = byId.get(r.toId);
+        const standing = !q ? 'missing' : q.foundation ? 'foundation' : (q.roles.find((x) => x.role === p.id)?.level ?? 'none');
+        gaps.push(`${p.id}: ${id} needs ${r.toId} (${standing})`);
+      }
+  }
+  return gaps;
+}
+
 /** The people or bodies behind a work, as lower-case surnames or body names, for the independence test. */
 export function authorKeys(authors = ''): Set<string> {
   const parts = authors.replace(/\((?:eds?|ed\.)\)|et al\.?/gi, '').split(/[;,&]| and /);
@@ -322,6 +343,7 @@ export function measure(content?: Content, today = new Date()) {
     return share > 0.8 ? [`${d.code} ${pct(share)} of ${own.length}`] : [];
   });
   const m8 = pathProblems(content?.paths ?? b.paths ?? [], entries, relations);
+  const m8b = pathGaps(content?.paths ?? b.paths ?? [], entries, relations);
   const thinOverlaps = NAMED_OVERLAPS.filter(([a, c]) => tagged.filter((e) => e.roles.some((r) => r.role === a) && e.roles.some((r) => r.role === c)).length < 5);
 
   const list = (xs: string[], max = 12) => (xs.length ? xs.slice(0, max).join(', ') + (xs.length > max ? `, and ${xs.length - max} more` : '') : undefined);
@@ -353,6 +375,7 @@ export function measure(content?: Content, today = new Date()) {
     { id: 'M7b', name: 'Domains over 80% sole-core to one role', value: String(dominated.length), threshold: '0', pass: !dominated.length, gate: false, ...items(dominated) },
     { id: 'M7c', name: 'Named overlaps sharing fewer than 5 entries', value: `${thinOverlaps.length} of ${NAMED_OVERLAPS.length}`, threshold: '0', pass: !thinOverlaps.length, gate: false },
     { id: 'M8', name: 'Path problems (one path per role, through its core entries, foundations first, ordered by requires)', value: String(m8.length), threshold: '0', pass: !m8.length, gate: true, ...items(m8) },
+    { id: 'M8b', name: 'Path steps whose direct prerequisite is not on the path', value: String(m8b.length), threshold: '0', pass: !m8b.length, gate: false, ...items(m8b) },
   ];
   return { metrics, counts: { entries: entries.length, subdomains: subSizes.length, domains: DOMAINS.length, links: relations.length, sources: b.sources.length } };
 }

@@ -101,6 +101,11 @@ describe('starter library', () => {
     expect(offenders).toBeNull();
   });
 
+  it('has no mis-decoded characters in starter content (UTF-8 read as Latin-1, such as a garbled section sign)', () => {
+    const offenders = JSON.stringify(starterBundle()).match(/.{0,30}(?:\u00c2[\u00a0-\u00bf]|\u00c3[\u0080-\u00bf]|\u00e2\u20ac).{0,30}/g);
+    expect(offenders).toBeNull();
+  });
+
   it('seeding is idempotent and export is deterministic', () => {
     expect(ensureSeeded(db, starterBundle)).toBe(false);
     const a = JSON.stringify(exportLibrary(db));
