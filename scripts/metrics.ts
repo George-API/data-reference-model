@@ -382,7 +382,7 @@ export function measure(content?: Content, today = new Date()) {
     { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, ...items(s3) },
     { id: 'A1', name: 'Entries whose authority level its defining sources do not back', value: String(a1.length), threshold: '0', pass: !a1.length, gate: true, ...items(a1.map((e) => `${e.id} (${e.authority})`)) },
     { id: 'A4', name: 'Entries defined by a withdrawn standard that do not state the withdrawal', value: String(a4.length), threshold: '0', pass: !a4.length, gate: true, ...items(a4) },
-    { id: 'A3', name: 'Draft entries held from release', value: String(held.length), threshold: '0', pass: !held.length, gate: false, ...items(held.map((e) => `${e.id} (${e.history?.match(/held:[^.;]*/)?.[0] ?? 'no reason recorded'})`)) },
+    { id: 'A3', name: 'Draft entries held from release', value: String(held.length), threshold: '0', pass: !held.length, gate: false, ...items(held.map((e) => `${e.id} (${e.history?.match(/held:[^;]*/)?.[0] ?? 'no reason recorded'})`)) },
     { id: 'E16', name: 'Definitions whose genus is only the kind', value: String(e16.length), threshold: '0', pass: !e16.length, gate: true, ...items(e16) },
     { id: 'R8', name: 'Pairs carrying more than one link', value: String(r8.length), threshold: '0', pass: !r8.length, gate: true, ...items(r8) },
     { id: 'M4c', name: 'Written sub-domains outside 3 to 15 entries', value: String(offSize.length), threshold: '0', pass: !offSize.length, gate: true, ...items(offSize.map((s) => `${s.ref} ${s.n}`)) },

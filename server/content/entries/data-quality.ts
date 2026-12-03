@@ -277,7 +277,7 @@ export const content: DomainContent = {
         'For an emergency contact field, a completeness measure is one minus the share of blank values: 6 blanks in 300 records gives 0.98. With a threshold of 0.99 for that field, the data fail for this use, although most records are fine.',
       watchOut:
         'Fact: ISO/IEC 25024 deliberately sets no ranges or grades, because acceptable values depend on the system and its users; thresholds are always local. Fact: Pipino, Lee, and Wang find that objective measures can disagree with users’ subjective assessments, and recommend running both and investigating the gap. Inference: a measure that is easy to compute, such as a count of nulls, can stand in for a dimension it only partly covers. Fact: ISO/IEC 25024 speaks of measures where many authors, such as Ehrlinger and Wöß, speak of metrics. Opinion: the difference is one of wording, so this entry treats the two as one concept.',
-      authority: 'standard',
+      authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -291,7 +291,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['w3c-dqv-2016', 'A metric gives a procedure for measuring a dimension; a measurement evaluates a data set against a metric', '§3 (Metric)', 'defines'],
-        ['ehrlinger-woss-2022', 'A metric maps a dimension to a numerical value', '§2.2'],
+        ['ehrlinger-woss-2022', 'A metric maps a dimension to a numerical value', '§2.2', 'after:ieee-1061-1998'],
         ['pipino-2002', 'Simple ratio, min or max, and weighted average; subjective and objective assessments', 'Functional forms; Assessments in practice'],
         ['iso-iec-25024-2015', 'A basic set of measures for each characteristic; no ranges or grades defined', 'cl. 1'],
         ['dama-uk-dqd-2013', 'Dimension thresholds and weights chosen by business context', 'p. 5'],
@@ -709,6 +709,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Elmagarmid and colleagues note that the Fellegi-Sunter approach dominated the field for more than two decades before supervised and other learning methods spread. Fact: they also describe the common assumption that field agreements are conditionally independent, and Winkler’s use of the EM algorithm when it does not hold. Fact: the model decides each pair on its own; Sadinle and Fienberg generalise it to link several files at once while keeping the links consistent across them. Inference: correlated fields, such as town and postcode, count twice under the independence assumption and inflate weights. Opinion: review a sample of automatic matches, not only the possible matches.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: Fellegi and Sunter 1969 (registered)',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-engineer', level: 'core' },

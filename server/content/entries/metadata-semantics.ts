@@ -85,6 +85,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: DCAT states that the notion of profile it uses is what the Dublin Core community calls an application profile, so the same idea appears under both names. Fact: under DCAT, a profile only adds constraints; a catalogue that conforms to the profile must still conform to DCAT. Inference: a profile that redefines the meaning of borrowed elements breaks that rule and defeats exchange.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: withdrawal proposed, value 8 at emerging, below admission 10, maintainer decision',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -97,6 +99,8 @@ export const content: DomainContent = {
         ['w3c-dcat-3-2024', 'A DCAT profile adds constraints to DCAT; the Dublin Core community calls these application profiles', '§4 (DCAT profile definition)'],
         ['dcmi-dcap-2009', 'A DCAP specifies and describes the metadata used in a particular application', 'What is a Dublin Core Application Profile', 'defines'],
         ['getty-intrometadata-2016', 'Elements, policies, and guidelines for an application, drawn from one or more element sets', 'Glossary: application profile', 'defines'],
+        ['heery-patel-2000', 'Defines application profiles as schemas of data elements drawn from one or more namespaces, combined by implementors, and optimised for a particular local application', 'Background; What is an application profile?', 'defines'],
+        ['dcmi-singapore-2008', 'An application profile describes the guidelines, description rules, and constraints used in creating a specific set of metadata records', '§1 The notion of a Dublin Core Application Profile', 'defines'],
       ],
     },
     {
@@ -337,6 +341,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the UK Government Data Architecture Community lists taxonomy, data dictionary, ontology, and data catalogue as concepts commonly confused with a business glossary. Inference: a glossary that is not linked to data and reports becomes a document nobody consults. This entry is emerging: one non-standard source defines the term.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -583,6 +589,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the authors state that the principles precede implementation and are not themselves a standard or a specification. Fact: the European Commission expert group report notes that making data FAIR needs changed practices and new infrastructure, not only a label. Inference: data can be FAIR and access-controlled at once; FAIR is not a synonym for open. This entry is emerging: one paper defines the principles.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: a definer independent of Wilkinson 2016 (Mons 2017 and Jacobsen 2020 share its authors)',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'information-records-manager', level: 'core' },
@@ -1059,6 +1067,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Chapman and colleagues report that available metadata may not hold what a user needs to judge whether a dataset is fit for a task, and that result filters designed for web content do not always transfer well to datasets. Fact: Bogatu and colleagues assume a data lake holds little metadata beyond attribute names. Inference: discovery is only as good as the descriptions and content it works from, so poorly described data stay invisible however good the search. The phrase data discovery is also used for finding sensitive data and for visual exploration; those senses are not this one.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'data-scientist', level: 'core' },

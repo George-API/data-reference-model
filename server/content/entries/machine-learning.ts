@@ -811,6 +811,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Manning and colleagues distinguish the information need, the topic the user wants to know more about, from the query, what the user conveys to the computer; a system sees only the query. Fact: Croft and colleagues stress that evaluation of search is user-centred. Inference: unlike a database query, which returns exactly the records that meet a condition, retrieval returns a ranked best guess, so errors at the margin are normal and must be measured.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: withdrawal proposed (or reword as a field), maintainer decision',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'ml-engineer', level: 'core' },

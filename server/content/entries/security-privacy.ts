@@ -708,7 +708,7 @@ export const content: DomainContent = {
         'A table of age band, sex, and district is 5-anonymous: every combination appears at least five times. But in one group of five, every record has the same diagnosis, so anyone who knows a neighbour is in that group learns the diagnosis. l-diversity would reject this group.',
       watchOut:
         'Fact: Sweeney describes attacks on k-anonymous releases: unsorted matching, complementary release, and temporal attacks across releases. Fact: SP 800-188 notes that k-anonymity can be reversed in some instances. Fact: NIST SP 800-226 states that releases that are not differentially private cannot bound privacy risk. Inference: k-anonymity protects only against linkage on the attributes declared as quasi-identifiers, so a wrong list gives false assurance.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -721,6 +721,7 @@ export const content: DomainContent = {
         ['sweeney-2002', 'Defines k-anonymity; generalised example table; attacks', 'Definition 3; §4.1 to §4.3', 'defines'],
         ['nist-sp-800-188-2023', 'Defines k-anonymity and l-diversity; reversibility in some instances', 'App. C', 'after:sweeney-2002'],
         ['nist-sp-800-226-2025', 'Releases that are not differentially private cannot bound privacy risk', '§1.2'],
+        ['samarati-2001', 'Defines k-anonymity: a table satisfies it with respect to a quasi-identifier if each sequence of values in the quasi-identifier projection appears at least k times', '§2, Definition 2.2', 'defines'],
       ],
     },
     {

@@ -265,6 +265,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the UN handbook glossary treats sampling error and standard error as one entry, defining it also as the square root of the sampling variance; here they are separated, since one is an error and the other its measure. Inference: enlarging a sample shrinks sampling error but not non-sampling error, so a huge biased sample can be precisely wrong. Inference: a margin of error reported with a survey covers sampling error only.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -295,6 +297,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the NIST method needs the standard deviation in advance, and the handbook suggests the best estimate from a previous experiment. Fact: the UN handbook increases the size by the expected nonresponse rate and counts the clustering effect, which raises the size a clustered design needs. Inference: a size computed for an overall estimate is usually too small for estimates about subgroups. Inference: halving the difference to detect roughly quadruples the size needed, since size scales with the inverse square of the difference in these formulas.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },

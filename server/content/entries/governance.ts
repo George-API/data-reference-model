@@ -53,6 +53,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: ISO/IEC 38507 says AI is not inherently good or evil, fair or biased, although its use can be or can seem to be. Fact: the NIST framework states that using it alone will not create the accountability, culture, and incentives that effective risk management needs. Inference: an AI policy without named decision rights and monitoring is a statement, not governance. Opinion: govern AI within the existing governance of data and IT, rather than as a separate structure, so the same body answers for both.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: reword pending: definers read use another genus (level pass 5)',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'ml-engineer', level: 'adjacent' },
@@ -123,6 +125,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: FIPS 200 ties ownership to an official with statutory or operational authority for the information. Inference: assigning ownership to the IT team that runs a system leaves no one with the business authority to decide. Inference: an owner who is never asked to decide is a name, not an owner. Ownership is often confused with stewardship: the owner holds authority and sets controls, the steward maintains definitions and quality day to day.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: source unread: DAMA-DMBOK2 (FIPS 200 relays CNSSI 4009, guidance)',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -156,7 +160,9 @@ export const content: DomainContent = {
         'A product data steward agrees with sales and logistics on one definition of “active product”, sets a rule that every product needs a weight before it can be sold, and works through a weekly list of products that break it.',
       watchOut:
         'Fact: sources disagree on accountability (S2). CNSSI 4009-2022 calls data stewards legally accountable for the data in their subject area; in FIPS 200 that authority sits with the information owner. Fact: Peng and colleagues note that stewardship has largely been treated as a subset of data management. Inference: when the steward and owner roles are not separated, stewards are blamed for decisions they had no authority to make. Stewardship is often confused with ownership: the steward maintains definitions and quality day to day, the owner holds authority and sets controls.',
-      authority: 'standard',
+      authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: DAMA-DMBOK2 (CNSSI 4009 defines the role, not the practice)',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -168,10 +174,11 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward', 'after:cnssi-4009-2022'],
+        ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward'],
         ['peng-2018', 'Stewards as domain experts who continuously improve data assets produced by others; stewardship treated as a subset of data management', '§1; §3.2'],
         ['iso-iec-27559-2022', 'Defines custodian as having custody, control, or possession of electronically stored information', '3.1'],
         ['fips-200-2006', 'Authority and responsibility for controls sit with the information owner', 'App. A, Terms and definitions'],
+        ['rosenbaum-2010', 'Data stewardship denotes an approach to the management of data, particularly identifiable data; a data steward carries a fiduciary level of responsibility toward the data', 'Abstract', 'defines'],
       ],
     },
     {
@@ -194,6 +201,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST SP 800-188 presents the agreement as one way to release de-identified data, alongside public release, synthetic data, and enclaves. Inference: an agreement does not make shared data safe on its own; it adds legal remedies to technical protection. A data sharing agreement is often confused with a data contract: the agreement sets legal terms of use between parties, the contract specifies the structure, semantics, and quality of the data exchanged.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: retitle pending: NIST SP 800-188 App. C gives this wording for "data use agreement"',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -224,6 +233,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the Data Contract Specification is now deprecated in favour of the Open Data Contract Standard, which it calls its conceptual successor. Fact: both standards are recent and community-maintained, so the authority is emerging. Inference: a contract without automated checks is documentation that drifts. A data contract is often confused with a data sharing agreement: the contract specifies the structure, semantics, and quality of the data, the agreement sets legal terms of use between parties.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: Jones, Driving Data Quality with Data Contracts (2023), chapter 2',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -269,6 +280,7 @@ export const content: DomainContent = {
       sources: [
         ['dehghani-2020', 'The four principles; data product as architectural quantum; federated computational governance; data product owner', 'Logical architecture; Data as a product; Federated computational governance'],
         ['goedegebuure-2024', 'Data mesh as a domain-oriented decentralised architecture for analytical data at scale; lack of academic definitions; differing views of a data product', 'Abstract; §3; §3.1', 'defines'],
+        ['dehghani-2022', 'Defines data mesh as a decentralized sociotechnical approach to share, access, and manage analytical data in complex and large-scale environments, within or across organizations', 'Ch. 1, p. 1', 'defines'],
       ],
     },
 
@@ -289,6 +301,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST states that highly secure but unfair systems, accurate but opaque systems, and inaccurate but secure and transparent systems are all undesirable, and that addressing the characteristics one by one will not ensure trustworthiness. Fact: NIST says neglecting them increases the probability and magnitude of negative consequences. Inference: a single trust score hides which characteristic is failing. Opinion: decide the trade-offs explicitly and record who made them.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: reword pending: ISO/IEC TS 5723 3.1.1 defines trustworthiness with another genus',
       roles: [
         { role: 'ml-engineer', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -301,6 +315,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-ai-100-1-2023', 'The seven characteristics of trustworthy AI; balancing them for the context of use; trade-offs', '§3'],
         ['nist-sp-1270-2022', 'Characteristics needed to cultivate trust in AI systems, including that harmful biases are mitigated or controlled', '§1'],
+        ['iso-iec-ts-5723-2022', 'Defines trustworthiness as the ability to meet stakeholders\' expectations in a verifiable way; the characteristics that apply depend on context', '3.1.1'],
       ],
     },
     {
@@ -319,6 +334,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST states that systems in which harmful biases are mitigated are not necessarily fair. Fact: NIST notes that perceptions of fairness differ among cultures. Inference: choosing one fairness metric is a value judgement, so it should be made and recorded by people accountable for the use, not by the modeller alone. Fairness is often confused with the absence of algorithmic bias: managing bias addresses systematic distortion, while fairness asks whether the effects on people are equitable.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: no definer: ISO/IEC TR 24027 5.3 declines to define fairness, Mehrabi differs in genus',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -330,6 +347,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-ai-100-1-2023', 'Fairness in AI as concerns for equality and equity, addressing harmful bias and discrimination; cultural differences; mitigated bias not necessarily fair', '§3.7'],
+        ['mehrabi-2022', 'Fairness in decision-making as the absence of prejudice or favoritism toward an individual or group based on inherent or acquired characteristics; no universal definition exists', '§1; §4'],
       ],
     },
     {
@@ -348,6 +366,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST states that each category can occur without prejudice, partiality, or discriminatory intent, and that zero risk of bias is not achievable. Fact: SP 1270 notes that removing protected attributes does not remove bias, because proxies such as postcode can stand in for them. Inference: a model can be statistically unbiased and still reproduce systemic bias in its data. Algorithmic bias is often confused with unfairness: bias is a systematic distortion, while fairness asks whether the effects on people are equitable, and mitigating bias does not by itself make a system fair.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: reword pending: ISO/IEC TR 24027 3.2.2 defines bias with another genus',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -360,6 +380,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1270-2022', 'Systemic, statistical and computational, and human biases; statistical bias as systematic distortion; proxies; zero risk not achievable', 'Executive Summary; §2.1.1; §2.1.2; §3.1.1'],
         ['nist-ai-100-1-2023', 'Three major categories of AI bias, each possible without discriminatory intent', '§3.7'],
+        ['iso-iec-tr-24027-2021', 'Defines bias as a systematic difference in treatment of certain objects, people, or groups in comparison to others; treatment includes perception, representation, prediction, and decision', '3.2.2'],
       ],
     },
     {
@@ -438,6 +459,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST notes that risks measured early in the life cycle may differ from risks measured later, and that developers and deployers can see different risks. Fact: NIST states that the framework alone will not create the culture and incentives risk management needs. Inference: AI risks managed apart from other enterprise risks are easy to overlook. AI risk management is often confused with AI system impact assessment: risk management concerns the effect of uncertainty on objectives, the impact assessment the effects on individuals and societies.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: reword pending: definers read use another genus (level pass 5)',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -738,6 +761,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: OAIS defines the long term by the risk of technological and community change, not by a number of years. Fact: OAIS judges authenticity on the basis of evidence. Inference: a backup keeps bits for restoring a system; it does not keep information understandable for a future community. Inference: preserving data without its documentation preserves files nobody can interpret.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: retitle pending: OAIS defines it as "long-term preservation"',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'data-steward', level: 'core' },

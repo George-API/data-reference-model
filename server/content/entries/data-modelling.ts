@@ -683,6 +683,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: ISO/IEC 39075 notes that SQL/PGQ (ISO/IEC 9075-16) gives the same graph pattern syntax over a relational database, so a property graph view does not require a graph database. Fact: Angles and colleagues define a single-valued variant and note that a multi-valued variant, with sets of labels and values, is also used, and that engines set their own policies. Inference: where data must be merged across organisations under shared identifiers, the RDF model’s global IRIs may fit better.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: source unread: ISO/IEC 39075 clause 3, or Angles and colleagues 2017 (ACM Computing Surveys)',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -990,6 +992,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Curino, Moon, and Zaniolo report that Wikipedia’s database went through more than 170 schema versions in four and a half years, and call schema evolution error-prone and time-consuming. Fact: the glossary notes some confusion over the term’s exact definition. Inference: a change that is safe for the database can still break a downstream reader that was not told. The only defining source read is the glossary, so the authority is emerging.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: source unread: Hartung, Terwilliger and Rahm 2011, or another definer independent of Roddick',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },

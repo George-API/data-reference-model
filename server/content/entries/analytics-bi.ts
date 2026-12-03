@@ -24,6 +24,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: CRISP-DM warns that neglecting this step can mean producing the right answers to the wrong questions. Fact: CRISP-DM notes that the technical success criteria differ from the business ones, and that where a criterion is subjective, the person who judges it should be named. Fact: the INFORMS framework asks, before any analysis, whether the problem is amenable to an analytics solution at all. Inference: a technical target that does not trace back to a business objective can be met while the decision it was meant to support still fails. Opinion: reframing the problem is often worth more than refining the model; CRISP-DM itself suggests that redefining the problem may be wise.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: a second independent definer (level pass 5 found one)',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -130,7 +132,7 @@ export const content: DomainContent = {
       sources: [
         ['heuer-1999', 'Definition of cognitive biases as mental errors from simplified information processing; distinct from other biases; awareness does not remove them', 'ch. 9', 'defines'],
         ['tversky-kahneman-1974', 'Heuristics are economical and usually effective but lead to systematic and predictable errors; not motivational; experts prone too', 'Summary; Discussion'],
-        ['dhami-2019', 'Confirmation bias in intelligence analysis and mixed evidence for its reduction', 'read in Strathclyde copy; uses confirmation bias, does not define cognitive bias'],
+        ['dhami-2019', 'Confirmation bias in intelligence analysis and mixed evidence for its reduction', 'Abstract; §1; §2; §6.1'],
         ['korteling-2018', 'Defines cognitive biases as the suboptimal decisions that result from heuristic decision making, and notes they are systematic and persistent', 'Introduction (paragraph on heuristics)', 'defines'],
       ],
     },
@@ -470,6 +472,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Few wrote that the term was used for diverse things and that marketing had created confusion around it. Fact: Kitchin and colleagues argue that dashboards are not neutral mirrors of the world: they frame what users can see and ask. Fact: Bach and colleagues argue against a strict definition and distinguish curated dashboards, which fit a screen and serve a set purpose, from data collections that span several pages. Inference: a dashboard shows what is happening, not why; treating it as analysis leads to decisions on correlations.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: a definer independent of Few 2004 (Kitchin and Bach quote Few)',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
