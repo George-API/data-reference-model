@@ -186,8 +186,10 @@ export function authorKeys(authors = ''): Set<string> {
  * independent, meaning different works, no shared author, and neither taking its definition from the other.
  */
 export function backs(level: Authority, cites: Entry['sources'], registry: ReadonlyMap<string, SourceRecord>): boolean {
-  // A definition taken from another work counts as that work (MODEL §3.4): its kind decides the level it can back.
-  const definers = cites.filter((c) => c.defines && KINDS_FOR[level].includes(registry.get(c.after ?? c.sourceId)?.kind as SourceKind));
+  // A definition taken from another work (MODEL §3.4) backs a level only if both works' kinds do: a standard relaying a
+  // paper backs no more than the paper (k-anonymity, B07), and a third-party page quoting a standard never carries it.
+  const kindBacks = (id: string) => KINDS_FOR[level].includes(registry.get(id)?.kind as SourceKind);
+  const definers = cites.filter((c) => c.defines && kindBacks(c.sourceId) && (!c.after || kindBacks(c.after)));
   if (level === 'standard') return definers.length > 0;
   const origin = (c: (typeof cites)[number]) => c.after ?? c.sourceId;
   return definers.some((a, i) =>

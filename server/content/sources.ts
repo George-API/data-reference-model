@@ -168,7 +168,7 @@ export const sources: StarterSource[] = [
     year: 2016,
     title: 'Data on the Web Best Practices: Data Quality Vocabulary',
     edition: 'W3C Working Group Note 15 December 2016',
-    kind: 'standard',
+    kind: 'guidance',
     publisher: 'W3C',
     url: 'https://www.w3.org/TR/vocab-dqv/',
   },

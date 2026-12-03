@@ -54,7 +54,7 @@ export const content: DomainContent = {
         'A school records an emergency contact number for each student. Completeness asks whether every student has one. Validity asks whether each is a well-formed phone number. Accuracy asks whether it reaches the right parent. Timeliness asks whether a change is recorded within the agreed two days.',
       watchOut:
         'Fact: there is no single agreed list. DAMA UK notes that even quality professionals do not agree on the key dimensions, and ISO/IEC 25012, ISO/IEC 5259-2, and DAMA UK each list different ones (validity and uniqueness are DAMA UK dimensions, not ISO/IEC 25012 characteristics). Fact: ISO/IEC 25012 conformance requires each of its characteristics to be addressed, or a mapping from your own categories to them. Inference: map whatever list you use to one reference model, so results stay comparable. DAMA UK also warns not to confuse the quality sense with a data warehouse dimension.',
-      authority: 'standard',
+      authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -112,7 +112,7 @@ export const content: DomainContent = {
         ['dama-uk-dqd-2013', 'Definition; assessed against the real world or trusted reference data; validity as a related dimension; decays with time; date of birth example', 'p. 12', 'defines'],
         ['gov-uk-dqf-2020', 'Accuracy as the degree to which data match reality; completeness not to be confused with accuracy', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
         ['pipino-2002', 'The free-of-error dimension represents data correctness; simple-ratio metric', 'Functional forms: simple ratio'],
-        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definitions of accuracy, syntactic accuracy, and semantic accuracy', 'Accuracy', 'defines'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definitions of accuracy, syntactic accuracy, and semantic accuracy', 'Accuracy', 'after:iso-iec-25012-2008'],
       ],
     },
     {
@@ -128,7 +128,7 @@ export const content: DomainContent = {
         'A school with 300 students holds a first emergency contact number for 294 of them, so that field is 98% complete. If 20 enrolled students were missing from the table altogether, counting blank fields would not show it; only population completeness would.',
       watchOut:
         'Fact: completeness is not accuracy. The UK Government framework warns not to confuse them, and DAMA UK notes that a mandatory field can be 100% complete and still wrong. Fact: DAMA UK measures completeness as the absence of blank (null or empty string) values. Fact: Schelter and colleagues measure completeness only where an attribute applies: a shoe size missing for a notebook is not a gap. Inference: a count of nulls understates gaps when missing values are disguised as defaults, and overstates them when nulls mean not applicable. Statistical treatment of missing values, such as imputation, belongs to sampling and study design (ST.SD).',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -144,11 +144,11 @@ export const content: DomainContent = {
       sources: [
         ['wang-strong-1996', 'Completeness as sufficient breadth, depth, and scope for the task at hand; a contextual dimension', 'Appendix D1; Summary and conclusions'],
         ['schelter-2018', 'Completeness as the degree to which an entity includes the data required to describe a real-world object; measured only where an attribute applies', '§2', 'defines'],
-        ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Functional forms: simple ratio', 'defines'],
+        ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Table 1; Functional forms: simple ratio'],
         ['dama-uk-dqd-2013', 'Proportion of stored data against 100% complete; absence of blank values; related to validity and accuracy; school example', 'p. 8', 'defines'],
         ['gov-uk-dqf-2020', 'Completeness as the degree to which records are present; not to be confused with accuracy', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
         ['abedjan-2015', 'Explicit missing data as null or default values; disguised missing values', '§3.4'],
-        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of completeness', 'Completeness', 'defines'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of completeness', 'Completeness', 'after:iso-iec-25012-2008'],
       ],
     },
     {
@@ -186,7 +186,7 @@ export const content: DomainContent = {
         ['pipino-2002', 'Consistency as a simple ratio of violations to checks; referential integrity as an instance', 'Functional forms: simple ratio'],
         ['gov-uk-dqf-2020', 'Consistency as values that do not contradict other values for the same entity', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
         ['wang-strong-1996', 'Representational consistency as a separate representational dimension', 'Appendix D1'],
-        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of consistency, within one entity and across comparable entities', 'Consistency', 'defines'],
+        ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of consistency, within one entity and across comparable entities', 'Consistency', 'after:iso-iec-25012-2008'],
       ],
     },
     {
