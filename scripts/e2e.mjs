@@ -432,7 +432,7 @@ try {
     }
     await page.waitForSelector('.ab-section');
     const aux = await page.$$eval('.hdr-aux a', (a) => a.map((x) => `${x.getAttribute('href')}:${Boolean(x.querySelector('svg'))}`).join(' '));
-    assert(aux === '/manage:true /help:true', `expected data and help icons, got ${aux}`);
+    assert(['/api/export:true /help:true', '/api/export.json:true /help:true'].includes(aux), `expected download and help icons, got ${aux}`);
     assert(!(await page.$('.ar-zone')), 'no architecture map');
     await shot('23-about');
   });
@@ -494,11 +494,15 @@ try {
     }
   });
 
-  await check('the data page offers export only; the integrity check is not exposed', async () => {
+  await check('download takes the whole catalogue in one click; the old data page leads to About', async () => {
+    await page.goto(`${BASE}/library`, { waitUntil: 'networkidle0' });
+    const link = await page.$eval('.hdr-aux a[download]', (a) => ({ href: a.getAttribute('href'), label: a.getAttribute('aria-label') }));
+    assert(link.label.startsWith('Download the catalogue'), `expected a labelled download, got ${link.label}`);
+    const res = await page.evaluate(async (href) => { const r = await fetch(href); const j = await r.json(); return { ok: r.ok, assets: j.assets?.length ?? 0 }; }, link.href);
+    assert(res.ok && res.assets > 0, `expected the catalogue from ${link.href}, got ${JSON.stringify(res)}`);
     await page.goto(`${BASE}/manage`, { waitUntil: 'networkidle0' });
-    await waitText('.data-card h2', 'Export');
-    assert((await page.$$('.data-card')).length === 1, 'only the export card');
-    await shot('07-manage');
+    await page.waitForFunction(() => location.pathname === '/about');
+    await shot('07-download');
   });
 
   await check('narrow screen: inspector becomes an accessible overlay', async () => {
@@ -553,6 +557,12 @@ try {
     assert(rows === 10, `expected ten domain rows, got ${rows}`);
     const rounds = await page.$$eval('#ev-blind-rounds tbody tr', (r) => r.length);
     assert(rounds === 5, `expected five blind-placement rounds, got ${rounds}`);
+    await waitText('.ab-meta', 'Independently verified');
+    // Every authority figure can be audited: each level opens to the entries behind it, and they link to their records.
+    const lists = await page.$$('.ev-list');
+    assert(lists.length >= 1, 'authority levels open to their entries');
+    await page.click('.ev-list > summary');
+    assert(await page.$('.ev-list[open] li a[href^="/asset/"]'), 'an opened authority list links each entry to its record');
     assert(await page.$('.hdr-nav a[href="/evidence"][aria-current="page"]'), 'the header marks Evidence as the current page');
     await shot('41-evidence');
   });

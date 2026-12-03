@@ -16,6 +16,8 @@ export function retiredRoute(path: string, params: URLSearchParams): string | nu
   if (path === '/discover') return '/library';
   if (path === '/approach') return '/about'; // folded into About's Principles on 2026-12-01
   if (path === '/home') return '/';
+  // The Data page held only the export, which became the header's Download on 2026-12-03; About carries the licence.
+  if (path === '/manage') return '/about';
   // The information and data models were retired into About on 2026-12-01; their addresses lead there.
   if (path === '/model') return params.get('view') === 'guide' ? '/help' : '/about';
   if (path === '/experimental') {

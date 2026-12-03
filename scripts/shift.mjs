@@ -20,7 +20,7 @@ const ROUTES = [
   '/', '/library', '/library?sort=name', '/library?domain=data-quality', '/library?sel=data-cleansing', '/library?q=quality',
   '/asset/data-cleansing', '/explore', '/explore?focus=data-cleansing',
   '/index', '/index?node=e:data-profiling',
-  '/paths', '/paths/judging-data-quality', '/about', '/help', '/manage', '/new',
+  '/paths', '/paths/judging-data-quality', '/about', '/help', '/new',
 ];
 /** In-app swaps: click a control and watch everything that was already on screen. */
 const SWAPS = [

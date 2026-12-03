@@ -4,11 +4,11 @@ import { Icon } from './components/Icon.tsx';
 import { Link, Skeleton, Toasts, Tooltips } from './components/ui.tsx';
 import { Library } from './views/Library.tsx';
 import { AssetPage } from './views/AssetPage.tsx';
-import { Manage } from './views/Manage.tsx';
 import { Landing } from './views/Landing.tsx';
 import { Redirect, retiredRoute } from './views/Redirect.tsx';
 import { PathsList, PathView } from './views/Paths.tsx';
 import { FRAMEWORK, MODEL_VERSION } from '../shared/framework.ts';
+import { STATIC } from './lib/api.ts';
 
 // The find → inspect journey (Home, Library, entry pages) ships in the first bundle. The other views load as their
 // own files, fetched once the browser is idle, so the first page parses less and later navigation stays instant.
@@ -44,10 +44,13 @@ const NAV: ReadonlyArray<{ href: string; label: string; active: (path: string) =
   { href: '/about', label: 'About', active: (p) => p === '/about' },
   { href: '/evidence', label: 'Evidence', active: (p) => p === '/evidence' },
 ];
-/** System pages: quieter, at the far end of the bar. */
-const AUX: ReadonlyArray<{ href: string; label: string; icon: 'settings' | 'help' }> = [
-  { href: '/manage', label: 'Data', icon: 'settings' },
-  { href: '/help', label: 'Help', icon: 'help' },
+/**
+ * Quieter actions at the far end of the bar. Download is the whole catalogue in one click (the website's static
+ * export, or the local server's): the data is open (CC BY 4.0), so taking it should not need a page of its own.
+ */
+const AUX: ReadonlyArray<{ href: string; label: string; title: string; icon: 'download' | 'help'; download?: string }> = [
+  { href: STATIC ? '/api/export.json' : '/api/export', label: 'Download', title: 'Download the catalogue (JSON, CC BY 4.0)', icon: 'download', download: 'drm-catalogue.json' },
+  { href: '/help', label: 'Help', title: 'Help', icon: 'help' },
 ];
 
 export function App() {
@@ -69,7 +72,6 @@ export function App() {
   // The landing page; a root address with a query is an old Library link, so it follows the Library.
   else if (path === '/') view = params.size ? <Redirect to={`/library?${params}`} /> : <Landing />;
   else if ((m = match('/asset/:id', path))) view = <AssetPage key={m.id} id={m.id!} />;
-  else if (path === '/manage') view = <Manage />;
   else if (path === '/about') view = <About />;
   else if (path === '/evidence') view = <Evidence />;
   else if (path === '/explore') view = <Explorer />;
@@ -143,12 +145,19 @@ function Header({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => 
           <span className="hdr-version">
             {FRAMEWORK.name} v{MODEL_VERSION}
           </span>
-          {AUX.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={path === n.href ? 'page' : undefined} aria-label={n.label} title={n.label} className="hdr-icon">
-              <Icon name={n.icon} />
-              <span className="hdr-icon-label">{n.label}</span>
-            </Link>
-          ))}
+          {AUX.map((n) =>
+            n.download ? (
+              <a key={n.href} href={n.href} download={n.download} aria-label={n.title} title={n.title} className="hdr-icon">
+                <Icon name={n.icon} />
+                <span className="hdr-icon-label">{n.label}</span>
+              </a>
+            ) : (
+              <Link key={n.href} href={n.href} aria-current={path === n.href ? 'page' : undefined} aria-label={n.title} title={n.title} className="hdr-icon">
+                <Icon name={n.icon} />
+                <span className="hdr-icon-label">{n.label}</span>
+              </Link>
+            ),
+          )}
         </nav>
       </div>
     </header>
