@@ -518,7 +518,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4', 'defines'],
-        ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'credits Codd with the term; describes multidimensional databases, no definition'],
+        ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'Introduction; sidebar: Multidimensional Database History; Complex Multidimensional Data'],
         ['codd-1993', 'Defines the OLAP category as dynamic multidimensional enterprise analysis; evaluates a commercial product', 'Introduction', 'defines'],
         ['vassiliadis-sellis-1999', 'OLAP tools give multidimensional analysis over cubes; typical operations are aggregating and de-aggregating along a dimension, selecting parts of a cube and re-orienting the view', '§2.1 Terminology', 'defines'],
       ],
@@ -681,7 +681,7 @@ export const content: DomainContent = {
       sources: [
         ['chaudhuri-dayal-1997', 'Pivot as re-orienting the multidimensional view; values become row and column headers', '§1; §4', 'defines'],
         ['gray-1997', 'The pivot operator transposes a spreadsheet; N times M columns', '§2', 'defines'],
-        ['pedersen-jensen-2001', 'Rotating a cube to group by other dimensions; how many dimensions a view shows', 'pivot table and rotating a cube mentioned only'],
+        ['pedersen-jensen-2001', 'Rotating a cube to group by other dimensions; how many dimensions a view shows', 'Spreadsheets and Relations; Querying'],
         ['vassiliadis-sellis-1999', 'Pivoting is the re-orientation of the multidimensional view of the data on the screen, one of the typical OLAP operations', '§2.1 Terminology', 'defines'],
       ],
     },
