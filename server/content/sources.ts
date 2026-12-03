@@ -2385,7 +2385,7 @@ export const sources: StarterSource[] = [
     year: 2013,
     title: 'Data Fusion: Resolving Conflicts from Multiple Sources',
     edition: 'Web-Age Information Management (WAIM 2013), LNCS, pp. 64-76, Springer, 2013; arXiv:1503.00310v1 (2015) read',
-    kind: 'paper',
+    kind: 'preprint',
     publisher: 'Springer',
     url: 'https://arxiv.org/abs/1503.00310v1',
   },
@@ -3203,5 +3203,14 @@ export const sources: StarterSource[] = [
     kind: 'guidance',
     publisher: 'National Institute of Standards and Technology',
     url: 'https://doi.org/10.6028/NIST.IR.8112',
+  },
+  {
+    id: 'loshin-2009',
+    authors: 'D. Loshin',
+    year: 2009,
+    title: 'Master Data Management',
+    edition: 'Morgan Kaufmann (The MK/OMG Press), 2009 (registered as the origin of the golden-record definition Gualo and colleagues take; not yet read)',
+    kind: 'book',
+    publisher: 'Morgan Kaufmann',
   },
 ];

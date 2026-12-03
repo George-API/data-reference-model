@@ -778,6 +778,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Smith and McKeen report that vendors have yet to agree on what master data management means, and call it one of the most overused IT buzzwords. Fact: Smith and McKeen discuss prerequisites to put in place before a programme starts, and Gualo and colleagues, citing others, say it needs processes, data governance, and technology together. Inference: a central hub without agreed definitions and owners only centralises the inconsistency.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: source unread: Loshin, Master Data Management (2009), or Berson and Dubov, Master Data Management and Data Governance (2011)',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -788,7 +790,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['smith-mckeen-2008', 'A discipline and technologies for a consistent set of identifiers and attributes of core entities; vague use by vendors', 'Abstract', 'defines'],
+        ['smith-mckeen-2008', 'A discipline and technologies for a consistent set of identifiers and attributes of core entities; vague use by vendors', 'Abstract'],
         ['hikmawati-2021', 'Maintaining, integrating, and harmonising master data; profiling, consolidation, cleansing, synchronisation', 'Abstract; §II.B', 'defines'],
         ['van-gils-2023', 'Organising a golden copy, the single version of the truth', 'ch. 13, abstract'],
         ['gualo-2023', 'Master data management needs processes, data governance, and technology together', '§2.1'],
@@ -810,6 +812,8 @@ export const content: DomainContent = {
       watchOut:
         'Inference: a golden record is agreed, not true: it is as good as the matching and the rules that built it, and the phrase "single version of the truth" can hide that. Fact: the sources describe it as integrating values from all sources for one entity, so a wrong match merges two entities into one record. Opinion: keep the source values and the rule that chose each attribute, so decisions can be reviewed.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: source unread: Loshin, Master Data Management (2009), and one definer independent of it',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -820,8 +824,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['gualo-2023', 'Golden record as a superset of master data attributes integrated from all sources for one entity, after Loshin', '§2.1', 'defines'],
-        ['van-gils-2023', 'Golden copy, a source believed to be the single version of the truth', 'ch. 13, abstract (\'golden copy\')', 'defines'],
+        ['gualo-2023', 'Golden record as a superset of master data attributes integrated from all sources for one entity, after Loshin', '§2.1', 'after:loshin-2009'],
+        ['van-gils-2023', 'Golden copy, a source believed to be the single version of the truth', 'ch. 13, abstract'],
         ['hikmawati-2021', 'Single truth or single customer view of customer records', '§II.B'],
       ],
     },
@@ -1019,7 +1023,7 @@ export const content: DomainContent = {
         'Five sources give a researcher’s affiliation. Two give one university and three give another, but those three copy a single out-of-date source. Majority voting picks the stale value; a rule that weights each source by its measured accuracy and discounts copies picks the current one.',
       watchOut:
         'Fact: Dong and Naumann note that no simple strategy is perfect: sources differ in accuracy, true values change over time, so the most common value can be out of date and the most recent can be wrong, and sources copy from each other, which spreads errors. Fact: Dong, Berti-Equille, and Srivastava show that naive voting fails when some sources copy others. Fact: Bleiholder and Naumann stress one clean representation, Dong and colleagues the true value; both concern conflicting values about one real-world object. Inference: fusing records of two different entities yields a plausible record that describes neither.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -1032,7 +1036,7 @@ export const content: DomainContent = {
       sources: [
         ['bleiholder-naumann-2009', 'Data fusion as fusing multiple records representing the same real-world object into one consistent, clean representation', 'Abstract', 'defines'],
         ['dong-2013', 'Data fusion as resolving conflicts and discovering values that reflect the real world; naive voting fails when sources copy', 'Abstract; §1', 'defines'],
-        ['dong-naumann-2009', 'Fusion as the third integration task; uncertainty and contradiction; ignoring, avoiding, and resolving strategies; limits of simple strategies', '§2.1; §2.2, Fig. 2, Table 2; §2.3', 'defines'],
+        ['dong-naumann-2009', 'Fusion as the third integration task; uncertainty and contradiction; ignoring, avoiding, and resolving strategies; limits of simple strategies', '§2.1; §2.2, Fig. 2, Table 2; §2.3', 'after:bleiholder-naumann-2009'],
       ],
     },
     // MS.CD Catalogue and discovery
