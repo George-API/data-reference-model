@@ -1,7 +1,7 @@
 <a href="https://www.datareferencemodel.org">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
-    <img alt="Data Reference Model: the core data concepts. 10 domains, 56 sub-domains, 300 entries, each one square, shaded by the authority behind its definition." src="docs/media/banner-light.png">
+    <img alt="The Index: all 300 entries of the Data Reference Model on one screen, by sub-domain and lifecycle stage, with personal data pinned and its six connections lit." src="docs/media/banner-light.png">
   </picture>
 </a>
 
@@ -19,7 +19,7 @@
   <img alt="Model version 1.0" src="https://img.shields.io/badge/model-v1.0-5f7281">
 </p>
 
-# Data Reference Model
+# <img src="public/favicon.svg" alt="" height="30" align="top"> Data Reference Model
 
 **One open reference for the core concepts of data work.** Governance, quality, modelling, architecture, integration, analytics, statistics, and machine learning are all in one model. Each concept is defined once, placed once, cited to its sources, linked to related ideas, and given a permanent identifier.
 

@@ -1,128 +1,83 @@
-// Renders the README banner and the repository's social preview from the real model: every entry is one square,
-// in its home domain's row and its sub-domain's order, shaded by authority. Run after content changes, each release:
-//   npx tsx scripts/banner.ts
-// Writes docs/media/banner-light.png, banner-dark.png (README) and social-preview.png (GitHub social card).
+// The project's images, from one source: the favicon set (the Index's mark) and screenshots of the real interface.
+// Run after a static build, and after content or interface changes, each release:
+//   npm run build:static && npx tsx scripts/brand.ts
+// Writes public/favicon.svg, public/apple-touch-icon.png, public/social-preview.png (the site's link preview),
+// and docs/media/banner-light.png, banner-dark.png, social-preview.png (README and GitHub's social card).
+// The screenshots are the Index exactly as the website serves it (scripts/serve-static.mjs), with one entry pinned.
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import puppeteer from 'puppeteer-core';
-import { openDatabase } from '../server/db.ts';
-import { ensureSeeded } from '../server/library.ts';
-import { starterBundle } from '../server/content/index.ts';
-import { getModel } from '../server/catalog.ts';
-import { FRAMEWORK, HIERARCHY, MODEL_VERSION, SUBDOMAIN_BY_ID } from '../shared/framework.ts';
+import puppeteer, { type Page } from 'puppeteer-core';
 
-const OUT = path.resolve('docs/media');
-const FONTS = path.resolve('node_modules/@fontsource');
-const CALLOUT = FRAMEWORK.exampleEntry;
+/** Pinned in the shots: a standard entry whose connections sit in the rows that fit on screen. */
+const PINNED = 'personal-data';
+const PORT = 4300 + Math.floor(Math.random() * 90);
+const MEDIA = path.resolve('docs/media');
+const PUBLIC = path.resolve('public');
 
-const db = openDatabase(':memory:');
-ensureSeeded(db, starterBundle);
-const model = getModel(db);
-db.close();
-
-const rank = (subId: string | null, id: string) => {
-  const s = subId ? SUBDOMAIN_BY_ID.get(subId) : undefined;
-  return [s ? HIERARCHY.flatMap((d) => d.subdomains).indexOf(s) : 999, s?.entries.findIndex(([e]) => e === id) ?? 99] as const;
-};
-const rows = HIERARCHY.map((d) => ({
-  code: d.code,
-  name: d.name,
-  entries: model.entries
-    .filter((e) => e.domainId === d.id)
-    .sort((a, b) => {
-      const [as, ae] = rank(a.subdomainId, a.id);
-      const [bs, be] = rank(b.subdomainId, b.id);
-      return as - bs || ae - be || a.title.localeCompare(b.title);
-    }),
-}));
-const callout = model.entries.find((e) => e.id === CALLOUT)!;
-const widest = Math.max(...rows.map((r) => r.entries.length));
-const fmt = (n: number) => n.toLocaleString('en-GB');
-
-const THEMES = {
-  light: { bg: '#ffffff', text: '#11171c', text2: '#3f4f5c', text3: '#5f7281', border: '#e3e7eb', standard: '#11171c', established: '#7d8e9b', emerging: '#d3dae0' },
-  dark: { bg: '#161b20', text: '#e8ecf0', text2: '#c0cdd8', text3: '#92a4b3', border: '#2d3740', standard: '#e8ecf0', established: '#7f909e', emerging: '#3a4652' },
-} as const;
-
-function page(theme: keyof typeof THEMES) {
-  const t = THEMES[theme];
-  const font = (family: string, file: string, weight: number) =>
-    `@font-face{font-family:'${family}';font-weight:${weight};src:url('${pathToFileURL(path.join(FONTS, file)).href}') format('woff2')}`;
-  const cell = Math.min(13, Math.floor(560 / widest) - 3);
-  const matrix = rows
-    .map(
-      (r) => `<div class="row"><span class="code">${r.code}</span><span class="cells">${r.entries
-        .map((e) => `<i class="${e.authority}${e.id === CALLOUT ? ' hit' : ''}"></i>`)
-        .join('')}</span></div>`,
-    )
-    .join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
-${font('Plex Sans', 'ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2', 400)}
-${font('Plex Sans', 'ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2', 600)}
-${font('Plex Sans', 'ibm-plex-sans/files/ibm-plex-sans-latin-700-normal.woff2', 700)}
-${font('Plex Mono', 'ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2', 400)}
-${font('Plex Mono', 'ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2', 500)}
-*{box-sizing:border-box;margin:0}
-body{width:1280px;height:640px;background:${t.bg};color:${t.text};font-family:'Plex Sans';display:grid;grid-template-columns:520px 1fr;gap:56px;padding:72px 72px 64px}
-.mono{font-family:'Plex Mono';letter-spacing:.08em;text-transform:uppercase}
-.kicker{font-size:14px;font-weight:500;color:${t.text3}}
-h1{font-size:68px;line-height:1.02;font-weight:700;letter-spacing:-.025em;margin:22px 0 20px}
-.lede{font-size:22px;line-height:1.45;color:${t.text2};max-width:470px}
-.figs{display:inline-grid;grid-template-columns:repeat(4,auto);gap:0;margin-top:40px;border:1px solid ${t.border};border-radius:6px}
-.figs div{padding:14px 20px}.figs div+div{border-left:1px solid ${t.border}}
-.figs b{display:block;font-size:30px;font-weight:600;letter-spacing:-.01em}
-.figs span{font-size:11px;color:${t.text3}}
-.foot{margin-top:28px;font-size:12px;color:${t.text3}}
-.right{display:flex;flex-direction:column;justify-content:center;gap:9px;position:relative}
-.row{display:flex;align-items:center;gap:14px}
-.code{font-family:'Plex Mono';font-size:12px;font-weight:500;color:${t.text3};width:22px}
-.cells{display:flex;gap:3px}
-i{display:block;width:${cell}px;height:${cell}px;border-radius:2px}
-i.standard{background:${t.standard}}i.established{background:${t.established}}i.emerging{background:${t.emerging}}
-i.hit{outline:2px solid ${t.text};outline-offset:2px}
-.legend{display:flex;gap:18px;margin-top:14px;padding-left:36px;font-size:11px;color:${t.text3}}
-.legend span{display:flex;align-items:center;gap:7px}.legend i{width:10px;height:10px}
-.card{position:absolute;right:0;bottom:-18px;width:330px;border:1px solid ${t.border};border-radius:6px;background:${t.bg};padding:14px 16px}
-.card .mono{font-size:10.5px;color:${t.text3}}
-.card b{display:block;font-size:17px;margin:6px 0 4px}
-.card p{font-size:12.5px;line-height:1.45;color:${t.text2};display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-</style></head><body>
-<div>
-  <div class="kicker mono">datareferencemodel.org · v${MODEL_VERSION}</div>
-  <h1>The core data concepts.</h1>
-  <p class="lede">Defined once, placed once, sourced, connected, and given a permanent identifier.</p>
-  <div class="figs">
-    <div><b>${fmt(model.counts.domains)}</b><span class="mono">Domains</span></div>
-    <div><b>${fmt(model.counts.subdomains)}</b><span class="mono">Sub-domains</span></div>
-    <div><b>${fmt(model.counts.entries)}</b><span class="mono">Entries</span></div>
-    <div><b>${fmt(model.counts.citations)}</b><span class="mono">Citations</span></div>
-  </div>
-  <div class="foot mono">Open source · MIT code · CC BY 4.0 content</div>
-</div>
-<div class="right">
-  ${matrix}
-  <div class="legend mono"><span><i class="standard"></i>Standard</span><span><i class="established"></i>Established</span><span><i class="emerging"></i>Emerging</span><span>One square, one entry</span></div>
-  <div class="card"><div class="mono">${HIERARCHY.find((d) => d.id === callout.domainId)?.name ?? ''} · ${callout.authority}</div><b>${callout.title}</b><p>${callout.definition}</p></div>
-</div>
-</body></html>`;
+/**
+ * The mark: a 3 by 3 block of the Index's entry squares, shaded by authority (standard, established, emerging),
+ * with one entry pinned in white. A solid tile keeps it legible at 16 pixels on light and dark tab bars.
+ */
+const SHADES = { s: '#4b5864', e: '#7d8e9b', p: '#ffffff' } as const;
+const GRID: ReadonlyArray<ReadonlyArray<keyof typeof SHADES>> = [
+  ['e', 's', 's'],
+  ['s', 'p', 'e'],
+  ['s', 's', 's'],
+];
+function mark({ radius = 7, adaptive = true } = {}) {
+  const cells = GRID.flatMap((row, y) => row.map((c, x) => `<rect x="${6 + x * 7}" y="${6 + y * 7}" width="6" height="6" rx="1.2" fill="${SHADES[c]}"/>`)).join('');
+  // Dark tab bars are near the tile's own colour, so the tile lifts a step there.
+  const style = adaptive ? '<style>.tile{fill:#11171c}@media (prefers-color-scheme:dark){.tile{fill:#2d3740}}</style>' : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">${style}<rect class="tile" width="32" height="32" rx="${radius}" fill="#11171c"/>${cells}</svg>\n`;
 }
 
 const BROWSERS = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean) as string[];
 const executablePath = BROWSERS.find((p) => fs.existsSync(p));
 if (!executablePath) throw new Error('No Chrome/Edge found; set CHROME_PATH');
+if (!fs.existsSync('dist/api/model.json')) throw new Error('Run `npm run build:static` first: the shots are of the built website.');
 
-fs.mkdirSync(OUT, { recursive: true });
+fs.mkdirSync(MEDIA, { recursive: true });
+fs.mkdirSync(PUBLIC, { recursive: true });
+fs.writeFileSync(path.join(PUBLIC, 'favicon.svg'), mark());
+
+const server = spawn(process.execPath, ['scripts/serve-static.mjs'], { env: { ...process.env, PORT: String(PORT) }, stdio: ['ignore', 'pipe', 'inherit'] });
+await new Promise<void>((resolve, reject) => {
+  server.stdout!.on('data', (d) => String(d).includes('running at') && resolve());
+  server.on('exit', (c) => reject(new Error(`static server exited ${c}`)));
+});
+
 const browser = await puppeteer.launch({ executablePath, headless: true });
-const tab = await browser.newPage();
-for (const [theme, file, scale] of [['light', 'banner-light.png', 2], ['dark', 'banner-dark.png', 2], ['light', 'social-preview.png', 1]] as const) {
-  await tab.setViewport({ width: 1280, height: 640, deviceScaleFactor: scale });
-  const html = path.join(OUT, `.banner-${theme}.html`);
-  fs.writeFileSync(html, page(theme));
-  await tab.goto(pathToFileURL(html).href, { waitUntil: 'load' });
-  await tab.evaluate(() => document.fonts.ready);
-  await tab.screenshot({ path: path.join(OUT, file) });
-  fs.rmSync(html);
-  console.log(`${file}: ${(fs.statSync(path.join(OUT, file)).size / 1024).toFixed(0)} KB`);
+try {
+  const tab = await browser.newPage();
+
+  // The touch icon is full bleed: the platform rounds the corners itself.
+  const icon = path.join(PUBLIC, '.icon.svg');
+  fs.writeFileSync(icon, mark({ radius: 0, adaptive: false }));
+  await tab.setViewport({ width: 180, height: 180, deviceScaleFactor: 1 });
+  await tab.goto(pathToFileURL(icon).href);
+  await tab.evaluate(() => {
+    document.documentElement.style.cssText = 'width:180px;height:180px';
+  });
+  await tab.screenshot({ path: path.join(PUBLIC, 'apple-touch-icon.png'), clip: { x: 0, y: 0, width: 180, height: 180 } });
+  fs.rmSync(icon);
+
+  const shoot = async (page: Page, theme: 'light' | 'dark', width: number, height: number, scale: number, out: string[]) => {
+    await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: theme }]);
+    await page.setViewport({ width, height, deviceScaleFactor: scale });
+    await page.goto(`http://127.0.0.1:${PORT}/index?node=e:${PINNED}`, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('.rf-chip.pinned');
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await page.mouse.move(width - 2, height - 2);
+    await page.evaluate(() => document.fonts.ready);
+    for (const file of out) await page.screenshot({ path: file });
+    console.log(`${out.map((f) => path.relative('.', f)).join(', ')}: ${(fs.statSync(out[0]!).size / 1024).toFixed(0)} KB`);
+  };
+  await shoot(tab, 'light', 1600, 800, 2, [path.join(MEDIA, 'banner-light.png')]);
+  await shoot(tab, 'dark', 1600, 800, 2, [path.join(MEDIA, 'banner-dark.png')]);
+  await shoot(tab, 'light', 1280, 640, 1, [path.join(MEDIA, 'social-preview.png'), path.join(PUBLIC, 'social-preview.png')]);
+} finally {
+  await browser.close();
+  server.kill();
 }
-await browser.close();

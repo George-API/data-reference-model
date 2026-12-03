@@ -34,7 +34,7 @@ node scripts/shift.mjs # layout-shift audit (after a build)
 
 Data lives in `data/drm.db` (override with `DRM_DB`). `npm run db:reset`, `db:check`, and `db:export` manage it.
 
-The banner and social preview in `docs/media` are generated from the content: run `npx tsx scripts/banner.ts` after content changes, then upload `docs/media/social-preview.png` in the repository settings (Social preview).
+The favicon, the README banner, and the social previews are generated: `npm run build:static && npx tsx scripts/brand.ts` writes the favicon set to `public/` and screenshots the real Index into `docs/media/`. Rerun it after content or interface changes, then upload `docs/media/social-preview.png` in the repository settings (Social preview).
 
 ## Engine
 
