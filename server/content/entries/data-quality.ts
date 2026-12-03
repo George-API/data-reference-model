@@ -566,7 +566,7 @@ export const content: DomainContent = {
         'Before moving to a new customer system, a utility cleanses 2 million customer records. It splits full names into parts, corrects postcodes against the national address file, writes phone numbers in one format, and merges 40,000 duplicate customers, keeping a log that maps every old record to its new one.',
       watchOut:
         'Fact: Ehrlinger and Wöß, citing Maydanchik, warn that automated cleansing can insert new errors that are rarely well understood. Fact: a maturity model quoted in the UK Government guidance treats cleansing data rather than focusing on root causes as a low level of maturity. Fact: Christen and Winkler note that record linkage is also called data cleaning or cleansing; here the two are separate entries. Inference: cleansing downstream treats the symptom, so the same defects return with each new load. Opinion: fix at the source where you can, and cleanse what you cannot yet fix there.',
-      authority: 'emerging',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -581,10 +581,10 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['rahm-do-2000', 'Data cleaning, cleansing, or scrubbing as detecting and removing errors and inconsistencies to improve quality; problem classes; phases; cleaning transformations', '§1; §2; §3; §3.3', 'defines'],
-        ['ehrlinger-woss-2022', 'Cleansing as correcting erroneous data or data glitches, after Dasu and Johnson; automated cleansing can insert new errors', '§2.1.3'],
+        ['ehrlinger-woss-2022', 'Cleansing as correcting erroneous data or data glitches, after Dasu and Johnson; automated cleansing can insert new errors', '§2.1.3', 'after:dasu-johnson-2003'],
         ['gov-uk-dqf-guidance-2020', 'Cleansing rather than fixing root causes at maturity level 2 of a quoted model', 'Data maturity models and quality'],
         ['christen-2012-tkde', 'Data cleaning and data cleansing listed as names used for record linkage', '§1'],
-        ['winkler-2006', 'Record linkage also referred to as data cleaning', 'Abstract; §2'],
+        ['winkler-2006', 'Record linkage also referred to as data cleaning', '§1; §2'],
         ['hellerstein-2008', 'Data cleaning as computational procedures that automatically or semi-automatically identify and, when possible, correct errors in large data sets', '§1 Introduction', 'defines'],
       ],
     },
@@ -619,7 +619,7 @@ export const content: DomainContent = {
         ['elmagarmid-2007', 'Data standardisation as standardising field values to a specific content format; parsing; part of data preparation before duplicate detection', '§2', 'defines'],
         ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', '§3.3 (Standardization bullet)', 'defines'],
         ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '§3.2'],
-        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '§3.1.5, Table 3; Appendix A'],
+        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '§3.1.5, Table 3; Appendix A', 'after:nist-ir-8286-2020'],
       ],
     },
     {
@@ -657,10 +657,10 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', '§1 (duplicate record detection)', 'defines'],
+        ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', '§1; §2', 'defines'],
         ['getoor-2012', 'Entity resolution as extracting, matching, and resolving entity mentions; its other names', 'Abstract; §1', 'defines'],
         ['christen-2012-tkde', 'The record linkage process from cleaning and standardisation to indexing, comparison, classification, clerical review, and evaluation; linkage versus deduplication; names including data cleansing', 'Abstract; §1', 'defines'],
-        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', 'Abstract; §2'],
+        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', '§1; §2'],
       ],
     },
     {
@@ -689,9 +689,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['christen-2012-tkde', 'Blocking as the traditional indexing technique that splits databases into non-overlapping blocks; blocking keys; quadratic number of pairs', '§1.1', 'defines'],
+        ['christen-2012-tkde', 'Blocking as the traditional indexing technique that splits databases into non-overlapping blocks; blocking keys; quadratic number of pairs', '§2; §3.1', 'defines'],
         ['elmagarmid-2007', 'Blocking as subdividing files into mutually exclusive blocks under the assumption that no matches cross blocks; increased false mismatches', '§5.1.1 / blocking passage', 'defines'],
-        ['sadinle-fienberg-2013', 'Partitioning data files into a common set of blocks so that records in different blocks need not be compared', '§2.1', 'defines'],
+        ['sadinle-fienberg-2013', 'Partitioning data files into a common set of blocks so that records in different blocks need not be compared', '§2.1'],
       ],
     },
     {
@@ -720,9 +720,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['elmagarmid-2007', 'Probabilistic matching models after Newcombe and Fellegi-Sunter; the reject region and clerical review; conditional independence; dominance for two decades', '§4.2; §4.2.1; §4.2.3; §4.3', 'defines'],
+        ['elmagarmid-2007', 'Probabilistic matching models after Newcombe and Fellegi-Sunter; the reject region and clerical review; conditional independence; dominance for two decades', '§4.2; §4.2.1; §4.2.3; §4.3', 'after:fellegi-sunter-1969'],
         ['sadinle-fienberg-2013', 'Fellegi-Sunter likelihood ratios as weights to assign record pairs as matched or unmatched; generalisation to several files; EM estimation', 'Abstract; §1; §6'],
-        ['winkler-2006', 'The Fellegi-Sunter model: M and U, the likelihood ratio as matching weight, the decision rule with clerical review, frequency-based weights', '§3.1 Fellegi-Sunter model', 'defines'],
+        ['winkler-2006', 'The Fellegi-Sunter model: M and U, the likelihood ratio as matching weight, the decision rule with clerical review, frequency-based weights', '§3.1 Fellegi-Sunter model', 'after:fellegi-sunter-1969'],
       ],
     },
 
