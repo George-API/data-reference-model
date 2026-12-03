@@ -1,19 +1,38 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { match, useLocation } from './lib/router.ts';
 import { Icon } from './components/Icon.tsx';
-import { Link, Toasts, Tooltips } from './components/ui.tsx';
+import { Link, Skeleton, Toasts, Tooltips } from './components/ui.tsx';
 import { Library } from './views/Library.tsx';
 import { AssetPage } from './views/AssetPage.tsx';
 import { Manage } from './views/Manage.tsx';
-import { About } from './views/About.tsx';
-import { Evidence } from './views/Evidence.tsx';
 import { Landing } from './views/Landing.tsx';
-import { Explorer } from './views/Explorer.tsx';
-import { Reference } from './views/Reference.tsx';
-import { Help } from './views/Help.tsx';
 import { Redirect, retiredRoute } from './views/Redirect.tsx';
 import { PathsList, PathView } from './views/Paths.tsx';
 import { FRAMEWORK, MODEL_VERSION } from '../shared/framework.ts';
+
+// The find → inspect journey (Home, Library, entry pages) ships in the first bundle. The other views load as their
+// own files, fetched once the browser is idle, so the first page parses less and later navigation stays instant.
+const LAZY = {
+  About: () => import('./views/About.tsx').then((m) => ({ default: m.About })),
+  Evidence: () => import('./views/Evidence.tsx').then((m) => ({ default: m.Evidence })),
+  Explorer: () => import('./views/Explorer.tsx').then((m) => ({ default: m.Explorer })),
+  Reference: () => import('./views/Reference.tsx').then((m) => ({ default: m.Reference })),
+  Help: () => import('./views/Help.tsx').then((m) => ({ default: m.Help })),
+};
+const About = lazy(LAZY.About);
+const Evidence = lazy(LAZY.Evidence);
+const Explorer = lazy(LAZY.Explorer);
+const Reference = lazy(LAZY.Reference);
+const Help = lazy(LAZY.Help);
+// Safari has no requestIdleCallback; a short delay serves there.
+const idle = (f: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1500));
+idle(() => Object.values(LAZY).forEach((load) => void load()));
+/** What a lazy view shows while its code arrives: the same skeleton the views show while their data loads. */
+const viewFallback = (
+  <div className="page">
+    <Skeleton rows={8} />
+  </div>
+);
 
 /** Primary destinations: home, then the order of the work (find, inspect the standard, connect, learn), then what it is and why to trust it. */
 const NAV: ReadonlyArray<{ href: string; label: string; active: (path: string) => boolean }> = [
@@ -79,7 +98,7 @@ export function App() {
       </a>
       <Header open={menuOpen} setOpen={setMenuOpen} />
       <main id="main" className="main" tabIndex={-1}>
-        {view}
+        <Suspense fallback={viewFallback}>{view}</Suspense>
       </main>
       <Toasts />
       <Tooltips />

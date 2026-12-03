@@ -300,7 +300,10 @@ export function measure(content?: Content, today = new Date()) {
 
   // A1: the authority level rests on sources that define the concept, of the kinds and independence the level needs.
   // A2 reports entries whose citations would pass a higher level than the one they carry (assign the highest that passes).
-  const a1 = entries.filter((e) => !backs(e.authority, e.sources, registry));
+  // A1 is a minting gate: a draft is held from release (status draft, reason in its history note) and not offered
+  // for minting, so it cannot fail it; A3 reports every draft instead (ruling, F-191).
+  const held = entries.filter((e) => e.status === 'draft');
+  const a1 = entries.filter((e) => e.status !== 'draft' && !backs(e.authority, e.sources, registry));
   const a2 = entries.filter((e) => AUTHORITY_LEVELS.slice(0, AUTHORITY_LEVELS.indexOf(e.authority)).some((l) => backs(l, e.sources, registry)));
   // E16: a definition's genus is a concept, never the bare kind ("A technique that ...").
   const e16 = entries.filter((e) => /^(?:an?|the)\s+(?:concept|technique|design|practice|idea|thing)\b/i.test(e.definition.trim())).map((e) => e.id);
@@ -362,6 +365,7 @@ export function measure(content?: Content, today = new Date()) {
     { id: 'E15', name: 'Definitions whose genus is an entry, with no kind of link to it', value: String(e15.length), threshold: '0', pass: !e15.length, gate: true, ...items(e15) },
     { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, ...items(s3) },
     { id: 'A1', name: 'Entries whose authority level its defining sources do not back', value: String(a1.length), threshold: '0', pass: !a1.length, gate: true, ...items(a1.map((e) => `${e.id} (${e.authority})`)) },
+    { id: 'A3', name: 'Draft entries held from release', value: String(held.length), threshold: '0', pass: !held.length, gate: false, ...items(held.map((e) => `${e.id} (${e.history?.match(/held:[^.;]*/)?.[0] ?? 'no reason recorded'})`)) },
     { id: 'E16', name: 'Definitions whose genus is only the kind', value: String(e16.length), threshold: '0', pass: !e16.length, gate: true, ...items(e16) },
     { id: 'R8', name: 'Pairs carrying more than one link', value: String(r8.length), threshold: '0', pass: !r8.length, gate: true, ...items(r8) },
     { id: 'M4c', name: 'Written sub-domains outside 3 to 15 entries', value: String(offSize.length), threshold: '0', pass: !offSize.length, gate: true, ...items(offSize.map((s) => `${s.ref} ${s.n}`)) },
@@ -381,14 +385,15 @@ export function measure(content?: Content, today = new Date()) {
   return { metrics, counts: { entries: entries.length, subdomains: subSizes.length, domains: DOMAINS.length, links: relations.length, sources: b.sources.length } };
 }
 
-/** The real entries (placeholder fixtures excluded), in framework order, with their sub-domain reference. */
+/** The real published entries (placeholder fixtures and drafts held from release excluded), in framework order, with
+ * their sub-domain reference: the entries the minting gates C1c and C2 cover. */
 export function realEntries(): Array<Entry & { sub: string }> {
   const byId = new Map((starterBundle().assets as unknown as Entry[]).map((e) => [e.id, e]));
   return DOMAINS.flatMap((d) =>
     d.subdomains.flatMap((s) =>
       s.entries.flatMap(([id]) => {
         const e = byId.get(id);
-        return e && !isPlaceholder(id) ? [{ ...e, sub: `${DOMAIN_REFS[d.id]}.${SUBDOMAIN_REFS[s.id]}` }] : [];
+        return e && !isPlaceholder(id) && e.status !== 'draft' ? [{ ...e, sub: `${DOMAIN_REFS[d.id]}.${SUBDOMAIN_REFS[s.id]}` }] : [];
       }),
     ),
   );

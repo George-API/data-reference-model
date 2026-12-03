@@ -21,6 +21,11 @@ export interface StarterAsset {
   reviewed?: string;
   history?: string;
   /**
+   * `draft`: held from release, so not offered for minting; the minting gates (A1, C1c, C2) skip it and metric A3
+   * reports it. The reason opens the history note: "held: source unread: <sourceId>". Omitted means published.
+   */
+  status?: 'draft';
+  /**
    * [sourceId from sources.ts, what the source supports, section (STANDARD.md S3), defines].
    * `defines`: the source gives an explicit definition or glossary entry for the concept; `after:<sourceId>`: it does,
    * but takes that definition from another work, so the two are not independent (docs/MODEL.md §3.4, gate A1).

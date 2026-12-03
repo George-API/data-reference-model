@@ -52,9 +52,14 @@ export function listSources(db: DB): Source[] {
   return (
     db
       .prepare(
-        `SELECT s.*, (SELECT count(*) FROM asset_sources x JOIN assets a ON a.id = x.asset_id
-                        WHERE (x.source_id = s.id OR x.defined_after = s.id) AND a.deleted_at IS NULL) AS usageCount
-           FROM sources s ORDER BY lower(s.authors), s.year`,
+        // A citation counts once for the source it cites and once for the source whose definition it takes, when
+        // that is another source. Counted in one grouped pass: an OR in a per-source subquery cannot use an index.
+        `WITH live AS (SELECT x.source_id, x.defined_after FROM asset_sources x JOIN assets a ON a.id = x.asset_id WHERE a.deleted_at IS NULL),
+              uses AS (SELECT source_id AS id FROM live
+                       UNION ALL SELECT defined_after FROM live WHERE defined_after IS NOT NULL AND defined_after <> source_id)
+         SELECT s.*, coalesce(u.n, 0) AS usageCount
+           FROM sources s LEFT JOIN (SELECT id, count(*) AS n FROM uses GROUP BY id) u ON u.id = s.id
+          ORDER BY lower(s.authors), s.year`,
       )
       .all() as SourceRow[]
   ).map(toSource);

@@ -46,14 +46,14 @@ const SECTIONS = [
   ['cite', 'Citing and licence'],
 ] as const;
 
-/** The six rules that follow from the ratio. */
+/** The six rules that follow from the ratio: three for the words, three for the framework they sit in (docs/VISION.md, docs/MODEL.md). */
 const PRINCIPLES: ReadonlyArray<[name: string, rule: string]> = [
   ['Compress, never truncate', 'Remove everything the reader does not need for the next decision, and nothing they do.'],
-  ['One of each', 'One way to do a thing, in one place. One name per concept; nothing exists twice.'],
+  ['Defined once, placed once', 'One concept, one preferred name, one home in the tree. Nothing exists twice, so nothing contradicts itself.'],
+  ['Sourced or labelled', 'Every definition traces to a named source at its edition and section. What cannot be confirmed says so.'],
+  ['Connected by meaning', 'Every link has a type and a reason, so the structure shows how ideas fit, not only what each one says.'],
   ['Depth on demand', 'Simple on the path, deep at the destination. Detail is one deliberate step away, never removed.'],
-  ['Constant cost to find', 'Finding anything costs the same small effort, however large the whole grows.'],
-  ['Nothing moves on its own', 'Change only what the reader changed. Zero layout shift, measured on every page.'],
-  ['Every element earns its place', 'If removing it loses nothing the reader needs, remove it.'],
+  ['Stable to build on', 'Identifiers are permanent and never reused. A citation made today still resolves years from now.'],
 ];
 
 /** MODEL.md §4, the fields in order, with their SKOS export. */
@@ -130,7 +130,7 @@ export function About() {
           </div>
           <div>
             <dt>Licence</dt>
-            <dd>To be decided</dd>
+            <dd>MIT (code) · CC BY 4.0 (content)</dd>
           </div>
           <div>
             <dt>Site</dt>
@@ -175,7 +175,11 @@ export function About() {
                 <span>attention + effort + time it costs the reader</span>
               </span>
             </p>
-            <p>Every choice is judged by this ratio. What matters is how the reader’s cost grows: a good design keeps it near constant however much sits behind it.</p>
+            <p>
+              Every choice, in the content and in the interface, is judged by this ratio. Understanding comes from the words and from the framework around them: where
+              an idea sits, what backs it, and how it connects. What matters is how the reader’s cost grows: a good model keeps it near constant however much sits
+              behind it.
+            </p>
             <table className="ab-table ab-rules">
               <tbody>
                 {PRINCIPLES.map(([name, rule], i) => (
@@ -338,7 +342,10 @@ export function About() {
             <pre className="ab-code">
               {`${FRAMEWORK.name} v${MODEL_VERSION}, DD.SS-NN: preferred term.\n${FRAMEWORK.name} contributors (2026). ${FRAMEWORK.name}, v${MODEL_VERSION}. https://${SITE}`}
             </pre>
-            <p>The licence will be set before the first public release, with the process for outside proposals. What backs every definition: <Link href="/evidence">Evidence</Link>.</p>
+            <p>
+              The content is licensed under CC BY 4.0: reuse it freely with attribution, citing the reference code and model version. The code is licensed under MIT.
+              What backs every definition: <Link href="/evidence">Evidence</Link>.
+            </p>
           </Section>
         </div>
       </div>

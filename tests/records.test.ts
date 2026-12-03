@@ -94,6 +94,7 @@ describe('the mint helper', () => {
     expect(() => mint('ZZ.ZZ', ['b'], maps)).toThrow(/Unknown sub-domain/);
     expect(() => mint('GV.SM', ['a'], maps)).toThrow(/already has identifiers/);
     expect(() => mint('GV.SM', ['gone'], maps)).toThrow(/retired/);
+    expect(() => mint('GV.SM', ['b'], maps, new Set(['b']))).toThrow(/draft held from release/);
     expect(() => mint('GV.SM', ['Bad Slug'], maps)).toThrow(/not a slug/);
     expect(() => mint('GV.SM', ['placeholder-x'], maps)).toThrow(/placeholder/);
   });

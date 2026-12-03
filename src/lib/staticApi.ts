@@ -1,7 +1,7 @@
 // The public website's data layer: the API as static files (server/static.ts), with search run in the browser
 // (shared/search.ts). Loaded only in static builds (`vite build --mode static`); the local app talks to its server.
 import { createSearch, type SearchDoc } from '../../shared/search.ts';
-import type { AssetType } from '../../shared/vocab.ts';
+import type { AssetListItem, AssetType } from '../../shared/vocab.ts';
 import { ApiError } from './api.ts';
 
 const SLUG = /^[a-z0-9][a-z0-9-]*$/;
@@ -19,6 +19,7 @@ async function file<T>(rel: string, what: string): Promise<T> {
 }
 
 let search: Promise<ReturnType<typeof createSearch>> | undefined;
+let list: Promise<AssetListItem[]> | undefined;
 
 export function staticApi<T>(path: string, method = 'GET'): Promise<T> {
   if (method !== 'GET') return Promise.reject(new ApiError('This edition is read-only', 405));
@@ -33,11 +34,22 @@ export function staticApi<T>(path: string, method = 'GET'): Promise<T> {
   }
   if (parts.length === 1 && parts[0] === 'assets') {
     const p = url.searchParams;
+    const q = p.get('q')?.trim().slice(0, 200);
+    const type = (p.get('type') || undefined) as AssetType | undefined;
+    const domain = p.get('domain') || undefined;
+    // No query: the light list (already in title order, as search returns it), so browsing never fetches the index.
+    if (!q) {
+      list ??= file<AssetListItem[]>('assets.json', 'Entry list').catch((e: unknown) => {
+        list = undefined;
+        throw e;
+      });
+      return list.then((items) => items.filter((a) => (!type || a.type === type) && (!domain || a.domainId === domain)).map((a) => ({ ...a })) as T);
+    }
     search ??= file<SearchDoc[]>('search.json', 'Search index').then(createSearch, (e: unknown) => {
       search = undefined;
       throw e;
     });
-    return search.then((s) => s.search({ q: p.get('q')?.slice(0, 200), type: (p.get('type') || undefined) as AssetType | undefined, domain: p.get('domain') || undefined }) as T);
+    return search.then((s) => s.search({ q, type, domain }) as T);
   }
   return Promise.reject(new ApiError('Not found', 404));
 }

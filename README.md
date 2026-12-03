@@ -1,61 +1,94 @@
+<a href="https://www.datareferencemodel.org">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/banner-dark.png">
+    <img alt="Data Reference Model: the core data concepts. 10 domains, 56 sub-domains, 300 entries, each one square, shaded by the authority behind its definition." src="docs/media/banner-light.png">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://www.datareferencemodel.org"><b>datareferencemodel.org</b></a> ·
+  <a href="https://www.datareferencemodel.org/library">Library</a> ·
+  <a href="https://www.datareferencemodel.org/index">Index</a> ·
+  <a href="https://www.datareferencemodel.org/explore">Explorer</a> ·
+  <a href="https://www.datareferencemodel.org/evidence">Evidence</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-11171c"></a>
+  <a href="LICENSE-CONTENT.md"><img alt="Content: CC BY 4.0" src="https://img.shields.io/badge/content-CC%20BY%204.0-11171c"></a>
+  <img alt="Model version 1.0" src="https://img.shields.io/badge/model-v1.0-5f7281">
+</p>
+
 # Data Reference Model
 
-**An open, authoritative reference for modern data work.** The concepts, terms, techniques, patterns, and architectures a wide-breadth data expert needs, each defined once, placed once in one information model, sourced, connected, and given a permanent identifier. The application publishes it in four views: Library, Reference, Explorer, and Paths.
+**One open reference for the core concepts of data work.** Governance, quality, modelling, architecture, integration, analytics, statistics, and machine learning are all in one model. Each concept is defined once, placed once, cited to its sources, linked to related ideas, and given a permanent identifier.
 
-Why it exists and what it covers: [`docs/VISION.md`](docs/VISION.md). How it is built: [`docs/APPROACH.md`](docs/APPROACH.md).
+The same term often means different things in different frameworks, vendors, and teams. Definitions drift, and sources go missing. This project gives each idea one home, one definition you can trace to a source, and a reference you can cite.
+
+## What's inside
+
+Ten domains, each a question about data, divided into 56 sub-domains:
+
+| | Domain | The question it answers |
+|---|---|---|
+| `GV` | Governance | Who decides about data, by what rules, to what end, and for how long is it kept? |
+| `SP` | Security and privacy | How is data protected from misuse, and how are the rights of people in the data upheld? |
+| `MS` | Metadata | What data exists, what does it mean, and where did it come from? |
+| `DQ` | Data quality | Is data fit for its purpose, how do we know, and how is it made so? |
+| `DM` | Data modelling | How should data be structured to represent a subject and serve its workload? |
+| `AS` | Architecture | How are data systems arranged, and how do they store, query, and keep data consistent? |
+| `IP` | Integration | How does data move and change between systems? |
+| `AB` | Analytics | How is data turned into measures, analyses, and displays that people act on? |
+| `ST` | Statistics | How are reliable conclusions drawn from data under uncertainty? |
+| `ML` | Machine learning | How do systems learn from data to predict, find structure, retrieve, generate, or act, and how are they kept reliable? |
+
+Every entry follows the same template:
+- a one-sentence definition;
+- an explanation, how to use it, an example, and what to watch out for;
+- its lifecycle stages and kind;
+- the **authority** behind the definition: *standard*, *established*, or *emerging*;
+- the sources it cites, with edition and section;
+- typed relations to other entries, such as "kind of", "part of", "requires", or "often confused with".
+
+## Why trust it
+
+- **Sourced.** Every definition cites its sources, with edition, year, and section. The standard requires sources that back each entry's authority level: a *standard* entry needs a defining standard, and *established* or *emerging* entries need two independent sources. Where authorities disagree, the entry says so.
+- **Mapped to what the field already uses.** Each domain and sub-domain records how it corresponds to 17 frameworks, including DAMA-DMBOK, the EDM Council's DCAM and CDMC, SFIA, ISO/IEC standards, NIST frameworks, and the W3C data vocabularies.
+- **Tested blind.** Fresh readers placed unseen terms using only the published rules, reaching 91.7% to 98.3% agreement on domains across five rounds. The caveats are on the Evidence page.
+- **Checked by code.** The written quality bar ([`docs/STANDARD.md`](docs/STANDARD.md)) runs as tests and gates, so a broken rule fails the build.
+
+The numbers, the frameworks, and the method are on the [Evidence](https://www.datareferencemodel.org/evidence) page.
+
+## Use it
+
+- **Read it** at [datareferencemodel.org](https://www.datareferencemodel.org). Search the [Library](https://www.datareferencemodel.org/library), see every entry on one screen in the [Index](https://www.datareferencemodel.org/index), follow connections in the [Explorer](https://www.datareferencemodel.org/explore), or follow a guided [Path](https://www.datareferencemodel.org/paths) for your role.
+- **Take the data.** The whole catalogue is plain JSON: [`/api/export.json`](https://www.datareferencemodel.org/api/export.json), or one file per entry under `/api/assets/`.
+- **Cite it.** Cite the entry and the model version, for example *Data Reference Model v1.0, data quality*. The Index gives each entry's citation with a copy button.
 
 ## Status
 
-**Phase 0 (set up) is done.** The engine runs on placeholder content: one domain, one sub-domain, one need and job, two entries, one link, one source, and one path. Every item is marked placeholder. No model decisions have been made. Next: Phase 1, the frameworks study (`prompts/STRUCTURE.md`).
+**Version 1.0, before the first public release.** The hierarchy is frozen. 300 entries are written, and independent blind reviewers are verifying them. A few dozen entries still need a defining source that matches their stated authority; the gate that checks this (A1 in [`docs/STANDARD.md`](docs/STANDARD.md)) must reach zero before release. Each entry receives its permanent identifier (for example `DQ.DM-01`) only after it passes review, so identifiers are not yet issued. Progress and open findings are tracked in [`docs/records/`](docs/records/).
 
-## Run it
+## Run it locally
 
-Needs Node 22.13 or later. The e2e and shift scripts drive a locally installed Chrome or Edge (or set `CHROME_PATH`).
+Needs Node 22.13 or later.
 
 ```sh
 npm install
-npm run dev            # API + Vite dev server
-npm run build && npm start   # production build on http://localhost:4317
-npm run build:static         # the public website as static files in dist (what Vercel deploys)
-npm run preview:static       # serve it locally as vercel.json says, on http://localhost:4330
-DRM_PUBLIC=1 npm start       # self-hosting: the server read-only on all interfaces, strict headers
-npm run check          # typecheck, lint, unit tests
-npm run e2e            # build, then browser journeys on a throwaway database
-npm run metrics        # model and entry metrics from the starter content
-npm run mint -- GV.SM some-slug   # next identifiers for newly admitted entries (prompts/ENTITIES.md §5)
-node scripts/shift.mjs # layout-shift audit (after a build)
+npm run dev              # the app with its local server, at http://localhost:5173
+npm run build:static     # the public website as static files, in dist
+npm run check            # typecheck, lint, and tests
 ```
 
-Data lives in `data/drm.db` (override with `DRM_DB`). `npm run db:reset`, `db:check`, and `db:export` manage it.
+The website has no server: every page reads static JSON built from the content in `server/content/`, and search runs in the browser. Locally, a Node server with SQLite adds saved entries and recently viewed. See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
-## Provenance
+## Contribute
 
-The engine is a snapshot copy of ATLAS (`../Atlas`) at commit **`c1b886d4ca396d55976df25c4a94c591fbac54b5`**, taken 2026-11-25. It is not a fork or a shared package (`docs/APPROACH.md` §1). To port an engine fix, diff ATLAS from this commit (`git diff c1b886d -- server src scripts shared tests`), apply what applies, and update the commit here.
+Corrections with a source are the most valuable contribution: a definition that is wrong, a missing authority, or a better example. Open an issue that names the entry and cites the source. Code and content changes go through [`CONTRIBUTING.md`](CONTRIBUTING.md). The scope and commitments are set out in [`docs/VISION.md`](docs/VISION.md), and the model itself in [`docs/MODEL.md`](docs/MODEL.md).
 
-## Removed in Phase 0, for Phase 2 to rebuild against `docs/STANDARD.md`
-
-These tests checked ATLAS content or ATLAS's own standard, so they were removed, not repointed:
-
-| Removed | What it checked | Rebuild as |
-|---|---|---|
-| `tests/standard.test.ts` | ATLAS `STANDARD.md` §8 gates (L1 to L4, X1 to X5, X11) on the content; one ledger row per live entry in `docs/records/LEDGER.md`; every title and alias owned by one entry | **Rebuilt** (model 1.0): `tests/standard.test.ts` and `tests/model.test.ts` enforce the gates `STANDARD.md` §7 names, including title and alias uniqueness (E8). The ledger check is gate C2 (`tests/records.test.ts`, Phase 5): one row per live real entry in `docs/records/LEDGER.md`, in framework order |
-| `tests/blind.test.ts`: "samples 30 entries from 30 distinct sub-domains" | Blind-placement sample size and reproducibility | The same, once entry references are minted (the sample's answer key names them); `scripts/blind.ts` `sample` must then skip sub-domains that hold no entries |
-| `tests/library.test.ts` content counts | At least 30 and at most 300 entries, 7 domains with at least 5 entries each, at least 20 cross-domain links, at least 8 paths of at least 5 steps, at least 12 sub-domains, at least 6 jobs | The thresholds `STANDARD.md` sets. Today gate M4c bounds each written sub-domain (3 to 15 entries) and M4d reports unwritten ones; no library-wide count is tested yet |
-| `tests/library.test.ts`: merged entry keeps the retired name as an alias | That a merged idea stays findable through its successor | An entry rule in `STANDARD.md`, tested on real retirements |
-| Reference consistency on the real maps | Every entry has a reference matching its place; retired references resolve | **Rebuilt on the frozen hierarchy**: `tests/curation.test.ts` runs on the real domain and sub-domain references, with fixture entry references (minted in placement order inside the test) until real ones are issued after independent review. The real entry maps are checked by gate C1c (`tests/records.test.ts`), which fails until then |
-| `scripts/metrics.ts` L3 "Share in Data, Software, AI" | ATLAS's STEM emphasis (`FRAMEWORK.emphasis`) | Whatever share rule `STANDARD.md` adopts, if any |
-
-Also removed: ATLAS's release pipeline (`.claude/workflows/atlas-release.js`, `scripts/record.ts`, `tests/record.test.ts`), which saves records produced by ATLAS's review prompts. Phase 5 adds one entries prompt (`docs/APPROACH.md` §6). Port the pipeline then, if that prompt needs it.
-
-The Phase 0 placeholder entries, link, source, and path are retired (`RETIRED_ENTRIES`); tests and journeys run on real entries. Two journey checks loosened for the placeholders are restored: Explorer "1 hop" shows fewer nodes than the whole graph, and the stage lens lights exactly the entries that act at that stage and dims the rest.
-
-Journey checks still loosened, because entry references are not minted yet (they are issued after independent review). Each is marked `LOOSENED until minting` in `scripts/e2e.mjs`:
-- Rows and cards show the permanent reference (`AB.CD-01`) rather than the record code, and `ENT-001` leads to a row showing it.
-- The citation names the reference rather than the slug.
+Security issues: please report them privately, as [`SECURITY.md`](SECURITY.md) explains.
 
 ## Licence
 
-- **Code:** MIT ([LICENSE](LICENSE)).
-- **Content** (entries, sources, model documentation, and the published data): CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Cite the entry and version, for example "Data Reference Model v1.0, DQ.DM-01".
-
-Security issues: see [SECURITY.md](SECURITY.md).
+- **Code:** MIT ([`LICENSE`](LICENSE)).
+- **Content** (entries, sources, the model documentation, and the published data): CC BY 4.0 ([`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)). Reuse it freely with credit.

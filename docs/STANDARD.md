@@ -108,11 +108,13 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 | Where | Gated now | Reported until the content exists |
 |---|---|---|
 | Model (`tests/model.test.ts`) | M3, M4 (domains; sub-domains per domain), M10, C1 (unique codes and ids; boundary notes name real nodes) | |
-| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, E16, R2, R3, R4, R5, R6, R7, R8, S3, A1, M4 (entries per written sub-domain) | E13, E17, R9, A2; M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4); M8b (path steps whose direct prerequisite is off the path) |
+| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, E16, R2, R3, R4, R5, R6, R7, R8, S3, A1, M4 (entries per written sub-domain) | E13, E17, R9, A2, A3 (drafts held from release); M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4); M8b (path steps whose direct prerequisite is off the path) |
 | Records and identifiers (`tests/records.test.ts`) | C1 (persistent identifiers and entry references: format, sequence, never reused, retirements resolve, every real entry has both, each reference matches its placement); C2 (the ledger has one row per live real entry in framework order, agreeing with the content, and cites only findings in a well-formed register) | |
 | Seedability (`tests/preflight.test.ts`; `npm run preflight` after a merge) | Every entry is placed, every cited source has a record with a valid kind, no planned item is already an entry, and a fresh library seeds | |
 | Input (`shared/schema.ts`) | E7 (the definition never uses the term or an alias), E8 (aliases distinct from the term), E14 (facet limits), the seven relation types | |
 | Library integrity (`server/library.ts`) | R5, R6 on every import and sync | |
+
+The minting gates (A1, C1c, C2) cover published entries. An entry held from release is status draft, with the reason opening its history note ("held: source unread: <source id>"). It is never minted, and A3 (reported) lists every draft on each run (F-191).
 
 M5 is measured by the structure review from `scripts/blind.ts <label> hierarchy`. E15 is gated on the definition's leading noun phrase (the words after its article, up to the first relative pronoun, preposition, or comma): when that phrase is another entry's term or alias, a `kind of` link to it must exist; a genus phrased otherwise is checked by the verifier. R7 is gated on the link's note stating the difference (at least 20 characters); that both entries state it is checked by the verifier. A1 is gated on the flags and the registry's source kinds and authors; whether each `defines` flag is true is checked by the verifier, who opens the cited section. The value score's anchors (`prompts/ENTITIES.md` §1) are checked by the verifier.
 

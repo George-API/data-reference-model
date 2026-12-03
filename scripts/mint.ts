@@ -8,6 +8,10 @@ import { pathToFileURL } from 'node:url';
 import { DOMAINS, DOMAIN_REFS, ENTRY_REFS, RETIRED_ENTRIES, RETIRED_REFS, SUBDOMAIN_REFS } from '../shared/framework.ts';
 import { PERSISTENT_IDS, RETIRED_IDS, isPlaceholder, nextPid, nextRef } from '../shared/identifiers.ts';
 import { ID_PATTERN } from '../shared/schema.ts';
+import { DOMAIN_CONTENT } from '../server/content/entries/index.ts';
+
+/** Entries held from release (status draft): never offered for minting. */
+export const draftIds = (): Set<string> => new Set(DOMAIN_CONTENT.flatMap((d) => d.entries.filter((e) => e.status === 'draft').map((e) => e.id)));
 
 export interface Minted {
   slug: string;
@@ -30,6 +34,7 @@ export function mint(
   sub: string,
   slugs: string[],
   maps = { pids: PERSISTENT_IDS, retiredIds: RETIRED_IDS, refs: ENTRY_REFS, retiredRefs: RETIRED_REFS, retiredEntries: RETIRED_ENTRIES },
+  drafts: ReadonlySet<string> = draftIds(),
 ): Minted[] {
   const ref = subRef(sub);
   if (!ref) throw new Error(`Unknown sub-domain "${sub}": give its code (GV.SM) or id`);
@@ -39,6 +44,7 @@ export function mint(
   return slugs.map((slug) => {
     if (!ID_PATTERN.test(slug)) throw new Error(`"${slug}" is not a slug (lowercase letters, numbers, hyphens)`);
     if (isPlaceholder(slug)) throw new Error(`"${slug}" is a placeholder fixture; fixtures take no identifiers`);
+    if (drafts.has(slug)) throw new Error(`"${slug}" is a draft held from release; publish it (A1 passing) before minting`);
     if (slug in pids || slug in refs) throw new Error(`"${slug}" already has identifiers; a move keeps its persistent identifier and takes only a new reference`);
     if (slug in maps.retiredEntries) throw new Error(`"${slug}" is a retired entry; a slug is never reused`);
     const minted = { slug, pid: nextPid(pids, maps.retiredIds), ref: nextRef(ref, refs, maps.retiredRefs) };

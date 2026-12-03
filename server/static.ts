@@ -23,7 +23,11 @@ export function staticFiles(db: DB): Map<string, unknown> {
   for (const p of pathList) files.set(`paths/${p.id}.json`, paths.getPath(db, p.id));
 
   const docs: SearchDoc[] = [];
-  for (const item of assets.listAssets(db, {})) {
+  const list = assets.listAssets(db, {});
+  // The unfiltered list, in title order: what every first visit loads. The full-text index (search.json, about
+  // six times larger) loads only when a reader searches.
+  files.set('assets.json', list);
+  for (const item of list) {
     const a = assets.getAsset(db, item.id);
     files.set(`assets/${item.id}.json`, a);
     // The same text the FTS index holds (server/assets.ts reindexAsset), so browser ranking matches SQLite's.

@@ -9,8 +9,8 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "tsc --noEmit && vite build",
-    "build:static": "tsc --noEmit && vite build --mode static && tsx scripts/build-static.ts",
+    "build": "tsc --noEmit && vite build && node scripts/budget.mjs",
+    "build:static": "tsc --noEmit && vite build --mode static && tsx scripts/build-static.ts && node scripts/budget.mjs",
     "preview:static": "node scripts/serve-static.mjs",
     "start": "tsx server/main.ts",
     "test": "vitest run",

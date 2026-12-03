@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationLinkDatum, type SimulationNodeDatum } from 'd3-force';
 import { useQuery } from '../lib/api.ts';
+import { INLINE_LAYOUT_MAX, computeLayout, nodeRadius, type Cluster, type Layout, type LayoutInput, type Pos } from '../lib/graphLayout.ts';
 import { libraryHref, navigate, useLocation } from '../lib/router.ts';
 import { Icon } from '../components/Icon.tsx';
 import { placeLabels, topPerGroup, type Box } from '../lib/labels.ts';
@@ -9,15 +9,74 @@ import { RELATION_LABEL, type AssetDetail, type Domain, type ModelGraph, type Pa
 import { LIFECYCLE } from '../../shared/framework.ts';
 import { ROLES, type LifecycleStage } from '../../shared/vocab.ts';
 
-interface Pos {
-  x: number;
-  y: number;
-}
-interface GNode extends SimulationNodeDatum {
-  id: string;
-  domainId: string;
-}
 type Edge = ModelGraph['relations'][number];
+
+// ── Layout: cached per view; large graphs computed in a worker so the page never freezes ──
+const LAYOUT_CACHE_MAX = 24;
+const layouts = new Map<string, Layout>();
+const remember = (key: string, layout: Layout) => {
+  layouts.set(key, layout);
+  for (const k of layouts.keys()) if (layouts.size > LAYOUT_CACHE_MAX) layouts.delete(k);
+  return layout;
+};
+let worker: Worker | null | undefined;
+/** Layouts posted to the worker: who waits for each, and its input (kept for the main-thread fallback). */
+const waiting = new Map<string, Array<(l: Layout) => void>>();
+const pendingInput = new Map<string, LayoutInput>();
+
+function layoutInWorker(key: string, input: LayoutInput): Promise<Layout> {
+  if (worker === undefined) {
+    try {
+      worker = new Worker(new URL('../lib/graphLayout.worker.ts', import.meta.url), { type: 'module' });
+      worker.onmessage = (e: MessageEvent<{ key: string; layout: Layout }>) => {
+        waiting.get(e.data.key)?.forEach((done) => done(e.data.layout));
+        waiting.delete(e.data.key);
+        pendingInput.delete(e.data.key);
+      };
+      // If the worker cannot run, every pending layout falls back to the main thread.
+      worker.onerror = () => {
+        worker = null;
+        for (const [k, list] of waiting) list.forEach((done) => done(computeLayout(pendingInput.get(k)!)));
+        waiting.clear();
+        pendingInput.clear();
+      };
+    } catch {
+      worker = null;
+    }
+  }
+  if (!worker) return Promise.resolve(computeLayout(input));
+  return new Promise((done) => {
+    const list = waiting.get(key);
+    if (list) return void list.push(done);
+    waiting.set(key, [done]);
+    pendingInput.set(key, input);
+    worker!.postMessage({ key, input });
+  });
+}
+
+/** The layout for this view, or undefined while a large one is still being computed off the main thread. */
+function useGraphLayout(key: string, input: () => LayoutInput, size: number): Layout | undefined {
+  const inline = useMemo(
+    () => (layouts.get(key) ?? (size <= INLINE_LAYOUT_MAX ? remember(key, computeLayout(input())) : undefined)),
+    // `key` captures everything the layout depends on
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [key],
+  );
+  const [done, setDone] = useState<{ key: string; layout: Layout } | null>(null);
+  useEffect(() => {
+    if (inline) return;
+    let live = true;
+    void layoutInWorker(key, input()).then((layout) => {
+      remember(key, layout);
+      if (live) setDone({ key, layout });
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, inline]);
+  return inline ?? (done?.key === key ? done.layout : undefined);
+}
 
 const MIN_K = 0.2;
 const MAX_K = 3;
@@ -113,32 +172,19 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
   }, [graph, paramKey]);
 
   // ── Deterministic, static layout ──
-  const layoutKey = `${visible.entries.map((e) => e.id).join(',')}|${visible.links.length}|${grouped}`;
-  const layout = useMemo(() => {
-    const radius = (id: string) => 4 + Math.sqrt(visible.degree.get(id) ?? 0) * 1.8;
-    const nodes: GNode[] = visible.entries.map((e) => ({ id: e.id, domainId: e.domainId }));
-    // Small graphs get more space per node, so their labels can breathe.
-    const roomy = nodes.length < 70 ? 1.9 : 1;
-    const done = (clusters: Cluster[]) => {
-      const pos: Record<string, Pos> = {};
-      for (const n of nodes) pos[n.id] = { x: n.x ?? 0, y: n.y ?? 0 };
-      return { pos, radius, clusters };
-    };
-    if (!grouped) {
-      const links: SimulationLinkDatum<GNode>[] = visible.links.map((r) => ({ source: r.fromId, target: r.toId }));
-      const sim = forceSimulation(nodes)
-        .force('link', forceLink<GNode, SimulationLinkDatum<GNode>>(links).id((d) => d.id).distance(46 * roomy).strength(0.18))
-        .force('charge', forceManyBody().strength(-70 * roomy))
-        .force('collide', forceCollide<GNode>((d) => radius(d.id) + 3))
-        .force('x', forceX<GNode>(0).strength(0.02))
-        .force('y', forceY<GNode>(0).strength(0.02))
-        .stop();
-      for (let i = 0; i < 320; i++) sim.tick();
-      return done([]);
-    }
-    return done(clusterLayout(nodes, visible.links, domains, radius, roomy));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layoutKey]);
+  const layoutKey = `${visible.entries.map((e) => e.id).join(',')}|${visible.links.length}|${grouped}|${domains.map((d) => d.id).join(',')}`;
+  const layout = useGraphLayout(
+    layoutKey,
+    () => ({
+      nodes: visible.entries.map((e) => ({ id: e.id, domainId: e.domainId })),
+      links: visible.links.map((r) => ({ fromId: r.fromId, toId: r.toId })),
+      degree: Object.fromEntries(visible.degree),
+      domainOrder: domains.map((d) => d.id),
+      grouped,
+    }),
+    visible.entries.length,
+  );
+  const radius = (id: string) => nodeRadius(visible.degree.get(id) ?? 0);
 
   const pathIds = pathId ? (pathList?.find((p) => p.id === pathId)?.entries ?? []).filter((id) => visible.entries.some((e) => e.id === id)) : null;
   // A role's path runs through that role's core entries (MODEL.md §7); the rest of its core stays lit around the route.
@@ -149,7 +195,7 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
 
   // Dragged positions override the computed layout until the view changes.
   const [dragged, setDragged] = useState<{ key: string; pos: Record<string, Pos> }>({ key: layoutKey, pos: {} });
-  const pos = (id: string): Pos => (dragged.key === layoutKey && dragged.pos[id]) || layout.pos[id] || { x: 0, y: 0 };
+  const pos = (id: string): Pos => (dragged.key === layoutKey && dragged.pos[id]) || layout?.pos[id] || { x: 0, y: 0 };
 
   return (
     <div className="explorer">
@@ -163,6 +209,10 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
         pathList={pathList ?? []}
       />
       <div className="ex-body">
+      {/* While a large layout computes off the main thread, the empty stage holds the same box, so nothing shifts. */}
+      {!layout ? (
+        <div className="ex-stage" aria-busy="true" aria-label="Laying out the map" />
+      ) : (
       <Stage
         pathIds={pathIds}
         litIds={roleIds ?? (pathIds ? new Set(pathIds) : stageIds)}
@@ -172,7 +222,7 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
         links={visible.links}
         degree={visible.degree}
         pos={pos}
-        radius={layout.radius}
+        radius={radius}
         clusters={layout.clusters}
         onLens={(d) => setParams({ lens: lens === d ? null : d, focus: null, hops: null })}
         domains={domains}
@@ -181,99 +231,13 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
         onSelect={(id) => setParams({ focus: id })}
         onDrag={(id, p) => setDragged((d) => ({ key: layoutKey, pos: { ...(d.key === layoutKey ? d.pos : {}), [id]: p } }))}
       />
+      )}
       {focus && visible.entries.some((e) => e.id === focus) && (
         <SidePanel id={focus} hops={hops} setParams={setParams} />
       )}
       </div>
     </div>
   );
-}
-
-// ───────────── Clustered layout: one region per domain ─────────────
-
-interface Cluster {
-  id: string;
-  x: number;
-  y: number;
-  r: number;
-  count: number;
-}
-
-/**
- * Entries grouped into one region per domain, so the graph reads as categories first and links second.
- * Regions are packed first, with domains that share many links placed side by side; then each domain's
- * entries settle inside its region by their links within it. Links across domains are drawn, not followed,
- * so they cannot drag a region apart. Deterministic: the same library always draws the same map.
- */
-function clusterLayout(nodes: GNode[], edges: Edge[], domains: Domain[], radius: (id: string) => number, roomy: number): Cluster[] {
-  const groups = new Map<string, GNode[]>();
-  for (const n of nodes) groups.set(n.domainId, [...(groups.get(n.domainId) ?? []), n]);
-  const order = [...domains.map((d) => d.id).filter((id) => groups.has(id)), ...[...groups.keys()].filter((id) => !domains.some((d) => d.id === id))];
-  const home = new Map(nodes.map((n) => [n.id, n.domainId]));
-  const share = new Map<string, number>();
-  for (const r of edges) {
-    const a = home.get(r.fromId);
-    const b = home.get(r.toId);
-    if (a && b && a !== b) share.set([a, b].sort().join('|'), (share.get([a, b].sort().join('|')) ?? 0) + 1);
-  }
-  // 1. Pack the regions. Size follows entry count; shared links pull related domains together.
-  type C = SimulationNodeDatum & { id: string; r: number };
-  const room = 33 * roomy;
-  const cs: C[] = order.map((id, i) => {
-    const a = (i / order.length) * Math.PI * 2 - Math.PI / 2;
-    return { id, r: Math.sqrt(groups.get(id)!.length) * room + 22, x: Math.cos(a) * 260, y: Math.sin(a) * 260 };
-  });
-  const most = Math.max(1, ...share.values());
-  const ties = [...share.entries()].map(([k, w]) => ({ source: k.split('|')[0]!, target: k.split('|')[1]!, w }));
-  const pack = forceSimulation(cs)
-    .force('tie', forceLink<C, SimulationLinkDatum<C> & { w: number }>(ties).id((c) => c.id).distance((l) => (l.source as C).r + (l.target as C).r + 40).strength((l) => 0.25 * (l.w / most)))
-    .force('collide', forceCollide<C>((c) => c.r + 34).iterations(4))
-    .force('x', forceX<C>(0).strength(0.06))
-    .force('y', forceY<C>(0).strength(0.06))
-    .stop();
-  for (let i = 0; i < 400; i++) pack.tick();
-  const centre = new Map(cs.map((c) => [c.id, c]));
-
-  // 2. Settle each domain's entries inside its region, on a deterministic spiral start.
-  for (const [id, list] of groups) {
-    const c = centre.get(id)!;
-    list.forEach((n, i) => {
-      const a = i * 2.39996;
-      const d = 9 * Math.sqrt(i) * roomy;
-      n.x = c.x! + Math.cos(a) * d;
-      n.y = c.y! + Math.sin(a) * d;
-    });
-  }
-  const inside: SimulationLinkDatum<GNode>[] = edges.filter((r) => home.get(r.fromId) === home.get(r.toId)).map((r) => ({ source: r.fromId, target: r.toId }));
-  const at = (n: GNode) => centre.get(n.domainId)!;
-  const sim = forceSimulation(nodes)
-    .force('link', forceLink<GNode, SimulationLinkDatum<GNode>>(inside).id((d) => d.id).distance(40 * roomy).strength(0.15))
-    .force('charge', forceManyBody().strength(-60 * roomy).distanceMax(160 * roomy))
-    .force('collide', forceCollide<GNode>((d) => radius(d.id) + 4))
-    .force('x', forceX<GNode>((d) => at(d).x!).strength(0.06))
-    .force('y', forceY<GNode>((d) => at(d).y!).strength(0.06))
-    .stop();
-  for (let i = 0; i < 320; i++) {
-    sim.tick();
-    // Keep every entry within its region.
-    for (const n of nodes) {
-      const c = at(n);
-      const dx = n.x! - c.x!;
-      const dy = n.y! - c.y!;
-      const max = c.r - radius(n.id) - 12;
-      const dist = Math.hypot(dx, dy);
-      if (dist > max) {
-        n.x = c.x! + (dx / dist) * max;
-        n.y = c.y! + (dy / dist) * max;
-      }
-    }
-  }
-  // Draw each region snugly around what it actually holds.
-  return cs.map((c) => {
-    const list = groups.get(c.id)!;
-    const reach = Math.max(...list.map((n) => Math.hypot(n.x! - c.x!, n.y! - c.y!) + radius(n.id)));
-    return { id: c.id, x: c.x!, y: c.y!, r: Math.min(c.r, reach + 18), count: list.length };
-  });
 }
 
 // ───────────── Toolbar: mode and path ─────────────

@@ -50,7 +50,7 @@ export function starterBundle(): LibraryBundle {
         lifecycle: a.lifecycle,
         reviewed: a.reviewed,
         history: a.history,
-        status: 'published' as const,
+        status: a.status ?? ('published' as const),
         sources: a.sources.map(([sourceId, note, section, d]) => ({
           sourceId,
           note,

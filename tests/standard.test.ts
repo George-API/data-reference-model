@@ -140,6 +140,17 @@ describe('the standard', () => {
     // emerging: two independent non-vendor definers of any kind.
     expect(a1('emerging', [cite('blog-1'), cite('paper-2')])).toBe(true);
     expect(a1('emerging', [cite('blog-1'), cite('vendor-1')])).toBe(false);
+    // A1 is a minting gate: a draft held from release cannot fail it, and A3 reports it with its reason.
+    const held = (status: typeof e.status) => {
+      e.status = status;
+      e.history = 'held: source unread: book-9';
+      return measure(only(c)).metrics;
+    };
+    expect(a1('standard', [cite('book-1')])).toBe(false);
+    expect(held('draft').find((m) => m.id === 'A1')!.pass).toBe(true);
+    expect(held('draft').find((m) => m.id === 'A3')!.items).toEqual([`${e.id} (held: source unread: book-9)`]);
+    expect(held('published').find((m) => m.id === 'A1')!.pass).toBe(false);
+    expect(held('published').find((m) => m.id === 'A3')!.pass).toBe(true);
     // A2 reports an entry that carries a lower level than its sources back.
     e.authority = 'emerging';
     e.sources = [cite('std-1')];

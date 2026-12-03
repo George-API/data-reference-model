@@ -1593,6 +1593,10 @@ article:has(.card-practical) { container-type: inline-size; }
 .results .table.lt .row.lt-row[aria-selected='true'] { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--primary); border-color: var(--border); }
 .results .table.lt .row.lt-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; box-shadow: none; }
 .lt-row > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* The browser skips layout and paint inside rows off screen (hundreds of entries). Set on the row itself, not its
+   list item, so the row stays a click and focus target in the very frame it scrolls into view; its fixed 32px
+   height keeps scroll positions exact. Sticky group headings are left alone. */
+.results .table.lt .row.lt-row { content-visibility: auto; }
 .lt-id .chip-id { font-family: var(--mono); font-size: 11.5px; color: var(--text-3); background: none; border: 0; padding: 0; height: auto; }
 .lt-row[aria-selected='true'] .lt-id .chip-id { color: var(--primary); }
 .lt-name { display: flex; align-items: center; gap: 8px; padding-right: 16px; font-size: 13px; font-weight: 600; color: var(--text); }
