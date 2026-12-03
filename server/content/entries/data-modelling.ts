@@ -34,7 +34,7 @@ export const content: DomainContent = {
         ['abiteboul-hull-vianu-1995', 'A database model as the means for specifying data structures, constraints, and manipulation; the relational model as one such model', 'ch. 3, introduction'],
         ['codd-1970', 'The relational model contrasted with the tree and network models of data', '§1.1'],
         ['fips-withdrawal-2008', 'FIPS 184 among ten FIPS withdrawn, effective 2 September 2008', 'Summary; list of withdrawn FIPS'],
-        ['ieee-sevocab', 'Data model as a graphical or lexical representation of data, specifying their properties, structures, and interrelationships', 'data model (1) (ISO/IEC 16350:2015, 4.15), read in SEVOCAB', 'defines'],
+        ['ieee-sevocab', 'Data model as a graphical or lexical representation of data, specifying their properties, structures, and interrelationships', 'data model (1) (ISO/IEC 16350:2015, 4.15)', 'defines'],
       ],
     },
     {
@@ -55,7 +55,7 @@ export const content: DomainContent = {
       example:
         'In a hospital model, Patient is an entity. Each person admitted is an instance, told apart by a patient number. Ward is another entity, and admission relates a patient to a ward.',
       watchOut:
-        'Fact: the authorities differ on what the word names. Chen calls the individual thing an entity and the group an entity set; FIPS PUB 184 calls the group the entity and the individual an entity instance. State which you mean. Inference: confusing an entity with a table leads to designs that copy today’s storage rather than the subject, since one entity can map to several tables and one table can hold several entities. Opinion: an entity without a clear rule for telling instances apart is not ready to model.',
+        'Fact: the authorities differ on what the word names. Chen calls the individual thing an entity and the group an entity set; FIPS PUB 184 calls the group the entity and the individual an entity instance. State which you mean. Inference: confusing an entity with a table leads to designs that copy today’s storage rather than the subject, since one entity can map to several tables and one table can hold several entities. Opinion: an entity without a clear rule for telling instances apart is not ready to model. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -88,7 +88,7 @@ export const content: DomainContent = {
       example:
         'A Patient entity has the attributes patient number, family name, date of birth, and blood group. Blood group draws its values from a fixed set of eight codes.',
       watchOut:
-        'Fact: FIPS PUB 184 lets an optional attribute be null in an instance, and defines null as an attribute value that is not applicable or not known. Inference: treating attributes as columns too early hides attributes that belong to a relationship rather than an entity, such as the date a patient was admitted to a ward. Fact: Codd describes attribute and repeating group in older database usage as only roughly analogous to his simple and nonsimple domains, so the word does not carry one exact meaning across authors.',
+        'Fact: FIPS PUB 184 lets an optional attribute be null in an instance, and defines null as an attribute value that is not applicable or not known. Inference: treating attributes as columns too early hides attributes that belong to a relationship rather than an entity, such as the date a patient was admitted to a ward. Fact: Codd describes attribute and repeating group in older database usage as only roughly analogous to his simple and nonsimple domains, so the word does not carry one exact meaning across authors. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -164,7 +164,7 @@ export const content: DomainContent = {
       example:
         'An order has one or more order lines, and each line belongs to exactly one order. A product can appear on many order lines, and an order line refers to exactly one product.',
       watchOut:
-        'Fact: Chen’s entity-relationship diagram distinguishes 1:1, 1:n, and m:n mappings; other notations draw the same limits differently. Inference: a many-to-many relationship left unresolved in a model becomes a problem at design time, since a relational design cannot store it without an extra table. Opinion: record why a limit holds, because a rule such as “one manager per team” often changes.',
+        'Fact: Chen’s entity-relationship diagram distinguishes 1:1, 1:n, and m:n mappings; other notations draw the same limits differently. Inference: a many-to-many relationship left unresolved in a model becomes a problem at design time, since a relational design cannot store it without an extra table. Opinion: record why a limit holds, because a rule such as “one manager per team” often changes. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -199,7 +199,7 @@ export const content: DomainContent = {
       example:
         'A university draws one conceptual model of students, courses, enrolments, and staff. The admissions system, the timetable, and the alumni database each map their own tables to it.',
       watchOut:
-        'Fact: FIPS PUB 184 requires a conceptual schema to be extendible without altering what is already defined, and transformable into both user views and storage structures. Inference: a model that names tables or keys is no longer conceptual. Inference: the line between a conceptual model and an ontology is the boundary between DM.CL and MS.VO; an ontology is formal and shared beyond one system. Opinion: few organisations keep one enterprise-wide conceptual model current; a model per subject area is easier to sustain.',
+        'Fact: FIPS PUB 184 requires a conceptual schema to be extendible without altering what is already defined, and transformable into both user views and storage structures. Inference: a model that names tables or keys is no longer conceptual. Inference: the line between a conceptual model and an ontology is the boundary between DM.CL and MS.VO; an ontology is formal and shared beyond one system. Opinion: few organisations keep one enterprise-wide conceptual model current; a model per subject area is easier to sustain. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -279,7 +279,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['codd-1970', 'Relation in the mathematical sense; domains and degree; array properties; relationships as domain-unordered counterparts', '§1.3', 'defines'],
-        ['abiteboul-hull-vianu-1995', 'Relations, attributes, tuples, domains; schema versus instance', '§3.1', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Relations, attributes, tuples, domains; schema versus instance', '§3.1; §3.3', 'defines'],
       ],
     },
     {
@@ -295,7 +295,7 @@ export const content: DomainContent = {
       example:
         'A patient table could use a national health number as its primary key, but some patients have none and numbers are sometimes reissued. The hospital assigns its own patient number as the primary key and keeps the national number as an alternate key.',
       watchOut:
-        'Fact: Codd’s 1970 paper uses “primary key” for what FIPS PUB 184 calls a candidate key, and then selects one as “the” primary key; read older texts with care. Fact: FIPS PUB 184 identifies each entity instance by the values of its primary key. Inference: those values must always be present. Inference: a natural key that the business can change, such as an email address, breaks every reference to it when it changes.',
+        'Fact: Codd’s 1970 paper uses “primary key” for what FIPS PUB 184 calls a candidate key, and then selects one as “the” primary key; read older texts with care. Fact: FIPS PUB 184 identifies each entity instance by the values of its primary key. Inference: those values must always be present. Inference: a natural key that the business can change, such as an email address, breaks every reference to it when it changes. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -309,7 +309,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Candidate, alternate, composite, and primary keys; instances identified by the primary key', '§2.41', 'defines'],
+        ['fips-184-1993', 'Candidate, alternate, composite, and primary keys; instances identified by the primary key', '§2.34 to §2.36; §2.41', 'defines'],
         ['codd-1970', 'A domain or combination whose values uniquely identify each tuple; nonredundant primary keys', '§1.3', 'defines'],
         ['chen-1976', 'Entity keys, and an artificial attribute where no one-to-one mapping exists', '§2.3.1', 'defines'],
       ],
@@ -330,7 +330,7 @@ export const content: DomainContent = {
       example:
         'An order line has a foreign key, order number, that holds the primary key of its order. The database rejects a line whose order number matches no order.',
       watchOut:
-        'Fact: Codd allows a foreign key to refer to its own relation; an employee row holding its manager’s employee number is an example. Fact: in Codd’s supply example each of supplier, part, and project is a foreign key while the three together are the primary key, so one attribute can be part of both. Inference: a foreign key that is not declared is only a naming convention; nothing stops orphan rows. Inference: checking that every value matches an existing key is also a consistency check on data quality.',
+        'Fact: Codd allows a foreign key to refer to its own relation; an employee row holding its manager’s employee number is an example. Fact: in Codd’s supply example each of supplier, part, and project is a foreign key while the three together are the primary key, so one attribute can be part of both. Inference: a foreign key that is not declared is only a naming convention; nothing stops orphan rows. Inference: checking that every value matches an existing key is also a consistency check on data quality. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -344,7 +344,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['codd-1970', 'Foreign key as a domain whose elements are values of the primary key of some relation', '§1.3', 'defines'],
-        ['fips-184-1993', 'Foreign key from key migration; migrated key as a synonym; parent key contributed to the child', '§2.38', 'defines'],
+        ['fips-184-1993', 'Foreign key from key migration; migrated key as a synonym; parent key contributed to the child', '§2.38; §2.39; §2.57', 'defines'],
       ],
     },
     {
@@ -362,7 +362,7 @@ export const content: DomainContent = {
       example:
         'A payroll schema states that every employee has exactly one department, that salary is positive, and that the end date of a contract is not before its start date. An insert that breaks any of them is rejected.',
       watchOut:
-        'Fact: Codd notes that a system lacking detailed semantic information about each relation cannot deduce the redundancies the constraint statements define; they must be stated. Fact: he also notes that an inconsistent state may be a correct input that is waiting for related inserts, so a check at the wrong moment can reject valid work. Inference: a constraint the database does not enforce documents intent but protects nothing. Opinion: prefer declared constraints to code checks, since every application then obeys the same rule.',
+        'Fact: Codd notes that a system lacking detailed semantic information about each relation cannot deduce the redundancies the constraint statements define; they must be stated. Fact: he also notes that an inconsistent state may be a correct input that is waiting for related inserts, so a check at the wrong moment can reject valid work. Inference: a constraint the database does not enforce documents intent but protects nothing. Opinion: prefer declared constraints to code checks, since every application then obeys the same rule. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'database-administrator', level: 'core' },
@@ -375,7 +375,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['fips-184-1993', 'Constraint as a rule that specifies a valid condition of data; cardinality, existence, identifier, and functional dependency constraints', '§2.13 constraint', 'defines'],
-        ['codd-1970', 'Constraint statements; a state is consistent when it satisfies them; inconsistency from omission', '§2.3 only discusses redundancy and consistency; no constraint definition'],
+        ['codd-1970', 'Constraint statements; a state is consistent when it satisfies them; inconsistency from omission', '§2.3'],
         ['deutsch-2018-edbs', 'Integrity constraints express properties that must be satisfied by all instances of a database schema in the intended application domain', 'Definition section', 'defines'],
       ],
     },
@@ -392,7 +392,7 @@ export const content: DomainContent = {
       example:
         'In an order line table keyed by order number and line number, product code determines product name. Product name depends on a non-key attribute, so it belongs in the product table.',
       watchOut:
-        'Fact: Abiteboul, Hull, and Vianu note that redundancy caused by dependencies leads to insertion, deletion, and modification anomalies. Inference: a dependency that happens to hold in today’s data is not a rule; designing on it fails when an exception arrives. Fact: FIPS PUB 184 states the dependency “at any one time”, so a rule that changes over time, such as a product’s price, needs history modelled separately.',
+        'Fact: Abiteboul, Hull, and Vianu note that redundancy caused by dependencies leads to insertion, deletion, and modification anomalies. Inference: a dependency that happens to hold in today’s data is not a rule; designing on it fails when an exception arrives. Fact: FIPS PUB 184 states the dependency “at any one time”, so a rule that changes over time, such as a product’s price, needs history modelled separately. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -405,8 +405,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['fips-184-1993', 'Functional dependency as a special kind of integrity constraint within a single entity', '§2.29', 'defines'],
-        ['abiteboul-hull-vianu-1995', 'Formal definition of a functional dependency and key dependency; anomalies from redundancy', 'ch. 8, Definition 8.2.1', 'defines'],
-        ['kent-1983', 'A non-key field must provide a fact about the key, the whole key, and nothing but the key', '§3.3', 'defines'],
+        ['abiteboul-hull-vianu-1995', 'Formal definition of a functional dependency and key dependency; anomalies from redundancy', '§8.1; Definition 8.2.1', 'defines'],
+        ['kent-1983', 'A non-key field must provide a fact about the key, the whole key, and nothing but the key', '§3; §3.3', 'defines'],
       ],
     },
     {
@@ -424,7 +424,7 @@ export const content: DomainContent = {
       example:
         'An inventory record holds part, warehouse, quantity, and warehouse address. The address is a fact about the warehouse alone, part of the key, so the record breaks second normal form; moving the address to a warehouse record fixes it.',
       watchOut:
-        'Fact: Kent notes that the rules assume all non-key fields are updated often, and that they tend to penalise retrieval; there is no obligation to normalise fully when performance requirements are counted. Fact: FIPS PUB 184 stops at third normal form; Boyce-Codd and higher forms come from other sources. Inference: a relation can meet a normal form and still be wrong, if the dependencies it was tested against were wrong.',
+        'Fact: Kent notes that the rules assume all non-key fields are updated often, and that they tend to penalise retrieval; there is no obligation to normalise fully when performance requirements are counted. Fact: FIPS PUB 184 stops at third normal form; Boyce-Codd and higher forms come from other sources. Inference: a relation can meet a normal form and still be wrong, if the dependencies it was tested against were wrong. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -436,9 +436,9 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['fips-184-1993', 'Normal form as the condition of an entity relative to normalisation constraints; 1NF to 3NF', '§2.43', 'defines'],
-        ['kent-1983', 'Conditions for first to fifth normal form; purpose; retrieval trade-off; warehouse example', '§2; §3.2; §4', 'defines'],
-        ['abiteboul-hull-vianu-1995', 'A normal form restricts the dependencies allowed to hold; BCNF', 'ch. 11, Definition 11.2.1'],
-        ['codd-1970', 'Normal form for relations with simple domains', '§1.4 defines only first normal form (removal of nonsimple domains), not normal form in general'],
+        ['kent-1983', 'Conditions for first to fifth normal form; purpose; retrieval trade-off; warehouse example', '§1; §2; §3.1; §3.2; §4'],
+        ['abiteboul-hull-vianu-1995', 'A normal form restricts the dependencies allowed to hold; BCNF', '§11.2, opening; Definition 11.2.1', 'defines'],
+        ['codd-1970', 'Normal form for relations with simple domains', '§1.4'],
       ],
     },
     {
@@ -456,7 +456,7 @@ export const content: DomainContent = {
       example:
         'A course table repeats the lecturer’s name and office on every course row. Normalisation moves lecturer details into a lecturer table referenced by a foreign key, so an office move is one update.',
       watchOut:
-        'Fact: Kent says there is no obligation to normalise fully when performance is taken into account, and that normalised designs tend to penalise retrieval. Fact: Chaudhuri and Dayal note that entity-relationship diagrams and normalisation are the usual design tools for transaction processing, but that the designs they recommend are inappropriate for decision support, where query and load efficiency matter; most warehouses use star schemas. Inference: normalisation is a tool for update-heavy data, not a goal in itself. The word is a homonym: in machine learning it means rescaling values, so qualify it.',
+        'Fact: Kent says there is no obligation to normalise fully when performance is taken into account, and that normalised designs tend to penalise retrieval. Fact: Chaudhuri and Dayal note that entity-relationship diagrams and normalisation are the usual design tools for transaction processing, but that the designs they recommend are inappropriate for decision support, where query and load efficiency matter; most warehouses use star schemas. Inference: normalisation is a tool for update-heavy data, not a goal in itself. The word is a homonym: in machine learning it means rescaling values, so qualify it. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -469,8 +469,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['fips-184-1993', 'Normalisation as refining and regrouping attributes according to the normal forms', '§2.44', 'defines'],
-        ['codd-1970', 'Normalisation as an elimination procedure for nonsimple domains', '§1.4 normalisation removes nonsimple domains only (first normal form)'],
-        ['kent-1983', 'Normalisation rules prevent update anomalies and inconsistencies; performance trade-off', '§3.1', 'defines'],
+        ['codd-1970', 'Normalisation as an elimination procedure for nonsimple domains', '§1.4'],
+        ['kent-1983', 'Normalisation rules prevent update anomalies and inconsistencies; performance trade-off', '§1; §3.1', 'defines'],
         ['abiteboul-hull-vianu-1995', 'A relation satisfying a functional dependency can be stored as two projections and rebuilt by a join', 'ch. 8, §8.2'],
         ['chaudhuri-dayal-1997', 'Normalisation inappropriate for decision support designs', '§5'],
       ],
@@ -693,7 +693,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-39075-2024', 'Property graphs as nodes and edges with labels and properties; RDF and property graph as the two major graph data models; SQL/PGQ', 'Introduction', 'defines'],
+        ['iso-iec-39075-2024', 'Property graphs as nodes and edges with labels and properties; RDF and property graph as the two major graph data models; SQL/PGQ', 'Introduction'],
         ['angles-2017', 'Formal definition of a property graph as an extension of an edge-labelled graph; single- and multi-valued variants', '§2, Definitions 2.1 and 2.3', 'defines'],
       ],
     },
@@ -727,8 +727,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-rdf11-2014', 'Triples of subject, predicate, and object; RDF graph; IRIs, literals, and blank nodes; serialisation syntaxes', '§1; §1.1; §1.2; §3; §3.1', 'defines'],
-        ['angles-2017', 'RDF graphs as a special type of edge-labelled graph; limits of edge-labelled graphs for edge information', '§2', 'defines'],
+        ['w3c-rdf11-2014', 'Triples of subject, predicate, and object; RDF graph; IRIs, literals, and blank nodes; serialisation syntaxes', '§1; §1.1; §1.2; §3; §3.1; §3.3; §5', 'defines'],
+        ['angles-2017', 'RDF graphs as a special type of edge-labelled graph; limits of edge-labelled graphs for edge information', '§2', 'after:w3c-rdf11-2014'],
         ['iso-iec-39075-2024', 'RDF and the property graph model as the two major graph data models', 'Introduction'],
       ],
     },
@@ -760,7 +760,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Document store as a key-value variant whose value can be indexed and searched; JSON and XML as semi-structured', '§4.2.2; §3.2.5'],
-        ['cattell-2010', 'Document as nested values with per-document attribute names; document stores', '§1.3; §3', 'defines'],
+        ['cattell-2010', 'Document as nested values with per-document attribute names; document stores', '§1.3; §1.4; §3', 'defines'],
         ['gessert-2017', 'A document store is a key-value store that restricts values to semi-structured formats such as JSON, so parts of a document can be fetched and queried, including by full-text search', '§2.1.2 Document stores', 'defines'],
       ],
     },
@@ -791,7 +791,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Key-value structure: a record of a key and a value, retrieved through the key', '§4.2.2'],
-        ['cattell-2010', 'Key-value stores hold values and an index on a programmer-defined key; no secondary indexes', '§1.3; §2', 'defines'],
+        ['cattell-2010', 'Key-value stores hold values and an index on a programmer-defined key; no secondary indexes', '§1.3; §1.4; §2', 'defines'],
         ['decandia-2007', 'Query model: reads and writes of an item identified by a key; values as blobs; no relational schema', '§1; §2.1; §4.1'],
         ['gessert-2017', 'A key-value store consists of a set of key-value pairs with unique keys; it supports only get and put, and the value is transparent to the database', '§2.1.1 Key-value stores', 'defines'],
       ],
@@ -822,7 +822,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chang-2006', 'Sparse, distributed, persistent multidimensional sorted map indexed by row key, column key, and timestamp; column families; row atomicity', '§2', 'defines'],
-        ['cattell-2010', 'Extensible records with schema-defined attribute families; extensible record stores, also called wide column stores', '§1.3; §4', 'defines'],
+        ['cattell-2010', 'Extensible records with schema-defined attribute families; extensible record stores, also called wide column stores', '§1.3; §1.4; §4', 'defines'],
       ],
     },
 
@@ -847,7 +847,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Structured data defined; datatyping and navigation known in advance; records in a relational model; focus of enterprise analytics', '§2', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Structured data defined; datatyping and navigation known in advance; records in a relational model; focus of enterprise analytics', '§2; §3.2.5; §3.3.1', 'defines'],
       ],
     },
     {
@@ -867,7 +867,7 @@ export const content: DomainContent = {
         'An order event arrives as JSON with an order number, a customer object, and a list of items. Some events carry a gift message and some do not, and a new field for delivery slot appears one month without notice.',
       watchOut:
         'Fact: Buneman notes that semi-structured data were also called unstructured data, which NIST now uses for data with no predefined structure; read older texts with care. Fact: Buneman notes that even structured data can usefully be viewed as semi-structured, for browsing. Inference: self-describing data still need an agreed meaning for each field; the names alone do not supply it.',
-      authority: 'established',
+      authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -879,7 +879,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '§3.2.5; §3.3.1'],
+        ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '§3.2.5; §3.3.1', 'defines'],
         ['buneman-1997', 'Schema information contained within the data (self-describing); loose or absent schema; also called unstructured', 'Abstract; §1', 'defines'],
         ['abiteboul-1997', 'Semi-structured data is data that is neither raw nor strictly typed; its structure is irregular and implicit, and heterogeneous elements may be incomplete or differ in structure', '§1 Introduction; §2.2 Main aspects', 'defines'],
       ],
@@ -913,7 +913,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Unstructured data defined; neither datatyping nor navigation known; text, image, and video; limits of relational support', '§2', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Unstructured data defined; neither datatyping nor navigation known; text, image, and video; limits of relational support', '§2; §3.2.5; §3.3.1', 'defines'],
         ['buneman-1997', 'Semistructured data also called unstructured data', '§1'],
       ],
     },
@@ -932,7 +932,7 @@ export const content: DomainContent = {
       example:
         'A school’s database schema declares a pupil table with a pupil number as key, a date of birth of type date, and a class that must exist in the class table. Inserting a pupil with a birth date of 31 February fails.',
       watchOut:
-        'Fact: FIPS PUB 184 distinguishes the schema from the database, which it defines as a collection of interrelated data organised according to a schema. Inference: data with no declared schema still have one, implicit in the code that reads them; leaving it undeclared moves the checking to every reader. The word is a homonym: in metadata work it names a set of descriptive elements, so qualify it where both meet.',
+        'Fact: FIPS PUB 184 distinguishes the schema from the database, which it defines as a collection of interrelated data organised according to a schema. Inference: data with no declared schema still have one, implicit in the code that reads them; leaving it undeclared moves the checking to every reader. The word is a homonym: in metadata work it names a set of descriptive elements, so qualify it where both meet. Fact: FIPS 184 (IDEF1X) was withdrawn as a US federal standard in 2008 and is cited here for its definitions.',
       authority: 'standard',
       roles: [],
       foundation: true,
@@ -970,7 +970,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Schema on read defined; data stored in original form and prepared on read, unlike a warehouse', '§2', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Schema on read defined; data stored in original form and prepared on read, unlike a warehouse', '§2; §5.3.1', 'defines'],
       ],
     },
     {
@@ -1001,9 +1001,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['jensen-1998', 'Schema evolution and schema versioning defined and distinguished', '§3.23', 'defines'],
+        ['jensen-1998', 'Schema evolution and schema versioning defined and distinguished', '§3.23', 'after:roddick-1995'],
         ['curino-2008', 'What schema evolution involves; schema modification operators; Wikipedia’s schema history', 'Abstract; §1; §3'],
-        ['roddick-1995', 'Schema evolution is accommodated when a database system facilitates modification of the database schema without loss of existing data; distinguished from schema versioning', '§2 Definitions: Schema Evolution', 'defines'],
+        ['roddick-1995', 'Schema evolution is accommodated when a database system facilitates modification of the database schema without loss of existing data; distinguished from schema versioning', '§2.1', 'defines'],
       ],
     },
   ],

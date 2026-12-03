@@ -395,7 +395,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['ehrlinger-woss-2022', 'Assessment extends measurement by evaluating the results and drawing a conclusion, after Sebastian-Coleman; often confused with measurement', '§2.1.2'],
-        ['cichy-rass-2019', 'The goal of data quality assessment as identifying erroneous data elements and measuring their impact, after Maydanchik', '§IV defines only the goal of assessment (after its ref. 65), not assessment itself; read via IEEE Xplore PDF'],
+        ['cichy-rass-2019', 'The goal of data quality assessment as identifying erroneous data elements and measuring their impact, after Maydanchik', '§IV'],
         ['pipino-2002', 'Subjective and objective assessments, and investigating where they disagree', 'Introduction; Assessments in practice'],
         ['gov-uk-dqf-guidance-2020', 'Steps from critical data and data quality rules to a baseline measurement, findings, improvement goals, and root causes; different uses give different results', 'Data quality action planning, steps 1 to 7'],
         ['woodall-2013-hybrid', 'Defines a DQ assessment as a process for obtaining measurements of DQ to determine its current state, with measurements compared to reference values such as DQ requirements for fitness for purpose', '§2, first paragraph', 'after:caballero-2008-mmpro'],

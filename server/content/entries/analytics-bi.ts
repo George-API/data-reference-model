@@ -482,8 +482,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['few-2004', 'Definition; defined by display and purpose, not information type; supporting attributes; drill-down optional', 'A Working Definition', 'defines'],
-        ['kitchin-2015', 'Dashboards collect and display indicators through a common graphic interface; they frame rather than mirror', '§ on dashboards; quotes Few\'s definition, so not independent'],
-        ['bach-2022', 'Against a strict definition; curated dashboards and data collections', '§2.1; quotes Few\'s definition'],
+        ['kitchin-2015', 'Dashboards collect and display indicators through a common graphic interface; they frame rather than mirror', '§ on dashboards'],
+        ['bach-2022', 'Against a strict definition; curated dashboards and data collections', '§2.1'],
       ],
     },
     {
@@ -554,7 +554,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['gray-1997', 'Defines the data cube operator and structure; super-aggregates and the ALL value; size', 'Abstract; §3; §3.3; §5', 'defines'],
-        ['pedersen-jensen-2001', 'Cubes generalise spreadsheets to many dimensions; cells, facts, and measures; sparsity; practical pre-aggregation', 'Cubes; Measures (cells defined by dimension-value combinations; no subtotal rule)', 'defines'],
+        ['pedersen-jensen-2001', 'Cubes generalise spreadsheets to many dimensions; cells, facts, and measures; sparsity; practical pre-aggregation', 'Cubes; Measures', 'defines'],
         ['harinarayan-1996', 'Users view warehouse data as a multidimensional data cube whose cells hold a measure; an ALL value on a dimension gives the consolidated (subtotal) cell', '§1.1 The Data Cube', 'defines'],
       ],
     },
@@ -842,7 +842,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-22400-1-2014', 'KPI defined as the quantifiable level of achieving a critical objective, derived from measurements, data, or other KPIs; monitoring specific to identified objectives; criteria for KPIs; content and context of a KPI definition', '2.1.5; Introduction; 4.2; 4.3'],
-        ['iso-iec-ieee-15939-2017', 'Indicator as a measure evaluated against information needs; decision criteria as thresholds, targets, or patterns that determine the need for action', '3.10 defines indicator generally; no critical-objective characteristic'],
+        ['iso-iec-ieee-15939-2017', 'Indicator as a measure evaluated against information needs; decision criteria as thresholds, targets, or patterns that determine the need for action', '3.10'],
         ['nist-sp-800-55v1-2024', 'Defines a key performance indicator as a metric of progress toward intended results, and treats KPIs and key risk indicators as kinds of metric', 'App. A Glossary; §2', 'defines'],
       ],
     },
@@ -873,7 +873,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-ieee-15939-2017', 'Base measure, derived measure, measurement function, model, and indicator defined; base and derived measures adapted from the International Vocabulary of Metrology', '3.8 derived measure; 3.3 base measure (read in iTeh free sample)', 'defines'],
+        ['iso-iec-ieee-15939-2017', 'Base measure, derived measure, measurement function, model, and indicator defined; base and derived measures adapted from the International Vocabulary of Metrology', '3.8 derived measure; 3.3 base measure', 'defines'],
         ['kimball-group-techniques', 'Ratios are non-additive: store the additive components, sum them, and calculate the ratio last, often in the BI layer', 'Additive, semi-additive, non-additive facts'],
       ],
     },
@@ -909,7 +909,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['zhou-hansen-2016', 'Colour map defined as a mapping from data values to colours; Brewer’s qualitative, binary, sequential, and diverging schemes; order and uniformity criteria; no single best colour map', '§1 (read in OSTI accepted manuscript)', 'defines'],
+        ['zhou-hansen-2016', 'Colour map defined as a mapping from data values to colours; Brewer’s qualitative, binary, sequential, and diverging schemes; order and uniformity criteria; no single best colour map', '§1', 'defines'],
         ['moreland-2009', 'The mapping of numbers to colours and the viewer’s reverse mapping; problems of the rainbow map; diverging maps with two colour components through an unsaturated midpoint', '§1 (mapping of numbers to colors; pseudocolor)', 'defines'],
         ['crameri-2020', 'Perceptual uniformity and order; classes of colour map; choosing a class from the data; colour-vision deficiency; the colour bar', 'pp. 1 to 2, 5 to 6'],
       ],

@@ -872,7 +872,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['eu-dga-2022', 'Defines data sharing, data holder, data user, and data intermediation service with its exclusions (EU law)', 'Art. 2(10); read in Council doc 7853/22 (official text), EUR-Lex blocked', 'defines'],
+        ['eu-dga-2022', 'Defines data sharing, data holder, data user, and data intermediation service with its exclusions (EU law)', 'Art. 2(10)', 'defines'],
         ['fernandez-2020', 'Lack of information and incentives as obstacles to sharing', 'Abstract; §1'],
       ],
     },

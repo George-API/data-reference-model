@@ -23,7 +23,7 @@ describe('the standard', () => {
   const { metrics } = measure();
 
   it('measures every gate STANDARD.md §7 names for entries', () => {
-    expect(metrics.filter((m) => m.gate).map((m) => m.id)).toEqual(['E4', 'E8', 'E14', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'E15', 'S3', 'A1', 'E16', 'R8', 'M4c', 'C1c', 'C2', 'M8']);
+    expect(metrics.filter((m) => m.gate).map((m) => m.id)).toEqual(['E4', 'E8', 'E14', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'E15', 'S3', 'A1', 'A4', 'E16', 'R8', 'M4c', 'C1c', 'C2', 'M8']);
   });
 
   it.each(metrics.filter((m) => m.gate).map((m) => m.id))('passes gate %s', (id) => {
@@ -110,6 +110,14 @@ describe('the standard', () => {
     const e = base();
     entry(e, CONCEPT).sources = [{ sourceId: 'unknown-source', section: 'ch. 1' }];
     expect(gate(e, 'S3').pass).toBe(false);
+    // A verdict in the section slot is not a section; a heading that names a definition is.
+    const f = base();
+    const cited = entry(f, CONCEPT).sources[0]!.sourceId;
+    entry(f, CONCEPT).sources = [{ sourceId: cited, section: '§1.4 defines only first normal form; does not define it in general' }];
+    const alone = () => ({ ...f, entries: [entry(f, CONCEPT)], relations: [] });
+    expect(gate(alone(), 'S3').pass).toBe(false);
+    entry(f, CONCEPT).sources = [{ sourceId: cited, section: '§2, Definition 2.1' }];
+    expect(gate(alone(), 'S3').pass).toBe(true);
   });
 
   it('fails A1 unless defining sources of the right kind, and independent, back the authority level', () => {
@@ -153,6 +161,14 @@ describe('the standard', () => {
     expect(held('draft').find((m) => m.id === 'A3')!.items).toEqual([`${e.id} (held: source unread: book-9)`]);
     expect(held('published').find((m) => m.id === 'A1')!.pass).toBe(false);
     expect(held('published').find((m) => m.id === 'A3')!.pass).toBe(true);
+    // A4: an entry a withdrawn standard defines states the withdrawal.
+    c.sources.push({ id: 'std-old', year: 1993, edition: 'FIPS PUB 999 (withdrawn 2008)', kind: 'standard', authors: 'NIST' });
+    e.status = 'published';
+    e.sources = [cite('std-old')];
+    e.watchOut = 'Fact: it is cited for its definitions.';
+    expect(gate(only(c), 'A4').pass).toBe(false);
+    e.watchOut = 'Fact: the standard was withdrawn in 2008 and is cited for its definitions.';
+    expect(gate(only(c), 'A4').pass).toBe(true);
     // A2 reports an entry that carries a lower level than its sources back.
     e.authority = 'emerging';
     e.sources = [cite('std-1')];

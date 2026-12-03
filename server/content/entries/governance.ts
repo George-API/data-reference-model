@@ -65,7 +65,7 @@ export const content: DomainContent = {
       sources: [
         ['iso-iec-38507-2022', 'Guidance for the governing body to enable and govern the use of AI for its effective, efficient, and acceptable use; governance done by humans; use of AI defined broadly', 'cl. 1; Introduction'],
         ['nist-ai-100-1-2023', 'The Govern function: policies, accountability structures, and roles for human-AI configurations and oversight; the framework alone does not create accountability or culture', '§1.2.4; §5.1 (GOVERN 1.2, 2, 3.2)'],
-        ['mantymaki-2022', 'Defines AI governance at the organisation level as a system of rules, practices, processes, and tools ensuring the organisation\'s use of AI aligns with its strategy, objectives, values, legal requirements, and ethical principles', '§ Defining organizational AI governance; says the definition draws on Schneider et al. [12]', 'after:schneider-2022'],
+        ['mantymaki-2022', 'Defines AI governance at the organisation level as a system of rules, practices, processes, and tools ensuring the organisation\'s use of AI aligns with its strategy, objectives, values, legal requirements, and ethical principles', '§ Defining organizational AI governance', 'after:schneider-2022'],
         ['schneider-2022', 'Proposes a definition of AI governance for business as the structure of rules, practices, and processes used to ensure that the organisation\'s AI technology sustains and extends its strategies and objectives', '§ AI governance definition', 'defines'],
       ],
     },

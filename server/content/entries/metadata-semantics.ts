@@ -381,7 +381,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['uk-gdac-glossary-2020', 'Definition; technical articulation of data; commonly confused concepts', 'Data Dictionary', 'defines'],
-        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition of data dictionary as a collection of information about data', 'data dictionary (ISO/IEC 25024:2015, 4.7), read in SEVOCAB 2026-12-03', 'after:iso-iec-25024-2015'],
+        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition of data dictionary as a collection of information about data', 'data dictionary (ISO/IEC 25024:2015, 4.7)', 'after:iso-iec-25024-2015'],
       ],
     },
     {
@@ -693,8 +693,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['ieee-sevocab', 'ISO/IEC/IEEE 24765:2017 definition of impact analysis and its note', 'impact analysis (ISO/IEC/IEEE 24765:2017), read in SEVOCAB 2026-12-03', 'defines'],
-        ['nist-pf-1-0-2020', 'Lineage as the history of processing, which impact analysis follows forwards', 'not in the Privacy Framework glossary'],
+        ['ieee-sevocab', 'ISO/IEC/IEEE 24765:2017 definition of impact analysis and its note', 'impact analysis (ISO/IEC/IEEE 24765:2017)', 'defines'],
+        ['nist-pf-1-0-2020', 'Lineage as the history of processing, which impact analysis follows forwards', 'Appendix B, Glossary: Lineage'],
       ],
     },
     // MS.MR Master and reference data
@@ -726,7 +726,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['gualo-2023', 'ISO/IEC 25024 definition of master data; parties, places, things; features against transaction data', '§2.1', 'after:iso-iec-25024-2015'],
-        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition under "primary data"; "master data" deprecated', 'primary data (ISO/IEC 25024:2015, 4.25), read in SEVOCAB 2026-12-03', 'after:iso-iec-25024-2015'],
+        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition under "primary data"; "master data" deprecated', 'primary data (ISO/IEC 25024:2015, 4.25)', 'after:iso-iec-25024-2015'],
         ['smith-mckeen-2008', 'Core data entities such as customer and product; inconsistent definitions, formats, and values', 'Abstract'],
       ],
     },

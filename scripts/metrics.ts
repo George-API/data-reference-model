@@ -185,6 +185,9 @@ export function authorKeys(authors = ''): Set<string> {
  * citation of a standard kind; `established` and `emerging` need two defining citations of the level's kinds that are
  * independent, meaning different works, no shared author, and neither taking its definition from the other.
  */
+/** A section field that holds a verdict about the source rather than a location (S3). */
+export const SECTION_NOTE = /^\s*\||\b(?:does not|not in|no definition|only (?:gives|discusses|mentioned)|mentioned only|quotes|credits|read (?:in|via)|says)\b/i;
+
 export function backs(level: Authority, cites: Entry['sources'], registry: ReadonlyMap<string, SourceRecord>): boolean {
   // A definition taken from another work (MODEL §3.4) backs a level only if both works' kinds do: a standard relaying a
   // paper backs no more than the paper (k-anonymity, B07), and a third-party page quoting a standard never carries it.
@@ -290,13 +293,18 @@ export function measure(content?: Content, today = new Date()) {
     const g = genusOf(e.definition, e.id, labels);
     return g && !kindOf.has(`${e.id}|${g}`) ? [`${e.id} (genus ${g})`] : [];
   });
-  // S3: every cited source records its edition and year, and every citation names its section.
+  // S3: every cited source records its edition and year, and every citation names its section. A section names where
+  // the claim sits; a verdict about the source ("does not define", "quotes X") is a note and belongs elsewhere (F-3xx).
   const registry = new Map(sources.map((s) => [s.id, s]));
   const s3 = entries.flatMap((e) =>
     e.sources.flatMap((c) => {
       const src = registry.get(c.sourceId);
       if (!src) return [`${e.id} cites unknown ${c.sourceId}`];
-      return [...(!src.edition || !src.year ? [`${c.sourceId} has no edition or year`] : []), ...(!c.section ? [`${e.id} cites ${c.sourceId} without a section`] : [])];
+      return [
+        ...(!src.edition || !src.year ? [`${c.sourceId} has no edition or year`] : []),
+        ...(!c.section ? [`${e.id} cites ${c.sourceId} without a section`] : []),
+        ...(c.section && SECTION_NOTE.test(c.section) ? [`${e.id} cites ${c.sourceId} with a note, not a section: "${c.section}"`] : []),
+      ];
     }),
   );
 
@@ -306,6 +314,12 @@ export function measure(content?: Content, today = new Date()) {
   // for minting, so it cannot fail it; A3 reports every draft instead (ruling, F-191).
   const held = entries.filter((e) => e.status === 'draft');
   const a1 = entries.filter((e) => e.status !== 'draft' && !backs(e.authority, e.sources, registry));
+  // A4: a withdrawn standard (its edition says so) still defines its terms, but an entry it helps define states the
+  // withdrawal in its watch out or explanation (MODEL.md §3.4, ruling 1.2).
+  const withdrawn = new Set(sources.filter((s) => /\bwithdrawn\b/i.test(s.edition ?? '')).map((s) => s.id));
+  const a4 = entries
+    .filter((e) => e.status !== 'draft' && !/\bwithdrawn\b/i.test(`${e.watchOut} ${e.explanation}`))
+    .flatMap((e) => e.sources.filter((c) => c.defines && withdrawn.has(c.sourceId)).map((c) => `${e.id} (${c.sourceId})`));
   const a2 = entries.filter((e) => AUTHORITY_LEVELS.slice(0, AUTHORITY_LEVELS.indexOf(e.authority)).some((l) => backs(l, e.sources, registry)));
   // E16: a definition's genus is a concept, never the bare kind ("A technique that ...").
   const e16 = entries.filter((e) => /^(?:an?|the)\s+(?:concept|technique|design|practice|idea|thing)\b/i.test(e.definition.trim())).map((e) => e.id);
@@ -367,6 +381,7 @@ export function measure(content?: Content, today = new Date()) {
     { id: 'E15', name: 'Definitions whose genus is an entry, with no kind of link to it', value: String(e15.length), threshold: '0', pass: !e15.length, gate: true, ...items(e15) },
     { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, ...items(s3) },
     { id: 'A1', name: 'Entries whose authority level its defining sources do not back', value: String(a1.length), threshold: '0', pass: !a1.length, gate: true, ...items(a1.map((e) => `${e.id} (${e.authority})`)) },
+    { id: 'A4', name: 'Entries defined by a withdrawn standard that do not state the withdrawal', value: String(a4.length), threshold: '0', pass: !a4.length, gate: true, ...items(a4) },
     { id: 'A3', name: 'Draft entries held from release', value: String(held.length), threshold: '0', pass: !held.length, gate: false, ...items(held.map((e) => `${e.id} (${e.history?.match(/held:[^.;]*/)?.[0] ?? 'no reason recorded'})`)) },
     { id: 'E16', name: 'Definitions whose genus is only the kind', value: String(e16.length), threshold: '0', pass: !e16.length, gate: true, ...items(e16) },
     { id: 'R8', name: 'Pairs carrying more than one link', value: String(r8.length), threshold: '0', pass: !r8.length, gate: true, ...items(r8) },

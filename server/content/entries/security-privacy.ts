@@ -948,7 +948,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['nist-sp-800-53r5-2020', 'Defines privacy impact assessment (OMB A-130); when required; analysis and document', 'App. A, privacy impact assessment; RA-8', 'after:omb-a-130-2016'],
-        ['iso-iec-29134-2023', 'Guidelines for the assessment process and the report', 'Introduction (first paragraph); cl. 1 only gives scope', 'defines'],
+        ['iso-iec-29134-2023', 'Guidelines for the assessment process and the report', 'Introduction (first paragraph); cl. 1', 'defines'],
         ['eu-gdpr-2016', 'Data protection impact assessment: when required and minimum content', 'Art. 35(1), 35(7)'],
       ],
     },

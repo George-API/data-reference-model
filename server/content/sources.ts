@@ -1485,7 +1485,7 @@ export const sources: StarterSource[] = [
     authors: 'European Parliament and Council',
     year: 2022,
     title: 'Regulation (EU) 2022/868 on European data governance (Data Governance Act)',
-    edition: 'OJ L 152, 3 June 2022',
+    edition: 'OJ L 152, 3 June 2022 (read in Council document 7853/22, the adopted text)',
     kind: 'legislation',
     publisher: 'EUR-Lex',
     url: 'https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R0868',

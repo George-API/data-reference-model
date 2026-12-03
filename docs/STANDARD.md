@@ -77,6 +77,7 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 - **S3.** Each source records its edition, year, and the section that supports the claim.
 - **A1.** The authority level is backed by the citations flagged as defining the concept, of the source kinds and independence `MODEL.md` §3.4 requires. A citation is flagged `defines` only when the cited section gives an explicit definition or glossary entry for this concept; one that describes, uses, or relays it is not. A definition taken from another work is flagged `after` that work, and the two count as one.
 - **A2.** The level is the highest whose test passes.
+- **A4.** An entry defined by a withdrawn standard states the withdrawal in its watch out or explanation (`MODEL.md` §3.4, ruling 1.2). The registry marks a withdrawn standard in its edition.
 
 ## 5. Relation rules (R)
 
@@ -108,7 +109,7 @@ A vendor's coinage is not a level: it is an alias of type `vendor term` on the n
 | Where | Gated now | Reported until the content exists |
 |---|---|---|
 | Model (`tests/model.test.ts`) | M3, M4 (domains; sub-domains per domain), M10, C1 (unique codes and ids; boundary notes name real nodes) | |
-| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, E16, R2, R3, R4, R5, R6, R7, R8, S3, A1, M4 (entries per written sub-domain) | E13, E17, R9, A2, A3 (drafts held from release); M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4); M8b (path steps whose direct prerequisite is off the path) |
+| Entries (`tests/standard.test.ts`) | E4, E8, E14, E15, E16, R2, R3, R4, R5, R6, R7, R8, S3, A1, A4, M4 (entries per written sub-domain) | E13, E17, R9, A2, A3 (drafts held from release); M4 (sub-domains not yet written); M7 and M8 (gated from Phase 4); M8b (path steps whose direct prerequisite is off the path) |
 | Records and identifiers (`tests/records.test.ts`) | C1 (persistent identifiers and entry references: format, sequence, never reused, retirements resolve, every real entry has both, each reference matches its placement); C2 (the ledger has one row per live real entry in framework order, agreeing with the content, and cites only findings in a well-formed register) | |
 | Seedability (`tests/preflight.test.ts`; `npm run preflight` after a merge) | Every entry is placed, every cited source has a record with a valid kind, no planned item is already an entry, and a fresh library seeds | |
 | Input (`shared/schema.ts`) | E7 (the definition never uses the term or an alias), E8 (aliases distinct from the term), E14 (facet limits), the seven relation types | |
