@@ -25,7 +25,7 @@ export const content: DomainContent = {
         'A retailer’s tills write sales to a store database. Each night a job pulls the day’s rows into the analytics platform, while clicks on the website are pushed continuously as events into a message channel that the platform reads.',
       watchOut:
         'Fact: NIST notes that ingestion and analysis need not share a latency: ingestion may have to keep up with a fast stream while the analysis runs as a batch at a set time. Fact: Vassiliadis and Simitsis call extracting the whole source on every run the most naive policy, and describe comparing snapshots, triggers, and reading the source’s log as alternatives. Inference: ingestion that keeps no raw copy makes later reprocessing impossible. Opinion: agree each source interface with its owner, since an unannounced change in a source is a common way for ingestion to break.',
-      authority: 'standard',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'adjacent' },
@@ -37,6 +37,8 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'Collection activity: interface with the data provider, pull or push, buffer until persisted, extraction part of ETL/ELT; ingestion as the first processing phase', '§4.1.2.1; §4.2.3.3'],
         ['vassiliadis-simitsis-2009', 'Extraction policies: whole source, snapshot comparison, triggers, log reading', 'Scientific fundamentals, Part II'],
+        ['huang-2026-ingestion', 'Data ingestion is the first step in a data architecture, in which data from various sources are moved to storage systems such as data lakes and data warehouses for analysis', 'Abstract; §VII Conclusion', 'defines'],
+        ['irfan-george-2022', 'Collecting data from different heterogeneous sources and creating a single lake of data is called data ingestion', 'Abstract', 'defines'],
       ],
     },
     {
@@ -56,6 +58,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: authorities differ in scope. Vassiliadis and Simitsis use the name for the extraction step whatever its method, snapshot comparison included; Andreakis and Papapanagiotou use it for capture from the transaction log. Fact: Vassiliadis and Simitsis note that triggers interfere with the source system and add runtime overhead. Fact: Andreakis and Papapanagiotou note that a transaction log rarely holds the full history, so the full state has to be captured as well. Inference: a method that reads only the rows still present, such as a query on a last-modified column, cannot see deletes.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: Kleppmann, Designing Data-Intensive Applications, chapter 11',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'database-administrator', level: 'adjacent' },
@@ -148,6 +152,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Kleppmann and colleagues note that there is no ordering guarantee across partitions, and that each subscriber processes events at least once, so after a crash it may append duplicate events to other logs. Fact: the same authors note that old events may be discarded by retention or compaction, so a full replay is only possible within what is kept. Inference: consumers of a log need idempotent processing. Inference: ordering holds only per partition, so events that must stay in order need the same partition key.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: Kleppmann, Designing Data-Intensive Applications, chapter 11',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -824,6 +830,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST notes that the interface to the consumer may be synchronous or asynchronous, pull or push, and that consumers’ latency needs range from nightly batches to immediate alerts. Fact: NIST makes keeping metadata available part of the access activity. Inference: one serving path rarely fits every consumer; a store built for fast lookups by key is poor for scans, and the reverse.',
       authority: 'standard',
+      status: 'draft',
+      history: 'held: source unread: Reis and Housley, Fundamentals of Data Engineering, chapter 2',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },

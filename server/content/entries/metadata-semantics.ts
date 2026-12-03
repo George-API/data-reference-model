@@ -27,11 +27,11 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-11179-3-2023', 'Characteristics of data known as metadata, "data that describes data"', 'Introduction'],
+        ['iso-iec-11179-3-2023', 'Characteristics of data known as metadata, "data that describes data"', 'Introduction', 'after:iso-iec-11179-1-2023'],
         ['iso-iec-11179-1-2023', 'Descriptive data are known as metadata; the series covers metadata that describe data, not a general treatment', 'cl. 1 and Introduction', 'defines'],
-        ['nist-pf-1-0-2020', 'Metadata as information describing the characteristics of data; structural and descriptive metadata', 'Appendix B, Glossary: Metadata', 'defines'],
+        ['nist-pf-1-0-2020', 'Metadata as information describing the characteristics of data; structural and descriptive metadata', 'Appendix B, Glossary: Metadata', 'after:nist-sp-800-53r5-2020'],
         ['nist-sp-1500-1r2-2019', 'Metadata as data that annotate other data; metadata to be tracked and managed as data', '§2 (definition list)', 'defines'],
-        ['niso-um-2017', 'Descriptive, administrative, and structural metadata; the metadata and data distinction is one of semantics', 'Metadata in Everyday Life; Types of Metadata', 'defines'],
+        ['niso-um-2017', 'Descriptive, administrative, and structural metadata; the metadata and data distinction is one of semantics', 'Introduction; Metadata in Everyday Life; Types of Metadata', 'defines'],
         ['getty-intrometadata-2016', 'Administrative, descriptive, preservation, technical, and use metadata', 'Gilliland, Setting the Stage, Table 2'],
         ['van-gils-2023', 'Business, technical, and operational metadata', 'ch. 16, abstract', 'defines'],
       ],
@@ -84,7 +84,7 @@ export const content: DomainContent = {
         'A group of national data portals agrees a profile of a catalogue vocabulary: every dataset must have a title, a description, a publisher, a licence from an agreed list, and a theme from an agreed taxonomy. Records that pass the profile can be harvested into a shared portal without manual clean-up.',
       watchOut:
         'Fact: DCAT states that the notion of profile it uses is what the Dublin Core community calls an application profile, so the same idea appears under both names. Fact: under DCAT, a profile only adds constraints; a catalogue that conforms to the profile must still conform to DCAT. Inference: a profile that redefines the meaning of borrowed elements breaks that rule and defeats exchange.',
-      authority: 'standard',
+      authority: 'emerging',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -94,7 +94,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-dcat-3-2024', 'A DCAT profile adds constraints to DCAT; the Dublin Core community calls these application profiles', '§4 (DCAT profile definition)', 'defines'],
+        ['w3c-dcat-3-2024', 'A DCAT profile adds constraints to DCAT; the Dublin Core community calls these application profiles', '§4 (DCAT profile definition)'],
         ['dcmi-dcap-2009', 'A DCAP specifies and describes the metadata used in a particular application', 'What is a Dublin Core Application Profile', 'defines'],
         ['getty-intrometadata-2016', 'Elements, policies, and guidelines for an application, drawn from one or more element sets', 'Glossary: application profile', 'defines'],
       ],
@@ -127,8 +127,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-11179-1-2023', 'A system for maintaining a database of metadata; registration for identification, provenance, and monitoring quality', 'Introduction', 'defines'],
-        ['iso-iec-11179-3-2023', 'Registry items for data elements and value domains; metamodel clauses for identification, registration, classification, mapping', 'Introduction', 'defines'],
-        ['getty-intrometadata-2016', 'A schema registry as an authoritative source of names, semantics, and syntaxes for schemas', 'Glossary: schema registry', 'defines'],
+        ['iso-iec-11179-3-2023', 'Registry items for data elements and value domains; metamodel clauses for identification, registration, classification, mapping', 'Introduction'],
+        ['getty-intrometadata-2016', 'A schema registry as an authoritative source of names, semantics, and syntaxes for schemas', 'Glossary: schema registry'],
       ],
     },
     {
@@ -225,7 +225,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Definition; five purposes; list, synonym ring, taxonomy, and thesaurus as types', '§4.1', 'defines'],
+        ['niso-z39-19-2005', 'Definition; five purposes; list, synonym ring, taxonomy, and thesaurus as types', '§4.1; §5.1; §5.4', 'defines'],
         ['getty-intrometadata-2016', 'An organised arrangement of words and phrases used to index and retrieve content; ontology uses controlled vocabularies', 'Glossary: controlled vocabulary; ontology', 'defines'],
         ['w3c-skos-2009', 'Thesauri, taxonomies, classification schemes, and subject heading systems as knowledge organisation systems', 'Abstract'],
       ],
@@ -285,7 +285,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Definition; reciprocal relationship indicators; equivalence, hierarchical, and associative relationships', '§4.1', 'defines'],
+        ['niso-z39-19-2005', 'Definition; reciprocal relationship indicators; equivalence, hierarchical, and associative relationships', '§4.1; §8', 'defines'],
         ['w3c-skos-2009', 'Thesauri as knowledge organisation systems shared through SKOS', 'Abstract'],
       ],
     },
@@ -446,7 +446,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', '§7 Vocabulary (Business Rule: rule that is under business jurisdiction)', 'defines'],
+        ['omg-sbvr-1-5-2019', 'Rule that is practicable and under business jurisdiction; definitional and behavioural rules', '§16.1.2', 'defines'],
         ['brg-2000', 'A statement that defines or constrains some aspect of the business; term definitions are business rules', 'Definition of a business rule; Categories of business rule', 'defines'],
       ],
     },
@@ -475,9 +475,9 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['w3c-skos-2009', 'Mapping properties link concepts in different concept schemes; closeMatch not transitive', '§10 Mapping Properties', 'defines'],
-        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', '§4.1'],
-        ['getty-intrometadata-2016', 'Mapping as correspondences between terms used to translate from one vocabulary to another', 'Glossary: mapping', 'defines'],
+        ['w3c-skos-2009', 'Mapping properties link concepts in different concept schemes; closeMatch not transitive', '§10 Mapping Properties'],
+        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', 'Glossary: mapping; §10.1', 'defines'],
+        ['getty-intrometadata-2016', 'Mapping as correspondences between terms used to translate from one vocabulary to another', 'Glossary: mapping'],
       ],
     },
     // MS.CD Catalogue and discovery
@@ -594,7 +594,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['wilkinson-2016', 'Four foundational principles; F1 to R1.3; not a standard or specification; apply to tools and workflows', 'Box 2', 'defines'],
-        ['ec-turning-fair-2018', 'Making data FAIR requires changed practices and infrastructure; FAIR applies to other digital objects', 'Executive summary', 'defines'],
+        ['ec-turning-fair-2018', 'Making data FAIR requires changed practices and infrastructure; FAIR applies to other digital objects', 'Executive summary', 'after:wilkinson-2016'],
       ],
     },
     // MS.LP Lineage and provenance
@@ -627,10 +627,10 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['w3c-prov-dm-2013', 'Definition; entity, activity, agent; derivation; provenance as a record for trust judgements', '§1; §2.1', 'defines'],
-        ['nist-pf-1-0-2020', 'Metadata pertaining to the origination or source of specified data', 'Appendix B, Glossary: Provenance', 'defines'],
+        ['nist-pf-1-0-2020', 'Metadata pertaining to the origination or source of specified data', 'Appendix B, Glossary: Provenance', 'after:nist-ir-8112-2018'],
         ['buneman-2001', 'Where a piece of data came from and the process by which it arrived in the database', '§1 Introduction (also Abstract)', 'defines'],
         ['cheney-2009', 'Provenance describes the origins and history of data; also called lineage', '§1', 'defines'],
-        ['nist-sp-1500-1r2-2019', 'Provenance as a type of metadata that provides the history of the data', '§5.4.6', 'defines'],
+        ['nist-sp-1500-1r2-2019', 'Provenance as a type of metadata that provides the history of the data', '§5.4.6'],
       ],
     },
     {
@@ -662,7 +662,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-pf-1-0-2020', 'The history of processing of a data element, including data flows and data actions', 'Appendix B, Glossary: Lineage', 'defines'],
-        ['cheney-2009', 'Provenance also called lineage; Cui and colleagues’ lineage of an output tuple', '§1', 'defines'],
+        ['cheney-2009', 'Provenance also called lineage; Cui and colleagues’ lineage of an output tuple', '§1'],
         ['van-gils-2023', 'Horizontal and vertical lineage', 'ch. 16, abstract'],
       ],
     },

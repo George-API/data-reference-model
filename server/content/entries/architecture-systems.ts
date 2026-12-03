@@ -276,6 +276,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Chaudhuri and Dayal note that running complex analytical queries against operational databases gives unacceptable performance, and that operational databases hold only current data, not the history analysis needs. Fact: Hellerstein, Stonebraker, and Hamilton note that warehouses were put on separate hardware so that long business intelligence queries would not spoil transaction response times. Inference: the category describes a workload, not a product; the same software can serve either workload, tuned differently.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: source unread: Silberschatz, Korth and Sudarshan, Database System Concepts, glossary',
       roles: [
         { role: 'database-administrator', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -306,6 +308,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Stonebraker and colleagues note that row stores with B-tree indexes suit write-optimised work but do not perform well in a read-optimised world; their design pairs a read-optimised store with a small writeable store to absorb updates. Inference: an analytical database is often confused with a data warehouse: the database is the kind of system, the warehouse is the arrangement of integrated, historical data that it may hold. Inference: frequent single-row updates are slow in many analytical systems, so a design that mixes both workloads needs care.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: source unread: Silberschatz, Korth and Sudarshan, Database System Concepts, glossary',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -790,6 +794,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Gray, Helland, O’Neil, and Shasha show that update-anywhere transactional replication is unstable as it scales: ten times the nodes and traffic gives about a thousand times the deadlocks or reconciliations. Fact: lazy schemes can commit conflicting updates that a person or program must later reconcile. Fact: Hellerstein, Stonebraker, and Hamilton note that log-based replication across vendors is hard. Inference: a replica is not a backup: deletions and corruption reach every replica within the lag.',
       authority: 'established',
+      status: 'draft',
+      history: 'held: source unread: Wiesmann and colleagues 2000 or Kemme and Alonso 2000 (publisher PDFs blocked)',
       roles: [
         { role: 'database-administrator', level: 'core' },
         { role: 'data-architect', level: 'core' },

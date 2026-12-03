@@ -588,8 +588,8 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines de-identification and re-identification risk; techniques and release models; reversibility; accumulated leakage', 'App. C, de-identification; §2.2', 'after:iso-ts-25237-2017'],
-        ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19', 'after:iso-ts-25237-2017'],
+        ['nist-sp-800-188-2023', 'Defines de-identification and re-identification risk; techniques and release models; reversibility; accumulated leakage', 'App. C, de-identification; §2.2', 'after:iso-ts-25237-2008'],
+        ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19', 'after:iso-ts-25237-2008'],
         ['iso-iec-20889-2018', 'Classifies de-identification techniques and their applicability for reducing re-identification risk', 'cl. 1'],
         ['iso-iec-27559-2022', 'Framework for identifying and mitigating re-identification risks of de-identified data', 'cl. 1'],
         ['nist-sp-800-226-2025', 'Differential privacy as a definition, unlike de-identification techniques', '§1.2'],
@@ -657,7 +657,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['iso-iec-29100-2024', 'Defines anonymity, anonymization, and anonymized data', 'cl. 3.2, 3.3', 'defines'],
-        ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2', 'after:iso-ts-25237-2017'],
+        ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2', 'after:iso-ts-25237-2008'],
         ['eu-gdpr-2016', 'Means reasonably likely to be used; anonymous information outside the regulation', 'Recital 26'],
       ],
     },
@@ -778,8 +778,8 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['eu-gdpr-2016', 'Legal definition of personal data and identifiability; means reasonably likely to be used', 'Art. 4(1); Recital 26', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Defines personally identifiable information (OMB A-130)', 'App. A Glossary, personally identifiable information', 'defines'],
-        ['nist-sp-800-188-2023', 'Defines personally identifiable information (A-130) and personal data (ISO/TS 25237)', 'App. C', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines personally identifiable information (OMB A-130)', 'App. A Glossary, personally identifiable information'],
+        ['nist-sp-800-188-2023', 'Defines personally identifiable information (A-130) and personal data (ISO/TS 25237)', 'App. C', 'after:iso-ts-25237-2008'],
       ],
     },
     {
@@ -810,7 +810,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['eu-gdpr-2016', 'Data subject defined within the definition of personal data; chapter III rights of the data subject', 'Art. 4(1); ch. III heading', 'defines'],
-        ['nist-sp-800-188-2023', 'Defines data subjects as persons to whom data refer (ISO/TS 25237)', 'App. C', 'defines'],
+        ['nist-sp-800-188-2023', 'Defines data subjects as persons to whom data refer (ISO/TS 25237)', 'App. C', 'after:iso-ts-25237-2008'],
         ['iso-iec-29100-2024', 'Uses PII principal for the person the PII relates to', 'cl. 3.1 to 3.4'],
       ],
     },
@@ -947,7 +947,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-53r5-2020', 'Defines privacy impact assessment (OMB A-130); when required; analysis and document', 'App. A, privacy impact assessment; RA-8', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Defines privacy impact assessment (OMB A-130); when required; analysis and document', 'App. A, privacy impact assessment; RA-8', 'after:omb-a-130-2016'],
         ['iso-iec-29134-2023', 'Guidelines for the assessment process and the report', 'Introduction (first paragraph); cl. 1 only gives scope', 'defines'],
         ['eu-gdpr-2016', 'Data protection impact assessment: when required and minimum content', 'Art. 35(1), 35(7)'],
       ],

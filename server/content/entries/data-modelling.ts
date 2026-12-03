@@ -584,6 +584,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the Kimball Group says a dimension’s primary key cannot be the operational system’s natural key when changes are tracked, and exempts the date dimension. Inference: dimension is a homonym; a data quality dimension is an aspect of quality, not a table. Inference: a dimension with only codes pushes the work of decoding onto every report.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: Golfarelli and Rizzi, Data Warehouse Design (a definer independent of Kimball)',
       roles: [
         { role: 'analytics-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -613,6 +615,8 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the Kimball Group warns that type 1 changes require aggregate tables and cubes affected by them to be recomputed, and that type 2 needs a primary key beyond the natural key, because one member has several rows. Inference: a slowly changing dimension records when a change was loaded, not necessarily when it happened in reality, unless the load also carries the real date; a bitemporal table keeps both. Opinion: tracking history on every attribute by default makes dimensions large and slow for little benefit. The only defining source read is the Kimball Group’s, so the authority is emerging.',
       authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: Golfarelli and Rizzi, Data Warehouse Design (a definer independent of Kimball)',
       roles: [
         { role: 'analytics-engineer', level: 'core' },
         { role: 'data-engineer', level: 'core' },
