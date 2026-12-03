@@ -3213,4 +3213,23 @@ export const sources: StarterSource[] = [
     kind: 'book',
     publisher: 'Morgan Kaufmann',
   },
+  {
+    id: 'nist-sp-800-152-2015',
+    authors: 'E. Barker, M. Smid, D. Branstad',
+    year: 2015,
+    title: 'A Profile for U.S. Federal Cryptographic Key Management Systems',
+    edition: 'NIST SP 800-152, October 2015 (registered as the origin of a glossary definition taken by NIST SP 800-55v1; not yet read)',
+    kind: 'standard',
+    publisher: 'National Institute of Standards and Technology',
+    url: 'https://doi.org/10.6028/NIST.SP.800-152',
+  },
+  {
+    id: 'di-zio-2015',
+    authors: 'M. Di Zio, N. Fursova, T. Gelsema, S. Giessing, U. Guarnera, J. Petrauskiene, L. Quensel-von Kalben, M. Scanu, K. O. ten Bosch, M. van der Loo, K. Walsdorfer',
+    year: 2015,
+    title: 'Methodology for Data Validation 1.0',
+    edition: 'ESSnet ValiDat Foundation, 2015 (registered as the origin of the ESS definition quoted by van der Loo and de Jonge; not yet read)',
+    kind: 'guidance',
+    publisher: 'European Statistical System (Eurostat)',
+  },
 ];

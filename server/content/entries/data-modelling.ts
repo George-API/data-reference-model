@@ -69,8 +69,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Entity as the representation of a set of things of the same type; entity instance', '§2.21', 'defines'],
-        ['chen-1976', 'An entity is a thing which can be distinctly identified; entity sets, which may overlap', '§2', 'defines'],
+        ['fips-184-1993', 'Entity as the representation of a set of things of the same type; entity instance', '§2.21; §2.25', 'defines'],
+        ['chen-1976', 'An entity is a thing which can be distinctly identified; entity sets, which may overlap', '§2.2; §2.2.1'],
       ],
     },
     {
@@ -103,7 +103,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Attribute as a property common to some or all instances of an entity; defined on one domain; optional attributes and null', '§2.3', 'defines'],
+        ['fips-184-1993', 'Attribute as a property common to some or all instances of an entity; defined on one domain; optional attributes and null', '§2.3; §2.7; §2.19; §2.45', 'defines'],
         ['chen-1976', 'Attribute as a function from an entity set or relationship set into a value set', '§2.2.3', 'defines'],
         ['codd-1970', 'Attribute and repeating group roughly analogous to simple and nonsimple domain', '§1.3'],
       ],
@@ -177,8 +177,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Cardinality constraint and relationship cardinality; specific connection relationships between child and parent', '§2.14; §2.47', 'defines'],
-        ['chen-1976', '1:n and m:n mappings between entity sets', '§2.2 (mapping cardinalities 1:n, m:n)', 'defines'],
+        ['fips-184-1993', 'Cardinality constraint and relationship cardinality; specific connection relationships between child and parent', '§2.14; §2.23; §2.26; §2.47', 'defines'],
+        ['chen-1976', '1:n and m:n mappings between entity sets', '§3.1 (4); §3.2'],
       ],
     },
     {

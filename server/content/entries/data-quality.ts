@@ -362,7 +362,7 @@ export const content: DomainContent = {
       sources: [
         ['abedjan-2015', 'Profiling as determining metadata about a given data set; single-column statistics and multi-column dependencies', 'Abstract; §1', 'defines'],
         ['rahm-do-2000', 'Data profiling as the instance analysis of individual attributes, within the data analysis step of data cleaning', '§3; §3.1', 'defines'],
-        ['ehrlinger-woss-2022', 'Profiling as collecting metadata about a data set, essential before measurement or monitoring; no sharp line with data mining', '§2.1.1', 'after:abedjan-2015'],
+        ['ehrlinger-woss-2022', 'Profiling as collecting metadata about a data set, essential before measurement or monitoring; no sharp line with data mining', '§2.1.1; §4.1', 'after:abedjan-2015'],
       ],
     },
     {
@@ -431,7 +431,7 @@ export const content: DomainContent = {
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-30r1-2012', 'Root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks', 'Appendix B, Glossary (adapted from CNSSI 4009)', 'defines'],
+        ['nist-sp-800-30r1-2012', 'Root cause analysis as a principle-based, systems approach for the identification of underlying causes associated with a particular set of risks', 'Appendix B, Glossary', 'defines'],
         ['gov-uk-dqf-guidance-2020', 'Root cause analysis applied to data quality: its steps, systemic versus one-off causes, fixing at source; maturity level 2 cleanses rather than fixing root causes', 'Data quality action planning, step 7; Data quality root cause analysis; Data maturity models and quality'],
       ],
     },
@@ -467,8 +467,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-55v1-2024', 'Data validation as the process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and their results', 'Appendix A, Glossary', 'defines'],
-        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', '§1 Introduction (also Abstract)', 'defines'],
+        ['nist-sp-800-55v1-2024', 'Data validation as the process of determining that data or a process for collecting data is acceptable according to a predefined set of tests and their results', 'Appendix A, Glossary', 'after:nist-sp-800-152-2015'],
+        ['van-der-loo-de-jonge-2021', 'The European Statistical System’s operational definition: verifying whether a combination of values is a member of a set of acceptable value combinations', '§2', 'after:di-zio-2015'],
         ['schelter-2018', 'Declarative quality checks as unit tests for data, raising errors or warnings', 'Abstract; §1; §3.1'],
         ['breck-2019', 'Validation against a schema of expectations; the -1 example; ignored alerts; statistical tests too sensitive', '§1'],
       ],
@@ -758,11 +758,11 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['fuerber-hepp-2011', 'Defines a data quality rule as an externally given directive or consensual agreement that defines the content and structure of high-quality data instances and values; executable definitions that identify and measure data quality problems; rule classes; confidence and validity period', 'Abstract; §4.1', 'defines'],
+        ['fuerber-hepp-2011', 'Defines a data quality rule as an externally given directive or consensual agreement that defines the content and structure of high-quality data instances and values; executable definitions that identify and measure data quality problems; rule classes; confidence and validity period', 'Abstract; §4.1; §4.2.1', 'defines'],
         ['van-der-loo-de-jonge-2021', 'Validation rules as logical restrictions on variables, records, or data sets that should be satisfied before data are used; the age, employment, and unemployed-share rule set; rules as reusable objects with metadata', 'Abstract (validation rules)', 'defines'],
         ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality rule as one of the specific conditions a data asset must meet to be fit for an intended purpose, defined in one dimension; target as the share that must pass', 'What data quality rules and issues are; Glossary', 'defines'],
         ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2'],
-        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', 'Abstract; §1'],
+        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', 'Abstract'],
       ],
     },
 
@@ -796,9 +796,9 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '§4.3; §4.4'],
+        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '§4.3; §4.4', 'defines'],
         ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality issue as a problem with the fitness for purpose of a data asset, identified by its failure to hit a rule target; non-conforming data; targets from importance and impact; performance bands; priority; timescales in measurement cycles', 'What data quality rules and issues are; Set a data quality target; performance bands; issue priority; Glossary', 'defines'],
-        ['taleb-2021', 'Data quality issues appear when quality requirements are not met on data values, after Fürber and Hepp; source, generation, and process levels', 'Data quality issues', 'defines'],
+        ['taleb-2021', 'Data quality issues appear when quality requirements are not met on data values, after Fürber and Hepp; source, generation, and process levels', 'Data quality issues', 'after:fuerber-hepp-2011'],
         ['gov-uk-dqf-guidance-2020', 'For checks that do not meet the data quality rules, a root cause analysis identifies how the errors arose', 'Data quality action planning, step 7'],
       ],
     },
