@@ -1178,7 +1178,7 @@ export const sources: StarterSource[] = [
     year: 2012,
     title: 'Temporal features in SQL:2011',
     edition: 'ACM SIGMOD Record 41(3), September 2012, from p. 34',
-    kind: 'paper',
+    kind: 'practitioner',
     publisher: 'ACM',
     url: 'https://sigmodrecord.org/2012/09/30/temporal-features-in-sql2011/',
   },
@@ -3260,5 +3260,14 @@ export const sources: StarterSource[] = [
     kind: 'guidance',
     publisher: 'National Institute of Standards and Technology',
     url: 'https://doi.org/10.6028/NIST.IR.8286',
+  },
+  {
+    id: 'kimball-ross-2013',
+    authors: 'R. Kimball, M. Ross',
+    year: 2013,
+    title: 'The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling',
+    edition: '3rd edition, Wiley, 2013 (origin of the Kimball Group technique pages; unread)',
+    kind: 'book',
+    publisher: 'Wiley',
   },
 ];

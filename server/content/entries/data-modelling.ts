@@ -505,7 +505,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['kimball-group-techniques', 'Dimensional models divide data into measurements and descriptive context; instantiated as star schemas or OLAP cubes; four-step design', 'Star Schemas and OLAP Cubes; Four-Step Dimensional Design Process', 'defines'],
+        ['kimball-group-techniques', 'Dimensional models divide data into measurements and descriptive context; instantiated as star schemas or OLAP cubes; four-step design', 'Star Schemas and OLAP Cubes; Four-Step Dimensional Design Process', 'after:kimball-ross-2013'],
         ['chaudhuri-dayal-1997', 'The multidimensional data model: numeric measures, dimensions, attributes, hierarchies; mapping to relations', '§4; §5', 'defines'],
       ],
     },
@@ -535,7 +535,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'Star schema as one fact table and one table per dimension; snowflake schemas; fact constellations', '§5', 'defines'],
-        ['kimball-group-techniques', 'Star schemas as fact tables linked to dimension tables by primary and foreign keys; snowflaked dimensions', 'Star Schemas and OLAP Cubes; Snowflaked Dimensions', 'defines'],
+        ['kimball-group-techniques', 'Star schemas as fact tables linked to dimension tables by primary and foreign keys; snowflaked dimensions', 'Star Schemas and OLAP Cubes; Snowflaked Dimensions', 'after:kimball-ross-2013'],
       ],
     },
     {
@@ -563,7 +563,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kimball-group-techniques', 'Fact table structure; grain and atomic grain; facts for measurement; kinds of fact table', 'Fact Table Structure; Grain; Facts for Measurements; techniques index', 'defines'],
+        ['kimball-group-techniques', 'Fact table structure; grain and atomic grain; facts for measurement; kinds of fact table', 'Fact Table Structure; Grain; Facts for Measurements; techniques index', 'after:kimball-ross-2013'],
         ['chaudhuri-dayal-1997', 'Each fact tuple holds foreign keys to its dimensions and the numeric measures', '§5', 'defines'],
       ],
     },
@@ -644,7 +644,7 @@ export const content: DomainContent = {
         'An employee changes name on marriage in May, but the change reaches the database in June. The valid time records May; the transaction time records June, so a report rerun as of late May still shows the old name.',
       watchOut:
         'Fact: Kulkarni and Michels note that SQL:2011 defines no term for bitemporal tables; the name comes from the literature and from products. Fact: the glossary records an alternative definition of bitemporal that allows several valid and transaction times, and adopts the stricter one. Inference: a slowly changing dimension of type 2 records load time, not valid time, unless it also stores the real date. Inference: point-in-time correct training data in machine learning rely on the same distinction.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -656,7 +656,7 @@ export const content: DomainContent = {
       lifecycle: ['store'],
       reviewed: '2026-11-25',
       sources: [
-        ['jensen-1998', 'Valid time, transaction time, valid-time, transaction-time, and bitemporal relations', '§3.8 Bitemporal Relation', 'defines'],
+        ['jensen-1998', 'Valid time, transaction time, valid-time, transaction-time, and bitemporal relations', '§3.1; §3.2; §3.5; §3.6; §3.8', 'defines'],
         ['kulkarni-michels-2012', 'Application-time period and system-versioned tables in SQL:2011; bitemporal tables combine both; queries on both periods; no SQL:2011 term', '§2.1; §2.2; §2.4', 'defines'],
       ],
     },
