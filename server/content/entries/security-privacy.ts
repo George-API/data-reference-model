@@ -30,8 +30,8 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['iso-iec-27000-2026', 'Information security as preservation of confidentiality, integrity, and availability; the three properties defined', 'cl. 3.1 to 3.4', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Information security, after OMB A-130, as protection from unauthorised access, use, disclosure, disruption, modification, or destruction; availability', 'App. A, information security; availability', 'defines'],
-        ['fips-199-2004', 'The three security objectives, what a loss of each means, and impact levels rated per objective', '§3 Security objectives; Potential impact', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Information security, after OMB A-130, as protection from unauthorised access, use, disclosure, disruption, modification, or destruction; availability', 'App. A, information security; availability', 'after:omb-a-130-2016'],
+        ['fips-199-2004', 'The three security objectives, what a loss of each means, and impact levels rated per objective', '§3 Security objectives; Potential impact'],
       ],
     },
     {
@@ -63,8 +63,8 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['iso-iec-27000-2026', 'Defines confidentiality', 'cl. 3.2', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Confidentiality as preserving authorised restrictions on access and disclosure, including personal privacy (FISMA)', 'App. A, confidentiality', 'defines'],
-        ['fips-199-2004', 'A loss of confidentiality is the unauthorised disclosure of information', '§3 Security objectives', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Confidentiality as preserving authorised restrictions on access and disclosure, including personal privacy (FISMA)', 'App. A, confidentiality', 'after:fisma-2014'],
+        ['fips-199-2004', 'A loss of confidentiality is the unauthorised disclosure of information', '§3 Security objectives', 'after:fisma-2014'],
         ['nist-sp-800-57p1r5-2020', 'Confidentiality as sensitive information not disclosed to unauthorised entities, including key secrecy', '§2.1, Confidentiality', 'defines'],
       ],
     },
@@ -96,9 +96,9 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines data integrity; integrity authentication by authentication code or digital signature', '§2.1, Data integrity; Integrity authentication', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Integrity as guarding against improper modification or destruction (FISMA); hash functions and WORM storage as integrity mechanisms', 'App. A, integrity; SC-8(1); SC-28', 'defines'],
+        ['nist-sp-800-53r5-2020', 'Integrity as guarding against improper modification or destruction (FISMA); hash functions and WORM storage as integrity mechanisms', 'App. A, integrity; SC-8(1); SC-28', 'after:fisma-2014'],
         ['iso-iec-27000-2026', 'Defines integrity as the property of accuracy and completeness', 'cl. 3.3', 'defines'],
-        ['fips-199-2004', 'A loss of integrity is the unauthorised modification or destruction of information', '§3 Security objectives', 'defines'],
+        ['fips-199-2004', 'A loss of integrity is the unauthorised modification or destruction of information', '§3 Security objectives', 'after:fisma-2014'],
       ],
     },
     {
@@ -134,7 +134,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-12-02',
       sources: [
-        ['fips-199-2004', 'Security categories based on potential impact; per-objective impact levels; the SC notation; information types', '§3, incl. footnote 1; Security categorization applied to information types', 'defines'],
+        ['fips-199-2004', 'Security categories based on potential impact; per-objective impact levels; the SC notation; information types', '§3, incl. footnote 1; Security categorization applied to information types'],
         ['nist-sp-800-53r5-2020', 'Defines security categorization as determining the security category for information or a system', 'App. A, security categorization', 'defines'],
         ['iso-iec-27002-2022', 'Controls titled Classification of information and Labelling of information (contents only read)', 'Contents, 5.12, 5.13'],
       ],
@@ -287,7 +287,7 @@ export const content: DomainContent = {
         'A job that loads sales data may write to the staging schema and read nothing else. When it is compromised, the attacker cannot read the customer tables, because the job never had that privilege.',
       watchOut:
         'Fact: Saltzer and Schroeder justify the principle by limiting damage and narrowing what must be audited. Inference: privileges drift upward over time, added for incidents and projects and rarely removed, so the principle needs periodic review to hold. Inference: least privilege is not data minimisation: it restricts who may reach data, while data minimisation asks whether the data should be collected or kept at all.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'database-administrator', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -458,7 +458,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['nist-sp-800-57p1r5-2020', 'Defines cryptographic key, symmetric, public, and private keys, data-encryption and key-encrypting keys, and cryptoperiod', '§2.1, Cryptographic key; §5.3', 'defines'],
-        ['nist-sp-800-88r2-2025', 'Key-encryption key; keys escrowed, backed up, or stored elsewhere', 'App. A'],
+        ['nist-sp-800-88r2-2025', 'Key-encryption key; keys escrowed, backed up, or stored elsewhere', 'App. A; §3.2.2; §3.2.5'],
       ],
     },
     {
@@ -588,11 +588,11 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines de-identification and re-identification risk; techniques and release models; reversibility; accumulated leakage', 'App. C, de-identification; §2.2', 'defines'],
-        ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19', 'defines'],
+        ['nist-sp-800-188-2023', 'Defines de-identification and re-identification risk; techniques and release models; reversibility; accumulated leakage', 'App. C, de-identification; §2.2', 'after:iso-ts-25237-2017'],
+        ['nist-sp-800-53r5-2020', 'Defines de-identification (ISO 25237); control requiring removal and periodic evaluation; residual risk', 'App. A, de-identification; SI-19', 'after:iso-ts-25237-2017'],
         ['iso-iec-20889-2018', 'Classifies de-identification techniques and their applicability for reducing re-identification risk', 'cl. 1'],
         ['iso-iec-27559-2022', 'Framework for identifying and mitigating re-identification risks of de-identified data', 'cl. 1'],
-        ['nist-sp-800-226-2025', 'Differential privacy as a definition, unlike de-identification techniques', '§1.2', 'defines'],
+        ['nist-sp-800-226-2025', 'Differential privacy as a definition, unlike de-identification techniques', '§1.2'],
       ],
     },
     {
@@ -657,7 +657,7 @@ export const content: DomainContent = {
       reviewed: '2026-12-02',
       sources: [
         ['iso-iec-29100-2024', 'Defines anonymity, anonymization, and anonymized data', 'cl. 3.2, 3.3', 'defines'],
-        ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2', 'defines'],
+        ['nist-sp-800-188-2023', 'Defines anonymization (ISO 25237); reserved for irreversible processes; recommends avoiding the term', '§2.2', 'after:iso-ts-25237-2017'],
         ['eu-gdpr-2016', 'Means reasonably likely to be used; anonymous information outside the regulation', 'Recital 26'],
       ],
     },
@@ -750,7 +750,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-12-02',
       sources: [
-        ['nist-sp-800-226-2025', 'Defines differential privacy, privacy loss, privacy budget, unit of privacy; formal definition; composition; definition not technique', 'App. A, differential privacy; privacy loss; privacy budget; unit of privacy; §1.2; §2.1', 'defines'],
+        ['nist-sp-800-226-2025', 'Defines differential privacy, privacy loss, privacy budget, unit of privacy; formal definition; composition; definition not technique', 'App. A, differential privacy; privacy loss; privacy budget; unit of privacy; §1.2; §2.1', 'after:dwork-2006'],
         ['nist-sp-800-188-2023', 'Differential privacy as a rigorous mathematical definition of disclosure', 'App. C', 'defines'],
       ],
     },

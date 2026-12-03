@@ -12,9 +12,11 @@ type Verdict = { flag: 'defines' | 'none' | 'unverified' | `after:${string}`; se
 const q = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
 type Cite = [string, string, string, string?];
+// --relevel recomputes every entry's authority from its flags, as after a change to the registry or to the A1 rule.
+const RELEVEL = process.argv.includes('--relevel');
 const verdicts = new Map<string, Verdict>();
 const additions = new Map<string, Cite[]>();
-for (const name of process.argv.slice(2)) {
+for (const name of process.argv.slice(2).filter((a) => !a.startsWith('--'))) {
   const r = JSON.parse(readFileSync(`data/pipeline/batch/${name}-revision.json`, 'utf8')) as { flags?: Record<string, Verdict>; addCites?: Record<string, Cite[]> };
   if (/Ã|Â|â€/.test(JSON.stringify(r))) throw new Error(`${name}: sidecar holds mis-encoded text (Ã, Â, or â€); rewrite it as UTF-8`);
   for (const [k, v] of Object.entries(r.flags ?? {})) verdicts.set(k, v);
@@ -44,7 +46,7 @@ for (const d of DOMAIN_CONTENT) {
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   let changed = 0;
   for (const e of d.entries) {
-    const touched = additions.has(e.id) || e.sources.some(([s]) => verdicts.has(`${e.id}|${s}`));
+    const touched = RELEVEL || additions.has(e.id) || e.sources.some(([s]) => verdicts.has(`${e.id}|${s}`));
     if (!touched) continue;
     const start = text.indexOf(`id: '${e.id}',`);
     const next = text.indexOf(`${eol}      id: '`, start + 1);

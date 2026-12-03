@@ -31,8 +31,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1', 'defines'],
-        ['iso-iec-38500-2015', 'Principles, definitions, and a model for governing bodies evaluating, directing, and monitoring IT; governance distinct from management', 'cl. 1'],
+        ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1; Introduction', 'defines'],
+        ['iso-iec-38500-2015', 'Principles, definitions, and a model for governing bodies evaluating, directing, and monitoring IT; governance distinct from management', 'cl. 1; Introduction'],
         ['iso-37301-2021', 'Defines governing body', '3.21'],
         ['nist-csrc-glossary', 'Data governance as a set of processes that ensures data assets are formally managed (CNSSI 4009-2022, from NSA/CSS Policy 11-1)', 'Term: data governance'],
       ],
@@ -72,7 +72,7 @@ export const content: DomainContent = {
     {
       id: 'policy-organisational',
       title: 'policy (organisational)',
-      type: 'concept',
+      type: 'design',
       aliases: [],
       definition: 'A statement of the intentions and direction of an organisation as formally expressed by its top management.',
       scopeNote:
@@ -96,7 +96,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-37301-2021', 'Defines policy; procedure as the specified way to carry out an activity', '3.5', 'defines'],
+        ['iso-37301-2021', 'Defines policy; procedure as the specified way to carry out an activity', '3.5; 3.31', 'defines'],
         ['iso-iec-42001-2023', 'The same harmonised definition of policy', '3.5', 'defines'],
         ['iso-iec-38507-2022', 'Purpose and ethics reflected in policies; operational aspects implemented through management', 'Introduction'],
         ['iso-iec-38505-1-2017', 'Strategies and policies directed by the governing body', 'Introduction'],
@@ -754,7 +754,7 @@ export const content: DomainContent = {
     {
       id: 'data-strategy',
       title: 'data strategy',
-      type: 'concept',
+      type: 'design',
       aliases: [],
       definition: 'A formal course of action that sets how an organisation will organise, govern, analyse, and use its data so that their use serves the organisation’s purpose and objectives.',
       scopeNote:
@@ -783,7 +783,7 @@ export const content: DomainContent = {
     {
       id: 'data-management-plan',
       title: 'data management plan',
-      type: 'concept',
+      type: 'design',
       aliases: [{ term: 'DMP', type: 'abbreviation' }],
       definition: 'A document that describes how the data of a research project will be handled during the project and what will happen to them after it ends.',
       scopeNote:
@@ -805,7 +805,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['michener-2015', 'Defines a data management plan as a document describing how data are treated during a project and after it ends; funder requirements; ten rules on content; living document', 'Introduction', 'defines'],
+        ['michener-2015', 'Defines a data management plan as a document describing how data are treated during a project and after it ends; funder requirements; ten rules on content; living document', 'Introduction; Rules 1 to 10', 'defines'],
         ['miksa-2019', 'Plans as documents accompanying research proposals and outputs that describe the data used and produced, archiving, licences, and credit; seen as an administrative exercise; machine-actionable plans', 'Abstract; Introduction', 'defines'],
       ],
     },
@@ -898,7 +898,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['eu-ai-act-2024', 'Defines AI literacy; the original duty on providers and deployers; the notions it covers; Chapter I applies from 2 February 2025', 'Art. 3(56)', 'defines'],
+        ['eu-ai-act-2024', 'Defines AI literacy; the original duty on providers and deployers; the notions it covers; Chapter I applies from 2 February 2025', 'Art. 3(56); Art. 4; recital 20; Art. 113', 'defines'],
         ['eu-ai-omnibus-2026', 'Replaces Article 4: measures to support AI literacy, no specific level guaranteed, support by the Commission, Member States, and the Board; reasons for the change; Article 3 amendments limited to points (14) to (14b)', 'Art. 1(4) and (5); recital 8'],
       ],
     },

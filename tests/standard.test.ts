@@ -129,6 +129,9 @@ describe('the standard', () => {
     // standard: one defining standard; a standard that only uses the term does not count.
     expect(a1('standard', [cite('std-1')])).toBe(true);
     expect(a1('standard', [cite('std-1', false), cite('book-1')])).toBe(false);
+    // A standard that takes its definition from a paper backs only what the paper backs.
+    expect(a1('standard', [cite('std-1', true, 'paper-2')])).toBe(false);
+    expect(a1('established', [cite('std-1', true, 'paper-2'), cite('book-1')])).toBe(true);
     // established: two independent defining books or papers; a shared author or a borrowed definition is not independent.
     expect(a1('established', [cite('book-1'), cite('paper-2')])).toBe(true);
     expect(a1('established', [cite('book-1'), cite('paper-1')])).toBe(false);
