@@ -747,6 +747,7 @@ export const content: DomainContent = {
         ['cleveland-mcgill-1986', 'Encoding by the graph maker and decoding by the viewer as graphical perception; ranking of six basic judgements', '§1; Table 1; Abstract'],
         ['heer-bostock-2010', 'Visual variables such as position, length, area, shape, and colour as visual encodings; replication; separable and integral dimensions', 'Graphical perception'],
         ['wickham-2010', 'Aesthetics and the mapping from data to aesthetics controlled by scales; components of the layered grammar; local scaling of facets', '§2; §3 scales', 'defines'],
+        ['satyanarayan-2017', 'Defines an encoding as what determines how data attributes map to the properties of visual marks, formally a tuple of channel, field, data type, value, functions, scale, and guide; channels include position, colour, shape, size, and text', '§3.1 Unit Specification', 'defines'],
       ],
     },
     {
@@ -777,7 +778,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Exploratory visualisation defined as browsing original data sets to understand distributions; summarising large data; interactive exploratory discovery', '§5.4.4', 'defines'],
-        ['shneiderman-1996', 'Visual information-seeking mantra: overview first, zoom and filter, then details on demand; only a starting point', '| does not define the term'],
+        ['shneiderman-1996', 'Visual information-seeking mantra: overview first, zoom and filter, then details on demand; only a starting point', 'Abstract; §2'],
       ],
     },
     {
@@ -807,7 +808,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-1r2-2019', 'Explanatory visualisation defined; communicating probabilistic accuracy; formerly called information visualisation', '§5.4.4', 'defines'],
         ['segel-heer-2010', 'Narrative visualisation; seven genres; author-driven and reader-driven balance', 'Abstract; §1; §4'],
-        ['shneiderman-1996', 'Information visualisations as interfaces for information seeking', '| does not define the term'],
+        ['shneiderman-1996', 'Information visualisations as interfaces for information seeking', 'Abstract; §1'],
       ],
     },
 
@@ -842,6 +843,7 @@ export const content: DomainContent = {
       sources: [
         ['iso-22400-1-2014', 'KPI defined as the quantifiable level of achieving a critical objective, derived from measurements, data, or other KPIs; monitoring specific to identified objectives; criteria for KPIs; content and context of a KPI definition', '2.1.5; Introduction; 4.2; 4.3'],
         ['iso-iec-ieee-15939-2017', 'Indicator as a measure evaluated against information needs; decision criteria as thresholds, targets, or patterns that determine the need for action', '3.10 defines indicator generally; no critical-objective characteristic'],
+        ['nist-sp-800-55v1-2024', 'Defines a key performance indicator as a metric of progress toward intended results, and treats KPIs and key risk indicators as kinds of metric', 'App. A Glossary; §2', 'defines'],
       ],
     },
     {

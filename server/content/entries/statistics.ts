@@ -215,7 +215,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['un-f98-2008', 'Probability sampling: known, non-zero, calculable chance; stages; why it matters; non-probability methods; weights', 'Table 3.1 glossary', 'defines'],
-        ['illowsky-dean-2023', 'Random sampling with an equal chance for each member; simple random, stratified, cluster, and systematic samples', '| describes random sampling with equal chance; no known non-zero chance definition'],
+        ['illowsky-dean-2023', 'Random sampling with an equal chance for each member; simple random, stratified, cluster, and systematic samples', '§1.2 Data, Sampling, and Variation in Data and Sampling'],
         ['hade-lemeshow-2011', 'In probability samples, each member of the population has a known nonzero probability of (selection); opening clause read only', 'Entry: Probability Sample, opening', 'defines'],
       ],
     },
@@ -274,7 +274,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-f98-2008', 'Sampling error (standard error) as random error from surveying a sample; non-sampling error; factors in its size; estimable under probability sampling', '| glossary row \'sampling error (standard error)\' not an explicit definition in the text read'],
+        ['un-f98-2008', 'Sampling error (standard error) as random error from surveying a sample; non-sampling error; factors in its size; estimable under probability sampling', 'Table 3.1; §3.1, §3.2.1'],
         ['illowsky-dean-2023', 'Sampling causes sampling errors; larger samples give smaller sampling error; nonsampling errors', 'Ch. 1 Key Terms: Sampling Error', 'defines'],
       ],
     },
@@ -338,6 +338,7 @@ export const content: DomainContent = {
       sources: [
         ['vanbuuren-fimd-2018', 'Missing data mechanism or response mechanism; MCAR, MAR, MNAR (NMAR) with examples; simple fixes need MCAR', '§1.2', 'defines'],
         ['gelman-hill-2007', 'Four missingness mechanisms; impossibility of proving MAR', 'ch. 25, §25.1'],
+        ['enders-2022', 'Defines a missing data mechanism as describing the possible relationships between the data and the propensity for missing values, and Rubin\'s three mechanisms as processes in which the probability of missing values relates to nothing, to observed data only, or to unseen values', '§1.2; §1.3', 'defines'],
       ],
     },
     {
@@ -403,7 +404,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-ehandbook', 'A statistical test as a mechanism for quantitative decisions; null and alternative hypotheses; test statistic; α and β risks', '§7.1.3 What are statistical tests?; §7.1.3.1', 'defines'],
-        ['illowsky-dean-2023', 'Type I and Type II errors', '| refers to hypothesis tests without defining them'],
+        ['illowsky-dean-2023', 'Type I and Type II errors', '§9.2 Outcomes and the Type I and Type II Errors'],
       ],
     },
     {
@@ -521,7 +522,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['illowsky-dean-2023', 'Standard error of the mean as the standard deviation of the sample means, σ / √n', '§7.1', 'defines'],
-        ['un-f98-2008', 'Standard error as the square root of sampling variance; relative standard error; design effect; standard errors under probability sampling', '| glossary row unclear; no explicit definition found'],
+        ['un-f98-2008', 'Standard error as the square root of sampling variance; relative standard error; design effect; standard errors under probability sampling', 'Table 3.1; §3.2.2'],
         ['dunn-2021', 'A standard error is the standard deviation of the sampling distribution of a statistic', '§18.4, Definition 18.3', 'defines'],
       ],
     },

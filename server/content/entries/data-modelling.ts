@@ -30,10 +30,10 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['fips-184-1993', 'Data model as a representation that identifies the entities, attributes, and relationships an organisation needs', '§2.17', 'defines'],
-        ['chen-1976', 'The entity-relationship model and the view that the real world consists of entities and relationships; levels of logical views of data', '| proposes the ER model; no general definition of data model'],
+        ['chen-1976', 'The entity-relationship model and the view that the real world consists of entities and relationships; levels of logical views of data', 'Abstract; §1; §2.1'],
         ['abiteboul-hull-vianu-1995', 'A database model as the means for specifying data structures, constraints, and manipulation; the relational model as one such model', 'ch. 3, introduction'],
         ['codd-1970', 'The relational model contrasted with the tree and network models of data', '§1.1'],
-        ['fips-withdrawal-2008', 'FIPS 184 among ten FIPS withdrawn, effective 2 September 2008', '| lists FIPS 184 among withdrawn standards; no definition'],
+        ['fips-withdrawal-2008', 'FIPS 184 among ten FIPS withdrawn, effective 2 September 2008', 'Summary; list of withdrawn FIPS'],
         ['ieee-sevocab', 'Data model as a graphical or lexical representation of data, specifying their properties, structures, and interrelationships', 'data model (1) (ISO/IEC 16350:2015, 4.15), read in SEVOCAB', 'defines'],
       ],
     },
@@ -139,9 +139,11 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Relationship as an association between entities or instances of one entity; relationship name; identifying relationship', '| 2.46 not found as a definition; only relationship name and subtypes defined'],
+        ['fips-184-1993', 'Relationship as an association between entities or instances of one entity; relationship name; identifying relationship', '§2.46; §2.50; §2.52'],
         ['chen-1976', 'A relationship is an association among entities; relationship sets and roles', '§2', 'defines'],
         ['codd-1970', 'Relations and their domain-unordered counterparts, relationships', '§1.3'],
+        ['watt-eng-2014', 'Glossary entry: relationships are the associations or interactions between entities, used to connect related information between tables; chapter 4 also says a relationship represents an association among entities', 'Ch. 8 Key Terms (written by A. Watt); Ch. 4, High-level Conceptual Data Models', 'defines'],
+        ['ieee-sevocab', 'Defines relationship as a real-world association among one or more entities (ISO/IEC 15474-1); other senses: association between two or more entities (ISO/IEC 10746-2), semantic connection between model elements (ISO/IEC/IEEE 24765)', 'term \'relationship\', senses (1), (3), (4); accessed 2026-12-03', 'after:iso-iec-15474-1-2002'],
       ],
     },
     {
@@ -212,7 +214,7 @@ export const content: DomainContent = {
       sources: [
         ['fips-184-1993', 'The conceptual schema as a single integrated definition independent of storage and access; its three required characteristics; the ANSI/SPARC conceptual schema', '§2.59 a) conceptual schema', 'defines'],
         ['chen-1976', 'Levels of logical views of data; the first level of entities and relationships', '§2.1'],
-        ['thalheim-2018-edbs', 'A conceptual model is based on abstract concepts and their interrelationships; a conceptual database model represents the structure and integrity constraints of a database', 'Definition section', 'defines'],
+        ['thalheim-2018-edbs', 'A conceptual model is based on abstract concepts and their interrelationships; a conceptual database model represents the structure and integrity constraints of a database', 'Definition section'],
       ],
     },
 
@@ -723,7 +725,7 @@ export const content: DomainContent = {
       sources: [
         ['w3c-rdf11-2014', 'Triples of subject, predicate, and object; RDF graph; IRIs, literals, and blank nodes; serialisation syntaxes', '§1; §1.1; §1.2; §3; §3.1', 'defines'],
         ['angles-2017', 'RDF graphs as a special type of edge-labelled graph; limits of edge-labelled graphs for edge information', '§2', 'defines'],
-        ['iso-iec-39075-2024', 'RDF and the property graph model as the two major graph data models', '| notes RDF is standardised by W3C; GQL addresses the property graph model'],
+        ['iso-iec-39075-2024', 'RDF and the property graph model as the two major graph data models', 'Introduction'],
       ],
     },
     {
@@ -753,7 +755,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Document store as a key-value variant whose value can be indexed and searched; JSON and XML as semi-structured', '| describes record types in §4.2.2 only'],
+        ['nist-sp-1500-1r2-2019', 'Document store as a key-value variant whose value can be indexed and searched; JSON and XML as semi-structured', '§4.2.2; §3.2.5'],
         ['cattell-2010', 'Document as nested values with per-document attribute names; document stores', '§1.3; §3', 'defines'],
         ['gessert-2017', 'A document store is a key-value store that restricts values to semi-structured formats such as JSON, so parts of a document can be fetched and queried, including by full-text search', '§2.1.2 Document stores', 'defines'],
       ],
@@ -784,9 +786,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Key-value structure: a record of a key and a value, retrieved through the key', '| described, not defined'],
+        ['nist-sp-1500-1r2-2019', 'Key-value structure: a record of a key and a value, retrieved through the key', '§4.2.2'],
         ['cattell-2010', 'Key-value stores hold values and an index on a programmer-defined key; no secondary indexes', '§1.3; §2', 'defines'],
-        ['decandia-2007', 'Query model: reads and writes of an item identified by a key; values as blobs; no relational schema', '| describes the Dynamo interface'],
+        ['decandia-2007', 'Query model: reads and writes of an item identified by a key; values as blobs; no relational schema', '§1; §2.1; §4.1'],
         ['gessert-2017', 'A key-value store consists of a set of key-value pairs with unique keys; it supports only get and put, and the value is transparent to the database', '§2.1.1 Key-value stores', 'defines'],
       ],
     },
@@ -873,7 +875,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'store'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '| not defined in §2; structured and unstructured only'],
+        ['nist-sp-1500-1r2-2019', 'Semi-structured data in XML or JSON with an overarching structure; either datatyping or navigation known', '§3.2.5; §3.3.1'],
         ['buneman-1997', 'Schema information contained within the data (self-describing); loose or absent schema; also called unstructured', 'Abstract; §1', 'defines'],
         ['abiteboul-1997', 'Semi-structured data is data that is neither raw nor strictly typed; its structure is irregular and implicit, and heterogeneous elements may be incomplete or differ in structure', '§1 Introduction; §2.2 Main aspects', 'defines'],
       ],
@@ -908,7 +910,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Unstructured data defined; neither datatyping nor navigation known; text, image, and video; limits of relational support', '§2', 'defines'],
-        ['buneman-1997', 'Semistructured data also called unstructured data', '| notes semistructured data is also called unstructured; no definition'],
+        ['buneman-1997', 'Semistructured data also called unstructured data', '§1'],
       ],
     },
     {

@@ -66,6 +66,8 @@ for (const d of DOMAIN_CONTENT) {
       const [id, supports = '', section = '', flag] = [...tuple];
       const sec = v.section ?? section;
       if (sec.length > 120) problems.push(`${e.id}|${id}: section over 120 characters`);
+      // A section names where the claim sits; reasons for a verdict belong in the sidecar, never here (F-0xx, S3).
+      if (/^\s*\||^\s*$|\b(?:does not define|no definition|uses the term|describes)\b/i.test(sec)) problems.push(`${e.id}|${id}: section '${sec}' is a note, not a section`);
       const nextFlag = v.flag === 'none' ? undefined : v.flag;
       const parts = [q(id), q(supports), q(sec), ...(nextFlag ? [q(nextFlag)] : [])];
       block = block.slice(0, at) + `[${parts.join(', ')}]` + block.slice(stop);

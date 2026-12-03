@@ -720,7 +720,7 @@ export const content: DomainContent = {
       sources: [
         ['sweeney-2002', 'Defines k-anonymity; generalised example table; attacks', 'Definition 3; §4.1 to §4.3', 'defines'],
         ['nist-sp-800-188-2023', 'Defines k-anonymity and l-diversity; reversibility in some instances', 'App. C', 'after:sweeney-2002'],
-        ['nist-sp-800-226-2025', 'Releases that are not differentially private cannot bound privacy risk', '| term not found in the text read'],
+        ['nist-sp-800-226-2025', 'Releases that are not differentially private cannot bound privacy risk', '§1.2'],
       ],
     },
     {

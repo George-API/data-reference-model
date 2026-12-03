@@ -147,7 +147,7 @@ export const content: DomainContent = {
         ['pipino-2002', 'Schema, column, and population completeness, each as a simple ratio', 'Functional forms: simple ratio', 'defines'],
         ['dama-uk-dqd-2013', 'Proportion of stored data against 100% complete; absence of blank values; related to validity and accuracy; school example', 'p. 8', 'defines'],
         ['gov-uk-dqf-2020', 'Completeness as the degree to which records are present; not to be confused with accuracy', 'Core data quality dimensions', 'after:dama-uk-dqd-2013'],
-        ['abedjan-2015', 'Explicit missing data as null or default values; disguised missing values', '| term not found in the manuscript'],
+        ['abedjan-2015', 'Explicit missing data as null or default values; disguised missing values', '§3.4'],
         ['iso25000-25012', 'Secondary: a third-party page quoting the ISO/IEC 25012 definition of completeness', 'Completeness', 'defines'],
       ],
     },
@@ -325,7 +325,7 @@ export const content: DomainContent = {
       sources: [
         ['pearson-2006', 'Names disguised missing data: unknown, inapplicable, or unspecified responses encoded as valid data values; lack of standard missing-data codes as a leading cause', 'Abstract', 'defines'],
         ['hua-pei-2007', 'Missing values that appear as potentially valid data values; formal definition of a disguised missing entry and disguise value; defaults and January 1 examples; effects on analysis; frequent disguise values', 'Abstract; §1; §2', 'defines'],
-        ['abedjan-2015', 'Disguised missing values from pre-populated form fields and placeholders such as 99999; detection by unbiased-sample heuristic', '| only a cited reference title'],
+        ['abedjan-2015', 'Disguised missing values from pre-populated form fields and placeholders such as 99999; detection by unbiased-sample heuristic', '§3.4'],
       ],
     },
 
@@ -381,7 +381,7 @@ export const content: DomainContent = {
         'Before a council uses its property register to bill a new charge, it assesses the address, owner, and floor-area fields. Address completeness is 99.6% against a target of 99.5%, but a sample checked on site shows floor area wrong in 7% of records against a 2% limit. The register is judged fit for sending letters but not yet for billing.',
       watchOut:
         'Fact: Ehrlinger and Wöß note that assessment and measurement are often used as synonyms, although the data quality literature distinguishes them. Fact: Pipino, Lee, and Wang find that objective measures and users’ perceptions can disagree, and treat the gap as something to investigate. Fact: the UK Government guidance notes that assessing the same data for different uses gives different results. Inference: an assessment is a snapshot; it says nothing about next month unless it is repeated. Opinion: report the result per use and per critical field, not as one score for the data set.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -395,9 +395,11 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['ehrlinger-woss-2022', 'Assessment extends measurement by evaluating the results and drawing a conclusion, after Sebastian-Coleman; often confused with measurement', '§2.1.2'],
-        ['cichy-rass-2019', 'The goal of data quality assessment as identifying erroneous data elements and measuring their impact, after Maydanchik', '§IV'],
+        ['cichy-rass-2019', 'The goal of data quality assessment as identifying erroneous data elements and measuring their impact, after Maydanchik', '§IV defines only the goal of assessment (after its ref. 65), not assessment itself; read via IEEE Xplore PDF'],
         ['pipino-2002', 'Subjective and objective assessments, and investigating where they disagree', 'Introduction; Assessments in practice'],
         ['gov-uk-dqf-guidance-2020', 'Steps from critical data and data quality rules to a baseline measurement, findings, improvement goals, and root causes; different uses give different results', 'Data quality action planning, steps 1 to 7'],
+        ['woodall-2013-hybrid', 'Defines a DQ assessment as a process for obtaining measurements of DQ to determine its current state, with measurements compared to reference values such as DQ requirements for fitness for purpose', '§2, first paragraph', 'after:caballero-2008-mmpro'],
+        ['foorthuis-2026', 'Defines a data quality assessment as an evaluation of data quality on the quality dimensions, with data quality as fitness for use', '§II.B Definitions and Concepts', 'defines'],
       ],
     },
     {
@@ -505,6 +507,7 @@ export const content: DomainContent = {
         ['taleb-2021', 'Quality monitoring as a continuous quality control process that closes the quality management loop', 'Quality monitoring', 'defines'],
         ['schelter-2018', 'Anomaly detection on the time series of data quality metrics; the three standard deviations example', 'Abstract; §3.1'],
         ['gov-uk-dqf-2020', 'Data subject to change should be regularly monitored to ensure it stays fit for purpose', 'The data lifecycle'],
+        ['ehrlinger-2021-dqmeerkat', 'Automated DQ monitoring is the calculation and storage of data quality measurements over time to ensure that the qualitative condition of the data remains stable', '§2 Related Work, first paragraph', 'after:ehrlinger-woss-2017'],
       ],
     },
     {
@@ -581,7 +584,7 @@ export const content: DomainContent = {
         ['ehrlinger-woss-2022', 'Cleansing as correcting erroneous data or data glitches, after Dasu and Johnson; automated cleansing can insert new errors', '§2.1.3'],
         ['gov-uk-dqf-guidance-2020', 'Cleansing rather than fixing root causes at maturity level 2 of a quoted model', 'Data maturity models and quality'],
         ['christen-2012-tkde', 'Data cleaning and data cleansing listed as names used for record linkage', '§1'],
-        ['winkler-2006', 'Record linkage also referred to as data cleaning', '| says record linkage is also called data cleaning; no definition of data cleansing'],
+        ['winkler-2006', 'Record linkage also referred to as data cleaning', 'Abstract; §2'],
         ['hellerstein-2008', 'Data cleaning as computational procedures that automatically or semi-automatically identify and, when possible, correct errors in large data sets', '§1 Introduction', 'defines'],
       ],
     },
@@ -615,8 +618,8 @@ export const content: DomainContent = {
       sources: [
         ['elmagarmid-2007', 'Data standardisation as standardising field values to a specific content format; parsing; part of data preparation before duplicate detection', '§2', 'defines'],
         ['rahm-do-2000', 'Standardisation as converting attribute values to a consistent and uniform format, among cleaning transformations', '§3.3 (Standardization bullet)', 'defines'],
-        ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '| describes name and address standardisation within record linkage'],
-        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '| unit-based standardisation mentioned, no definition'],
+        ['winkler-2006', 'Name and address standardisation as replacing various spellings with a single spelling', '§3.2'],
+        ['nist-sp-800-55v1-2024', 'The conversion of information into consistent representations and categorisations, there called normalization', '§3.1.5, Table 3; Appendix A'],
       ],
     },
     {
@@ -657,7 +660,7 @@ export const content: DomainContent = {
         ['elmagarmid-2007', 'Identifying different records that refer to one real-world entity; its names across communities; preparation before matching', '§1 (duplicate record detection)', 'defines'],
         ['getoor-2012', 'Entity resolution as extracting, matching, and resolving entity mentions; its other names', 'Abstract; §1', 'defines'],
         ['christen-2012-tkde', 'The record linkage process from cleaning and standardisation to indexing, comparison, classification, clerical review, and evaluation; linkage versus deduplication; names including data cleansing', 'Abstract; §1', 'defines'],
-        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', '| defines record linkage; entity resolution not used'],
+        ['winkler-2006', 'Record linkage to identify duplicates without unique identifiers; also called data cleaning and entity resolution', 'Abstract; §2'],
       ],
     },
     {
@@ -759,7 +762,7 @@ export const content: DomainContent = {
         ['van-der-loo-de-jonge-2021', 'Validation rules as logical restrictions on variables, records, or data sets that should be satisfied before data are used; the age, employment, and unemployed-share rule set; rules as reusable objects with metadata', 'Abstract (validation rules)', 'defines'],
         ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality rule as one of the specific conditions a data asset must meet to be fit for an intended purpose, defined in one dimension; target as the share that must pass', 'What data quality rules and issues are; Glossary', 'defines'],
         ['gov-uk-dqf-guidance-2020', 'Rules set out the quality requirements; they differ from business rules applied as validation or standardisation routines; they describe typical good quality with a target', 'Data quality action planning, step 2'],
-        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', '| proposes discovery of rules; no definition'],
+        ['chiang-miller-2008', 'Data quality rules are contextual; discovering conditional functional dependencies, including those that almost hold, with non-conformant records as potentially dirty', 'Abstract; §1'],
       ],
     },
 
@@ -793,7 +796,7 @@ export const content: DomainContent = {
       lifecycle: ['transform', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '| models data quality problems and their classes; no explicit definition'],
+        ['fuerber-hepp-2011', 'Defines a data quality problem as occurring when a data value or data instance does not meet the quality requirements; problem classes; affected instance, class, property, and time of identification', '§4.3; §4.4'],
         ['gov-uk-dq-issues-framework-2026', 'Glossary: a data quality issue as a problem with the fitness for purpose of a data asset, identified by its failure to hit a rule target; non-conforming data; targets from importance and impact; performance bands; priority; timescales in measurement cycles', 'What data quality rules and issues are; Set a data quality target; performance bands; issue priority; Glossary', 'defines'],
         ['taleb-2021', 'Data quality issues appear when quality requirements are not met on data values, after Fürber and Hepp; source, generation, and process levels', 'Data quality issues', 'defines'],
         ['gov-uk-dqf-guidance-2020', 'For checks that do not meet the data quality rules, a root cause analysis identifies how the errors arose', 'Data quality action planning, step 7'],

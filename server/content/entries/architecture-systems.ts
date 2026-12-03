@@ -286,7 +286,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'OLTP applications, their transactions, and their requirements; operational databases; analytical queries against them', '§1'],
-        ['stonebraker-2005', 'Row stores as write-optimised systems effective for OLTP-style applications', '| describes write-optimised row stores; no definition'],
+        ['stonebraker-2005', 'Row stores as write-optimised systems effective for OLTP-style applications', 'Abstract; §1'],
         ['hellerstein-2007', 'OLTP response time; separating warehouses from OLTP systems', '§4.6'],
       ],
     },
@@ -318,8 +318,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chaudhuri-dayal-1997', 'The decision-support workload: ad hoc complex queries over historical, consolidated data', '§1'],
-        ['stonebraker-2005', 'Read-optimised versus write-optimised systems; column storage for read-optimised systems', '| describes read-optimised systems; no definition'],
-        ['abadi-2013', 'Column-stores and analytic queries that scan and aggregate a few columns', '| mentions OLAP workloads only'],
+        ['stonebraker-2005', 'Read-optimised versus write-optimised systems; column storage for read-optimised systems', 'Abstract; §1'],
+        ['abadi-2013', 'Column-stores and analytic queries that scan and aggregate a few columns', 'Abstract; §1'],
       ],
     },
     {
@@ -420,6 +420,7 @@ export const content: DomainContent = {
         ['hellerstein-2007', 'Kinds of index: B+-tree, hash, R-tree, bitmap', '§4.5, §4.6.1'],
         ['nist-sp-1500-6r2-2019', 'Indexing so data elements are located without scanning the whole data set', '§4.2.3.2.3'],
         ['oneil-1996', 'B-tree maintenance cost at high insert rates', 'Abstract'],
+        ['croft-2015', 'Defines an index as a data structure that improves the speed of search', '§1.3 Search Engines, p. 6 of the authors\' edition', 'defines'],
       ],
     },
     {
@@ -510,7 +511,7 @@ export const content: DomainContent = {
       sources: [
         ['abadi-2013', 'Definition: each attribute stored in a separate file or region; reading only needed columns', 'Abstract; §1', 'defines'],
         ['hellerstein-2007', 'Efficiency for wide tables and few columns; compression; row position consistency problem', '§4.6.6'],
-        ['stonebraker-2005', 'Row versus column storage; write-optimised versus read-optimised; writeable store and tuple mover (shares authors with abadi-2013)', '| describes the C-Store design'],
+        ['stonebraker-2005', 'Row versus column storage; write-optimised versus read-optimised; writeable store and tuple mover (shares authors with abadi-2013)', 'Abstract; §1'],
         ['nist-sp-1500-6r2-2019', 'BigTable-style stores grouped under columnar storage', '§4.2.3.2.3.3'],
         ['copeland-khoshafian-1985', 'Describes the decomposed storage model, a transposed layout that stores each attribute separately as a binary relation of surrogate and value, in contrast to the row-wise layout', '§1 Introduction', 'defines'],
       ],
@@ -735,7 +736,7 @@ export const content: DomainContent = {
       sources: [
         ['hellerstein-2007', 'A query plan as a dataflow diagram through a graph of operators', '§4.3'],
         ['chaudhuri-1998', 'The physical operator tree, or execution plan; physical operators; edges as data flow', '§2', 'defines'],
-        ['graefe-1994', 'Dynamic query evaluation plans', '| uses dynamic query evaluation plans; no definition'],
+        ['graefe-1994', 'Dynamic query evaluation plans', 'Abstract'],
         ['jarke-koch-1984', 'An access plan is the sequence of operations that leads from stored relations to the result of a query, chosen as the cheapest', '§5 Access Plans', 'defines'],
       ],
     },
@@ -1000,9 +1001,9 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-sp-800-53r5-2020', 'Definition of failover', 'App. A Glossary', 'defines'],
-        ['nist-sp-800-34r1-2010', 'High availability with redundancy and failover; failover in functional exercises', '| only mentioned in tests and high availability'],
+        ['nist-sp-800-34r1-2010', 'High availability with redundancy and failover; failover in functional exercises', '§3.5.4; §5.1.6'],
         ['hellerstein-2007', 'Full database failover versus finer-grained redundancy', '§3.2'],
-        ['nist-sp-1500-1r2-2019', 'Switching to a replica and inconsistent results', '| term not found'],
+        ['nist-sp-1500-1r2-2019', 'Switching to a replica and inconsistent results', '§4.1.6'],
       ],
     },
 

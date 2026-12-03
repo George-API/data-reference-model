@@ -158,7 +158,7 @@ export const content: DomainContent = {
       sources: [
         ['goodfellow-2016', 'Defines regularisation as any modification to a learning algorithm intended to reduce its generalisation error but not its training error; strategies in ch. 7', '§5.2.2; ch. 7 introduction and contents (§7.1, §7.4, §7.8, §7.12)', 'defines'],
         ['bishop-2006', 'Regularisation as adding a penalty term to the error function to discourage large coefficients and control over-fitting', '§1.1', 'defines'],
-        ['murphy-2022', 'Regularisation as adding a complexity penalty to the empirical risk, weighted by a regularisation parameter', '| describes regularisation as a penalty or prior; no matching definition'],
+        ['murphy-2022', 'Regularisation as adding a complexity penalty to the empirical risk, weighted by a regularisation parameter', '§4.5'],
       ],
     },
 
@@ -311,7 +311,7 @@ export const content: DomainContent = {
       sources: [
         ['pang-2021', 'Defines anomaly detection, a.k.a. outlier or novelty detection, as detecting instances that significantly deviate from the majority; rarity and class imbalance; unsupervised focus', '§1; §2.1; §2.2; §5.1', 'defines'],
         ['goodfellow-2016', 'Anomaly detection as a task that flags some events or objects as unusual or atypical; credit card fraud example', '§5.1.1', 'defines'],
-        ['murphy-2022', 'Novelty detection used for recognising inputs from a class not seen in training', '| term not defined'],
+        ['murphy-2022', 'Novelty detection used for recognising inputs from a class not seen in training', 'ch. 16, p. 551'],
         ['iso-iec-23053-2022', 'Anomaly detection as a machine learning task (heading read in the preview contents)', 'Contents, §6.2.5'],
       ],
     },
@@ -345,7 +345,7 @@ export const content: DomainContent = {
       sources: [
         ['goodfellow-2016', 'Word embeddings place words in a lower-dimensional feature space where semantically related words are close; one-hot vectors are all equally distant', '§12.4.2; §15.1.1'],
         ['mikolov-2013', 'Architectures for computing continuous vector representations of words; quality measured on word similarity', 'Abstract; §1'],
-        ['karpukhin-2020', 'Dense embeddings of questions and passages learned by a dual encoder; paraphrases mapped to nearby vectors', '| uses dense representations; no definition'],
+        ['karpukhin-2020', 'Dense embeddings of questions and passages learned by a dual encoder; paraphrases mapped to nearby vectors', 'Abstract; §1'],
         ['jurafsky-martin-2026', 'Embeddings are vector representations of words learned from distributions in text: short, dense vectors; similar meanings lie nearby in the space', '§5 intro; §5.2; §5.5', 'defines'],
         ['murphy-2022', 'Word embeddings map each sparse one-hot vector to a lower-dimensional dense vector learned so that semantically similar words are placed close by', '§1.5.4.3', 'defines'],
       ],
@@ -888,7 +888,7 @@ export const content: DomainContent = {
       sources: [
         ['manning-2008', 'BM25 weighting (Okapi weighting): a probabilistic model sensitive to term frequency and document length; k1 and b; tf-idf weighting', '§11.4.3; §6.2.2', 'defines'],
         ['croft-2015', 'BM25 extends the binary independence model with document and query term weights; k1 typical value 1.2; TREC performance', '§7.2.2', 'defines'],
-        ['karpukhin-2020', 'TF-IDF and BM25 as sparse keyword-matching methods; a dense retriever outperforming BM25', '| uses BM25 as a baseline'],
+        ['karpukhin-2020', 'TF-IDF and BM25 as sparse keyword-matching methods; a dense retriever outperforming BM25', 'Abstract; §1'],
       ],
     },
     {
@@ -919,7 +919,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['zhao-2022', 'Dense retrieval: representations of queries and texts in a latent space, matched over dense vectors (embeddings); bi-encoders and cross-encoders; ANN search', 'Abstract; §4.2.3', 'defines'],
-        ['karpukhin-2020', 'Retrieval using dense representations alone, learned by a dual encoder; 9% to 19% better top-20 accuracy than BM25; complementary to sparse', '| proposes and evaluates dense retrieval; no definition of the concept'],
+        ['karpukhin-2020', 'Retrieval using dense representations alone, learned by a dual encoder; 9% to 19% better top-20 accuracy than BM25; complementary to sparse', 'Abstract; §1'],
         ['lin-2021-representational', 'Dense retrieval: learned encoders map queries and documents to dense fixed-width vectors; inner products between query and relevant documents are maximised', '§1', 'defines'],
       ],
     },

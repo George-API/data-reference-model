@@ -65,8 +65,8 @@ export const content: DomainContent = {
       lifecycle: ['acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['vassiliadis-simitsis-2009', 'The extraction step is usually also called change data capture; only changed data extracted; snapshot, trigger, and log methods; trigger overhead', '| names the extraction step \'change data capture\' and describes snapshot comparison; no definition'],
-        ['andreakis-2020-dblog', 'Capturing changed rows from the transaction log and delivering them downstream; full-state capture needed; low and high watermarks', '| presents a CDC framework; no definition of the concept'],
+        ['vassiliadis-simitsis-2009', 'The extraction step is usually also called change data capture; only changed data extracted; snapshot, trigger, and log methods; trigger overhead', 'Definition; Scientific fundamentals, Part II'],
+        ['andreakis-2020-dblog', 'Capturing changed rows from the transaction log and delivering them downstream; full-state capture needed; low and high watermarks', 'Abstract; §1; §3'],
         ['vassiliadis-2009', 'Snapshot difference as an extraction method; the delta relation loaded incrementally', 'Individual operators and tasks: data extraction tasks; data loading tasks'],
       ],
     },
@@ -158,7 +158,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['kreps-2013', 'A log as an append-only, totally ordered sequence of records ordered by time, with sequential entry numbers', 'Part One: What Is a Log?', 'defines'],
-        ['kleppmann-2019-olep', 'Durable, append-only, sequentially read, fault-tolerant, partitioned log; per-partition order; at-least-once subscribers; retention and compaction', '| describes the log pattern without defining the term'],
+        ['kleppmann-2019-olep', 'Durable, append-only, sequentially read, fault-tolerant, partitioned log; per-partition order; at-least-once subscribers; retention and compaction', 'Building upon event logs'],
       ],
     },
 
@@ -229,7 +229,7 @@ export const content: DomainContent = {
       sources: [
         ['lenzerini-2002', 'Defines it as combining data residing at different sources and providing a unified view; global schema, sources, and mapping; inconsistent sources', 'Abstract; §1', 'defines'],
         ['halevy-2006', 'Querying across multiple autonomous, heterogeneous sources through a mediated schema; mappings as a bottleneck; products', '§1', 'defines'],
-        ['vassiliadis-simitsis-2009', 'ETL as a typical integration problem combined with data cleaning', '| ETL mentioned as a data-integration task'],
+        ['vassiliadis-simitsis-2009', 'ETL as a typical integration problem combined with data cleaning', 'Historical background'],
       ],
     },
     {
@@ -260,7 +260,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['lenzerini-2002', 'The mapping as a set of assertions between source and global queries; GAV and LAV and their trade-offs', '§2', 'defines'],
-        ['halevy-2006', 'Mappings as semantic relationships between mediated and source schemas; semi-automatic schema mapping, AI-complete', '| describes semantic mappings between sources and a mediated schema; no definition'],
+        ['halevy-2006', 'Mappings as semantic relationships between mediated and source schemas; semi-automatic schema mapping, AI-complete', '§2; §3.1'],
         ['arenas-2010-composition', 'Defines a schema mapping as a specification that describes how data from a source schema is to be mapped to a target schema', '§1', 'defines'],
       ],
     },
@@ -359,7 +359,8 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'The batch to streaming continuum by latency; batch suits strategic decisions; lines between categories not solid; batch frameworks mature, a general programming model, distributed', '§4.2.3.3; §4.2.3.3.1'],
         ['carbone-2015', 'Processing finite data sets, often referred to as batch processing; a bounded data set as a special case of an unbounded stream', '§1; §5'],
-        ['akidau-2015', 'Batch and streaming as engine terms; unbounded data processed by repeated batch runs; batch output correct only if input complete', '| prefers bounded/unbounded and declines to define batch or streaming'],
+        ['akidau-2015', 'Batch and streaming as engine terms; unbounded data processed by repeated batch runs; batch output correct only if input complete', '§1.1; §2.3 (note 10)'],
+        ['ieee-sevocab', 'Defines batch as a system or mode of operation in which inputs are collected and processed all at one time, rather than as they arrive, and a job, once started, proceeds to completion without additional input', 'term \'batch\', sense (1), ISO/IEC/IEEE 24765:2017; accessed 2026-12-03', 'defines'],
       ],
     },
     {
@@ -391,7 +392,7 @@ export const content: DomainContent = {
         ['nist-sp-1500-6r2-2019', 'Streaming frameworks process data as fast or faster than they arrive to reduce latency; CEP; events; ordering, state, and partitioning', '§4.2.3.3.2; §4.2.3.3.2.1'],
         ['carbone-2015', 'Data-stream processing as a unifying model; continuous sources; durable, replayable queues', '§1'],
         ['zaharia-2013', 'Continuous operator model and its recovery; a stream as a series of deterministic batch computations on small intervals', '§1; §2; §3'],
-        ['akidau-2015', 'Streaming systems can process bounded data', '| same'],
+        ['akidau-2015', 'Streaming systems can process bounded data', '§1.1'],
         ['babcock-2002', 'Data stream model: elements arrive online; continuous queries are evaluated continuously as streams arrive, answers reflecting the data seen so far', '§2; §2.1', 'defines'],
         ['cugola-2012', 'The data stream processing model: processing streams of data from different sources to produce streams of new data; standing queries run continuously', '§1; §2.2.2', 'defines'],
         ['fragkoulis-2023', 'A streaming query ingests events and produces results continuously, in one or a limited number of passes', '§2.1', 'defines'],
@@ -517,7 +518,7 @@ export const content: DomainContent = {
       sources: [
         ['akidau-2015', 'A lower bound, often heuristic, on event times processed; too fast and too slow; late data', '§1.3', 'defines'],
         ['carbone-2015', 'Low watermarks as events marking progress; propagation from sources; minimum of several inputs', '§4.1', 'defines'],
-        ['andreakis-2020-dblog', 'Low and high watermarks as log positions in a change data capture method', '| its watermarks are markers in the log, a different concept'],
+        ['andreakis-2020-dblog', 'Low and high watermarks as log positions in a change data capture method', '§3'],
       ],
     },
     {
@@ -548,7 +549,7 @@ export const content: DomainContent = {
       sources: [
         ['nist-sp-1500-6r2-2019', 'At-most-once, at-least-once, and exactly-once classes; unique keys; per-partition enforcement; only within the framework', '§4.2.3.3.2.1'],
         ['carbone-2015', 'Exactly-once processing through checkpointing; persistent, replayable sources assumed', '§3.3'],
-        ['kleppmann-2019-olep', 'Exactly-once as an effect; at-least-once when writing to external storage', '| explains exactly-once semantics only'],
+        ['kleppmann-2019-olep', 'Exactly-once as an effect; at-least-once when writing to external storage', 'Building upon event logs (Aside: exactly-once semantics)'],
         ['oasis-mqtt-5-2019', 'Defines three delivery levels for a published message: QoS 0 at most once, QoS 1 at least once, QoS 2 exactly once (neither loss nor duplication), with the sender and receiver actions that provide each', '§4.3 Quality of Service levels and protocol flows', 'defines'],
         ['fragkoulis-2023', 'Defines at-most-once, at-least-once (duplicates after recovery), and exactly-once processing semantics, on state and on output', '§5.1 Processing semantics', 'defines'],
       ],
@@ -584,7 +585,7 @@ export const content: DomainContent = {
       sources: [
         ['beyer-2018-srw', 'Multiple stages, each a separate process with dependencies; reprocessing after failure; freshness and correctness targets', 'ch. 13, Pipeline Applications; Pipeline Best Practices', 'defines'],
         ['foidl-2023', 'A directed acyclic graph of processing nodes from sources to sinks; software that moves data from sources to destinations; components; workflow management', '§2.1', 'defines'],
-        ['vassiliadis-simitsis-2009', 'An ETL process as a directed acyclic graph of activities and record sets', '| ETL workflow as a graph, not a general data pipeline definition'],
+        ['vassiliadis-simitsis-2009', 'An ETL process as a directed acyclic graph of activities and record sets', 'Scientific fundamentals, Part I'],
       ],
     },
     {
@@ -642,7 +643,7 @@ export const content: DomainContent = {
       sources: [
         ['beyer-2018-srw', 'Checkpointing lets long-running processes periodically save partial state to resume later', 'ch. 13, Checkpointing', 'defines'],
         ['carbone-2015', 'Consistent snapshots of operator state and input positions at regular intervals; recovery from the last snapshot', '§3.3'],
-        ['kleppmann-2019-olep', 'Subscribers checkpoint the latest processed position and resume from it; at-least-once processing', '| describes subscriber checkpoints of the log position'],
+        ['kleppmann-2019-olep', 'Subscribers checkpoint the latest processed position and resume from it; at-least-once processing', 'Building upon event logs'],
         ['zaharia-2013', 'Upstream backup since a checkpoint; recomputation of lost state from lineage', '§2; §3'],
         ['nist-sp-1500-6r2-2019', 'State management by persistence; the latency trade-off', '§4.2.3.3.2.2'],
         ['elnozahy-2002', 'Processes achieve fault tolerance by periodically saving recovery information on stable storage during failure-free execution and restarting from the saved state after a failure; checkpoint-based protocols rely on checkpointing alone', '§1 Introduction; §3 Checkpoint-based rollback recovery', 'defines'],

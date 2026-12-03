@@ -32,7 +32,7 @@ export const content: DomainContent = {
         ['nist-pf-1-0-2020', 'Metadata as information describing the characteristics of data; structural and descriptive metadata', 'Appendix B, Glossary: Metadata', 'defines'],
         ['nist-sp-1500-1r2-2019', 'Metadata as data that annotate other data; metadata to be tracked and managed as data', '§2 (definition list)', 'defines'],
         ['niso-um-2017', 'Descriptive, administrative, and structural metadata; the metadata and data distinction is one of semantics', 'Metadata in Everyday Life; Types of Metadata', 'defines'],
-        ['getty-intrometadata-2016', 'Administrative, descriptive, preservation, technical, and use metadata', '| chapter text read gives no definition of metadata in the part reached'],
+        ['getty-intrometadata-2016', 'Administrative, descriptive, preservation, technical, and use metadata', 'Gilliland, Setting the Stage, Table 2'],
         ['van-gils-2023', 'Business, technical, and operational metadata', 'ch. 16, abstract', 'defines'],
       ],
     },
@@ -63,7 +63,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'acquire'],
       reviewed: '2026-11-25',
       sources: [
-        ['niso-z39-19-2005', 'Metadata element sets as collections of predefined properties; schemas add rules for syntax, form, structure, and encoding', '| §5.5 describes metadata schemas for vocabularies; no definition'],
+        ['niso-z39-19-2005', 'Metadata element sets as collections of predefined properties; schemas add rules for syntax, form, structure, and encoding', '§5.5'],
         ['getty-intrometadata-2016', 'Schema, also called scheme: organisation, structure, and encoding rules for a community', 'Glossary: schema', 'defines'],
         ['niso-um-2017', 'XML metadata vocabularies are known as schemas, element sets, or formats', '§Standardizing Metadata'],
         ['chan-zeng-2006', 'A metadata schema consists of a set of elements designed for a specific purpose, with semantics (meanings) and content rules', '§2.1 Metadata Schema', 'defines'],
@@ -158,8 +158,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['doi-foundation-2026', 'A long-lasting reference to an object or to information about it; persistence is a function of organisations', 'What is a DOI?', 'defines'],
-        ['wilkinson-2016', 'Principle F1: a globally unique and persistent identifier; A2: metadata accessible when data are not', '| principle F1 uses the term; no definition'],
-        ['w3c-dcat-3-2024', 'DCAT relies on persistent HTTP IRIs; DOIs and ORCIDs as dereferenceable identifiers', '| mentions DOIs only'],
+        ['wilkinson-2016', 'Principle F1: a globally unique and persistent identifier; A2: metadata accessible when data are not', 'Box 2'],
+        ['w3c-dcat-3-2024', 'DCAT relies on persistent HTTP IRIs; DOIs and ORCIDs as dereferenceable identifiers', '§8'],
         ['openaire-pid-2017', 'A persistent identifier is a long-lasting reference to a resource', 'Page opening', 'defines'],
       ],
     },
@@ -193,7 +193,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['getty-intrometadata-2016', 'Crosswalk, also called field mapping; metadata mapping as identification of equivalent elements', 'Glossary: crosswalk; metadata mapping', 'defines'],
-        ['niso-z39-19-2005', 'Mapping as a set of correspondences between categories, schema element names, or controlled terms', '| mapping defined for vocabularies, not metadata schema crosswalk'],
+        ['niso-z39-19-2005', 'Mapping as a set of correspondences between categories, schema element names, or controlled terms', 'Glossary: mapping'],
         ['chan-zeng-2006', 'A crosswalk is a mapping of the elements, semantics, and syntax from one metadata scheme to another, usually a chart or table', '§4.3 Crosswalks', 'defines'],
       ],
     },
@@ -318,7 +318,7 @@ export const content: DomainContent = {
         ['w3c-owl2-2012', 'Ontologies as formalised vocabularies of terms shared by a community, defining terms by their relationships', '§1 Introduction', 'defines'],
         ['gruber-1993', 'An ontology is an explicit specification of a conceptualisation', '§1', 'defines'],
         ['getty-intrometadata-2016', 'Formal, machine-readable specification of a conceptual model; uses controlled vocabularies', 'Glossary: ontology', 'defines'],
-        ['uk-gdac-glossary-2020', 'Ontology listed as commonly confused with taxonomy', '| only listed as a confusable term'],
+        ['uk-gdac-glossary-2020', 'Ontology listed as commonly confused with taxonomy', 'Taxonomy: common misunderstandings'],
       ],
     },
     {
@@ -727,7 +727,7 @@ export const content: DomainContent = {
       sources: [
         ['gualo-2023', 'ISO/IEC 25024 definition of master data; parties, places, things; features against transaction data', '§2.1', 'after:iso-iec-25024-2015'],
         ['ieee-sevocab', 'ISO/IEC 25024:2015 definition under "primary data"; "master data" deprecated', 'primary data (ISO/IEC 25024:2015, 4.25), read in SEVOCAB 2026-12-03', 'after:iso-iec-25024-2015'],
-        ['smith-mckeen-2008', 'Core data entities such as customer and product; inconsistent definitions, formats, and values', '| abstract does not define master data'],
+        ['smith-mckeen-2008', 'Core data entities such as customer and product; inconsistent definitions, formats, and values', 'Abstract'],
       ],
     },
     {
@@ -912,7 +912,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['niso-z39-19-2005', 'Indexing as selecting controlled vocabulary terms to represent a content object; terms need not occur in it', '§4.1', 'defines'],
-        ['getty-intrometadata-2016', 'Automatic indexing by algorithms that analyse text or other content', '| only automatic indexing defined, as text analysis by algorithms'],
+        ['getty-intrometadata-2016', 'Automatic indexing by algorithms that analyse text or other content', 'Glossary: automatic indexing'],
       ],
     },
     {
@@ -1067,7 +1067,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['chapman-2020', 'Dataset search matches a data need against a collection of datasets and returns datasets; basic and constructive search; keyword search over metadata and its limits', 'Abstract; §1', 'defines'],
-        ['bogatu-2020', 'Dataset discovery as finding the datasets in a lake most related to a target table, by unionability and joinability; little metadata assumed', '| frames discovery as finding datasets related to a target table; no definition'],
+        ['bogatu-2020', 'Dataset discovery as finding the datasets in a lake most related to a target table, by unionability and joinability; little metadata assumed', 'Abstract; §I; §III'],
       ],
     },
   ],

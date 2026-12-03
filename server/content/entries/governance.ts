@@ -33,7 +33,7 @@ export const content: DomainContent = {
       sources: [
         ['iso-iec-38505-1-2017', 'Defines the governance of data as a subset or domain of the governance of IT; governance distinct from management; evaluating, directing, and monitoring the use of data; structure of principles, model, and aspects', 'cl. 1', 'defines'],
         ['iso-iec-38500-2015', 'Principles, definitions, and a model for governing bodies evaluating, directing, and monitoring IT; governance distinct from management', 'cl. 1'],
-        ['iso-37301-2021', 'Defines governing body', '| 3.21 defines governing body only'],
+        ['iso-37301-2021', 'Defines governing body', '3.21'],
         ['nist-csrc-glossary', 'Data governance as a set of processes that ensures data assets are formally managed (CNSSI 4009-2022, from NSA/CSS Policy 11-1)', 'Term: data governance'],
       ],
     },
@@ -64,8 +64,9 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-38507-2022', 'Guidance for the governing body to enable and govern the use of AI for its effective, efficient, and acceptable use; governance done by humans; use of AI defined broadly', 'cl. 1; Introduction'],
-        ['nist-ai-100-1-2023', 'The Govern function: policies, accountability structures, and roles for human-AI configurations and oversight; the framework alone does not create accountability or culture', '| describes governance actors and GOVERN function; no definition'],
-        ['mantymaki-2022', 'Defines AI governance at the organisation level as a system of rules, practices, processes, and tools ensuring the organisation\'s use of AI aligns with its strategy, objectives, values, legal requirements, and ethical principles', '§ Defining organizational AI governance (proposed definition)', 'defines'],
+        ['nist-ai-100-1-2023', 'The Govern function: policies, accountability structures, and roles for human-AI configurations and oversight; the framework alone does not create accountability or culture', '§1.2.4; §5.1 (GOVERN 1.2, 2, 3.2)'],
+        ['mantymaki-2022', 'Defines AI governance at the organisation level as a system of rules, practices, processes, and tools ensuring the organisation\'s use of AI aligns with its strategy, objectives, values, legal requirements, and ethical principles', '§ Defining organizational AI governance; says the definition draws on Schneider et al. [12]', 'after:schneider-2022'],
+        ['schneider-2022', 'Proposes a definition of AI governance for business as the structure of rules, practices, and processes used to ensure that the organisation\'s AI technology sustains and extends its strategies and objectives', '§ AI governance definition', 'defines'],
       ],
     },
     {
@@ -133,8 +134,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-200-2006', 'Defines information owner: authority for specified information and responsibility for its controls', 'App. A, INFORMATION OWNER', 'defines'],
-        ['dehghani-2020', 'Domain-oriented decentralised data ownership as the first principle of data mesh', '| domain ownership principle, not a definition of data ownership'],
+        ['fips-200-2006', 'Defines information owner: authority for specified information and responsibility for its controls', 'App. A, INFORMATION OWNER', 'after:cnssi-4009-2022'],
+        ['dehghani-2020', 'Domain-oriented decentralised data ownership as the first principle of data mesh', 'Domain Ownership'],
       ],
     },
     {
@@ -167,8 +168,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward', 'defines'],
-        ['peng-2018', 'Stewards as domain experts who continuously improve data assets produced by others; stewardship treated as a subset of data management', '| frames stewardship as a subset of data management; no definition found'],
+        ['nist-csrc-glossary', 'Data steward: legally accountable within an assigned subject area for guidelines, names, definitions, integrity rules, domain values, and quality (CNSSI 4009-2022, from the IC Data Management Lexicon)', 'Term: data steward', 'after:cnssi-4009-2022'],
+        ['peng-2018', 'Stewards as domain experts who continuously improve data assets produced by others; stewardship treated as a subset of data management', '§1; §3.2'],
         ['iso-iec-27559-2022', 'Defines custodian as having custody, control, or possession of electronically stored information', '3.1'],
         ['fips-200-2006', 'Authority and responsibility for controls sit with the information owner', 'App. A, Terms and definitions'],
       ],
@@ -203,7 +204,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-800-188-2023', 'Defines data use agreement; the data use agreement model and its typical terms', '| mentions data-sharing agreements and DUAs; no glossary definition'],
+        ['nist-sp-800-188-2023', 'Defines data use agreement; the data use agreement model and its typical terms', 'App. C, Glossary; §3.4'],
+        ['ico-data-sharing-code-2021', 'Glossary: data sharing agreements or protocols, known by different names, set out the arrangements and a common set of rules to be adopted by the organisations involved in data sharing; an information sharing agreement is another name for one', 'Glossary; Data sharing agreements', 'defines'],
       ],
     },
     {
@@ -233,9 +235,9 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['odcs-v3-2', 'Defines a data contract as the agreement between a data producer and consumers; its sections', 'README, What is a Data Contract?', 'defines'],
+        ['odcs-v3-2', 'Defines a data contract as the agreement between a data producer and consumers; its sections', 'README, What is a Data Contract?', 'after:datacontract-spec'],
         ['datacontract-spec', 'Defines a data contract by structure, format, semantics, quality, and terms of use; deprecation in favour of ODCS', 'Home page', 'defines'],
-        ['goedegebuure-2024', 'Data contracts used to represent the interface of a data product', '§3.1', 'defines'],
+        ['goedegebuure-2024', 'Data contracts used to represent the interface of a data product', '§3.1'],
       ],
     },
     {
@@ -265,8 +267,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['dehghani-2020', 'The four principles; data product as architectural quantum; federated computational governance; data product owner', 'Core principles', 'defines'],
-        ['goedegebuure-2024', 'Data mesh as a domain-oriented decentralised architecture for analytical data at scale; lack of academic definitions; differing views of a data product', 'Abstract; §3.1', 'defines'],
+        ['dehghani-2020', 'The four principles; data product as architectural quantum; federated computational governance; data product owner', 'Logical architecture; Data as a product; Federated computational governance'],
+        ['goedegebuure-2024', 'Data mesh as a domain-oriented decentralised architecture for analytical data at scale; lack of academic definitions; differing views of a data product', 'Abstract; §3; §3.1', 'defines'],
       ],
     },
 
@@ -297,8 +299,8 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'The seven characteristics of trustworthy AI; balancing them for the context of use; trade-offs', '§3', 'defines'],
-        ['nist-sp-1270-2022', 'Characteristics needed to cultivate trust in AI systems, including that harmful biases are mitigated or controlled', '| uses the term; characteristics are defined in AI 100-1'],
+        ['nist-ai-100-1-2023', 'The seven characteristics of trustworthy AI; balancing them for the context of use; trade-offs', '§3'],
+        ['nist-sp-1270-2022', 'Characteristics needed to cultivate trust in AI systems, including that harmful biases are mitigated or controlled', '§1'],
       ],
     },
     {
@@ -327,7 +329,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'Fairness in AI as concerns for equality and equity, addressing harmful bias and discrimination; cultural differences; mitigated bias not necessarily fair', '§3.7', 'defines'],
+        ['nist-ai-100-1-2023', 'Fairness in AI as concerns for equality and equity, addressing harmful bias and discrimination; cultural differences; mitigated bias not necessarily fair', '§3.7'],
       ],
     },
     {
@@ -356,7 +358,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-sp-1270-2022', 'Systemic, statistical and computational, and human biases; statistical bias as systematic distortion; proxies; zero risk not achievable', '§2.1.2', 'defines'],
+        ['nist-sp-1270-2022', 'Systemic, statistical and computational, and human biases; statistical bias as systematic distortion; proxies; zero risk not achievable', 'Executive Summary; §2.1.1; §2.1.2; §3.1.1'],
         ['nist-ai-100-1-2023', 'Three major categories of AI bias, each possible without discriminatory intent', '§3.7'],
       ],
     },
@@ -415,7 +417,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['iso-iec-42001-2023', 'Defines AI system impact assessment; separate clauses for impact assessment in planning and operation', '3.24; Contents (6.1.4, 8.4)', 'defines'],
-        ['nist-ai-100-1-2023', 'Impact assessment approaches help understand potential impacts or harms in context', '| mentions impact assessment approaches only'],
+        ['nist-ai-100-1-2023', 'Impact assessment approaches help understand potential impacts or harms in context', '§1.2.1'],
       ],
     },
 
@@ -445,8 +447,8 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
       sources: [
-        ['nist-ai-100-1-2023', 'Risk management as coordinated activities to direct and control an organisation with regard to risk (quoting ISO 31000:2018); risk as probability and magnitude; four functions; integration with enterprise risk', '| quotes ISO 31000 definition of risk management, not AI risk management'],
-        ['iso-iec-23894-2023', 'Guidance on managing risk specifically related to AI; principles, framework, and processes mirroring ISO 31000', 'Introduction; cl. 1; cl. 4'],
+        ['nist-ai-100-1-2023', 'Risk management as coordinated activities to direct and control an organisation with regard to risk (quoting ISO 31000:2018); risk as probability and magnitude; four functions; integration with enterprise risk', '§1.1; §1.2.1; §1.2.4; §5'],
+        ['iso-iec-23894-2023', 'Guidance on managing risk specifically related to AI; principles, framework, and processes mirroring ISO 31000', 'cl. 3 adopts ISO 31000, ISO/IEC 22989, Guide 73 terms; no own term (iTeh preview read)'],
       ],
     },
     {
@@ -475,8 +477,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-iec-42001-2023', 'Defines control <risk> after ISO 31000:2018 3.8; notes; statement of applicability', '3.21; 3.26', 'defines'],
-        ['nist-sp-800-188-2023', 'Control as a measure that is modifying risk (ISO/IEC 27000:2014)', 'App. C Glossary', 'defines'],
+        ['iso-iec-42001-2023', 'Defines control <risk> after ISO 31000:2018 3.8; notes; statement of applicability', '3.21; 3.26', 'after:iso-31000-2018'],
+        ['nist-sp-800-188-2023', 'Control as a measure that is modifying risk (ISO/IEC 27000:2014)', 'App. C Glossary', 'after:iso-iec-27000-2014'],
       ],
     },
     {
@@ -504,7 +506,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-37301-2021', 'Defines management system and its elements; harmonised structure', '3.4', 'defines'],
+        ['iso-37301-2021', 'Defines management system and its elements; harmonised structure', '3.4; Foreword', 'defines'],
         ['iso-iec-42001-2023', 'The same definition; harmonised structure; adopting an AI management system as a strategic decision', '3.4; Introduction', 'defines'],
         ['iso-15489-1-2016', 'The management system for records of the ISO 30300 series', 'Introduction'],
       ],
@@ -534,7 +536,7 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-37301-2021', 'Defines compliance obligations, compliance, noncompliance, compliance risk; nonconformity not necessarily noncompliance; compliance as an ongoing process', '3.25', 'defines'],
+        ['iso-37301-2021', 'Defines compliance obligations, compliance, noncompliance, compliance risk; nonconformity not necessarily noncompliance; compliance as an ongoing process', '3.16; 3.24 to 3.27; Introduction', 'defines'],
       ],
     },
     {
@@ -562,7 +564,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['eu-ai-act-2024', 'Defines conformity assessment for high-risk AI systems; human oversight requirement', 'Art. 3(20)', 'defines'],
+        ['eu-ai-act-2024', 'Defines conformity assessment for high-risk AI systems; human oversight requirement', 'Art. 3(20); Art. 14(1) to (2)', 'defines'],
         ['iso-iec-42001-2023', 'Conformity as fulfilment of a requirement', '3.15'],
       ],
     },
@@ -836,8 +838,9 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['roglinger-2012', 'Maturity models as a sequence of levels forming an anticipated, desired, or logical path from an initial state to maturity; stages-of-growth models; purposes of use; criticism; maturity seldom defined', '§1', 'defines'],
-        ['mettler-2011', 'Maturity assessment models combine state descriptions (levels) with key practices; process, object, and people maturity; lack a clear definition; not maturity grids', '| discusses design of maturity assessment models; no definition found in the text read'],
+        ['mettler-2011', 'Maturity assessment models combine state descriptions (levels) with key practices; process, object, and people maturity; lack a clear definition; not maturity grids', '§2.1; §3.1'],
         ['becker-2009', 'A maturity model consists of a sequence of maturity levels for a class of objects and represents an anticipated, desired, or typical evolution path shaped as discrete stages; it serves as the scale for appraising position on the path', '§1 The importance of maturity models for IT management', 'defines'],
+        ['kohlegger-2009', 'Defines a maturity model, from a content analysis of 16 models, as a conceptual representation of phases of increasing capability of a maturing element, used to assess its advances in defined focus areas; phases are in sequential order and may be descriptive or normative', '§4 Implications for maturity modelling', 'defines'],
       ],
     },
     {
