@@ -52,3 +52,10 @@ The Phase 0 placeholder entries, link, source, and path are retired (`RETIRED_EN
 Journey checks still loosened, because entry references are not minted yet (they are issued after independent review). Each is marked `LOOSENED until minting` in `scripts/e2e.mjs`:
 - Rows and cards show the permanent reference (`AB.CD-01`) rather than the record code, and `ENT-001` leads to a row showing it.
 - The citation names the reference rather than the slug.
+
+## Licence
+
+- **Code:** MIT ([LICENSE](LICENSE)).
+- **Content** (entries, sources, model documentation, and the published data): CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)). Cite the entry and version, for example "Data Reference Model v1.0, DQ.DM-01".
+
+Security issues: see [SECURITY.md](SECURITY.md).
