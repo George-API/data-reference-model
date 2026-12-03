@@ -140,7 +140,7 @@ export function getModel(db: DB): ModelGraph {
     entries: (
       db
         .prepare(
-          `SELECT id, code, title, type, domain_id AS domainId, subdomain_id AS subdomainId, lifecycle, authority, definition, roles, foundation
+          `SELECT id, code, title, type, domain_id AS domainId, subdomain_id AS subdomainId, lifecycle, authority, definition, roles, foundation, reviewed, status
              FROM assets WHERE ${live} ORDER BY lower(title)`,
         )
         .all() as Array<Omit<ModelGraph['entries'][number], 'lifecycle' | 'roles' | 'foundation'> & { lifecycle: string; roles: string; foundation: number }>

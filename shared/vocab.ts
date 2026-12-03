@@ -270,7 +270,9 @@ export interface IntegrityReport {
 
 export interface ModelGraph {
   counts: Record<'domains' | 'entries' | 'aliases' | 'relations' | 'sources' | 'citations' | 'saved' | 'paths' | 'subdomains' | 'pathSteps' | 'recent', number>;
-  entries: Array<{ id: string; code: string; title: string; type: AssetType; domainId: string; subdomainId: string | null; lifecycle: LifecycleStage[]; authority: Authority; definition: string; roles: RoleTag[]; foundation: boolean }>;
+  entries: Array<{ id: string; code: string; title: string; type: AssetType; domainId: string; subdomainId: string | null; lifecycle: LifecycleStage[]; authority: Authority; definition: string; roles: RoleTag[]; foundation: boolean;
+    /** ISO date an independent verifier last passed the entry, or null. */ reviewed: string | null;
+    /** draft: held from release (STANDARD §7); published: offered for verification and minting. */ status: AssetStatus }>;
   subdomains: Subdomain[];
   relations: Array<{ id: string; code: string; fromId: string; toId: string; type: RelationType; note: string }>;
 }

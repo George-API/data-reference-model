@@ -1,5 +1,5 @@
 import { useQuery } from '../lib/api.ts';
-import { ErrorNotice, PageHead, Skeleton } from '../components/ui.tsx';
+import { ErrorNotice, Link, PageHead, Skeleton } from '../components/ui.tsx';
 import { HIERARCHY, MAPPING_SOURCES, MATCH_TYPES, type MappingSource, type MatchType } from '../../shared/framework.ts';
 import { AUTHORITY_HINT, AUTHORITY_LABEL, AUTHORITY_LEVELS, SOURCE_KINDS, SOURCE_KIND_LABEL, type ModelGraph, type Source } from '../../shared/vocab.ts';
 import { Bars } from './About.tsx';
@@ -59,6 +59,9 @@ export function Evidence() {
     );
 
   const c = model.counts;
+  const published = model.entries.filter((e) => e.status !== 'draft');
+  const held = model.entries.filter((e) => e.status === 'draft');
+  const verified = published.filter((e) => e.reviewed).length;
   const cited = [...sources].filter((s) => s.usageCount > 0).sort((a, b) => b.usageCount - a.usageCount || a.title.localeCompare(b.title));
 
   return (
@@ -90,6 +93,12 @@ export function Evidence() {
           <div>
             <dt>Blind placement</dt>
             <dd>96.7% domains</dd>
+          </div>
+          <div>
+            <dt>Independently verified</dt>
+            <dd>
+              {verified} of {published.length}
+            </dd>
           </div>
         </dl>
       </header>
@@ -218,10 +227,43 @@ export function Evidence() {
             <span className="ab-n">04</span>Authority
           </h2>
           <p>What backs each entry’s definition. A standard needs one defining source of that kind; established and emerging need two independent ones.</p>
+          <h3 className="ev-sub">Entries by authority</h3>
           <Bars
             label="Entries by authority"
-            items={AUTHORITY_LEVELS.map((a) => ({ key: a, label: AUTHORITY_LABEL[a], hint: AUTHORITY_HINT[a], n: model.entries.filter((e) => e.authority === a).length }))}
+            items={AUTHORITY_LEVELS.map((a) => ({ key: a, label: AUTHORITY_LABEL[a], hint: AUTHORITY_HINT[a], n: published.filter((e) => e.authority === a).length }))}
           />
+          {AUTHORITY_LEVELS.map((a) => {
+            const list = published.filter((e) => e.authority === a);
+            return list.length ? (
+              <details key={a} className="ev-list">
+                <summary>
+                  {AUTHORITY_LABEL[a]}: every entry
+                </summary>
+                <ul>
+                  {list.map((e) => (
+                    <li key={e.id}>
+                      <Link href={`/asset/${e.id}`}>{e.title}</Link>
+                      {e.reviewed ? <span className="ev-by"> · verified {e.reviewed}</span> : null}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null;
+          })}
+          {held.length > 0 && (
+            <details className="ev-list">
+              <summary>Held from release: {held.length}</summary>
+              <p className="ab-note">Each waits on a defining source nobody has read yet. Held entries stay in the Library, marked Draft, and carry no identifier.</p>
+              <ul>
+                {held.map((e) => (
+                  <li key={e.id}>
+                    <Link href={`/asset/${e.id}`}>{e.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <h3 className="ev-sub">Sources by kind</h3>
           <Bars
             label="Sources by kind"
             items={SOURCE_KINDS.map((k) => ({ key: k, label: SOURCE_KIND_LABEL[k], n: sources.filter((s) => s.kind === k).length })).filter((i) => i.n > 0)}
