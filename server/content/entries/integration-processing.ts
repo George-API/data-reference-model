@@ -248,7 +248,7 @@ export const content: DomainContent = {
         'A source table has the columns cust_nm and dob, held as text. The target schema has Customer(name, birthDate). The mapping states that each source row gives one Customer, with name taken from cust_nm and birthDate converted from dob in day-month-year order.',
       watchOut:
         'Fact: Halevy and colleagues call automatic schema mapping an AI-complete problem: tools speed up writing mappings but do not remove human effort. Fact: Lenzerini compares the two styles: local-as-view is easier to extend, global-as-view easier to query. Inference: a mapping encodes a judgement about meaning, so an unreviewed automatic match can join fields that share a name and differ in meaning.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -261,6 +261,7 @@ export const content: DomainContent = {
       sources: [
         ['lenzerini-2002', 'The mapping as a set of assertions between source and global queries; GAV and LAV and their trade-offs', '§2', 'defines'],
         ['halevy-2006', 'Mappings as semantic relationships between mediated and source schemas; semi-automatic schema mapping, AI-complete', '| describes semantic mappings between sources and a mediated schema; no definition'],
+        ['arenas-2010-composition', 'Defines a schema mapping as a specification that describes how data from a source schema is to be mapped to a target schema', '§1', 'defines'],
       ],
     },
     // IP.TR top-up (2026-11-25)
@@ -377,7 +378,7 @@ export const content: DomainContent = {
         'A card issuer scores each transaction for fraud within 200 milliseconds of the card being used, keeping each card’s recent spending pattern as state, rather than waiting for a nightly run.',
       watchOut:
         'Fact: Akidau and colleagues note that well-designed streaming systems can process bounded data, so streaming does not imply unbounded input. Fact: NIST notes that in distributed processing, guarantees must be enforced for each partition, and complications arise when a task fails. Fact: Zaharia and colleagues note that continuous operator systems recover by replication or by replaying buffered messages, which is costly or slow. Inference: “real time” states a latency target, not a processing model; ask what delay the use can bear.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'adjacent' },
@@ -391,6 +392,9 @@ export const content: DomainContent = {
         ['carbone-2015', 'Data-stream processing as a unifying model; continuous sources; durable, replayable queues', '§1'],
         ['zaharia-2013', 'Continuous operator model and its recovery; a stream as a series of deterministic batch computations on small intervals', '§1; §2; §3'],
         ['akidau-2015', 'Streaming systems can process bounded data', '| same'],
+        ['babcock-2002', 'Data stream model: elements arrive online; continuous queries are evaluated continuously as streams arrive, answers reflecting the data seen so far', '§2; §2.1', 'defines'],
+        ['cugola-2012', 'The data stream processing model: processing streams of data from different sources to produce streams of new data; standing queries run continuously', '§1; §2.2.2', 'defines'],
+        ['fragkoulis-2023', 'A streaming query ingests events and produces results continuously, in one or a limited number of passes', '§2.1', 'defines'],
       ],
     },
     {
@@ -421,6 +425,8 @@ export const content: DomainContent = {
       sources: [
         ['akidau-2015', 'Unbounded and bounded for infinite and finite data sets; never knowing whether all data have been seen; windowing needed for grouping', '§1.2', 'defines'],
         ['carbone-2015', 'A possibly unbounded stream of elements; a bounded data set as a special case of an unbounded stream', '§4; §5'],
+        ['babcock-2002', 'Data streams are potentially unbounded in size; elements cannot be retrieved once discarded', '§2', 'defines'],
+        ['cugola-2012', 'Streams are usually unbounded; no assumption on arrival order; one-time processing', '§2.2.2', 'defines'],
       ],
     },
     {
@@ -481,6 +487,7 @@ export const content: DomainContent = {
       sources: [
         ['akidau-2015', 'Windowing slices a data set into finite chunks; fixed, sliding, and session windows; aligned and unaligned; triggers and panes', '§1.2', 'defines'],
         ['carbone-2015', 'Windows as evolving logical views over unbounded streams; assigner, trigger, evictor; time, count, and session windows', '§4.3'],
+        ['arasu-2006-cql', 'A sliding window over a stream is a window that at any point holds a snapshot of a finite portion of the stream; time-based, tuple-based, partitioned', '§6.1', 'defines'],
       ],
     },
     {

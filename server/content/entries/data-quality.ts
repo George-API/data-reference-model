@@ -525,7 +525,7 @@ export const content: DomainContent = {
         'A bank’s loan model was trained when 20% of applications came through a mobile app. After a new app launch the share rises to 70% in a month, and applicants are younger on average. The inputs have drifted although nothing in the pipeline is broken, so the model is checked before it is trusted again.',
       watchOut:
         'Fact: terms differ. Webb and colleagues say covariate drift and Lu and colleagues virtual drift, and Lu and colleagues define concept drift broadly as any change in the joint distribution of inputs and target, which includes this case; this reference keeps data drift and concept drift apart. Fact: Breck and colleagues expect some drift between any two days of data, and found a chi-squared test flagged trivial changes at their scale. Inference: drift is a signal to investigate, not a defect in itself. Opinion: set limits per attribute from its own past variation, not one limit for all.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'ml-engineer', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -540,6 +540,7 @@ export const content: DomainContent = {
         ['webb-2016', 'Covariate drift, commonly called virtual concept drift, as a change over time in the distribution of the non-class attributes P(X)', '§4.2.2 Covariate Drift', 'defines'],
         ['lu-2020', 'A change in P(X) with P(y|X) unchanged as one source of concept drift (virtual drift); concept drift as any change in the joint distribution', '§2.1'],
         ['breck-2019', 'Drift between consecutive batches checked with distribution distances; some drift always expected; chi-squared test too sensitive', '§4; App. B'],
+        ['gama-2014', 'Defines virtual drift, as used in the survey, as a change in the distribution of the incoming data p(X), and notes other readings of the term in the literature', '§2.1, item 3', 'defines'],
       ],
     },
 

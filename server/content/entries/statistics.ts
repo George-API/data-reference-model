@@ -23,7 +23,7 @@ export const content: DomainContent = {
         'The number of support tickets that arrive in an hour is discrete: it can be 0, 1, 2, and so on, and each count has its own probability. The time taken to resolve a ticket is continuous: the probability that it takes exactly 30 minutes is zero, but the probability that it takes between 25 and 35 minutes is not.',
       watchOut:
         'Fact: the NIST handbook notes that a density can exceed one, because only areas under it are probabilities; reading the height of a density curve as a probability is a common error. Inference: every method that assumes a distribution inherits the error when the assumption is wrong, so a test built for one family can mislead on data from another. Opinion: plot the data against the assumed distribution before trusting any result that depends on it.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -34,6 +34,8 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['nist-ehandbook', 'Discrete and continuous probability functions (mass and density functions) and their properties', '§1.3.6.1 What is a Probability Distribution'],
+        ['grinstead-snell-2003', 'A distribution function assigns nonnegative numbers summing to 1 to the outcomes of a random variable; density functions in the continuous case', '§1.2 Definition 1.2; §2.2', 'defines'],
+        ['illowsky-dean-2023', 'Probability distribution function: a mathematical description of a discrete random variable listing outcomes and their probabilities', 'Ch. 4 Key Terms', 'defines'],
       ],
     },
     {
@@ -214,6 +216,7 @@ export const content: DomainContent = {
       sources: [
         ['un-f98-2008', 'Probability sampling: known, non-zero, calculable chance; stages; why it matters; non-probability methods; weights', 'Table 3.1 glossary', 'defines'],
         ['illowsky-dean-2023', 'Random sampling with an equal chance for each member; simple random, stratified, cluster, and systematic samples', '| describes random sampling with equal chance; no known non-zero chance definition'],
+        ['hade-lemeshow-2011', 'In probability samples, each member of the population has a known nonzero probability of (selection); opening clause read only', 'Entry: Probability Sample, opening', 'defines'],
       ],
     },
     {
@@ -272,7 +275,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['un-f98-2008', 'Sampling error (standard error) as random error from surveying a sample; non-sampling error; factors in its size; estimable under probability sampling', '| glossary row \'sampling error (standard error)\' not an explicit definition in the text read'],
-        ['illowsky-dean-2023', 'Sampling causes sampling errors; larger samples give smaller sampling error; nonsampling errors', '| discusses sampling errors informally; no definition'],
+        ['illowsky-dean-2023', 'Sampling causes sampling errors; larger samples give smaller sampling error; nonsampling errors', 'Ch. 1 Key Terms: Sampling Error', 'defines'],
       ],
     },
     {
@@ -519,6 +522,7 @@ export const content: DomainContent = {
       sources: [
         ['illowsky-dean-2023', 'Standard error of the mean as the standard deviation of the sample means, σ / √n', '§7.1', 'defines'],
         ['un-f98-2008', 'Standard error as the square root of sampling variance; relative standard error; design effect; standard errors under probability sampling', '| glossary row unclear; no explicit definition found'],
+        ['dunn-2021', 'A standard error is the standard deviation of the sampling distribution of a statistic', '§18.4, Definition 18.3', 'defines'],
       ],
     },
     {
@@ -565,7 +569,7 @@ export const content: DomainContent = {
         'An experiment report shows 30 metrics for one treatment, and 2 of them are significant at 0.05. With no real effect at all, about 1.5 significant metrics would be expected by chance, so the two results are weak evidence unless they were the metrics chosen in advance.',
       watchOut:
         'Fact: the NIST handbook advises that the number of contrasts should not exceed the degrees of freedom between treatments and that orthogonal contrasts be chosen. Fact: Johari, Pekelis, and Walsh show that monitoring an A/B test continuously and stopping when it looks significant makes standard inferences unreliable, which is the same problem spread over time. Inference: corrections that keep the overall error rate low also lower the power of each test. Inference: reporting only the comparisons that came out significant hides the problem rather than solving it.',
-      authority: 'standard',
+      authority: 'emerging',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -577,6 +581,8 @@ export const content: DomainContent = {
       sources: [
         ['nist-ehandbook', 'Repeated pairwise comparisons change the overall significance and confidence levels; Tukey, Scheffé, Bonferroni', '§7.4.7 How can we make multiple comparisons?'],
         ['johari-2015', 'Continuous monitoring of A/B tests makes standard p-values and intervals unreliable', 'abstract'],
+        ['abdi-2007-bonferroni', 'The more tests performed on a set of data, the more likely a Type I error; this problem is called the inflation of the alpha level', '§1 Overview', 'defines'],
+        ['rosenblatt-2013-mt', 'Naively performing many hypothesis tests will probably yield many false findings; error rates such as FWER and FDR', '§2 Introduction', 'defines'],
       ],
     },
     {
@@ -631,7 +637,7 @@ export const content: DomainContent = {
         'An energy company models a building’s daily gas use as a function of outdoor temperature. The fitted function shows that use rises by about 12 units for each degree colder, and the random component describes how much single days scatter around that line.',
       watchOut:
         'Fact: the NIST handbook notes that there are no completely standardised names for the parts of a model. Fact: Pearl classes regression as an associational concept: it is defined from the joint distribution of observed variables and says nothing on its own about what would happen under an intervention. Inference: a coefficient from observational data is an adjusted association, and reads as a causal effect only when confounding is ruled out. Inference: independent variable here is unrelated to statistical independence.',
-      authority: 'standard',
+      authority: 'established',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -643,6 +649,8 @@ export const content: DomainContent = {
       sources: [
         ['nist-ehandbook', 'Process modelling as deterministic plus random components; response and predictor variables; regression function; random errors', '§4.1.1 What is process modeling?; §4.1.2 What terminology do statisticians use to describe process models?'],
         ['pearl-2009-overview', 'Regression as an associational concept, distinct from causal concepts', '§2.2'],
+        ['dodge-2008-concise', 'Regression analysis as a technique to study and measure the relation between two or more variables, seeking an estimate of a mathematical relation', 'Entry: Regression Analysis', 'defines'],
+        ['quadrianto-2017-regression', 'Regression as inferring a function giving the mean of a response variable conditioned on one or more input variables', 'Entry: Regression, Definition', 'defines'],
       ],
     },
     {
@@ -809,7 +817,7 @@ export const content: DomainContent = {
         'An online shop shows half of its visitors, assigned at random, a one-page checkout and the other half the existing three-page checkout. After two planned weeks, the share of visitors who complete a purchase is compared between the groups with a test and a confidence interval.',
       watchOut:
         'Fact: Fabijan and colleagues call a sample ratio mismatch, an observed split of users that differs significantly from the configured one, one of the most useful indicators of data quality problems, whose root cause must be found before the result is trusted. Fact: Johari and colleagues show that standard p-values become unreliable when the test is monitored continuously and stopped when it looks good. Fact: Kohavi and colleagues note that randomisation and hashing are not as simple in practice as often assumed. Fact: authorities differ on scope: Kohavi and colleagues list A/B tests with randomised experiments and split tests as names for controlled experiments in general; here the term means the online form.',
-      authority: 'emerging',
+      authority: 'established',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -821,7 +829,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['fabijan-2019', 'Online controlled experiments, aka A/B tests; random assignment to control and treatment; sample ratio mismatch', '§2.1', 'defines'],
-        ['kohavi-2009', 'Controlled experiments also called randomized experiments, A/B tests, split tests; best design for causality; randomisation and hashing', 'abstract'],
+        ['kohavi-2009', 'Controlled experiments also called randomized experiments, A/B tests, split tests; best design for causality; randomisation and hashing', '§1 and §3: simplest controlled experiment, often called an A/B test', 'defines'],
         ['johari-2015', 'A/B tests analysed with p-values and confidence intervals; unreliable under continuous monitoring', 'abstract'],
       ],
     },
@@ -881,6 +889,7 @@ export const content: DomainContent = {
       sources: [
         ['vanderweele-shpitser-2013', 'No confounding given S as independence of potential outcomes and exposure; proposed definition of a confounder; critique of the associational definition', '§2', 'defines'],
         ['pearl-2009-overview', 'Confounding as a causal concept; back-door criterion; stratifying on an admissible set removes confounding bias; associational definition fails', '§3.3'],
+        ['hernan-robins-2026', 'Defines confounding structurally as the bias due to common causes of treatment and outcome, an open backdoor path; notes the alternative definition as any systematic bias that random assignment would remove', 'ch. 7, §7.1 and margin note', 'defines'],
       ],
     },
   ],

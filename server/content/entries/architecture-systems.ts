@@ -594,7 +594,7 @@ export const content: DomainContent = {
         'Two clerks read the same stock count of 5 and each sells 3 at READ COMMITTED. Both updates succeed and the count ends at 2 instead of failing the second sale: a lost update that a stricter level, or an explicit lock, would prevent.',
       watchOut:
         'Fact: Berenson and colleagues show that the ANSI phenomena are ambiguous and fail to characterise several popular levels, and that SERIALIZABLE must provide fully serialisable execution, which the phenomena table alone does not express. Fact: they show that snapshot isolation avoids the ANSI phenomena but is not serialisable; it lies between READ COMMITTED and REPEATABLE READ. Fact: Hellerstein, Stonebraker, and Hamilton note that multi-version systems often give up full serialisability. Inference: the same level name can behave differently in different products.',
-      authority: 'established',
+      authority: 'standard',
       roles: [
         { role: 'database-administrator', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -606,6 +606,7 @@ export const content: DomainContent = {
       sources: [
         ['berenson-1995', 'Levels characterised by forbidden phenomena; ANSI levels; ambiguity; lost update; snapshot isolation', '§1; §2.2', 'defines'],
         ['hellerstein-2007', 'ANSI isolation levels and their locking implementations; degrees of consistency; MVCC and serialisability', '§6.3.1'],
+        ['iso-iec-9075-1992', 'The isolation level of an SQL-transaction defines the degree to which its operations are affected by, and can affect, concurrent SQL-transactions, and specifies which phenomena (dirty read, non-repeatable read, phantom) can occur', '§4.28 SQL-transactions', 'defines'],
       ],
     },
     {
@@ -653,7 +654,7 @@ export const content: DomainContent = {
         'A user changes their display name. For about a second, some replicas still show the old name to other users; after that every replica returns the new name.',
       watchOut:
         'Fact: Bailis and colleagues show that highly available systems cannot prevent concurrent updates to the same item and cannot guarantee that a read sees a recent write. Fact: Vogels notes that relational systems with asynchronous replication, such as log shipping, are eventually consistent when reads go to a backup. Fact: Cattell notes that many systems calling themselves eventually consistent offer some stronger mechanisms. Inference: the guarantee says nothing about which of two conflicting writes wins; the system’s conflict rule, such as last writer wins, decides.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -666,6 +667,7 @@ export const content: DomainContent = {
         ['vogels-2009', 'Definition; weak and strong consistency; inconsistency window; N, W, R; session and monotonic guarantees; asynchronous replication', 'Client-side Consistency (definition under \'Eventual consistency\')', 'defines'],
         ['bailis-2013', 'Convergence as eventual consistency; anti-entropy; limits of highly available systems', 'Convergence (§5)', 'after:vogels-2009'],
         ['cattell-2010', 'Eventually consistent NoSQL systems with additional mechanisms', '§1'],
+        ['nist-sp-1500-6r2-2019', 'Defines (t-)eventual consistency: barring any updates to a piece of data, all nodes in the distributed system will eventually return the most recent value', '§4.2.3.2.3.1 Relational Storage Platforms, lines 1439 to 1441', 'defines'],
       ],
     },
 

@@ -51,7 +51,7 @@ export const content: DomainContent = {
         'A university repository describes every thesis with the same elements: creator, title, date, subject, type, rights, and identifier. Because these follow a published element set, a national search service can collect and display the records of many universities without custom code for each.',
       watchOut:
         'Fact: usage varies. Z39.19 separates element sets from schemas, while the NISO primer says XML metadata vocabularies are known as schemas, element sets, or formats. Fact: Z39.19 notes that an element can require a controlled vocabulary for its values; the schema fixes the element, the vocabulary fixes the values. Inference: the word schema is a homonym; in a data team it usually means a database or file structure, so qualify it.',
-      authority: 'standard',
+      authority: 'emerging',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -66,6 +66,7 @@ export const content: DomainContent = {
         ['niso-z39-19-2005', 'Metadata element sets as collections of predefined properties; schemas add rules for syntax, form, structure, and encoding', '| §5.5 describes metadata schemas for vocabularies; no definition'],
         ['getty-intrometadata-2016', 'Schema, also called scheme: organisation, structure, and encoding rules for a community', 'Glossary: schema', 'defines'],
         ['niso-um-2017', 'XML metadata vocabularies are known as schemas, element sets, or formats', '§Standardizing Metadata'],
+        ['chan-zeng-2006', 'A metadata schema consists of a set of elements designed for a specific purpose, with semantics (meanings) and content rules', '§2.1 Metadata Schema', 'defines'],
       ],
     },
     {
@@ -159,6 +160,7 @@ export const content: DomainContent = {
         ['doi-foundation-2026', 'A long-lasting reference to an object or to information about it; persistence is a function of organisations', 'What is a DOI?', 'defines'],
         ['wilkinson-2016', 'Principle F1: a globally unique and persistent identifier; A2: metadata accessible when data are not', '| principle F1 uses the term; no definition'],
         ['w3c-dcat-3-2024', 'DCAT relies on persistent HTTP IRIs; DOIs and ORCIDs as dereferenceable identifiers', '| mentions DOIs only'],
+        ['openaire-pid-2017', 'A persistent identifier is a long-lasting reference to a resource', 'Page opening', 'defines'],
       ],
     },
     {
@@ -192,6 +194,7 @@ export const content: DomainContent = {
       sources: [
         ['getty-intrometadata-2016', 'Crosswalk, also called field mapping; metadata mapping as identification of equivalent elements', 'Glossary: crosswalk; metadata mapping', 'defines'],
         ['niso-z39-19-2005', 'Mapping as a set of correspondences between categories, schema element names, or controlled terms', '| mapping defined for vocabularies, not metadata schema crosswalk'],
+        ['chan-zeng-2006', 'A crosswalk is a mapping of the elements, semantics, and syntax from one metadata scheme to another, usually a chart or table', '§4.3 Crosswalks', 'defines'],
       ],
     },
     // MS.VO Vocabularies and definitions
@@ -364,7 +367,7 @@ export const content: DomainContent = {
         'A data analyst receives an extract with a column "STAT_CD". The data dictionary shows it is a two-character code, never empty, with values "AC" (active), "SU" (suspended), and "CL" (closed), and that it is set by the billing system. The analyst can now filter correctly.',
       watchOut:
         'Fact: authorities differ on scope. The UK Government Data Architecture Community stresses structure and content of data sets; ISO/IEC 25024, as given in SEVOCAB, includes creator, owner, provenance, and usage. Fact: the community glossary lists business glossary and data catalogue as commonly confused with it. Inference: a dictionary that is not regenerated when schemas change soon describes data that no longer exist. This entry is emerging: the standard definition was read only as relayed in SEVOCAB.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -378,7 +381,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['uk-gdac-glossary-2020', 'Definition; technical articulation of data; commonly confused concepts', 'Data Dictionary', 'defines'],
-        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition of data dictionary as a collection of information about data', 'data dictionary (ISO/IEC 25024:2015, as given in SEVOCAB)'],
+        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition of data dictionary as a collection of information about data', 'data dictionary (ISO/IEC 25024:2015, 4.7), read in SEVOCAB 2026-12-03', 'after:iso-iec-25024-2015'],
       ],
     },
     {
@@ -678,7 +681,7 @@ export const content: DomainContent = {
         'A team plans to change "customer region" from five regions to seven. Following lineage forwards shows two dashboards, a churn model, and a monthly export to a partner that use the field. The owners are told, the model is scheduled for retraining, and the export mapping is updated before the switch.',
       watchOut:
         'Fact: the ISO/IEC/IEEE 24765 definition comes from software change management; its data use is an application of it, not a separate definition. Inference: an impact analysis is only as complete as the lineage it follows, so consumers outside the scanned systems, such as spreadsheets and partner extracts, are missed unless they are registered. This entry is emerging: the standard was read only as given in SEVOCAB.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -690,7 +693,7 @@ export const content: DomainContent = {
       lifecycle: ['plan', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['ieee-sevocab', 'ISO/IEC/IEEE 24765:2017 definition of impact analysis and its note', 'impact analysis (ISO/IEC/IEEE 24765:2017, as given in SEVOCAB)'],
+        ['ieee-sevocab', 'ISO/IEC/IEEE 24765:2017 definition of impact analysis and its note', 'impact analysis (ISO/IEC/IEEE 24765:2017), read in SEVOCAB 2026-12-03', 'defines'],
         ['nist-pf-1-0-2020', 'Lineage as the history of processing, which impact analysis follows forwards', 'not in the Privacy Framework glossary'],
       ],
     },
@@ -710,7 +713,7 @@ export const content: DomainContent = {
         'A manufacturer finds the same supplier under three names and three identifiers in purchasing, finance, and quality systems. Spending with that supplier is understated in every report, and a quality recall misses one of the records.',
       watchOut:
         'Fact: as given in SEVOCAB, ISO/IEC 25024:2015 records this definition under the term "primary data" and notes that "master data" is deprecated there, while practice and the literature read keep "master data". Inference: use the common term, but expect standards to differ. Fact: Smith and McKeen report that organisations face inconsistent definitions, formats, and values for their key data. This entry is emerging: ISO 8000-2 §3.11 and ISO/IEC 25024 were not opened at their terms clauses.',
-      authority: 'emerging',
+      authority: 'standard',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -723,7 +726,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['gualo-2023', 'ISO/IEC 25024 definition of master data; parties, places, things; features against transaction data', '§2.1', 'after:iso-iec-25024-2015'],
-        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition under "primary data"; "master data" deprecated', 'primary data (ISO/IEC 25024:2015, as given in SEVOCAB)'],
+        ['ieee-sevocab', 'ISO/IEC 25024:2015 definition under "primary data"; "master data" deprecated', 'primary data (ISO/IEC 25024:2015, 4.25), read in SEVOCAB 2026-12-03', 'after:iso-iec-25024-2015'],
         ['smith-mckeen-2008', 'Core data entities such as customer and product; inconsistent definitions, formats, and values', '| abstract does not define master data'],
       ],
     },

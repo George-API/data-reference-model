@@ -34,6 +34,7 @@ export const content: DomainContent = {
         ['abiteboul-hull-vianu-1995', 'A database model as the means for specifying data structures, constraints, and manipulation; the relational model as one such model', 'ch. 3, introduction'],
         ['codd-1970', 'The relational model contrasted with the tree and network models of data', '§1.1'],
         ['fips-withdrawal-2008', 'FIPS 184 among ten FIPS withdrawn, effective 2 September 2008', '| lists FIPS 184 among withdrawn standards; no definition'],
+        ['ieee-sevocab', 'Data model as a graphical or lexical representation of data, specifying their properties, structures, and interrelationships', 'data model (1) (ISO/IEC 16350:2015, 4.15), read in SEVOCAB', 'defines'],
       ],
     },
     {
@@ -211,6 +212,7 @@ export const content: DomainContent = {
       sources: [
         ['fips-184-1993', 'The conceptual schema as a single integrated definition independent of storage and access; its three required characteristics; the ANSI/SPARC conceptual schema', '§2.59 a) conceptual schema', 'defines'],
         ['chen-1976', 'Levels of logical views of data; the first level of entities and relationships', '§2.1'],
+        ['thalheim-2018-edbs', 'A conceptual model is based on abstract concepts and their interrelationships; a conceptual database model represents the structure and integrity constraints of a database', 'Definition section', 'defines'],
       ],
     },
 
@@ -372,6 +374,7 @@ export const content: DomainContent = {
       sources: [
         ['fips-184-1993', 'Constraint as a rule that specifies a valid condition of data; cardinality, existence, identifier, and functional dependency constraints', '§2.13 constraint', 'defines'],
         ['codd-1970', 'Constraint statements; a state is consistent when it satisfies them; inconsistency from omission', '§2.3 only discusses redundancy and consistency; no constraint definition'],
+        ['deutsch-2018-edbs', 'Integrity constraints express properties that must be satisfied by all instances of a database schema in the intended application domain', 'Definition section', 'defines'],
       ],
     },
     {

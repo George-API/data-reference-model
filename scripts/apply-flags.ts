@@ -77,7 +77,12 @@ for (const d of DOMAIN_CONTENT) {
     for (const add of additions.get(e.id) ?? []) {
       const [id, supports, section, flag] = add;
       if (!registry.has(id)) problems.push(`${e.id}: added citation of unknown source ${id}`);
-      if (e.sources.some(([s]) => s === id)) problems.push(`${e.id}: already cites ${id}`);
+      // Re-applying a sidecar is safe: a citation already present with the same flag is skipped.
+      const present = e.sources.find(([s]) => s === id);
+      if (present) {
+        if ((present[3] ?? '') !== (flag ?? '')) problems.push(`${e.id}: already cites ${id} with flag '${present[3] ?? ''}', sidecar says '${flag ?? ''}'`);
+        continue;
+      }
       if (!section || section.length > 120 || !supports || supports.length > 300) problems.push(`${e.id}|${id}: section (1-120) or supports (1-300) missing or too long`);
       const open = block.indexOf('sources: [');
       const close = open < 0 ? -1 : arrayEnd(block, open + 9) - 1;

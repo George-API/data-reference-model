@@ -251,6 +251,7 @@ export const content: DomainContent = {
       sources: [
         ['james-isl-2023', 'Partitioning a data set into K distinct, non-overlapping clusters; Algorithm 12.2; local optimum and multiple random starts; KNN classifier', '§12.4.1; §2.2.3'],
         ['bishop-2006', 'K-means objective as a distortion measure, the sum of squared distances of points to their assigned cluster centres', '§9.1', 'defines'],
+        ['hastie-2009-esl', 'K-means: iterative descent clustering for quantitative variables with squared Euclidean distance; assign observations to the closest cluster mean to minimise within-cluster scatter', '§14.3.6; Algorithm 14.1', 'defines'],
       ],
     },
     {
@@ -278,6 +279,7 @@ export const content: DomainContent = {
       sources: [
         ['james-isl-2023', 'PCA derives a low-dimensional set of features; principal components as normalised linear combinations of maximal variance, each uncorrelated with the earlier ones; scaling; PCR drawback', '§6.3.1; §12.2.1; §12.2.4'],
         ['bishop-2006', 'PCA as the orthogonal projection onto a lower-dimensional space maximising projected variance, or minimising projection error; uses', '§12.1', 'defines'],
+        ['hastie-2009-esl', 'Principal components as the best linear approximations of every rank; the first linear combination has the highest variance, each later one the highest under orthogonality', '§14.5.1', 'defines'],
       ],
     },
     {
@@ -344,6 +346,8 @@ export const content: DomainContent = {
         ['goodfellow-2016', 'Word embeddings place words in a lower-dimensional feature space where semantically related words are close; one-hot vectors are all equally distant', '§12.4.2; §15.1.1'],
         ['mikolov-2013', 'Architectures for computing continuous vector representations of words; quality measured on word similarity', 'Abstract; §1'],
         ['karpukhin-2020', 'Dense embeddings of questions and passages learned by a dual encoder; paraphrases mapped to nearby vectors', '| uses dense representations; no definition'],
+        ['jurafsky-martin-2026', 'Embeddings are vector representations of words learned from distributions in text: short, dense vectors; similar meanings lie nearby in the space', '§5 intro; §5.2; §5.5', 'defines'],
+        ['murphy-2022', 'Word embeddings map each sparse one-hot vector to a lower-dimensional dense vector learned so that semantically similar words are placed close by', '§1.5.4.3', 'defines'],
       ],
     },
     {
@@ -468,6 +472,7 @@ export const content: DomainContent = {
         ['james-isl-2023', 'Overfitting as following the errors, or noise, too closely; a less flexible model would have yielded a smaller test MSE', '§2.1.2; §2.2.1'],
         ['bishop-2006', 'Over-fitting in polynomial curve fitting; reduced by a larger data set', '§1.1'],
         ['iso-iec-23053-2022', 'An overfit model will not generalize well', '3.1.3, Note 2 to entry'],
+        ['shalev-shwartz-2014', 'A predictor with excellent training performance but poor performance on the true distribution; the phenomenon is called overfitting, the hypothesis fits the training data too well', '§2.2.1', 'defines'],
       ],
     },
     {
@@ -533,6 +538,7 @@ export const content: DomainContent = {
         ['james-isl-2023', 'k-fold CV: k folds, each held out once, k estimates averaged; LOOCV; k = 5 or 10 in practice', '§5.1.2; §5.1.3'],
         ['bishop-2006', 'S-fold cross-validation; the number of training runs increased by a factor of S', '§1.3', 'defines'],
         ['kapoor-narayanan-2023', 'Pre-processing and feature selection on training and test data as leakage types L1.2 and L1.3', 'Taxonomy of leakage, L1'],
+        ['hastie-2009-esl', 'K-fold cross-validation: split the data into K parts, fit on K-1 parts, predict the held-out part, combine the K error estimates; leave-one-out when K = N', '§7.10.1', 'defines'],
       ],
     },
     {
@@ -669,6 +675,8 @@ export const content: DomainContent = {
         ['lu-2020', 'Concept drift as unforeseeable change in the distribution of streaming data; formal definition on the joint distribution; virtual and actual drift; detection, understanding, adaptation', 'Abstract; §2.1', 'defines'],
         ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2', 'after:gama-2014'],
         ['kreuzberger-2022', 'The monitoring component detects concept drift and triggers retraining', '§5'],
+        ['zliobaite-2010', 'Defines a concept as the class priors and class-conditional densities that generate the data, and concept drift as a difference between the data sources at two time points; random noise is not drift', '§1.1; §1.2', 'defines'],
+        ['gama-2014', 'Defines concept drift between two time points formally as a change in the joint distribution of inputs and target; separates real concept drift, a change in p(y|X), from virtual drift, a change in p(X)', '§2.1, eq. 2', 'defines'],
       ],
     },
     {
@@ -899,7 +907,7 @@ export const content: DomainContent = {
         'An employee asks the HR portal "can I take time off when my child is born?". The policy is titled "Parental leave entitlement" and never uses "time off" or "child". Dense retrieval places the question near the policy’s vector and returns it first; keyword search does not.',
       watchOut:
         'Fact: Karpukhin and colleagues present dense representations as complementary to sparse ones by design. Fact: Zhao and colleagues note that approximate nearest-neighbour search is particularly important for the practical use of dense retrieval. Inference: dense retrieval can miss exact matches, such as product codes and rare names, that BM25 finds, which is why the two are often combined. Inference: an embedding model trained on general text may place specialist terms poorly, so its quality must be measured on your own queries.',
-      authority: 'established',
+      authority: 'emerging',
       roles: [
         { role: 'ml-engineer', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -912,6 +920,7 @@ export const content: DomainContent = {
       sources: [
         ['zhao-2022', 'Dense retrieval: representations of queries and texts in a latent space, matched over dense vectors (embeddings); bi-encoders and cross-encoders; ANN search', 'Abstract; §4.2.3', 'defines'],
         ['karpukhin-2020', 'Retrieval using dense representations alone, learned by a dual encoder; 9% to 19% better top-20 accuracy than BM25; complementary to sparse', '| proposes and evaluates dense retrieval; no definition of the concept'],
+        ['lin-2021-representational', 'Dense retrieval: learned encoders map queries and documents to dense fixed-width vectors; inner products between query and relevant documents are maximised', '§1', 'defines'],
       ],
     },
     {
