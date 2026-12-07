@@ -64,6 +64,21 @@ describe('Explorer layout', () => {
       expect(Math.hypot(p.x - c.x, p.y - c.y) + nodeRadius(degree[n.id] ?? 0)).toBeLessThanOrEqual(c.r + 1e-6);
     }
   });
+
+  it('trial bands layout: one band per domain, two per row, every entry inside its own band', () => {
+    const bands = computeLayout({ ...structuredClone(input), bands: true });
+    expect(computeLayout({ ...structuredClone(input), bands: true })).toEqual(bands);
+    const band = new Map(bands.clusters.map((c) => [c.id, c]));
+    expect(band.size).toBe(new Set(input.nodes.map((n) => n.domainId)).size);
+    const tops = new Set(bands.clusters.map((c) => c.y - c.r));
+    expect(tops.size).toBe(Math.ceil(band.size / 2));
+    for (const n of input.nodes) {
+      const c = band.get(n.domainId)!;
+      const p = bands.pos[n.id]!;
+      expect(Math.abs(p.x - c.x)).toBeLessThanOrEqual(c.w! / 2);
+      expect(Math.abs(p.y - c.y)).toBeLessThanOrEqual(c.h! / 2);
+    }
+  });
 });
 
 describe('source usage counts', () => {

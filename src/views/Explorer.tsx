@@ -115,6 +115,8 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
   // Fixed by design: every domain shown, grouped by domain, every link type included.
   const hiddenDomains = new Set<string>();
   const grouped = true;
+  // Trial (owner to decide which stays): `layout=bands` draws each domain as a horizontal band, two per row.
+  const bands = params.get('layout') === 'bands';
   const pathId = params.get('path');
   const stage = LIFECYCLE.find((u) => u.id === params.get('stage'))?.id ?? null;
   const { data: pathList } = useQuery<PathSummary[]>('/paths');
@@ -172,7 +174,7 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
   }, [graph, paramKey]);
 
   // ── Deterministic, static layout ──
-  const layoutKey = `${visible.entries.map((e) => e.id).join(',')}|${visible.links.length}|${grouped}|${domains.map((d) => d.id).join(',')}`;
+  const layoutKey = `${visible.entries.map((e) => e.id).join(',')}|${visible.links.length}|${grouped}|${bands}|${domains.map((d) => d.id).join(',')}`;
   const layout = useGraphLayout(
     layoutKey,
     () => ({
@@ -181,6 +183,7 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
       degree: Object.fromEntries(visible.degree),
       domainOrder: domains.map((d) => d.id),
       grouped,
+      bands,
     }),
     visible.entries.length,
   );
@@ -207,6 +210,7 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
         coreCount={roleIds?.size ?? null}
         stage={stage}
         pathList={pathList ?? []}
+        bands={bands}
       />
       <div className="ex-body">
       {/* While a large layout computes off the main thread, the empty stage holds the same box, so nothing shifts. */}
@@ -242,7 +246,7 @@ function ExplorerView({ graph, domains }: { graph: ModelGraph; domains: Domain[]
 
 // ───────────── Toolbar: mode and path ─────────────
 
-function Toolbar({ domains, lens, setParams, pathId, coreCount, stage, pathList }: { pathId: string | null; coreCount: number | null; stage: string | null; pathList: PathSummary[]; domains: Domain[]; lens: string | null; setParams: (p: Record<string, string | null>) => void }) {
+function Toolbar({ domains, lens, setParams, pathId, coreCount, stage, pathList, bands }: { bands: boolean; pathId: string | null; coreCount: number | null; stage: string | null; pathList: PathSummary[]; domains: Domain[]; lens: string | null; setParams: (p: Record<string, string | null>) => void }) {
   const lensDomain = lens ? domains.find((d) => d.id === lens) : null;
   const path = pathId ? pathList.find((p) => p.id === pathId) : undefined;
   return (
@@ -268,6 +272,20 @@ function Toolbar({ domains, lens, setParams, pathId, coreCount, stage, pathList 
             value={stage ?? ''}
             options={[{ value: '', label: 'All' }, ...LIFECYCLE.map((u) => ({ value: u.id, label: u.name }))]}
             onChange={(v) => setParams({ stage: v || null, path: null, focus: null, hops: null })}
+          />
+        </span>
+        <span className="ex-control">
+          <label className="ex-control-label" htmlFor="ex-layout">
+            Layout
+          </label>
+          <Select
+            id="ex-layout"
+            value={bands ? 'bands' : ''}
+            options={[
+              { value: '', label: 'Regions' },
+              { value: 'bands', label: 'Bands (trial)' },
+            ]}
+            onChange={(v) => setParams({ layout: v || null })}
           />
         </span>
         {path && (
@@ -475,16 +493,17 @@ function Stage({
       >
         <g transform={`translate(${t.x},${t.y}) scale(${t.k})`}>
           <g className="ex-regions">
-            {clusters.map((c) => (
-              <circle
-                key={c.id}
-                cx={c.x}
-                cy={c.y}
-                r={c.r}
-                className={`ex-region ${(lens && c.id !== lens) || (activeHome && activeHome !== c.id) ? 'quiet' : ''}`}
-                style={{ '--dc': domainColor(byDomain.get(c.id)) } as React.CSSProperties}
-              />
-            ))}
+            {clusters.map((c) => {
+              const props = {
+                className: `ex-region ${c.w ? 'band' : ''} ${(lens && c.id !== lens) || (activeHome && activeHome !== c.id) ? 'quiet' : ''}`,
+                style: { '--dc': domainColor(byDomain.get(c.id)) } as React.CSSProperties,
+              };
+              return c.w && c.h ? (
+                <rect key={c.id} x={c.x - c.w / 2} y={c.y - c.h / 2} width={c.w} height={c.h} rx={10} {...props} />
+              ) : (
+                <circle key={c.id} cx={c.x} cy={c.y} r={c.r} {...props} />
+              );
+            })}
           </g>
           <g className="ex-edges">
             {links.map((r) => {
