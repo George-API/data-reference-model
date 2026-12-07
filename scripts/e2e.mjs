@@ -283,18 +283,6 @@ try {
     await page.goto(`${BASE}/explore`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.ex-node');
     assert(!(await page.$('.ex-toolbar .seg')), 'no Explorer view switch');
-    // Trial layout (owner to decide which stays): the Layout switch draws one band per domain, two per row, and back.
-    const regionCount = await page.$$eval('.ex-region', (n) => n.length);
-    await page.click('#ex-layout');
-    await clickText('#ex-layout-list [role=option]', 'Bands (trial)');
-    await page.waitForFunction(() => new URL(location.href).searchParams.get('layout') === 'bands');
-    await page.waitForFunction((n) => document.querySelectorAll('rect.ex-region.band').length === n, {}, regionCount);
-    const bandRows = await page.$$eval('rect.ex-region.band', (r) => new Set(r.map((x) => x.getAttribute('y'))).size);
-    assert(bandRows === Math.ceil(regionCount / 2), `expected ${Math.ceil(regionCount / 2)} rows of two bands, got ${bandRows}`);
-    await shot('17-explorer-bands');
-    await page.click('#ex-layout');
-    await clickText('#ex-layout-list [role=option]', 'Regions');
-    await page.waitForFunction(() => !new URL(location.href).searchParams.get('layout') && document.querySelectorAll('circle.ex-region').length > 0);
     await page.goto(`${BASE}/explore?mode=domains`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('.ex-node');
     assert(!(await page.$('.sb-module')), 'old board views fall back to the network');

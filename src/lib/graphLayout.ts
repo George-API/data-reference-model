@@ -12,9 +12,6 @@ export interface Cluster {
   y: number;
   r: number;
   count: number;
-  /** Set for a band (a rectangle centred on x, y; r is half its height): the trial "bands" layout. */
-  w?: number;
-  h?: number;
 }
 export interface LayoutInput {
   /** In draw order (the Explorer sorts by title); the order seeds the simulation, so it is part of the result. */
@@ -25,8 +22,6 @@ export interface LayoutInput {
   /** Domain ids in framework order; regions are packed in this order. */
   domainOrder: string[];
   grouped: boolean;
-  /** Trial: one horizontal band per domain, two bands per row, instead of packed circular regions. */
-  bands?: boolean;
 }
 export interface Layout {
   pos: Record<string, Pos>;
@@ -63,52 +58,12 @@ export function computeLayout(input: LayoutInput): Layout {
       .force('y', forceY<GNode>(0).strength(0.02))
       .stop();
     for (let i = 0; i < 320; i++) sim.tick();
-  } else if (input.bands) {
-    clusters = bandLayout(nodes, input.domainOrder);
   } else {
     clusters = clusterLayout(nodes, input.links, input.domainOrder, radius, roomy);
   }
   const pos: Record<string, Pos> = {};
   for (const n of nodes) pos[n.id] = { x: n.x ?? 0, y: n.y ?? 0 };
   return { pos, clusters };
-}
-
-/** Band geometry: width of a band, gap between bands, and the grid cell each entry occupies inside one. */
-const BAND_W = 640;
-const BAND_GAP = 56;
-const CELL_W = 64;
-const CELL_H = 46;
-const BAND_PAD = 36;
-
-/**
- * Trial layout: one horizontal band per domain, two bands per row in framework order. Inside a band, entries
- * sit on a fixed grid in title order (the input order), so every entry has one home and the same library always
- * draws the same map. Bands in one row share the taller one's height, so rows line up.
- */
-function bandLayout(nodes: GNode[], domainOrder: string[]): Cluster[] {
-  const groups = new Map<string, GNode[]>();
-  for (const n of nodes) groups.set(n.domainId, [...(groups.get(n.domainId) ?? []), n]);
-  const order = [...domainOrder.filter((id) => groups.has(id)), ...[...groups.keys()].filter((id) => !domainOrder.includes(id))];
-  const perRow = Math.floor((BAND_W - BAND_PAD * 2) / CELL_W) + 1;
-  const heightOf = (id: string) => Math.ceil(groups.get(id)!.length / perRow) * CELL_H + BAND_PAD;
-  // Centre the grid across the band's width.
-  const inset = (BAND_W - (perRow - 1) * CELL_W) / 2;
-  const bands: Cluster[] = [];
-  let top = 0;
-  for (let i = 0; i < order.length; i += 2) {
-    const row = order.slice(i, i + 2);
-    const h = Math.max(...row.map(heightOf));
-    row.forEach((id, col) => {
-      const x0 = col * (BAND_W + BAND_GAP);
-      groups.get(id)!.forEach((n, k) => {
-        n.x = x0 + inset + (k % perRow) * CELL_W;
-        n.y = top + BAND_PAD + Math.floor(k / perRow) * CELL_H;
-      });
-      bands.push({ id, x: x0 + BAND_W / 2, y: top + h / 2, r: h / 2, w: BAND_W, h, count: groups.get(id)!.length });
-    });
-    top += h + BAND_GAP;
-  }
-  return bands;
 }
 
 /**
