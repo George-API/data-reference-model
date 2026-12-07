@@ -6,12 +6,14 @@ import { Icon } from '../components/Icon.tsx';
 import { placeLabels, topPerGroup, type Box } from '../lib/labels.ts';
 import { AuthorityBadge, DomainTag, ErrorNotice, Link, Select, Skeleton, TypeTag, domainColor, useMeta } from '../components/ui.tsx';
 import { RELATION_LABEL, type AssetDetail, type Domain, type ModelGraph, type PathSummary } from '../../shared/vocab.ts';
-import { LIFECYCLE } from '../../shared/framework.ts';
+import { DOMAINS, LIFECYCLE } from '../../shared/framework.ts';
 import { ROLES, type LifecycleStage } from '../../shared/vocab.ts';
 
 type Edge = ModelGraph['relations'][number];
 
 // ── Layout: cached per view; large graphs computed in a worker so the page never freezes ──
+/** Two-letter domain code, the prefix of every entry reference (GV.RR...), shown beside each region's name. */
+const DOMAIN_CODE = new Map(DOMAINS.map((d) => [d.id, d.code]));
 const LAYOUT_CACHE_MAX = 24;
 const layouts = new Map<string, Layout>();
 const remember = (key: string, layout: Layout) => {
@@ -410,7 +412,8 @@ function Stage({
   const onPath = new Set(pathIds ?? []);
   const shown = t.k > OVERVIEW_ZOOM ? entries : entries.filter((e) => e.id === active || neighbours.has(e.id) || onPath.has(e.id) || overview.has(e.id));
   const headings: Box[] = clusters.map((c) => {
-    const w = (byDomain.get(c.id)?.name ?? c.id).length * 9 + 40;
+    const d = byDomain.get(c.id);
+    const w = ((d?.name ?? c.id).length + 3) * 10 + 40;
     const cx = c.x * t.k + t.x;
     const cy = (c.y - c.r) * t.k + t.y - 12;
     return [cx - w / 2, cy - 10, cx + w / 2, cy + 8];
@@ -589,6 +592,7 @@ function Stage({
                   style={{ '--dc': domainColor(d) } as React.CSSProperties}
                 >
                   <text y={-8}>
+                    {DOMAIN_CODE.has(c.id) && <tspan className="ex-region-code">{DOMAIN_CODE.get(c.id)} </tspan>}
                     <tspan className="ex-region-name">{d?.name ?? c.id}</tspan>
                     <tspan className="ex-region-n" dx={6}>
                       {c.count}

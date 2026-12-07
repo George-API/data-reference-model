@@ -1328,7 +1328,8 @@ article:has(.card-practical) { container-type: inline-size; }
 .ex-edges line.within:not(.hot):not(.faint) { stroke-opacity: 0.55; }
 .ex-region-label { cursor: pointer; outline: none; transition: opacity var(--t-fast); }
 .ex-region-label text { text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
-.ex-region-name { font-size: 12.5px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--text); }
+.ex-region-name { font-size: 14px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--text); }
+.ex-region-code { font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; fill: var(--text-3); }
 .ex-region-n { font-family: var(--mono); font-size: 11.5px; font-weight: 500; fill: var(--text-3); }
 .ex-region-label:hover .ex-region-name, .ex-region-label:focus-visible .ex-region-name { text-decoration: underline; text-decoration-color: var(--dc); text-decoration-thickness: 2px; }
 .ex-region-label.quiet { opacity: 0.45; }
