@@ -99,10 +99,12 @@ export const content: DomainContent = {
       ],
       lifecycle: ['acquire'],
       reviewed: '2026-11-25',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (verify 2026-12-10)',
       sources: [
         ['nist-sp-1500-6r2-2019', 'Point-to-point and store-and-forward models; multicast through a broker frequently referred to as pub/sub; multicast without guaranteed receipt', '§4.2.3.4.1'],
         ['eugster-2003', 'Subscribers register interest and are notified asynchronously; space, time, and synchronisation decoupling; topic- and content-based schemes; message queuing as one-of-n', '§1; §2; §3.5; §4.1, §4.2', 'defines'],
-        ['oasis-wsn-base-1-3-2006', 'The Notification pattern: a producer disseminates information to a set of consumers without prior knowledge of them; each Subscribe request names a consumer and the subset of notifications wanted, by topic or filter', '§1 Introduction (the family is described as a topic-based publish/subscribe pattern)', 'defines'],
+        ['oasis-wsn-base-1-3-2006', 'The Notification pattern: a producer disseminates information to a set of consumers without prior knowledge of them; each Subscribe request names a consumer and the subset of notifications wanted, by topic or filter', '§1 Introduction (the family is described as a topic-based publish/subscribe pattern)'],
       ],
     },
     {
@@ -188,7 +190,7 @@ export const content: DomainContent = {
       example:
         'Each night a hospital extracts the day’s admissions from three ward systems, converts their different ward codes and date formats to one standard in a staging area, rejects records that break the rules, and loads the rest into the reporting warehouse.',
       watchOut:
-        'Fact: authorities differ in scope: Vassiliadis and Simitsis tie ETL to refreshing a data warehouse, while the SRE workbook applies it to any target data source. Fact: NIST contrasts warehouses that persist data after preparation with systems that store raw data first and prepare it on read (schema on read). Fact: Vassiliadis and Simitsis note that intermediate results are often staged so that a failed workflow can resume quickly. Inference: transforming before loading discards source detail, so a changed rule cannot be applied to history unless raw extracts are kept.',
+        'Fact: authorities differ in scope: Vassiliadis and Simitsis tie ETL to refreshing a data warehouse, while the SRE workbook applies it to any target data source. Fact: NIST contrasts warehouses that persist data after preparation with systems that store raw data first and prepare it on read (schema on read). Fact: Vassiliadis and Simitsis note that intermediate results are often staged so that a failed workflow can resume quickly. Inference: transforming before loading discards source detail, so a changed rule cannot be applied to history unless raw extracts are kept. Inference: ETL is often confused with reverse ETL. ETL moves data from sources into an analytical store; reverse ETL moves processed results from that store back into operational systems.',
       authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -221,7 +223,7 @@ export const content: DomainContent = {
       example:
         'A university keeps student records, library loans, and course enrolments in three systems. A global schema defines student and enrolment once; mappings from each source let one query find which students on a course have overdue loans.',
       watchOut:
-        'Fact: Halevy and colleagues report that writing and maintaining the mappings needs both database expertise and business knowledge, and is a major bottleneck. Fact: Lenzerini treats inconsistent sources as a problem of its own. Inference: integration exposes contradictions between sources but does not decide which is right; that needs a rule for the authoritative source (MS.MR). Information integration is used by some authors in a similar sense; it is not an alias here, as no source read settles it.',
+        'Fact: Halevy and colleagues report that writing and maintaining the mappings needs both database expertise and business knowledge, and is a major bottleneck. Fact: Lenzerini treats inconsistent sources as a problem of its own. Inference: integration exposes contradictions between sources but does not decide which is right; that needs a rule for the authoritative source (MS.MR). Information integration is used by some authors in a similar sense; it is not an alias here, as no source read settles it. Inference: integration is often confused with data interoperability (IP.SS). Integration combines sources into one view; interoperability is the capability of systems to exchange and use each other’s data, which may never be combined. Inference: data integration is often confused with data migration. Migration is usually a one-time move that retires the source; integration combines data from sources that keep running.',
       authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -570,7 +572,7 @@ export const content: DomainContent = {
       definition:
         'A chain of dependent processing steps that automatically moves data from one or more sources to one or more destinations, each step taking the output of earlier steps as its input.',
       scopeNote:
-        'Covers the chain of steps and how it runs: dependencies, scheduling, orchestration, re-runs, and failure handling. What each step does to the data is IP.TR; delivering and servicing changes to pipelines is IP.DO; a pipeline that trains or serves models is ML.OP.',
+        'Covers the chain of steps and how it runs: dependencies, scheduling, orchestration, re-runs, and failure handling. What each step does to the data is IP.TR; delivering and servicing changes to pipelines is IP.DO; a pipeline that trains or serves models is ML.OP. Scheduling and running the steps in dependency order is workflow orchestration; the graph of those dependencies is a task dependency graph.',
       explanation:
         'The SRE workbook describes a pipeline as having multiple stages, each a separate process with dependencies on other stages, often written as a high-level specification that hides the stages. Foidl and colleagues describe it in theory as a directed acyclic graph of nodes that process data, where one node’s output is the next node’s input, starting at one or more sources and ending at one or more sinks; in practice it is software that automates the manipulation of data and moves them from source systems to destinations. Its components are sources, processing, storage, and sinks, and managing it includes orchestrating the dependencies between tasks. Vassiliadis and Simitsis likewise picture an ETL process as a graph of activities and record sets.',
       use: 'Draw the steps and their dependencies first, then give each step a clear input and output, a way to re-run it safely, and a check that it produced what was expected. Agree with consumers how fresh and how correct the output must be.',
@@ -630,7 +632,7 @@ export const content: DomainContent = {
       definition:
         'A fault-tolerance technique that periodically saves the state of a running computation, and its position in the input, to durable storage so that after a failure it resumes from the saved point instead of starting again.',
       scopeNote:
-        'Covers the state of running computations and pipelines. Database checkpoints that bound log replay in crash recovery are AS.TC; backups of a data system are AS.OP. Recomputing lost results from the record of how they were derived (lineage-based recovery) is the alternative described here.',
+        'Covers the state of running computations and pipelines. Database checkpoints that bound log replay in crash recovery are AS.TC; backups of a data system are AS.OP. Recomputing lost results from the record of how they were derived (lineage-based recovery) is the alternative described here. Checkpointing is one way to provide fault tolerance.',
       explanation:
         'The SRE workbook notes that long-running pipelines stopped early lose their state and must run again from the start, and describes checkpointing as periodically saving partial state to storage so the process can resume later, also when a job is pre-empted or rescheduled. Carbone and colleagues explain why it matters for streams: over unbounded data, recomputing from the beginning is impractical, so at regular intervals the system takes a consistent snapshot of every operator’s state, including the current position in each input stream. Recovery reverts all operators to the last complete snapshot and replays input from there, so re-computation is limited to what arrived since. Kleppmann and colleagues describe the simplest form: a consumer of a log periodically records the last position it processed and resumes from it after a crash. Zaharia and colleagues instead recompute lost data from its lineage.',
       use: 'Checkpoint any computation that runs for long or keeps state, such as windows, joins, or counters. Choose the interval by weighing the cost of each checkpoint against the work you can afford to redo, and test recovery.',
@@ -702,7 +704,7 @@ export const content: DomainContent = {
       example:
         'A change to a pipeline’s deduplication rule is merged, built, tested, deployed to a staging environment holding a copy of last week’s data, and compared with production output. It is then ready, and the team releases it on Monday with one command.',
       watchOut:
-        'Fact: Fowler notes that continuous delivery is often confused with continuous deployment: in continuous delivery a team is able to deploy frequently but may choose not to. Fact: Shahin and colleagues report a robust debate on how to define and distinguish the two. Inference: for data pipelines, releasing new code is often not enough, since a changed rule may also need history to be reprocessed.',
+        'Fact: Fowler notes that continuous delivery is often confused with continuous deployment: in continuous delivery a team is able to deploy frequently but may choose not to. Fact: Shahin and colleagues report a robust debate on how to define and distinguish the two. Inference: for data pipelines, releasing new code is often not enough, since a changed rule may also need history to be reprocessed. Inference: in machine learning it is often confused with continuous training, which produces new model versions from new data.',
       authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -724,6 +726,8 @@ export const content: DomainContent = {
       aliases: [{ term: 'IaC', type: 'abbreviation' }],
       definition:
         'A method that defines computing and network infrastructure in source files that are versioned, tested, and executed to create and change that infrastructure automatically.',
+      scopeNote:
+        'expressing the policies systems enforce as code is policy as code (GV.DR).',
       explanation:
         'Fowler defines it as defining computing and network infrastructure through source code that can then be treated like any software system: kept in source control for auditability and reproducible builds, tested, and released through continuous delivery. Its first practice is to define all configuration in executable definition files, so that nobody adjusts a server by hand. Rahman, Mahdavi-Hezaveh, and Williams describe it as the practice of automatically configuring system dependencies and provisioning local and remote instances, and note that it underpins automated deployment. For data platforms the same applies to warehouses, storage, clusters, and access roles.',
       use: 'Define the storage, compute, networking, and access roles of a data platform in files, review changes to them like code, and apply them through the same automated path in every environment, so that test and production stay alike.',
@@ -743,39 +747,6 @@ export const content: DomainContent = {
       sources: [
         ['fowler-iac-2016', 'Defines it: infrastructure defined through source code treated like software; definition files; snowflake servers', 'Full article', 'defines'],
         ['rahman-2018-iac', 'The practice of automatically configuring dependencies and provisioning instances; research gaps on defects and security', 'Abstract', 'defines'],
-      ],
-    },
-    {
-      id: 'canary-release',
-      title: 'canary release',
-      type: 'technique',
-      aliases: [
-        { term: 'canarying', type: 'synonym' },
-        { term: 'phased rollout', type: 'synonym' },
-        { term: 'incremental rollout', type: 'synonym' },
-      ],
-      definition:
-        'A release technique that introduces a new software version to a small subset of users or traffic first, and widens it only while monitoring shows no harm.',
-      scopeNote:
-        'Covers releasing changes to software, including pipelines. Release strategies specific to models, such as shadow deployment, are ML.OP. Holding data back until they pass checks is DQ.VM.',
-      explanation:
-        'Sato describes it as reducing the risk of a new version by rolling the change out to a small subset of users before the whole infrastructure. The new version is deployed to part of the infrastructure, a few users are routed to it, and more are added as confidence grows; rolling back means routing users back to the old version. Ramping up load slowly also tests capacity in the real environment. The SRE workbook applies it to pipelines: deploy the new version partly and monitor the results. During the canary phase a pipeline can process the same production data as the live one while skipping writes to production storage, and the canary may have to run a complete cycle before its output can be judged.',
-      use: 'Release a changed pipeline first on a sample of partitions or a shadow copy of the data, compare its output and its run metrics with the live version, and widen it only when they agree within agreed limits.',
-      example:
-        'A new version of a billing pipeline processes one region’s data for a day, writing to a side table. Its totals match the live pipeline to the cent, so it is rolled out to all regions the next day.',
-      watchOut:
-        'Fact: Sato notes that a canary release needs a way to route chosen users to the new version, and that rollback is done by routing them back. Fact: the SRE workbook notes that a pipeline canary may need to wait for a complete cycle before its results can be checked. Inference: a canary that writes to the same outputs as the live version can corrupt data before monitoring catches it; isolate its writes.',
-      authority: 'emerging',
-      roles: [
-        { role: 'data-engineer', level: 'core' },
-        { role: 'ml-engineer', level: 'adjacent' },
-        { role: 'analytics-engineer', level: 'adjacent' },
-      ],
-      lifecycle: ['use'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['sato-canary-2014', 'Defines it: rolling out to a small subset of users first; routing, rollback, capacity testing; phased or incremental rollout', 'Full article', 'defines'],
-        ['beyer-2018-srw', 'Canarying partially deploys a pipeline and monitors results; skipping production writes; waiting for a full cycle', 'ch. 13, Canarying', 'defines'],
       ],
     },
     // IP.DO top-up (2026-11-25)
@@ -891,7 +862,7 @@ export const content: DomainContent = {
       example:
         'A weather agency offers a service whose one endpoint returns hourly observations for a station and a date range. It documents the endpoint, lists it in its catalogue as serving the station observations data set, and also offers the full archive as a bulk download.',
       watchOut:
-        'Fact: the Best Practices advise avoiding breaking changes to an API and documenting it completely. Fact: the Data Catalog Vocabulary lets a data service give access to processing functions rather than data sets, so not every data service serves a data set. Inference: an interface without a versioning policy turns every change into a break for consumers you may not know.',
+        'Fact: the Best Practices advise avoiding breaking changes to an API and documenting it completely. Fact: the Data Catalog Vocabulary lets a data service give access to processing functions rather than data sets, so not every data service serves a data set. Inference: an interface without a versioning policy turns every change into a break for consumers you may not know. Inference: a data service is often confused with the application programming interface that exposes it. The API is the interface contract; the data service is the set of operations and the capability behind it.',
       authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -906,38 +877,373 @@ export const content: DomainContent = {
         ['w3c-dwbp-2017', 'Offer an API to serve data; Web standards; documentation; avoid breaking changes; bulk download', 'BP 17, BP 23-26'],
       ],
     },
+    // IP.IC Ingestion
     {
-      id: 'data-marketplace',
-      title: 'data marketplace',
+      id: 'event-data',
+      title: 'event (data)',
+      type: 'concept',
+      aliases: [{ term: 'event object', type: 'synonym' }],
+      definition: 'A data record that represents an occurrence, something that happened, together with its context, so that computer systems can transmit and process it.',
+      explanation:
+        'The Event Processing Technical Society glossary separates two meanings of the word: anything that happens, and an object that represents, encodes, or records such a happening, generally for computer processing. It chooses to use one word for both and let context decide. The CloudEvents specification defines an event as a data record expressing an occurrence and its context. An event carries two kinds of information: the event data, or payload, about the occurrence, and context attributes, such as an identifier, a source, and a type. Events are routed from a producer to interested consumers, carried by messages, and do not name a destination. One occurrence may produce more than one event.',
+      use: 'Design events when systems must react to, or later analyze, things that happen: an order placed, a sensor reading, a page viewed. Give every event a unique identifier, its source, its type, and the time of the occurrence, and keep events immutable once published.',
+      example:
+        'When a customer places an order, the shop emits an event with an identifier, the source "checkout", the type "order.placed", the time of the order, and a payload holding the order number and total. Billing, stock, and analytics each read it.',
+      watchOut:
+        'Fact: the word means both the happening and the record of it; the EPTS glossary keeps both meanings deliberately. Fact: CloudEvents separates the event from the message that carries it. Inference: confusing the time an event occurred with the time it was received or processed gives wrong results in time-based analysis. Opinion: an event that holds only an identifier forces every consumer to call back to the source, which couples them again.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-architect', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['epts-glossary-2011', 'Event as anything that happens; event (event object) as an object that represents, encodes, or records an event for computer processing; overloading of the word', 'Content; Event; Event (event object, event message, event tuple)', 'defines'],
+        ['cloudevents-spec-1-0-3', 'An event as a data record expressing an occurrence and its context; event data and context attributes; messages; routing', 'Terminology: Occurrence, Event, Message', 'defines'],
+      ],
+    },
+    // IP.TR Transformation
+    {
+      id: 'canonical-data-model',
+      title: 'canonical data model',
       type: 'design',
       aliases: [
-        { term: 'data market', type: 'synonym' },
-        { term: 'data market platform', type: 'synonym' },
+        { term: 'canonical model', type: 'synonym' },
+        { term: 'CDM (integration)', type: 'abbreviation' },
       ],
-      definition:
-        'A digital platform on which holders of data offer them to consumers in exchange for some form of reward, under rules set by the platform, within or across organisations.',
-      scopeNote:
-        'Covers the platform. Strategies for earning from data are GV.SM. A data intermediation service in EU law is a legal category with its own conditions, not an alias.',
+      definition: 'A data model for data in motion that fixes one common structure for the messages passed between systems, so that each system translates only between its own format and that structure.',
       explanation:
-        'Castro Fernandez, Subramaniam, and Franklin propose data market platforms to tackle the lack of information and incentives that hold back data sharing, discovery, and integration: owners share data because they are rewarded, and consumers state their data needs in exchange for some form of currency. They distinguish internal markets inside an organisation, which break down data silos, from external markets across organisations, and name two research problems: designing market rules that lead to the desired outcomes, and building the systems that run them. Spiekermann describes a data marketplace as a digital platform on which data products are traded, acting as a neutral intermediary that lets many parties upload and sell data, whether static or dynamic, and sorts marketplaces by who operates them and how open their access is.',
-      use: 'Consider a marketplace when many holders and many consumers need to find each other, agree terms, and settle payment. Decide the rules for pricing, licensing, access, and quality evidence before the technology.',
+        'DAMA-DMBOK2 describes the canonical model as a variant of a physical data model used for data in motion between systems: it describes the structure of the packets or messages passed between them. When data are sent through web services, an enterprise service bus, or enterprise application integration, it fixes the structure the sending and receiving services use, and it should be as generic as possible for reuse. Ritter, following the enterprise integration patterns of Hohpe and Woolf, describes messages being converted into an internal format, the canonical data model, before being transformed to the target format. So adding a new application needs only conversions between its format and the canonical model, not one per partner system.',
+      use: 'Consider one when many systems exchange the same kinds of data, such as customers or orders, and point-to-point translations are multiplying. Define the model for the shared business entities, version it, and give each system one mapping to it.',
       example:
-        'A group of farms sells hourly soil-moisture readings through a platform. An insurer subscribes to one region’s readings at a monthly price; the platform handles the listing, licence terms, access, and payment, and passes a share to each farm.',
+        'Six systems exchange customer data. Without a common model, each pair needs a translation, up to 30 one-way mappings. With a canonical customer message, each system maps once to it and once from it, 12 mappings in all.',
       watchOut:
-        'Fact: Spiekermann notes that some marketplaces are run by data providers themselves rather than a neutral operator, and that closed marketplaces limit who can join. Fact: Castro Fernandez and colleagues treat market design, the rules that lead to desired outcomes, as an open research problem. Fact: the EU Data Governance Act sets conditions for services that create commercial relationships between data holders and users. Inference: a price and a licence say nothing about quality; buyers still need metadata and quality evidence.',
-      authority: 'established',
+        'Fact: DMBOK2 notes that the canonical structure may exist only as a buffer or queue structure in middleware, holding message contents temporarily. Inference: a model generic enough for every system can become large and vague, and a change to it touches every connected system. Opinion: keep it to the shared entities and govern its changes like a published interface.',
+      authority: 'standard',
       roles: [
-        { role: 'data-product-manager', level: 'core' },
-        { role: 'data-governance-lead', level: 'core' },
-        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-architect', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['plan', 'transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Canonical model as a variant of a physical data model for data in motion; message structure for services, ESB, EAI; generic for reuse; may exist only in middleware', 'ch. 5 §1.3.5.3.1 Canonical, p. 148', 'defines'],
+        ['ritter-2015', 'Messages converted into an internal format, the canonical data model, before transformation to the target; new applications need only conversions to and from it', '§3.1 Canonical Data Model', 'defines'],
+      ],
+    },
+    // IP.PM Batch and streaming
+    // IP.PO Orchestration
+    {
+      id: 'workflow-orchestration',
+      title: 'workflow orchestration',
+      type: 'technique',
+      aliases: [{ term: 'orchestration (workflows)', type: 'synonym' }],
+      definition: 'A coordination technique that deploys, schedules, and executes the tasks of a workflow or set of processes in the order their dependencies require, so that the whole runs consistently.',
+      scopeNote:
+        'Covers deciding when, where, and in what order the steps run. The chain of steps itself is a data pipeline; the graph of dependencies the orchestration follows is a task dependency graph. Starting jobs at set times or on events, without tracking the dependencies between them, is job scheduling.',
+      explanation:
+        'DAMA-DMBOK2 uses orchestration for how multiple processes are organized and executed in a system, and says every system that handles messages or data packets must manage the order of execution to preserve consistency and continuity. Beside it, it places process controls: activity and job logs, alerts, exception logs, job dependency charts, and timing information. Suter and colleagues, in a terminology for scientific workflow systems, define orchestration as the methods a workflow system uses to deploy, schedule, and execute the workflow’s computational components. They distinguish planning that is fixed before the run, planning that adapts during it, and execution triggered by events, and systems that run tasks themselves from those that hand them to a resource manager or a serverless service.',
+      use: 'Use an orchestrator when a pipeline has more than a few dependent steps, needs scheduled or triggered runs, or must retry and resume after failures. Declare the dependencies explicitly, make each task safe to re-run, and record every run with its inputs and outcome.',
+      example:
+        'Each night an orchestrator starts three extract jobs in parallel, waits for all three, runs the transformation, and then refreshes the reports. When one extract fails, it retries twice and then stops the downstream steps and alerts the on-call engineer.',
+      watchOut:
+        'Fact: Suter and colleagues exclude optimization techniques from their definition; orchestration decides how tasks run, not how to make them faster. Fact: DMBOK2 treats job logs and dependency charts as process controls that are often overlooked. Inference: an orchestrator that reports a successful run says only that tasks completed, not that the data are right. Opinion: keep transformation logic out of the orchestration code, so each can change without the other. Fact: Reis and Housley note that orchestration tools are often called schedulers, which is not quite accurate: a pure scheduler such as cron is aware only of time. Inference: workflow orchestration is often confused with job scheduling; a scheduler decides when a job starts, an orchestrator also tracks which jobs must finish first, and retries and recovers failed runs.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
         { role: 'data-architect', level: 'adjacent' },
       ],
-      lifecycle: ['use'],
-      reviewed: '2026-11-25',
+      lifecycle: ['acquire', 'transform'],
+      reviewed: '2026-12-10',
       sources: [
-        ['fernandez-2020', 'Data market platforms: owners rewarded for sharing, consumers pay for needs; internal and external markets; market design', 'Abstract; §1', 'defines'],
-        ['spiekermann-2019', 'A digital platform on which data products are traded; neutral intermediary; operators and openness', 'Data marketplaces section', 'defines'],
-        ['eu-dga-2022', 'Data intermediation service as a legal category (EU law)', 'Art. 2(11)'],
+        ['dama-dmbok2-2017', 'Orchestration as how multiple processes are organized and executed in a system; order of execution; process controls', 'ch. 8 §1.3.7.2 Orchestration and Process Controls, p. 282', 'defines'],
+        ['suter-2025', 'Orchestration as the methods a workflow system uses to deploy, schedule, and execute components; execution planning and task execution methods', '§2.3 Orchestration', 'defines'],
+      ],
+    },
+    {
+      id: 'task-dependency-graph',
+      title: 'task dependency graph',
+      type: 'design',
+      aliases: [],
+      definition: 'A directed acyclic graph whose nodes are tasks and whose edges state that one task must finish before another can start, used to order and schedule the tasks.',
+      scopeNote:
+        'Covers the graph of dependencies between tasks. Running the tasks in the order it allows is workflow orchestration. The plan of operators for one query is a query plan (AS.QP).',
+      explanation:
+        'Grama, Gupta, Karypis, and Kumar describe a decomposition of a problem into tasks as a directed graph with nodes for tasks and edges showing that the result of one task is required for processing the next, and call it a task dependency graph. A directed path is a sequence of tasks that must run one after another; the longest path, the critical path, sets the shortest possible running time however many processors are used. Geneson and Tsai define it as a directed acyclic graph where vertices are tasks and an edge (a, b) means that the completion of task b depends on the completion of task a, and note its use for scheduling parts of a program and bounding total running time. Workflow and pipeline tools use the same structure to decide what can run in parallel and what must wait.',
+      use: 'Draw the graph before building or changing a pipeline: list every task, its inputs, and the tasks it waits for. Use it to find steps that can run in parallel, to see the critical path that sets the run time, and to know what must re-run after a failure.',
+      example:
+        'A reporting pipeline has five tasks: load orders, load customers, load products, build the sales table, refresh the dashboard. The three loads have no edges between them and run in parallel; the sales table waits for all three; the dashboard waits for the sales table.',
+      watchOut:
+        'Fact: Grama and colleagues note that the critical path length bounds how fast the work can finish in parallel, so adding workers does not shorten it. Fact: the graph must be acyclic; a cycle means no valid order exists. Inference: dependencies that exist but are not declared, such as two tasks writing the same table, let the scheduler run tasks in the wrong order. Opinion: tools often call this graph a DAG; that is its shape, not a separate concept.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['grama-2003-slides', 'Directed graph of tasks with edges where one task’s result is required for the next, called a task dependency graph; critical path length', 'Preliminaries: Decomposition, Tasks, and Dependency Graphs; Critical Path Length', 'defines'],
+        ['geneson-tsai-2023', 'A task-dependency graph as a directed acyclic graph of tasks where an edge means completion depends on another; use for scheduling', '§1 Introduction', 'defines'],
+      ],
+    },
+    // IP.DO Pipeline operations
+    {
+      id: 'reproducibility',
+      title: 'reproducibility',
+      type: 'concept',
+      aliases: [{ term: 'computational reproducibility', type: 'synonym' }],
+      definition: 'A property of an analysis or computation that running it again with the same input data, computational steps, methods, and conditions gives consistent results.',
+      explanation:
+        'The US National Academies define reproducibility as obtaining consistent results using the same input data, computational steps, methods, and conditions of analysis, and treat it as synonymous with computational reproducibility. They separate it from replicability: consistent results across studies that each obtain their own data. The Turing Way handbook calls a result reproducible when the same analysis steps on the same dataset consistently produce the same answer, and replicable when the same analysis on different datasets gives qualitatively similar answers. In data work, a reproducible pipeline is one whose output can be rebuilt from versioned code, data, and environment, which is what makes a figure auditable and a fix testable.',
+      use: 'Make every published number rebuildable: version the code, record the exact input data or a snapshot of it, pin the software environment, and record parameters and random seeds. Test it by having someone else rebuild a result from those records alone.',
+      example:
+        'An analyst’s quarterly churn figure is challenged. Because the report records the commit of the code, the snapshot date of the data, and the container image used, a colleague reruns it and gets the same figure, then shows the difference came from a later data correction.',
+      watchOut:
+        'Fact: the terms are used inconsistently. The Turing Way notes that the ACM definitions swap the meanings of reproducible and replicable relative to Claerbout and Karrenbach, and that some fields use them interchangeably. Fact: the National Academies note that a successful replication does not guarantee the original result was correct. Inference: rerunning on data that have since changed in place cannot reproduce anything, so snapshot or version the inputs. Opinion: reproducibility is cheap to build in and costly to add later.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform', 'use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nasem-2019-ten-things', 'Reproducibility as consistent results using the same input data, computational steps, methods, and conditions; synonymous with computational reproducibility; replicability distinguished', 'Item 1; Item 4', 'defines'],
+        ['turing-way-2022', 'A result is reproducible when the same analysis steps on the same dataset consistently produce the same answer; replicable distinguished; swapped ACM usage', 'Definitions, Table of Definitions for Reproducibility', 'defines'],
+      ],
+    },
+    // IP.SS Serving
+    {
+      id: 'data-interoperability',
+      title: 'data interoperability',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'A capability of two or more systems or organizations to exchange data and to interpret and use the exchanged data consistently, without manual translation.',
+      scopeNote:
+        'Covers the capability to exchange and use data across systems and organizations. Combining data from several sources into one unified view is data integration (IP.TR), which interoperability makes easier but does not replace.',
+      explanation:
+        'DAMA-DMBOK2 treats it together with integration in one knowledge area, Data Integration and Interoperability, and defines it as the ability for multiple systems to communicate. Lalli (2025), after reviewing more than a hundred published definitions of interoperability, defines data interoperability as enabling the seamless exchange, interpretation, and integration of data across systems and organizational boundaries, with shared expectations for content, context, and quality. Lalli separates levels that must all hold: syntactic (a compatible format), semantic (a shared meaning), and organizational and legal (agreed processes and rules). Data can be exchanged in a common format and still be misread if the parties understand a field differently. The FAIR principles name interoperability as one of their four goals for research data.',
+      use: 'Aim for interoperability when data must flow repeatedly between many systems or partners. Agree on formats, identifiers, and vocabularies, publish them as data standards, and test each exchange against them, so that a new partner can connect without a custom translation.',
+      example:
+        'Several hospitals exchange lab results in one agreed message format and code every test from one shared code list. A result sent by any hospital is read and filed correctly by any other, with no one retyping or remapping it.',
+      watchOut:
+        'Fact: the sources differ in breadth (S2). DMBOK speaks of systems communicating; Lalli adds interpretation and integration across organizations, and notes that data interoperability has been defined inconsistently. Inference: a shared file format is often taken for the whole; without shared meaning it still produces wrong joins and totals. Opinion: interoperability rests on an agreement more than on a system, so it decays when the agreement is not maintained.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-architect', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Data interoperability as the ability for multiple systems to communicate; paired with integration in one knowledge area', 'ch. 8, 1. Introduction, p. 269', 'defines'],
+        ['lalli-2025', 'Data interoperability as seamless exchange, interpretation, and integration of data across systems and organizational boundaries; syntactic, semantic, organizational, and legal levels', '3 Proposed Definition, pp. 142-144', 'defines'],
+      ],
+    },
+    // IP.DO Pipeline operations
+    {
+      id: 'version-control',
+      title: 'version control',
+      type: 'design',
+      aliases: [
+        { term: 'VCS', type: 'abbreviation' },
+        { term: 'version control system', type: 'synonym' },
+        { term: 'source control', type: 'synonym' },
+      ],
+      definition:
+        'A software system that records changes to a set of files over time, so that earlier versions can be recalled, compared, and restored, and so that the work of several people on the same files can be coordinated.',
+      scopeNote:
+        'Covers versioning of files such as code, configuration, and data definitions. Saved states of content items in a document repository are document versions (MS.CM).',
+      explanation:
+        'Chacon and Straub, in Pro Git, define version control as a system that records changes to a file or set of files over time so that specific versions can be recalled later. Winters, in Software Engineering at Google, defines a version control system as one that tracks revisions of files over time, and calls the files together with the metadata about their history a repository. Such a system lets several people change the same files at once, records a change to several files as one unit (a commit), and keeps who changed what and when. In data work it holds pipeline code, transformation definitions, schemas, infrastructure definitions, and tests, so that every deployed state can be traced to a commit and rolled back.',
+      use: 'Put everything that defines a data platform under version control: SQL models, pipeline code, schemas, configuration, and infrastructure definitions. Review each change before it is merged, and deploy only from the repository, so that what runs can always be traced to a commit.',
+      example:
+        'An analytics team keeps its SQL transformation models in a repository. A change to the revenue model is made on a branch, reviewed, tested by continuous integration, and merged. When a figure later looks wrong, the team finds the commit that changed it and reverts it.',
+      watchOut:
+        'Fact: Winters notes that early systems which did not commit a change to several files as one unit were subject to corruption and lost changes. Inference: general-purpose systems are built for text files; large or fast-changing data sets are usually versioned by reference or by snapshots in the storage layer rather than stored in the repository. Opinion: a repository that holds the code but not the configuration and schemas it runs with does not make a deployment reproducible. Inference: version control is often confused with data versioning. Version control systems track files of code and text; data versioning tracks data sets, which are often too large or change too often for those systems.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['chacon-straub-2014', 'Version control as a system that records changes to files over time so that specific versions can be recalled later', '1.1 About Version Control', 'defines'],
+        ['winters-2020', 'A version control system as one that tracks revisions of files over time; repository; atomic commits', 'ch. 16, What Is Version Control?', 'defines'],
+      ],
+    },
+    // IP.TR Transformation
+    {
+      id: 'data-migration',
+      title: 'data migration',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A process that moves data from one storage type, format, or computer system to another, changing them as little as the target requires, usually once, as part of replacing, upgrading, or consolidating systems.',
+      explanation:
+        'DAMA-DMBOK2 defines data migration as transferring data between storage types, formats, or computer systems with as little change as possible, and calls it a key consideration in any system implementation, upgrade, or consolidation. It is usually automated by rules, with people checking that the rules run correctly. Reasons include replacing storage equipment, consolidating websites, maintaining servers, and relocating data centers. For complex applications the phases of design, extraction, remediation, load, and verification are commonly repeated several times before the new system goes live, and remediation in flight removes redundant or obsolete data and fits the data to the new system’s requirements.',
+      use: 'Plan a migration as a project of its own when a system is replaced or moved. Map every source structure to the target, profile and clean the data before the move, rehearse the full run more than once, reconcile record counts and totals after each run, and agree how and when the old system is switched off.',
+      example:
+        'A hospital replaces its patient administration system. The team maps 400 source tables to the new schema, runs three rehearsal loads in a test environment, fixes duplicate patient records found in the first, and on cutover weekend loads the data, reconciles patient and appointment counts, and makes the old system read-only.',
+      watchOut:
+        'Fact: DMBOK separates migration, which moves data with as little change as possible, from changing data during the move, which it covers under data integration. Inference: data migration is often confused with data integration; migration is usually a one-time move that retires the source, while integration combines data from sources that keep running. Inference: most migration failures come from data nobody profiled; rehearsals find them before cutover.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'database-administrator', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (NNLM glossary wording near-identical to DMBOK; independence unconfirmed)',
+      sources: [
+        ['dama-dmbok2-2017', 'Data migration as transferring data between storage types, formats, or systems with as little change as possible; reasons; automated rules; repeated phases and remediation', 'ch. 6, 2.2.6 Manage Data Migration, pp. 208-209', 'defines'],
+      ],
+    },
+    // IP.SS Serving
+    {
+      id: 'application-programming-interface',
+      title: 'application programming interface',
+      type: 'design',
+      aliases: [
+        { term: 'API', type: 'abbreviation' },
+        { term: 'application program interface', type: 'variant' },
+      ],
+      definition:
+        'A software interface with a well-defined syntax through which one program calls the functions or requests the data of another, without needing to know how that other program is built.',
+      explanation:
+        'The NIST glossary, from NISTIR 5153, defines an application programming interface as a system access point or library function with a well-defined syntax, accessible from application programs or user code, that provides well-defined functionality. Ruparelia defines it as a software interface that lets computer programs communicate: a program sends a request and receives a response, often over HTTP using the verbs GET, POST, PUT, PATCH, and DELETE to create, read, update, and delete data. An endpoint is one end of that channel, and a software development kit helps programs use it. DAMA-DMBOK2 describes integration in which software modules interact only through well-defined interface calls of this kind. In data work, APIs are both a source to ingest from and a way to serve data to applications.',
+      use: 'Use an API to give other systems controlled, documented access to data or functions without giving them access to the underlying database. When ingesting from one, read its limits on rate, page size, and history, and handle errors and retries. When serving through one, version it so that changes do not break its callers.',
+      example:
+        'A weather service publishes an HTTP API. A logistics team’s pipeline sends a GET request with a city and date range to its forecast endpoint every hour, receives JSON with temperatures and wind speeds, and loads it into a table that its routing model reads.',
+      watchOut:
+        'Fact: the sources differ in breadth (S2): NIST includes library functions called within one program, while Ruparelia stresses communication between programs, usually over a network. Inference: the API is the contract, not the service behind it; a data service is the set of operations and the capability that delivers them, which an API exposes, and the two are often confused. Inference: an API that changes without versioning breaks every pipeline that depends on it.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire', 'use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-csrc-glossary', 'Application programming interface as a system access point or library function with well-defined syntax, accessible from application programs or user code (from NISTIR 5153)', 'Term: application programming interface', 'defines'],
+        ['ruparelia-2023', 'API as a software interface that lets programs communicate by request and response, often over HTTP verbs; endpoint; SDK', 'Glossary, Application programming interface, p. 263', 'defines'],
+        ['dama-dmbok2-2017', 'Software modules interacting only through well-defined interface calls (APIs) in enterprise application integration', 'ch. 8, 1.3.7.3 Enterprise Application Integration (EAI), p. 283'],
+      ],
+    },
+    {
+      id: 'reverse-etl',
+      title: 'reverse ETL',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A data pipeline that loads processed data from an analytical store, such as a data warehouse, back into the operational source systems where people and applications act on them.',
+      explanation:
+        'Reis and Housley define reverse ETL as the process of sending data back to data sources, and describe it as serving data by loading it from an analytical (OLAP) database back into a source system. It takes processed data from the output side of the data engineering lifecycle and feeds it back into source systems, so that results such as scores, segments, and bids reach the tools where work is done instead of sitting in a dashboard. The authors note that the practice is older than the name, which grew popular in the late 2010s and early 2020s, and that it is now recognized as a data engineering responsibility. They half-jokingly suggest bidirectional load and transform as a more accurate name.',
+      use: 'Use reverse ETL when the users of a result work in an operational tool, such as a CRM, a marketing platform, or a support desk, and the result is computed in the warehouse. Sync only the fields they need, on a schedule that matches how fast they act, and monitor what the target system does with the data.',
+      example:
+        'A company trains a lead-scoring model on customer and order data in its warehouse. Each night, a reverse ETL job writes each lead’s score into a field in the CRM, so salespeople see it on the record they already work from.',
+      watchOut:
+        'Fact: Reis and Housley warn that reverse ETL creates feedback loops: an error in a model whose output is loaded back into a source can compound with each cycle, as when ad bids computed from ad data trend ever higher. Fact: they note the name does not describe the process well. Inference: it is often confused with ETL; ETL moves data from sources into an analytical store, reverse ETL moves processed results from that store back into operational systems.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (only vendor definitions found)',
+      sources: [
+        ['reis-housley-2022', 'Reverse ETL as sending data back to data sources; loading from an OLAP database back into a source system; history of the term; feedback loops', 'ch. 9, Ways to Serve Data, p. 338; Reverse ETL, pp. 358-360', 'defines'],
+      ],
+    },
+    // IP.DO Pipeline operations
+    {
+      id: 'data-versioning',
+      title: 'data versioning',
+      type: 'technique',
+      aliases: [{ term: 'dataset versioning', type: 'synonym' }],
+      definition:
+        'A method of data management that records each change to a data set as a distinct, identifiable version, so that any earlier state can be retrieved, cited, and compared with others.',
+      explanation:
+        'Klump and colleagues, for the Research Data Alliance, treat versioning as essential to the reproducibility of research and propose principles for it: distinguish revisions of a data set from releases published for use; identify and version collections and time series as wholes and in their parts; treat the same content in different formats as manifestations of one work, not new versions; and record provenance, since each revision or release derives from a precursor. Reis and Housley note that cloud object storage can version data, which helps recovery when a process fails and corrupts data, and lets machine learning engineers trace changes in training data that lead to worse model performance, as code version control traces bugs to commits.',
+      use: 'Version any data set whose results must be reproduced or audited, such as training data, published statistics, or reference data. Give every version an identifier, record what changed and why, and store the version used with each model, report, or citation that depends on it.',
+      example:
+        'A team retrains a fraud model every month. Each training set is saved as an immutable version with an identifier recorded in the model registry, so when the April model underperforms, the team compares the April and March data versions and finds a source that stopped sending one region.',
+      watchOut:
+        'Fact: the Research Data Alliance working group reported that definitions of data versioning concepts and recommended practices were still missing, and found the word version used loosely. Inference: it is often confused with version control; version control systems track changes to files of code and text, while data versioning tracks data sets, which are often too large or change too often for those systems. Inference: keeping full copies of every version can be costly; many tools store only the changes.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'information-records-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['store'],
+      reviewed: '2026-12-10',
+      status: 'draft',
+      history: 'held: source unread: two independent definers (RDA report states definitions are missing; only vendor definitions found)',
+      sources: [
+        ['klump-2020-rda', 'Principles for versioning research data: revision, release, collections, manifestation, provenance; definitions of versioning concepts still missing', '§1 Principles; §2 Related work in RDA and the W3C'],
+        ['reis-housley-2022', 'Data versioning in object storage for error recovery and for tracing changes in model training data', 'ch. 6, Data versioning in object storage, p. 229'],
+      ],
+    },
+    // IP.PO Orchestration
+    {
+      id: 'job-scheduling',
+      title: 'job scheduling',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'An automation technique that starts computing jobs at set times, at regular intervals, or when a stated event occurs, so that no person has to launch each run.',
+      scopeNote:
+        'Covers deciding when each job starts. Running many jobs in the order their dependencies require, with retries, monitoring, and recovery, is workflow orchestration, which usually includes a scheduler. Allocating jobs to processors or machines, as an operating system or cluster manager does, is a different sense of the phrase and is not covered here.',
+      explanation:
+        'DAMA-DMBOK2 says batch data integration is usually coded into a scheduler that triggers the start at a certain time, at a set periodicity, or when an event occurs, and that batch data flows are built in an enterprise scheduler that manages the order, frequency, and dependencies of the steps. The Google SRE book describes cron, the common Unix utility designed to launch arbitrary jobs periodically at user-defined times or intervals, and what changes when it runs across many machines: a launch can be skipped or run twice, and the system must choose which risk to take. Reis and Housley draw the line with orchestration: a pure scheduler such as cron is aware only of time, while an orchestration engine also knows the dependencies between jobs, usually as a directed acyclic graph.',
+      use: 'Use a schedule for independent jobs that must run at a known time, such as a nightly extract, a monthly report, or a weekly cleanup. Make each job safe to run twice, record every run and its outcome, and alert when a job fails or does not finish by its deadline. When jobs start to depend on each other, move them to an orchestrator instead of spacing their start times apart.',
+      example:
+        'A retailer’s stores close at 10 p.m. A scheduled job starts at 1 a.m. each night, extracts the day’s sales from the point-of-sale database, and writes them to a file for the finance team. On the first day of each month, a second schedule starts a job that archives the previous month’s files.',
+      watchOut:
+        'Fact: Reis and Housley describe teams that chain transformation steps with cron jobs; as gaps between jobs shrink, one runs long, the next fails or produces stale data, and nobody notices until analysts report out-of-date figures. Fact: the SRE book favors skipping a launch over risking a double launch, since a double launch, such as a newsletter sent twice, can be impossible to undo. Fact: the sources differ on scope (S2): DMBOK2’s scheduler also manages dependencies, while Reis and Housley keep dependencies for orchestration. Inference: job scheduling is often confused with workflow orchestration; a scheduler decides when a job starts, an orchestrator also decides what must finish first.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      status: 'draft',
+      history: 'held: source unread: two independent definers (read sources define cron or describe schedulers, not the term; ISO/IEC/IEEE 24765 scheduler entry and ISO/IEC 2382 not reachable; rest vendor)',
+      sources: [
+        ['dama-dmbok2-2017', 'Batch data integration coded into a scheduler that triggers the start at a time, periodicity, or event; enterprise scheduler managing order, frequency, and dependency', 'ch. 8, 2.2.4 Design Data Orchestration and 2.3.2 Develop Data Flows, p. 291'],
+        ['beyer-2016', 'Cron as a Unix utility that periodically launches jobs at user-defined times or intervals; skipped versus double launches; idempotent jobs', 'ch. 24 Distributed Periodic Scheduling with Cron (Š. Davidovič), online edition'],
+        ['reis-housley-2022', 'A pure scheduler such as cron is aware only of time, unlike an orchestration engine; cron-job chains failing as pipelines grow', 'ch. 2, DataOps, p. 61; Orchestration, pp. 64-65'],
       ],
     },
   ],
@@ -965,12 +1271,12 @@ export const content: DomainContent = {
     ['watermark-event-time', 'requires', 'event-time', 'A watermark is an estimate of progress in event time, so it cannot be understood without event time.'],
     ['watermark-event-time', 'related_to', 'windowing-streams', 'Watermarks are the usual signal that an event-time window is complete enough to emit its result.'],
     ['windowing-streams', 'related_to', 'unbounded-data', 'Grouping operations over unbounded data need windows, because there is no end at which to compute a total.'],
+    ['checkpointing-processing', 'implements', 'fault-tolerance', 'Processes that periodically save their state can restart from it after a failure, which is how checkpointing lets a computation keep going when a component fails.'],
     ['checkpointing-processing', 'implements', 'delivery-guarantee', 'Consistent checkpoints with replayable input are how stream processors provide exactly-once processing within the framework.'],
     // IP.PO
     ['idempotency', 'related_to', 'delivery-guarantee', 'Idempotent writes make at-least-once delivery give the same result as exactly-once at the sink.'],
     // IP.DO
     ['continuous-delivery', 'requires', 'continuous-integration', 'Continuous delivery is reached by integrating and testing every change continuously.'],
-    ['canary-release', 'related_to', 'continuous-delivery', 'A canary release is one way to release the builds a continuous delivery path keeps ready, with limited exposure.'],
     ['infrastructure-as-code', 'related_to', 'continuous-delivery', 'Infrastructure defined as code can be tested and released through the same continuous delivery path as the pipelines that run on it.'],
     // IP.SS
     [
@@ -980,7 +1286,6 @@ export const content: DomainContent = {
       'Data sharing is the provision of data to another party under an agreement or law; data serving is the technical delivery of processed data to consuming applications, inside or outside the organisation.',
     ],
     ['data-service', 'related_to', 'data-serving', 'A data service is the interface through which serving delivers data on request.'],
-    ['data-marketplace', 'requires', 'data-sharing', 'A marketplace exists to arrange the provision of data from holders to users for reward.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['extract-transform-load', 'related_to', 'data-cleansing', 'The transform step of ETL is where cleansing (DQ.CR) usually runs, but correcting defects is a separate concern.'],
     ['data-integration', 'related_to', 'entity-resolution', 'Integrating sources raises the question of which records refer to the same entity, which entity resolution answers (DQ.CR).'],
@@ -989,5 +1294,35 @@ export const content: DomainContent = {
     ['data-pipeline', 'related_to', 'data-quality-monitoring', 'A pipeline run can succeed and still deliver wrong data, which data quality monitoring (DQ.VM) is there to catch.'],
     ['data-serving', 'related_to', 'timeliness', 'How fresh served data must be is a timeliness requirement (DQ.DM) of each consumer.'],
     ['unbounded-data', 'kind_of', 'dataset', 'Unbounded data is a dataset whose records never stop arriving, which is what sets stream processing apart from batch.'],
+  ['event-data', 'related_to', 'event-log', 'An event log is the durable, ordered channel that event records are appended to and read from.'],
+  ['event-data', 'related_to', 'event-time', 'An event records an occurrence; event time is when that occurrence happened, as distinct from when the event is processed.'],
+  ['canonical-data-model', 'related_to', 'schema-mapping', 'With a canonical model, each system needs one mapping to and from the common structure instead of one per partner.'],
+  ['workflow-orchestration', 'requires', 'task-dependency-graph', 'An orchestrator runs tasks in the order their dependencies allow, so the dependency graph must be known first.'],
+  ['workflow-orchestration', 'related_to', 'data-pipeline', 'Orchestration is how the dependent steps of a pipeline are scheduled, started, retried, and stopped.'],
+  ['task-dependency-graph', 'related_to', 'data-pipeline', 'Foidl and colleagues describe a pipeline in theory as a directed acyclic graph of processing steps, which is its task dependency graph.'],
+  ['reproducibility', 'related_to', 'infrastructure-as-code', 'Fowler gives reproducible builds as a reason to keep infrastructure definitions in source control, one condition for rerunning a computation in the same environment.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['canonical-data-model', 'kind_of', 'data-model', 'DMBOK2 treats the canonical model as a variant of a physical data model, for data in motion.'],
+    ['reproducibility', 'requires', 'provenance', 'Rerunning with the same inputs, steps, and conditions needs a record of what those were.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['event-data', 'related_to', 'event-sourcing', 'Event sourcing keeps an application\'s state as the sequence of event records that changed it.'],
+  // IP.SS
+  ['data-interoperability', 'confused_with', 'data-integration', 'Data integration combines sources into one unified view; interoperability is the capability of systems to exchange and use each other’s data, which may never be combined.'],
+  ['canonical-data-model', 'implements', 'data-interoperability', 'One common message structure is a way to let many systems exchange data that each of them can read.'],
+  // IP.DO
+  ['version-control', 'implements', 'reproducibility', 'Keeping every version of code, configuration, and definitions is one way to let a computation be run again exactly as it was.'],
+  ['continuous-integration', 'requires', 'version-control', 'Continuous integration merges each change into a shared codebase, which a version control system holds.'],
+  // IP.TR
+  ['data-migration', 'confused_with', 'data-integration', 'Migration is usually a one-time move that retires the source; integration combines data from sources that keep running.'],
+  ['data-migration', 'requires', 'schema-mapping', 'Every source structure must be mapped to the target before data can move.'],
+  // IP.SS
+  ['application-programming-interface', 'confused_with', 'data-service', 'The API is the interface contract; the data service is the set of operations and the capability behind it.'],
+  ['reverse-etl', 'kind_of', 'data-pipeline', 'Reverse ETL is a data pipeline whose target is an operational system.'],
+  ['reverse-etl', 'confused_with', 'extract-transform-load', 'ETL moves data from sources into an analytical store; reverse ETL moves processed results from that store back to operational systems.'],
+  // IP.DO
+  ['data-versioning', 'confused_with', 'version-control', 'Version control tracks files of code and text; data versioning tracks data sets, often too large or changeable for those systems.'],
+  ['data-versioning', 'implements', 'reproducibility', 'Recording which version of the data produced a result is a way of making that result reproducible.'],
+  // IP.PO
+  ['job-scheduling', 'confused_with', 'workflow-orchestration', 'A scheduler decides when a job starts, by time or event; an orchestrator also tracks which jobs must finish first, and retries and recovers failed runs.'],
   ],
 };

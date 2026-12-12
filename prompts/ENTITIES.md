@@ -32,7 +32,7 @@ Admit 3 to 15 (M4): every gate passes, the total is at least 10, and distinctnes
 ## 2. Author
 
 Write each entry in `server/content/entries/<domain-id>.ts` (create the file from the `DomainContent` shape in `server/content/types.ts` and list it in `entries/index.ts` if needed), in the shape of MODEL.md §4:
-- **Term:** the most widely used neutral name; British spelling; lower case unless its defining sources capitalise it. **Slug:** the term, hyphenated.
+- **Term:** the most widely used neutral name; house spelling (North American, MODEL.md §3.5; a British form is a `synonym` alias); lower case unless its defining sources capitalize it. **Slug:** the term, hyphenated.
 - **Aliases:** each typed, and each with the same meaning. A label that fits two types takes the first of deprecated, vendor, role, abbreviation, synonym. Spelling variants are type `variant`. No label belongs to two entries (E8, gated).
 - **Definition** (E7): one sentence, `A <genus> that <delimiting characteristic>`. The genus is the nearest admitted or admissible concept. Never use the term, an alias, or their inflections. If the genus is an entry, add a `kind_of` link to it (E15, gated on the noun phrase after the leading article).
 - **Scope note** where needed, with a reciprocal note on any entry it names. **Explanation, use, example** (one concrete, vendor-neutral case), and **watch out** (limits, misuses, contested points; fact, inference, and opinion kept apart).

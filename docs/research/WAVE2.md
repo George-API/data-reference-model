@@ -8,7 +8,7 @@
 
 Run `npx tsx scripts/quotas.ts 500 6 12` to recompute after any change to the content, the planned gaps, or `LANDSCAPE.md`.
 
-**Rule.** Lift every sub-domain to a floor of 6 where its candidate supply allows. Then hand out the rest of the 500 one entry at a time, each to the sub-domain with the highest ratio of remaining room to current target. Remaining room is supply-limited and capped. Never exceed 12: M4 allows 15, and the gap is headroom for later waves. *Supply* counts concepts: each distinct planned term in `shared/framework.ts` once (the term rule is `scripts/planned-term.ts`), plus each priority 1 and 2 candidate in `LANDSCAPE.md` §2 at its proposed home, unless that sub-domain already plans it.
+**Rule.** Lift every sub-domain to a floor of 6 where its candidate supply allows. Then hand out the rest of the 500 one entry at a time, each to the sub-domain with the highest ratio of remaining room to current target. Remaining room is supply-limited and capped. Never exceed 12: M4 allows 15, and the gap is headroom for later waves. *Exception (Release 1.0 review, 2026-12-10):* ML.LP (Learning methods) may hold up to 15, within M4, because it carries the field's anchor concepts (machine learning, deep learning, generative AI, large language model) as well as the learning paradigms; a top-500 list without them fails the curation test. *Supply* counts concepts: each distinct planned term in `shared/framework.ts` once (the term rule is `scripts/planned-term.ts`), plus each priority 1 and 2 candidate in `LANDSCAPE.md` §2 at its proposed home, unless that sub-domain already plans it.
 
 | Sub-domain | Now | Planned | Landscape | Target | Add |
 |---|---|---|---|---|---|

@@ -32,7 +32,7 @@ export const content: DomainContent = {
         ['wang-strong-1996', 'Defines data quality as data that are fit for use by data consumers', 'Related research', 'defines'],
         ['taleb-2021', 'Data quality as fitness for use, or the capability of data to satisfy stated and implied needs, after its references [20] and [21]', 'Data quality, quality dimensions, and metrics'],
         ['iso-8000-2-2022', 'Quality as the conformance of characteristics to requirements; data can be of high quality for one purpose and not another (the term entry 3.8.1 was not opened)', 'Introduction'],
-        ['gov-uk-dqf-2020', 'Data quality as fitness for purpose; dimensions can trade off', 'Why do we need a data quality framework?', 'defines'],
+        ['gov-uk-dqf-2020', 'Data quality as fitness for purpose; dimensions can trade off', 'Why do we need a data quality framework?; User needs and trade-offs', 'defines'],
         ['pipino-2002', 'Limits of a single aggregate data quality index', 'Assessments in practice'],
       ],
     },
@@ -46,7 +46,7 @@ export const content: DomainContent = {
       ],
       definition: 'A characteristic of data that represents one aspect of their fitness for use and can be measured or assessed against stated requirements.',
       scopeNote:
-        'A dimension is one aspect of data quality; data quality is the whole. Each dimension is quantified by one or more data quality measures. The quality sense is unrelated to a dimension in a dimensional model (a dimension table) or in a data cube.',
+        'A dimension is one aspect of data quality; data quality is the whole. Each dimension is quantified by one or more data quality measures. The quality sense is unrelated to a dimension in a dimensional model (a dimension table).',
       explanation:
         'Data quality has many aspects, so it is judged one aspect at a time. Wang and Strong define a dimension as a set of quality attributes that represent a single aspect of data quality, and group dimensions as intrinsic, contextual, representational, and accessibility. ISO/IEC 25012 calls them data quality characteristics and sorts its fifteen by point of view. ISO/IEC 5259-2, which builds on it, lists them as inherent to the data (accuracy, completeness, consistency, credibility, currentness), dependent on the system that holds them (availability, portability, recoverability), or both (accessibility, compliance, efficiency, precision, traceability, understandability), and adds characteristics for analytics and machine learning, such as balance, diversity, relevance, and representativeness. DAMA UK names six core dimensions: completeness, uniqueness, timeliness, validity, accuracy, and consistency. A chosen set of characteristics is a data quality model, the frame a data quality assessment is built on. Characteristics without their own entry, such as credibility (believability) and precision, are covered here.',
       use: 'Pick the dimensions that matter for a use before measuring anything. For each one, agree what counts as good, choose a measure, and set a threshold. DAMA UK advises weighting the dimensions, since each contributes differently to fitness for a given purpose, and assessing the data items critical to the business first.',
@@ -84,14 +84,14 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A data quality dimension that describes the degree to which data values correctly represent the true value of the real-world object or event they describe.',
       scopeNote:
-        'Covers the quality of data only. Accuracy as the share of correct predictions of a classification model is a different concept. Conformance to format, type, and range is validity in DAMA UK terms, although ISO/IEC 25012 counts it as syntactic accuracy.',
+        'Covers the quality of data only. Accuracy as the share of correct predictions of a classification model is accuracy (classification) (ML.EV). Conformance to format, type, and range is validity in DAMA UK terms, although ISO/IEC 25012 counts it as syntactic accuracy. Protection of data against unauthorised change is integrity in the security sense (SP): unaltered data can still be inaccurate.',
       explanation:
         'Accuracy compares data with the reality they stand for. ISO/IEC 25012, in the text quoted on the ISO 25000 portal, separates syntactic accuracy, the closeness of a value to the set of values defined as syntactically correct in its domain, from semantic accuracy, its closeness to the values that are semantically correct. Schelter and colleagues draw the same line: a well-formed colour that is the wrong colour is syntactically but not semantically accurate. A misspelt city name is syntactically inaccurate; a well-formed name of the wrong city is semantically inaccurate. DAMA UK notes that most dimensions can be assessed from the data alone, but accuracy only against the real thing or an authoritative reference data set. Pipino, Lee, and Wang measure correctness as a free-of-error dimension.',
       use: 'Measure accuracy where wrong values cause harm even when they look valid: addresses, dates of birth, prices, measurements. Sample records, check them against the real object or a trusted reference, and report the share that pass.',
       example:
         'A European school admits children who are five by 31 August. A parent writes a date of birth month first, the school reads it day first, and a child who is too young is admitted. The value was a valid date, but it was not accurate.',
       watchOut:
-        'Fact: authorities draw the line with validity differently. ISO/IEC 25012 includes syntactic accuracy within accuracy; DAMA UK treats conformance to syntax as validity, and says values must be valid to be accurate. State which reading a measure uses. Fact: the UK Government framework warns not to confuse accuracy with completeness: a field can be filled and wrong. Fact: DAMA UK notes that data can be consistent without being accurate: two systems can agree on the same wrong value. Inference: checks that run only inside the data, such as format or cross-field rules, show validity or consistency, not accuracy. Fact: DAMA UK notes that accuracy decays with time, which links it to timeliness.',
+        'Fact: authorities draw the line with validity differently. ISO/IEC 25012 includes syntactic accuracy within accuracy; DAMA UK treats conformance to syntax as validity, and says values must be valid to be accurate. State which reading a measure uses. Fact: the UK Government framework warns not to confuse accuracy with completeness: a field can be filled and wrong. Fact: DAMA UK notes that data can be consistent without being accurate: two systems can agree on the same wrong value. Inference: checks that run only inside the data, such as format or cross-field rules, show validity or consistency, not accuracy. Fact: DAMA UK notes that accuracy decays with time, which links it to timeliness. Inference: it is often confused with accuracy (classification), the share of a model’s predictions that are correct. validity (data quality) now has its own entry; a value can be valid and still inaccurate.',
       authority: 'emerging',
       roles: [
         { role: 'data-steward', level: 'core' },
@@ -121,6 +121,7 @@ export const content: DomainContent = {
       type: 'concept',
       aliases: [{ term: 'data completeness', type: 'synonym' }],
       definition: 'A data quality dimension that describes the degree to which the records, attributes, and values that a use expects are present.',
+      scopeNote: 'Covers the completeness of data. Completeness in logic, or of a statistic in statistics, is a different concept.',
       explanation:
         'Completeness asks whether what should be there is there. Pipino, Lee, and Wang separate three levels: schema completeness (entities and attributes missing from the design), column completeness (missing values in a column), and population completeness (missing members of the population, such as a column that should hold all 50 states but holds 43). Schelter and colleagues define it as the degree to which an entity includes the data required to describe a real-world object. ISO/IEC 25012, in the text quoted on the ISO 25000 portal, frames it per entity: values for all expected attributes and related entity instances. Wang and Strong class it as contextual, since what is expected depends on the task.',
       use: 'Define what complete means before measuring; DAMA UK calls this the business rule for 100% complete. Then measure the share of expected items that are present, critical data first. Compare record counts with an independent count of the real population, not only blank fields within the records you hold.',
@@ -165,7 +166,7 @@ export const content: DomainContent = {
       example:
         'A student’s date of birth is 4 March 2014 in the school register and 3 April 2014 in the student database. The two values contradict each other, so at least one is wrong, but the check alone cannot say which.',
       watchOut:
-        'Fact: DAMA UK notes that data can be consistent without being valid or accurate: two systems can agree on the same wrong value. Fact: the word is a homonym; transaction and replica consistency in databases mean something else, so qualify it. Inference: a consistency failure shows that something is wrong but not what; resolving it needs a rule for which source is authoritative, which is a master data question (MS.MR).',
+        'Fact: DAMA UK notes that data can be consistent without being valid or accurate: two systems can agree on the same wrong value. Fact: sources draw the boundary differently (S2). Schelter and colleagues include intra-relation constraints, such as data types and value ranges, in consistency, while DAMA UK treats conformance to type and range as validity. Fact: the word is a homonym; transaction and replica consistency in databases mean something else, so qualify it. Inference: a consistency failure shows that something is wrong but not what; resolving it needs a rule for which source is authoritative, which is a master data question (MS.MR).',
       authority: 'emerging',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -233,7 +234,7 @@ export const content: DomainContent = {
       definition:
         'A condition in which an attribute has no value for an entity instance, because the value does not apply or is not known, shown in a database by a marker in place of the value.',
       scopeNote:
-        'A null is how a missing value is represented explicitly. An empty string, a zero, or a default such as 1 January is a value, not a null; when one stands in for a missing value, it is a disguised missing value. The statistical treatment of missing data, such as missingness mechanisms and imputation, is ST.SD.',
+        'A null is how a missing value is represented explicitly. An empty string, a zero, or a default such as 1 January is a value, not a null; when one stands in for a missing value, it is a disguised missing value. The statistical treatment of missing data, such as missingness mechanisms and imputation, is ST.SD. The null hypothesis of a statistical test is a different concept (ST.EH).',
       explanation:
         'A database needs a way to record that a value is missing. FIPS 184 (IDEF1X) defines null as a condition where the value of an attribute is not applicable or not known for an entity instance, and gives a window whose colour is null because a clear window has no colour. The SQL-92 draft text marks the absence of a value with a single null that belongs to every data type. Abiteboul, Hull, and Vianu describe several kinds: an unknown null, where a value exists but is not recorded (a phone number nobody collected); a nonexisting null, where no value can exist (the direct manager of a chief executive); and a no-information null, where it is not known which applies. SQL uses one marker for all of them, so the reason a value is missing is lost unless it is recorded elsewhere. Under SQL’s three-valued logic, a comparison with a null is unknown, neither true nor false.',
       use: 'Decide for each field what a null means and whether it is allowed, and declare mandatory fields as not null. Where the reason for a missing value matters, record it in a separate field rather than overloading the value. When querying, test for nulls explicitly and check how each operation treats them.',
@@ -255,7 +256,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'transform'],
       reviewed: '2026-11-25',
       sources: [
-        ['fips-184-1993', 'Null as a condition where a value of an attribute is not applicable or not known for an entity instance; the clear-window example', '§2.45', 'defines'],
+        ['fips-184-1993', 'Null as a condition where a value of an attribute is not applicable or not known for an entity instance; the clear-window example', '§2.45; §3.4.1', 'defines'],
         ['abiteboul-hull-vianu-1995', 'Null values for unknown values; nonexisting and no-information nulls', 'ch. 19, §19.1'],
         ['iso-iec-9075-1992', 'Supporting only (draft text): null value as a special value, or mark, that indicates the absence of any data value; one null in every data type', '§3.1.3 r); §4.1', 'defines'],
         ['libkin-peterfreund-2023', 'Three-valued logic and the different treatments of nulls in conditions, constraints, and grouping', '§1'],
@@ -336,7 +337,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A process that examines an existing data set to derive metadata about it, such as data types, value ranges and frequencies, null counts, and dependencies between columns.',
+        'A data analysis that examines an existing data set to derive metadata about it, such as data types, value ranges and frequencies, null counts, and dependencies between columns.',
       scopeNote:
         'Profiling describes what the data contain; judging that against the requirements of a use is data quality assessment. Exploring data to answer a business question is exploratory data analysis (AB.ED). Profiling of people, in the data protection sense, is a different concept (GV.ET).',
       explanation:
@@ -408,7 +409,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [{ term: 'RCA', type: 'abbreviation' }],
       definition:
-        'A method that traces a problem back to the underlying causes that produced it, so that it can be corrected where it arises rather than where it shows.',
+        'A systems approach that traces a problem back to the underlying causes that produced it, so that it can be corrected where it arises rather than where it shows.',
       scopeNote:
         'Covers the general method as data quality work uses it. The written record of an operational incident and the practice around it, the postmortem, is IP.DO.',
       explanation:
@@ -445,14 +446,14 @@ export const content: DomainContent = {
       definition:
         'A process that checks whether data, or the process that collects them, are acceptable according to a predefined set of tests, so that data that fail can be rejected, flagged, or corrected before use.',
       scopeNote:
-        'Validation applies tests at a point in the data’s flow and gives a pass or fail. Measuring quality repeatedly over time is data quality monitoring. Checking input to software to resist attack, in the security sense, is not covered here.',
+        'Validation applies tests at a point in the data’s flow and gives a pass or fail. Measuring quality repeatedly over time is data quality monitoring. Checking input to software to resist attack, in the security sense, is not covered here. Validity, the quality dimension validation often measures, is validity (data quality). Comparing data with their own source after a load or migration is data reconciliation.',
       explanation:
         'Validation applies tests to data and decides whether they are acceptable. NIST SP 800-55 defines it as determining that data, or a process for collecting data, is acceptable according to a predefined set of tests and their results. The operational definition of the European Statistical System, quoted by van der Loo and de Jonge, says the same in other words: it verifies whether a combination of values is a member of a set of acceptable value combinations. Tests range from one field (type, format, range, allowed values) to rules across fields, records, and data sets, and to statistical tests on a whole batch. Schelter and colleagues build validation from declarative checks, such as completeness, uniqueness, and value ranges, that act as unit tests for data and raise errors or warnings. Breck and colleagues validate the data fed to machine learning against a schema that codifies the expectations for correct data.',
       use: 'Validate where data enter a system and before they are published or used, so defects stop early. Write each test as a rule with a clear pass condition and a severity: block the load, set the record aside, or warn. Keep the rules under version control with the pipeline, and review them when the data or their use changes.',
       example:
         'An insurer validates each daily claims file before loading it. Claim date must be a real date no later than today, amount must be positive, and policy number must exist in the policy table. A file with 3% of rows failing the policy check is held back, and the supplier is asked to correct it.',
       watchOut:
-        'Fact: Breck and colleagues report a bug that pinned one feature to -1, an acceptable value, so the data passed their checks and still harmed the model. Fact: they report that on-call engineers ignore alerts that are spammy or not actionable, and that standard statistical tests were too sensitive for their scale. Inference: validation finds only the defects its rules describe, so a clean result shows conformance to the rules, not accuracy. Opinion: tune severities so that every failure leads to an action.',
+        'Fact: Breck and colleagues report a bug that pinned one feature to -1, an acceptable value, so the data passed their checks and still harmed the model. Fact: they report that on-call engineers ignore alerts that are spammy or not actionable, and that standard statistical tests were too sensitive for their scale. Inference: validation finds only the defects its rules describe, so a clean result shows conformance to the rules, not accuracy. Opinion: tune severities so that every failure leads to an action. Inference: data validation is often confused with data reconciliation. Validation tests data against rules about which values are acceptable; reconciliation tests them against their own source to show nothing was lost or changed in moving them.',
       authority: 'standard',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -488,7 +489,7 @@ export const content: DomainContent = {
       example:
         'An online shop records, for every hourly orders load, the row count and the share of orders without a delivery postcode. One evening the postcode share jumps from 0.2% to 31%. The alert reaches the team within the hour, and a faulty checkout form release is rolled back before the next day’s dispatch.',
       watchOut:
-        'Fact: Ehrlinger and Wöß note that the term is mostly used without an established definition, so tools that claim monitoring differ in what they do. Fact: they also note that fully automated monitoring is limited to syntactic and semantic aspects of quality, since judging fitness for a purpose needs the users. Inference: a monitored measure shows that something changed, not why, so an alert starts a diagnosis rather than ending one. Opinion: start with a few measures that have owners; hundreds of unowned measures protect nothing.',
+        'Fact: Ehrlinger and Wöß note that the term is mostly used without an established definition, so tools that claim monitoring differ in what they do. Fact: they also note that fully automated monitoring is limited to syntactic and semantic aspects of quality, since judging fitness for a purpose needs the users. Inference: a monitored measure shows that something changed, not why, so an alert starts a diagnosis rather than ending one. Opinion: start with a few measures that have owners; hundreds of unowned measures protect nothing. Often confused with data observability: monitoring tracks defined quality measures against thresholds; observability correlates broader signals about data and pipelines, such as freshness, volume, schema, and lineage, to find problems no rule anticipated. Often confused with model monitoring: data quality monitoring checks data against quality measures, while model monitoring checks a deployed model\'s inputs, predictions, and accuracy; either can fail without the other.',
       authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -603,7 +604,7 @@ export const content: DomainContent = {
       example:
         'A charity holds donor addresses typed by hand. Standardisation parses each address into number, street, town, and postcode, expands “Rd” and “Rd.” to “Road”, and writes postcodes in upper case with one space. Two records for the same donor now agree exactly and can be matched.',
       watchOut:
-        'Fact: Elmagarmid and colleagues note that without standardisation many duplicates are missed, because common identifying information cannot be compared. Fact: Rahm and Do note that standardisation may also condense text, by stemming and by removing prefixes, suffixes, and stop words. Inference: aggressive rules can merge values that really differ, such as two street names that abbreviate alike. Opinion: convert to an external reference format where one exists, not to a private convention.',
+        'Fact: Elmagarmid and colleagues note that without standardisation many duplicates are missed, because common identifying information cannot be compared. Fact: Rahm and Do note that standardisation may also condense text, by stemming and by removing prefixes, suffixes, and stop words. Inference: aggressive rules can merge values that really differ, such as two street names that abbreviate alike. Opinion: convert to an external reference format where one exists, not to a private convention. a data standard is often confused with it; the standard is the agreed rule, standardization the conversion of values to meet a format.',
       authority: 'established',
       roles: [
         { role: 'data-engineer', level: 'core' },
@@ -636,7 +637,7 @@ export const content: DomainContent = {
       definition:
         'A process that determines which records, within one data set or across several, refer to the same real-world entity, even when the records are not identical.',
       scopeNote:
-        'Covers deciding which records refer to the same entity. Merging those records into one agreed version, with survivorship rules, is master data management (MS.MR). Matching the columns of two schemas is schema matching (IP.TR).',
+        'Covers deciding which records refer to the same entity. Merging those records into one agreed version, with survivorship rules, is master data management (MS.MR). Matching the columns of two schemas is schema matching (IP.TR). An entity as a type in a conceptual model is entity (DM.CL). Deterministic record linkage and probabilistic record linkage are its two main kinds. The quality dimension that duplicate records violate is uniqueness (data quality).',
       explanation:
         'The same customer, patient, or product is often recorded several times, with typing errors, abbreviations, and missing fields, and without a shared key. Elmagarmid, Ipeirotis, and Verykios describe the task as identifying different records that refer to one real-world entity, and list its names by community: record linkage and record matching in statistics, merge-purge and data deduplication in databases, and others. Getoor and Machanavajjhala call it entity resolution and add co-reference resolution and reference reconciliation. Christen gives the usual process: clean and standardise the fields, generate candidate pairs by blocking or other indexing, compare the fields of each pair with similarity functions, classify the pairs as matches, non-matches, or possible matches for clerical review, and evaluate the result. Classification can use rules, the probabilistic Fellegi-Sunter model, or machine learning.',
       use: 'Use it whenever records about the same things come from several sources, or one source lacks a reliable key: customer lists, patient registers, supplier files. Standardise the fields first, choose comparison functions that suit each field, and measure precision and recall on a hand-labelled sample before trusting the result. Send uncertain pairs to people who know the data.',
@@ -707,7 +708,7 @@ export const content: DomainContent = {
       example:
         'A health registry links cancer records to death records. A pair that agrees on surname, date of birth, and postcode scores a weight of 18; a pair that agrees only on surname and year of birth scores 4. With thresholds of 12 and 6, the first is accepted, the second rejected, and pairs scoring between 6 and 12 go to a registrar.',
       watchOut:
-        'Fact: Elmagarmid and colleagues note that the Fellegi-Sunter approach dominated the field for more than two decades before supervised and other learning methods spread. Fact: they also describe the common assumption that field agreements are conditionally independent, and Winkler’s use of the EM algorithm when it does not hold. Fact: the model decides each pair on its own; Sadinle and Fienberg generalise it to link several files at once while keeping the links consistent across them. Inference: correlated fields, such as town and postcode, count twice under the independence assumption and inflate weights. Opinion: review a sample of automatic matches, not only the possible matches.',
+        'Fact: Elmagarmid and colleagues note that the Fellegi-Sunter approach dominated the field for more than two decades before supervised and other learning methods spread. Fact: they also describe the common assumption that field agreements are conditionally independent, and Winkler’s use of the EM algorithm when it does not hold. Fact: the model decides each pair on its own; Sadinle and Fienberg generalise it to link several files at once while keeping the links consistent across them. Inference: correlated fields, such as town and postcode, count twice under the independence assumption and inflate weights. Opinion: review a sample of automatic matches, not only the possible matches. Fact: Doidge and Harron argue that deterministic and probabilistic linkage are fundamentally equivalent, since every decision rule corresponds to a match-weight threshold; they differ in how rules are chosen.',
       authority: 'emerging',
       status: 'draft',
       history: 'held: source unread: Fellegi and Sunter 1969 (registered)',
@@ -738,14 +739,14 @@ export const content: DomainContent = {
       definition:
         'A condition that data must satisfy to be fit for an intended use, stated so that values, records, or whole data sets can be tested against it.',
       scopeNote:
-        'Covers the testable condition on data. A statement of business policy or meaning is a business rule (MS.VO), and a rule declared in a schema and enforced by the database is an integrity constraint (DM.RD). A rule can serve as a control in the risk sense (GV.RC), but is not defined as one.',
+        'Covers the testable condition on data. The alias validation rule is used in van der Loo and de Jonge’s sense; a rule that checks software input to resist attack is a different concept. A statement of business policy or meaning is a business rule (MS.VO), and a rule declared in a schema and enforced by the database is an integrity constraint (DM.RD). A rule can serve as a control in the risk sense (GV.RC), but is not defined as one.',
       explanation:
         'A requirement such as “contact details must be usable” cannot be checked until it is written as a condition the data either meet or fail. Fürber and Hepp define a data quality rule as an externally given directive or a consensual agreement that defines the content or structure of high-quality data instances and values, and describe such rules as executable definitions that identify and measure data quality problems. Their classes include legal value and legal value range rules, functional dependency rules, uniqueness rules, syntax rules, completeness rules, and update rules that set how often an instance must be refreshed. Van der Loo and de Jonge, writing for official statistics, call them validation rules: logical restrictions on variables, records, or data sets that should be satisfied before the data are used, from “age is at least 0” to “the unemployed share is at most 30%”. The UK Government framework ties each rule to one dimension of quality and a target, the share of the data that must pass for the purpose to be served. Data validation applies rules at a point in the data’s flow; the share of data passing a rule, measured repeatedly, is what data quality monitoring tracks.',
       use: 'Write a rule for each requirement that matters to a use, starting with the critical fields. Give every rule a name, the dimension it measures, the purpose it protects, an owner, and a target. Keep rules as versioned objects outside application code, so the same rule can check each new version of a data set and be reviewed by the people who own the requirement.',
       example:
         'A hospital writes three rules for its admissions table: the discharge date is not before the admission date, the ward code is in the list of current wards, and the NHS number is present for 99.5% of admissions. The first two must hold for every record; the third has a target, because emergency admissions sometimes arrive before identity is confirmed.',
       watchOut:
-        'Fact: sources differ on whether every value must pass. The UK Government guidance says its data quality rules are not rules every value must meet but describe typical good quality with a target, and contrasts them with business rules applied as validation or standardisation routines in processing; van der Loo and de Jonge treat validation rules as restrictions the data should satisfy before use, and some of their rules apply to a whole data set. Fact: Fürber and Hepp give each rule a confidence level and a validity period, because rule creators may be unsure of a rule and rules change. Fact: Chiang and Miller note that data quality rules are contextual and discover them from the data as conditional functional dependencies, searching also for rules that almost hold, since the data may be dirty. Inference: a rule discovered from data describes what the data are, not what they should be, so an owner must confirm it. Opinion: keep one condition per rule, so that a failure points to one cause.',
+        'Fact: sources differ on whether every value must pass. The UK Government guidance says its data quality rules are not rules every value must meet but describe typical good quality with a target, and contrasts them with business rules applied as validation or standardisation routines in processing; van der Loo and de Jonge treat validation rules as restrictions the data should satisfy before use, and some of their rules apply to a whole data set. Fact: Fürber and Hepp give each rule a confidence level and a validity period, because rule creators may be unsure of a rule and rules change. Fact: Chiang and Miller note that data quality rules are contextual and discover them from the data as conditional functional dependencies, searching also for rules that almost hold, since the data may be dirty. Inference: a rule discovered from data describes what the data are, not what they should be, so an owner must confirm it. Data quality rules are often confused with business rules and integrity constraints: a business rule states policy or meaning, and an integrity constraint is enforced by the database on every change, while a data quality rule is tested on data against a target. Opinion: keep one condition per rule, so that a failure points to one cause.',
       authority: 'established',
       roles: [
         { role: 'data-steward', level: 'core' },
@@ -836,6 +837,226 @@ export const content: DomainContent = {
         ['shome-2022', 'Defines data smells as anti-patterns in data sets that indicate early signs of problems or technical debt; 14 smells found in 25 public data sets, in five groups', '§1', 'defines'],
       ],
     },
+    // DQ.DM Quality dimensions
+    {
+      id: 'validity-data-quality',
+      title: 'validity (data quality)',
+      type: 'concept',
+      aliases: [{ term: 'data validity', type: 'synonym' }],
+      definition:
+        'A data quality dimension that describes the degree to which data values conform to the rules defined for them, such as their format, type, and allowed range.',
+      scopeNote:
+        'Covers conformance of values to their defined rules. Whether a valid value is also correct is accuracy (data quality). The process of checking data against rules is data validation (DQ.VM). Validity of a study or a measurement in research methods is a different concept.',
+      explanation:
+        'Validity asks whether a value is allowed, not whether it is true. Black and van Nederpelt, comparing definitions for DAMA NL, propose the degree to which data values comply with rules, and note that the rules can be a set of valid values in a reference table, a range, or a pattern, with the data type, format, and precision of expected values taken into account. The UK Government Data Quality Framework describes validity as the degree to which the data is in the range and format expected: a date of birth that is stored as a date and does not lie in the future. Validity is usually the cheapest dimension to measure, because it needs only the rule and the data, not the real world.',
+      use: 'Write the rules for each critical field, such as format, type, allowed codes, and range, measure the share of values that pass, and reject or flag failures at entry. Check validity before accuracy: an invalid value cannot be accurate.',
+      example:
+        'A primary school application form records each child’s age, and the system accepts only ages from 4 to 11. An age entered as 41 fails the range rule and is rejected as invalid before it reaches the pupil database.',
+      watchOut:
+        'Fact: Black and van Nederpelt, citing DAMA, note that data may be valid and still not be accurate or correctly associated with a record. Fact: authorities draw the boundary differently: as accuracy (data quality) records, ISO/IEC 25012 includes syntactic accuracy within accuracy, while DAMA UK treats conformance to syntax as validity. Inference: a validity rate near 100% says nothing about whether the values are right; a plausible wrong date passes.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['black-van-nederpelt-2020-ddq', 'Validity as the degree to which data values comply with rules; domains of values; valid but not accurate', '§62.1 Definitions (definition 5, the authors’ own); §62.2 Notes', 'defines'],
+        ['gov-uk-dqf-2020', 'Validity describes the degree to which the data is in the range and format expected; date of birth and school age examples', 'Data quality dimensions: Validity', 'defines'],
+      ],
+    },
+    {
+      id: 'uniqueness-data-quality',
+      title: 'uniqueness (data quality)',
+      type: 'concept',
+      aliases: [{ term: 'data uniqueness', type: 'synonym' }],
+      definition:
+        'A data quality dimension that describes the degree to which each real-world entity is recorded only once in a data set, with no duplicate records.',
+      scopeNote:
+        'Covers duplication of records about the same thing. Finding the duplicates is entity resolution (DQ.CR); a key constraint that forbids repeated key values (DM.RD) enforces only part of it.',
+      explanation:
+        'Uniqueness asks whether each thing appears once. The UK Government Data Quality Framework describes it as the degree to which there is no duplication in records: the data contain one record for each entity they represent. Black and van Nederpelt define it as the degree to which objects of the real world occur only once as a record in a data set, and separate three problems: the same key value recorded twice, the same record held under two key values, and one object recorded as two different-looking records. The last is the hardest, because the duplicates are not identical and must first be matched.',
+      use: 'Measure it on master and reference data, customer and supplier lists, and any data set used for counting. Count the records, count the distinct entities after matching, and compare. Prevent new duplicates at entry by searching for an existing record before creating one.',
+      example:
+        'A school has 500 current and former students, but its database holds 501 student records, because Fred Smith and Freddy Smith were entered separately for the same pupil. Uniqueness is 500 of 501.',
+      watchOut:
+        'Fact: the UK Government framework notes that some fields, such as a National Insurance number, should be unique while others, such as town of birth, are not expected to be. Inference: a unique key does not guarantee uniqueness of entities; two records with different keys can describe the same person. Inference: measuring uniqueness needs an entity resolution step, so the result depends on how well that step matches records.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['gov-uk-dqf-2020', 'Uniqueness describes the degree to which there is no duplication in records; one record per entity; unique fields; school example', 'Data quality dimensions: Uniqueness', 'defines'],
+        ['black-van-nederpelt-2020-ddq', 'Uniqueness as the degree to which objects of the real world occur only once as a record in a dataset; three kinds of duplication', '§60.1 Definitions (definition 5, the authors’ own); §60.2 Notes', 'defines'],
+      ],
+    },
+
+    // DQ.PA Profiling
+    {
+      id: 'data-quality-management',
+      title: 'data quality management',
+      type: 'practice',
+      aliases: [{ term: 'DQM', type: 'abbreviation' }],
+      definition:
+        'A set of coordinated activities that directs and controls an organization with regard to the quality of its data, from collecting and storing data to processing and presenting them.',
+      scopeNote:
+        'Covers the organization-wide practice of keeping data fit for use. Its single activities, such as assessment, monitoring, and cleansing, have their own entries. Who decides and who is accountable for data is data governance (GV); sources differ on which contains the other.',
+      explanation:
+        'Data quality management is the work that makes data fit for use and keeps them so. ISO 8000-2, as reproduced in NATO’s architecture vocabulary, defines it as coordinated activities to direct and control an organization with regard to data quality. Weber, Cheong, Otto, and Chang define it as quality-oriented data management: data management focusing on collecting, organizing, storing, processing, and presenting high-quality data. They stress the organizational side: it spans departments and business units, so it needs sponsorship, clear accountabilities, and a mandate, which they find are the main obstacles in practice. Its activities typically include setting quality requirements, assessing and monitoring data, finding root causes, and correcting defects.',
+      use: 'Set it up when poor data quality has a recurring cost that no single team owns. Name accountable owners for critical data, agree measurable requirements, monitor them, and route issues to the people who can fix them at the source.',
+      example:
+        'A manufacturer finds that duplicate and incomplete supplier records cause late payments. It appoints data owners in purchasing and finance, defines rules for supplier data, reports compliance monthly, and fixes the entry process that created the duplicates.',
+      watchOut:
+        'Fact: the sources differ (S2): ISO 8000-2 frames it as coordinated activities to direct and control, while Weber and colleagues frame it as a kind of data management, and treat data governance as part of it. Inference: many organizations instead run quality management as one area of a data governance program, so the two are nested both ways in practice. Fact: Weber and colleagues found that a lack of clear roles and of a mandate hampered data quality efforts more than technical issues. Inference: a program that only cleanses data, without owners or prevention, fixes the same defects repeatedly.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nato-dcra-iso-8000-2', 'Data quality management: coordinated activities to direct and control an organization with regard to data quality (ISO 8000-2:2022 3.8.2 as reproduced)', 'Data quality management (term page)', 'after:iso-8000-2-2022'],
+        ['weber-2008-dqm', 'DQM as quality-oriented data management; organizational issues; accountabilities; data governance as part of DQM', '§2.1 Data Quality Management and Data Governance', 'defines'],
+      ],
+    },
+    {
+      id: 'pareto-chart',
+      title: 'Pareto chart',
+      type: 'design',
+      aliases: [{ term: 'Pareto diagram', type: 'synonym' }],
+      definition:
+        'A bar chart that shows the factors or categories contributing to an overall effect in decreasing order of their size, often with a line of cumulative percentage, so that the few that account for most of the effect stand out.',
+      scopeNote: 'Covers the chart as a tool for ranking causes or problems. Bar charts and visual encoding in general are AB.VC.',
+      explanation:
+        'A Pareto chart puts the biggest problems first. The Institute for Healthcare Improvement defines it as a type of bar chart in which the factors that contribute to an overall effect are arranged in order of the magnitude of their effect, so that an improvement team can identify the vital few that deserve most attention; it rests on the Pareto principle that a few contributors account for most of an effect. The AHRQ toolkit describes it as a bar graph whose bars decrease in length from left to right, with bar length showing time, frequency, or amount, and adds a line of cumulative percentages. In data quality work it ranks error types, sources, or fields by how many defects they cause.',
+      use: 'Use it after an assessment or a period of monitoring to decide which data quality issues to fix first. Tally defects by category over a fixed period with one measure, such as count or cost, sort the categories, draw the bars and the cumulative line, and start with the categories on the left.',
+      example:
+        'A month of failed customer records is tallied by rule: missing postcode 410, invalid email 220, duplicate customer 90, and seven other rules under 30 each. The chart shows that the first two rules cause about 70% of failures, so the team fixes the address and email capture first.',
+      watchOut:
+        'Fact: AHRQ notes a disadvantage: there may be no standard measure for each item, such as cost or time. Inference: ranking by count can hide a rare defect that is very costly, so the measure must reflect impact. Inference: the categories chosen shape the result; splitting one cause into several small categories pushes it down the chart.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['ihi-pareto-chart', 'Pareto chart as a bar chart ordering contributing factors by the magnitude of their effect; vital few; Pareto principle', 'Pareto Chart (tool overview)', 'defines'],
+        ['ahrq-pareto-chart', 'Pareto chart, also known as Pareto diagram, as a bar graph with bars decreasing left to right; cumulative line; uses; disadvantages', 'Pareto Chart: Description; How do I use this tool', 'defines'],
+      ],
+    },
+
+    // DQ.VM Validation
+
+    // DQ.CR Cleansing
+    {
+      id: 'deterministic-record-linkage',
+      title: 'deterministic record linkage',
+      type: 'technique',
+      aliases: [
+        { term: 'deterministic linkage', type: 'synonym' },
+        { term: 'deterministic matching', type: 'synonym' },
+      ],
+      definition:
+        'An entity resolution technique that classifies each pair of records as a match or a non-match by fixed decision rules about which matching variables must agree.',
+      scopeNote: 'One kind of entity resolution. Scoring agreement patterns by how likely they are among true matches is probabilistic record linkage.',
+      explanation:
+        'Deterministic linkage decides matches by rules written in advance. Doidge and Harron define it as classifying record pairs according to decision rules relating to agreement over a set of matching variables. The UK Office for National Statistics glossary describes deterministic matching as using a set of rules to decide whether a pair of records should be matched: with a reliable unique identifier, such as a National Insurance number, the rule can simply be that the identifiers match; otherwise a series of match-keys, combinations of fields, is applied from strict to looser. Rules are easy to explain and audit, but the number of possible agreement patterns grows fast with the number of variables.',
+      use: 'Use it when good identifiers exist, when results must be explainable rule by rule, or as the first pass before a probabilistic step. Standardize fields first, order the match-keys from strictest to loosest, and measure false matches and missed matches on a clerically reviewed sample.',
+      example:
+        'Linking hospital and death records, an analyst first matches on national health number. Records without it are matched if surname, date of birth, sex, and postcode all agree, and then, more loosely, if surname soundex, date of birth, and postcode district agree.',
+      watchOut:
+        'Fact: Doidge and Harron argue that the distinction from probabilistic linkage is overstated: every deterministic decision rule corresponds to a match-weight threshold, and the two are fundamentally equivalent, differing in how they are implemented. Fact: they note that the number of agreement patterns grows quickly, 1,024 for ten binary comparisons, so choosing rules becomes harder as variables are added. Inference: strict exact-agreement rules miss records with typos or changed details, and such missed links are often concentrated in particular groups, which biases linked analyses.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['doidge-harron-2018', 'Deterministic linkage classifies record pairs by decision rules on agreement of matching variables; equivalence with probabilistic linkage; agreement patterns', 'Myths and misconceptions: deterministic and probabilistic linkage', 'defines'],
+        ['ons-2021-linking-glossary', 'Deterministic matching uses a set of rules to decide whether a pair of records should be matched; unique identifiers; match-keys', 'Glossary: Deterministic matching', 'defines'],
+      ],
+    },
+    // DQ.VM Validation
+    {
+      id: 'data-observability',
+      title: 'data observability',
+      type: 'practice',
+      aliases: [],
+      definition:
+        'A set of practices that continuously collects and correlates signals about data and the pipelines that carry it, such as freshness, volume, distribution, schema, and lineage, so that data teams understand the overall health of their data and can find and fix problems.',
+      explanation:
+        'Pratt defines data observability as a process and set of practices that help data teams understand the overall health of the data in their organization’s systems, and lists five pillars: freshness (is the data current), distribution (do values fall in accepted ranges, including nulls), volume (are the expected rows and columns present), schema (how table structures change), and lineage (upstream sources, downstream systems, and users). It applies to data the idea of observability from software operations: exposing enough signals to understand a system’s internal state. Reis and Housley describe a related method, Data Observability Driven Development, which observes data all along its lineage, during development, testing, and production, so that everyone in the data value chain can see changes to the data and data applications at every step.',
+      use: 'Adopt it when a data platform has many pipelines and consumers, and problems are found by users before the data team. Collect freshness, volume, schema, and distribution signals for important tables automatically, link them through lineage, alert the owner of the failing step, and use the lineage to tell affected consumers.',
+      example:
+        'A daily orders table arrives on time but with 40 percent fewer rows than usual. The observability checks flag the volume drop within minutes, lineage traces it to a source extract that silently skipped one region, and the data team pauses the revenue dashboard that depends on the table before executives see a false decline.',
+      watchOut:
+        'Fact: Pratt notes that observability supports data quality but cannot guarantee it: fixing and preventing defects is separate work. Fact: Pratt contrasts it with standard data quality monitoring tools, which recognize only specific predefined issues. Fact: the term was popularized largely by vendors; no peer-reviewed definition was found for this entry. Inference: the signals show that something changed, not whether the change is wrong; thresholds and owners are still needed, or alerts are ignored.',
+      authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (Petrella 2023 and Moses et al. 2022 books not accessible; Reis and Housley 2022 describe but do not define)',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['pratt-2022', 'Data observability as a process and set of practices to understand the overall health of data; five pillars; contrast with predefined data quality monitoring; supports but does not guarantee quality', 'opening definition; sections on the pillars and on data observability versus data quality', 'defines'],
+        ['reis-housley-2022', 'Data Observability Driven Development: observing data along its lineage in development, testing, and production; visibility of changes at every step', 'ch. 2, Data lineage, p. 58; Observability and monitoring, pp. 62-63'],
+      ],
+    },
+    // DQ.VM Validation
+    {
+      id: 'data-reconciliation',
+      title: 'data reconciliation',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A verification technique that compares data after they have been moved or transformed with the data in their source, by counts, totals, or individual values, to show that none were lost, duplicated, or wrongly changed on the way.',
+      scopeNote:
+        'Covers checking data against their own source after a load, migration, or replication. Testing data against rules about which values are acceptable is data validation. Resolving the conflicting values of matched records into one record, which master data management also calls reconciling, is data fusion (integration).',
+      explanation:
+        'Jos and Bragadishwaran describe an automated approach that reconciles the source data with the data stored in a data warehouse, so that the warehouse stays consistent with its sources and everyone can see the quality of each load. Their test cases run with every load, not only at release: for example, the sum of an amount for an account in the staging area must equal the sum in the fact table, and row counts for a period must agree. Homayouni calls the same checks balancing tests: they make sure that data obtained from the source databases are not lost or incorrectly changed by the ETL process, by analyzing the data in source and target and reporting the differences. Manual sampling compares only a few records, so she derives aggregate properties, such as counts, averages, and extreme values, from the source-to-target mappings and tests those.',
+      use: 'Reconcile after every load, migration run, or replication that others depend on, before the data are published. Start with row counts, then control totals of key amounts, then field-level comparison on a sample or on hashes of each record. Compare the same scope on both sides, such as one business date, and decide in advance which differences stop publication and which only warn.',
+      example:
+        'A bank loads each day’s card transactions from its processing system into a warehouse. After the load, a job compares the number of transactions and the total amount per account and day in the source extract with those in the fact table. One morning 312 transactions are missing for one region; the job holds back the day’s reports and alerts the data engineer, who finds that one source file arrived late.',
+      watchOut:
+        'Fact: Homayouni notes that matching aggregate properties is a necessary but not a sufficient condition for correct transformations, so faults can remain when every balancing check passes. Fact: Jos and Bragadishwaran note that inserted rows can be checked by counts, but updates are harder to verify. Inference: reconciliation shows that the target agrees with the source, not that the source is right; pair it with data validation. Inference: it is often confused with data validation; validation tests data against rules about acceptable values, reconciliation tests them against another copy of the same data.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      status: 'draft',
+      history: 'held: source unread: two independent definers (read sources describe reconciling source and target data, or define balancing tests, but do not define the term; only vendor definitions found)',
+      sources: [
+        ['jos-bragadishwaran-2010', 'Automated reconciliation of source data with data in the warehouse after each ETL load; sum and row-count test cases; updates harder to check than inserts', 'Abstract; §III Proposed work; §IV.A General Checks, pp. 35-39'],
+        ['homayouni-2018', 'Balancing tests ensure that data from source databases are not lost or incorrectly modified by ETL; source and target compared and differences reported; aggregate properties necessary but not sufficient', '§2.4.1 Functional Testing of ETL Process, Balancing Tests, p. 34; §4.4 Completeness of the Properties, p. 56'],
+        ['dama-dmbok2-2017', 'Match-merge rules that reconcile data from matched records into one unified record (a different sense of reconciling)', 'ch. 10, 1.3.3.4.4.3 Matching Workflows / Reconciliation Types, p. 365'],
+      ],
+    },
   ],
   relations: [
     // DQ.DM
@@ -924,5 +1145,45 @@ export const content: DomainContent = {
       'A smell is a suspicion that a latent problem may cause trouble later; an issue is an established failure to meet a stated requirement.',
     ],
     ['data-smell', 'related_to', 'disguised-missing-value', 'A dummy value such as 999 in an age column is a smell that suggests a disguised missing value, to be confirmed before it is treated as one.'],
+    ['data-smell', 'contrasts_with', 'data-validation', 'Two answers to finding problems in data: smell detection flags latent, context-independent suspicions offline, while validation gives precise, immediate pass or fail results against stated tests (Foidl et al. §6.1).'],
+    ['data-quality-rule', 'confused_with', 'business-rule', 'A data quality rule is a testable condition that data must satisfy to be fit for a use; a business rule states business policy or meaning, which may or may not be tested on data.'],
+    ['data-quality-rule', 'confused_with', 'integrity-constraint', 'A data quality rule is a condition tested on data, often with a target share that must pass; an integrity constraint is declared in a schema and enforced by the database on every change.'],
+  // DQ.DM
+  ['validity-data-quality', 'kind_of', 'data-quality-dimension', 'Validity is the dimension that tests values against the rules defined for them.'],
+  ['validity-data-quality', 'requires', 'data-quality-rule', 'Validity is measured against rules, so the rules must be written first.'],
+  [
+    'validity-data-quality',
+    'confused_with',
+    'accuracy-data-quality',
+    'Validity asks whether a value is allowed by its rules; accuracy asks whether it is true, so a value can be valid and wrong.',
+  ],
+  ['uniqueness-data-quality', 'kind_of', 'data-quality-dimension', 'Uniqueness is the dimension that asks whether each entity is recorded once.'],
+  ['uniqueness-data-quality', 'requires', 'entity-resolution', 'Duplicates that are not identical can be counted only after records about the same entity are matched.'],
+  // DQ.PA
+  ['data-quality-management', 'requires', 'data-quality', 'Data quality management directs an organization toward data quality, so the concept must be defined first.'],
+  ['data-quality-assessment', 'part_of', 'data-quality-management', 'Assessing data against requirements is one of the activities of data quality management.'],
+  ['pareto-chart', 'requires', 'data-quality-issue', 'In data quality work the chart ranks logged issues or defects by category, so the issues must be recorded first.'],
+  // DQ.VM
+  // DQ.CR
+  ['deterministic-record-linkage', 'kind_of', 'entity-resolution', 'Deterministic record linkage is the entity resolution technique that decides matches by fixed agreement rules.'],
+  [
+    'deterministic-record-linkage',
+    'contrasts_with',
+    'probabilistic-record-linkage',
+    'Two answers to deciding matches: fixed agreement rules, or weights from how likely each agreement pattern is among true matches.',
+  ],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['uniqueness-data-quality', 'confused_with', 'primary-key', 'A primary key forbids repeated key values in a table; uniqueness asks whether each real-world entity appears once, which a key cannot ensure when one entity has two keys.'],
+    ['data-quality-management', 'confused_with', 'data-governance', 'Data quality management is the work of keeping data fit for use; data governance decides who has authority and accountability over data, and sources nest them both ways.'],
+    ['pareto-chart', 'related_to', 'data-visualisation', 'A Pareto chart is a bar chart used as a quality tool to rank causes.'],
+  // DQ.VM
+  ['data-observability', 'confused_with', 'data-quality-monitoring', 'Data quality monitoring tracks defined quality measures against thresholds; data observability correlates broader signals about data and pipelines (freshness, volume, schema, lineage) to find problems no rule anticipated.'],
+  // DQ.VM
+  ['data-reconciliation', 'confused_with', 'data-validation', 'Validation tests data against rules about which values are acceptable; reconciliation tests them against their own source to show nothing was lost or changed in moving them.'],
+  ['data-reconciliation', 'implements', 'consistency-data-quality', 'Comparing a target with its source is a way of making sure that two copies of the same data do not contradict each other.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-observability', 'implements', 'observability', 'Data observability applies the operations idea of observability, exposing enough signals to understand a system\'s internal state, to data and the pipelines that carry it.'],
+    ['data-observability', 'requires', 'data-lineage', 'Lineage is one of its pillars: it ties a failing signal to its upstream cause and to the downstream consumers affected.'],
+    ['data-reconciliation', 'requires', 'schema-mapping', 'Source and target can be compared only when it is known which target field and table come from which source field and table.'],
   ],
 };

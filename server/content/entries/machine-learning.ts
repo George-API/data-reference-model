@@ -202,14 +202,14 @@ export const content: DomainContent = {
       definition:
         'An unsupervised learning technique that partitions a set of observations into groups so that observations in the same group are more similar to each other than to observations in other groups.',
       scopeNote:
-        'Covers learning groups from data. Dividing a population by attributes chosen in advance, such as age bands, is segmentation (AB.ED). Cluster sampling (ST.SD) and clusters of computers (AS) are unrelated senses.',
+        'Covers learning groups from data. Dividing a population by attributes chosen in advance, such as age bands, is segmentation (AB.ED). Cluster sampling in survey design and clusters of computers are unrelated senses.',
       explanation:
         'James and colleagues describe clustering as a very broad set of techniques for finding subgroups, or clusters, in a data set, so that observations within each group are quite similar to each other and observations in different groups quite different. Murphy calls it a very common form of unsupervised learning, which works either from the data points themselves or from a matrix of pairwise dissimilarities, assigning similar points to the same cluster. Everything depends on what similar means, so the choice of features, their scaling, and the dissimilarity measure shape the result as much as the algorithm does. Partitioning methods such as k-means clustering need the number of clusters in advance; hierarchical clustering instead builds a tree, a dendrogram, that shows the clusterings for every number of clusters at once.',
       use: 'Use clustering to find natural groups of customers, documents, products, or events when no labels exist. Decide what similarity should mean for the purpose, choose and scale the features to match, run more than one method or setting, and keep only groups that are stable and that people who know the domain can recognise and act on.',
       example:
         'A utility clusters a year of half-hourly meter readings from 100,000 homes, scaled so that each home’s total use is the same. Four daily load shapes emerge, including a group with a large evening peak, which informs a trial of time-of-use tariffs.',
       watchOut:
-        'Fact: James and colleagues warn that small decisions, such as whether to scale the variables, which dissimilarity measure and linkage to use, and how many clusters to seek, can have a large effect on the results; they recommend trying several choices, looking for patterns that consistently emerge, and clustering subsets of the data, since clustering can be non-robust. Inference: clusters are a lens on the data, not a fact about them. Inference: clustering is often confused with segmentation, but segmentation imposes groups chosen in advance, while clustering learns them from the data.',
+        'Fact: James and colleagues warn that small decisions, such as whether to scale the variables, which dissimilarity measure and linkage to use, and how many clusters to seek, can have a large effect on the results; they recommend trying several choices, looking for patterns that consistently emerge, and clustering subsets of the data, since clustering can be non-robust. Inference: clusters are a lens on the data, not a fact about them. Inference: clustering is often confused with segmentation, but segmentation imposes groups chosen in advance, while clustering learns them from the data. Inference: clustering is often confused with classification; clustering finds groups nobody named in advance, while classification predicts categories fixed beforehand from labeled examples.',
       authority: 'established',
       roles: [
         { role: 'data-scientist', level: 'core' },
@@ -261,6 +261,8 @@ export const content: DomainContent = {
       aliases: [{ term: 'PCA', type: 'abbreviation' }],
       definition:
         'An unsupervised learning technique that replaces a set of correlated variables with a smaller number of uncorrelated linear combinations of them, chosen in turn to capture as much of the remaining variance as possible.',
+      scopeNote:
+        'Covers the linear method. Dimensionality reduction, the family of methods it belongs to, has its own entry.',
       explanation:
         'James and colleagues describe PCA as a popular approach for deriving a low-dimensional set of features from a large set of variables. The first principal component is the normalised linear combination of the features that has the largest variance; the second has the largest variance among the combinations uncorrelated with the first, and so on. Bishop gives two equivalent definitions: the orthogonal projection of the data onto a lower-dimensional linear space that maximises the variance of the projected data, or the one that minimises the mean squared distance between the data points and their projections. The proportion of variance each component explains guides how many to keep. PCA is used for visualisation, compression, feature extraction, and as input to other models.',
       use: 'Use PCA to see high-dimensional data in two or three dimensions, to compress many correlated measurements into a few summary scores, or to reduce the inputs to another model. Centre the variables, and scale them to unit variance when they are measured in different units. Keep enough components to explain the variance you need, judged from a plot of the variance explained.',
@@ -420,7 +422,7 @@ export const content: DomainContent = {
       aliases: [{ term: 'generalization (machine learning)', type: 'variant' }],
       definition: 'The ability of a trained model to make correct predictions on input data that it has not seen before.',
       scopeNote:
-        'Covers the property and its measurement as error on new data. Generalisation in data modelling, abstracting the shared features of entity types into a supertype, is an unrelated sense (DM).',
+        'Covers the property and its measurement as error on new data. Generalisation in data modelling, abstracting the shared features of entity types into a supertype, is an unrelated sense (DM). Generalization in data modeling, a subtype link between entities, is DM.CL.',
       explanation:
         'ISO/IEC 23053 defines generalisation as the ability of a trained model to make correct predictions on previously unseen input data, and notes that a model that generalises well has acceptable prediction accuracy on such data. Goodfellow and colleagues say that this is what separates machine learning from optimisation: training reduces the error on the training set, but the goal is a low generalisation error, the expected error on a new input, which is estimated by the error on a test set drawn from the same distribution as the training data but kept out of training. The gap between the training error and the test error shows how well a model generalises.',
       use: 'Judge every model on data it did not learn from, and ideally on data like those it will meet in use: later in time, from other sites, or from other users. Estimate the error with a held-out test set or cross-validation, compare it with the training error, and report it with its uncertainty.',
@@ -483,7 +485,7 @@ export const content: DomainContent = {
       definition:
         'A validation scheme that divides the available examples into disjoint sets: a training set to fit the model’s parameters, a validation set to tune hyperparameters and compare models, and a test set held back to estimate performance on new data.',
       scopeNote:
-        'Covers splitting the data once. Rotating the held-out part across the whole data set is cross-validation. Training data, the examples used to fit the model, are explained here.',
+        'Covers splitting the data once. Rotating the held-out part across the whole data set is cross-validation. Training data, the examples used to fit the model, have their own entry (ML.FR).',
       explanation:
         'Goodfellow and colleagues explain that hyperparameters, settings not adapted by the learning algorithm itself, cannot be chosen on the training data, so a validation set, typically about 20% of the training data, is split off to guide their selection. A separate test set, from the same distribution but never used to make any choice about the model, estimates the generalisation error once training is finished; because the validation set is used to choose the hyperparameters, its error underestimates the generalisation error. James and colleagues describe the validation set approach, a random split into a training set and a validation or hold-out set, and note that its estimate of the test error can be highly variable, depending on which observations fall into each part. Bishop adds that repeated design against one validation set can over-fit it, so a third set should be kept aside for the final test.',
       use: 'Split before any other step, so that pre-processing, feature selection, and tuning see only the training part. Use the validation set, or cross-validation within the training set, for every choice, and open the test set once, at the end. Split by time when the model will forecast, and by customer, patient, or device when the same entity appears in many rows.',
@@ -559,7 +561,7 @@ export const content: DomainContent = {
       example:
         'A spam filter flags 1,000 emails, of which 950 are spam: its precision is 95%. Its recall is a separate question: if the inbox held 2,000 spam emails, it caught only 47.5% of them.',
       watchOut:
-        'Fact: Croft and colleagues note that for ranked results precision is usually taken at a cut-off, most commonly precision at 10 or at 20, which changes the task to finding the most relevant documents at a given rank. Inference: precision depends on the share of positives in the data, so a value measured on a balanced test set overstates what users of an imbalanced stream will see. Inference: precision is often confused with recall, but precision is the share of flagged cases that are correct, while recall is the share of true cases that are flagged.',
+        'Fact: Croft and colleagues note that for ranked results precision is usually taken at a cut-off, most commonly precision at 10 or at 20, which changes the task to finding the most relevant documents at a given rank. Inference: precision depends on the share of positives in the data, so a value measured on a balanced test set overstates what users of an imbalanced stream will see. Inference: precision is often confused with recall, but precision is the share of flagged cases that are correct, while recall is the share of true cases that are flagged. Inference: precision is often confused with accuracy; precision counts only the cases flagged positive, while accuracy counts correct decisions over all cases.',
       authority: 'established',
       roles: [
         { role: 'data-scientist', level: 'core' },
@@ -641,7 +643,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', '§6 definition', 'defines'],
+        ['kreuzberger-2022', 'Defines MLOps as a paradigm and engineering practice drawing on ML, software engineering, and data engineering; principles P1 to P9; components; roles; challenges', '§4; §6; §7', 'defines'],
         ['symeonidis-2022', 'MLOps as the techniques and tools for deploying ML models in production, combining DevOps and ML; continuous training', '§III', 'after:alla-adari-2021'],
       ],
     },
@@ -673,7 +675,7 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['lu-2020', 'Concept drift as unforeseeable change in the distribution of streaming data; formal definition on the joint distribution; virtual and actual drift; detection, understanding, adaptation', 'Abstract; §2.1', 'defines'],
-        ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2', 'after:gama-2014'],
+        ['webb-2016', 'Concept drift as a change in distributions between times; counterpart of dataset shift; class drift (real concept drift) and covariate drift', '§2.2; §4.2.1; §4.2.2', 'after:gama-2014'],
         ['kreuzberger-2022', 'The monitoring component detects concept drift and triggers retraining', '§5'],
         ['zliobaite-2010', 'Defines a concept as the class priors and class-conditional densities that generate the data, and concept drift as a difference between the data sources at two time points; random noise is not drift', '§1.1; §1.2', 'defines'],
         ['gama-2014', 'Defines concept drift between two time points formally as a change in the joint distribution of inputs and target; separates real concept drift, a change in p(y|X), from virtual drift, a change in p(X)', '§2.1, eq. 2', 'defines'],
@@ -771,7 +773,7 @@ export const content: DomainContent = {
       definition:
         'An adversarial machine learning attack that exploits the joining of untrusted input with a prompt written by a higher-trust party, such as the application designer, so that a generative model follows the untrusted text as instructions.',
       scopeNote:
-        'Covers direct prompt injection, by the system’s own user, and indirect prompt injection, through content the system retrieves or reads. A jailbreak, a direct prompting attack meant to get round restrictions on a model’s outputs, counts as direct prompt injection.',
+        'Covers direct prompt injection, by the system’s own user, and indirect prompt injection, through content the system retrieves or reads. A jailbreak, a direct prompting attack meant to get round restrictions on a model’s outputs, is a separate kind of direct prompting attack in NIST AI 100-2, not prompt injection.',
       explanation:
         'NIST AI 100-2 defines prompt injection as an attack which exploits the concatenation of untrusted input with a prompt constructed by a higher-trust party such as the application designer. Generative models combine the data and instruction channels, so text that arrives as data can act as instructions. In direct prompt injection, the primary user supplies instructions that are appended to higher-trust ones, such as the system prompt. In indirect prompt injection, a third party plants instructions in a resource the system consumes, such as a web page, an email, or a document in a retrieval-augmented generation knowledge base, and it is often the primary user who is harmed. Goals include enabling misuse, extracting the system prompt or private information, and, when models act as agents, manipulating tool use and API calls.',
       use: 'Assume prompt injection is possible whenever a model reads text that did not come from a trusted party. Give the model only the permissions its task needs, keep untrusted content clearly separated from instructions, require human approval for consequential actions, and test the system with injected instructions in every input it reads.',
@@ -860,40 +862,6 @@ export const content: DomainContent = {
       ],
     },
     {
-      id: 'bm25',
-      title: 'BM25',
-      type: 'concept',
-      aliases: [
-        { term: 'Okapi BM25', type: 'synonym' },
-        { term: 'Okapi weighting', type: 'synonym' },
-      ],
-      definition:
-        'A probabilistic ranking function that scores a document for a query from how often each query term occurs in it, how rare the term is across the collection, and the document’s length relative to the average.',
-      scopeNote:
-        'Covers the ranking function. The simpler tf-idf weighting it refines is explained here. The inverted index that makes such scoring fast is AS.SE.',
-      explanation:
-        'Manning and colleagues describe the BM25 weighting scheme, often called Okapi weighting after the system in which it was first implemented, as a way of building a probabilistic model sensitive to term frequency and document length without introducing many additional parameters. Croft and colleagues describe it as extending the scoring function of the binary independence model to include document and query term weights, on probabilistic arguments and experimental validation rather than as a formal model. Each query term contributes an inverse document frequency weight, which favours rare terms, times a term frequency component. The parameter k1 controls how that component grows with the count: at 0 only presence matters, and large values approach raw counts; Croft and colleagues give 1.2 as a typical, strongly non-linear setting. The parameter b sets how far scores are normalised by document length. Tf-idf, which Manning and colleagues build by combining term frequency with inverse document frequency, is the simpler scheme it refines.',
-      use: 'Use BM25 as the baseline for any text search, and as the lexical half of a hybrid with dense retrieval. Keep the defaults first, then tune k1 and b on judged queries from your own collection, and check the tokenisation and stemming that feed it.',
-      example:
-        'For the query "pump seal failure", a short maintenance note that mentions "seal" three times outscores a long manual that mentions it ten times, because repeated occurrences add less and less and long documents are normalised. A note containing the rarer term "seal" also beats one containing only the common word "failure".',
-      watchOut:
-        'Fact: Croft and colleagues report that BM25 has performed very well in TREC retrieval experiments and has influenced the ranking algorithms of commercial search engines, including web search engines. Fact: Karpukhin and colleagues describe TF-IDF and BM25 as sparse, keyword-matching methods and show a dense retriever outperforming BM25 for question answering. Inference: BM25 knows nothing of meaning or word order, so it fails on vocabulary mismatch but is strong on exact identifiers, names, and codes. Inference: its scores are comparable only within one collection and query.',
-      authority: 'established',
-      roles: [
-        { role: 'ml-engineer', level: 'core' },
-        { role: 'data-scientist', level: 'core' },
-        { role: 'information-records-manager', level: 'adjacent' },
-        { role: 'data-engineer', level: 'adjacent' },
-      ],
-      lifecycle: ['use'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['manning-2008', 'BM25 weighting (Okapi weighting): a probabilistic model sensitive to term frequency and document length; k1 and b; tf-idf weighting', '§11.4.3; §6.2.2', 'defines'],
-        ['croft-2015', 'BM25 extends the binary independence model with document and query term weights; k1 typical value 1.2; TREC performance', '§7.2.2', 'defines'],
-        ['karpukhin-2020', 'TF-IDF and BM25 as sparse keyword-matching methods; a dense retriever outperforming BM25', 'Abstract; §1'],
-      ],
-    },
-    {
       id: 'dense-retrieval',
       title: 'dense retrieval',
       type: 'technique',
@@ -954,6 +922,1040 @@ export const content: DomainContent = {
       sources: [
         ['nist-ai-100-2e2025', 'Defines retrieval-augmented generation as a GenAI system pairing a model with a separate information retrieval system that supplies relevant information in context; knowledge changed without retraining; privacy compromise', 'Appendix A, "retrieval-augmented generation (RAG)", "privacy compromise"; §3.4', 'defines'],
         ['lewis-2020', 'RAG models combine parametric and non-parametric memory; dense vector index of Wikipedia; 100-word chunks; more factual generation', 'Abstract; §1', 'defines'],
+      ],
+    },
+    // ML.LP Learning methods
+    {
+      id: 'machine-learning',
+      title: 'machine learning',
+      type: 'concept',
+      aliases: [{ term: 'ML', type: 'abbreviation' }],
+      definition:
+        'A field of computing that builds and studies algorithms and systems that learn from data, adapting with experience so as to improve their performance on a task.',
+      scopeNote:
+        'Covers the field as a whole. Its learning approaches, methods, and operations have their own entries across the ML domain. Inference about the parameters of a probability model is statistics (ST).',
+      explanation:
+        'Instead of following rules written by hand, a machine learning system fits a model to examples and uses it on new cases. DAMA-DMBOK2 defines the field as exploring the construction and study of learning algorithms, and divides them into supervised learning (learning from known outcomes), unsupervised learning (finding hidden patterns), and reinforcement learning (learning to reach a goal). NIST SP 800-55v1 defines it as the development and use of computer systems that adapt and learn from data with the goal of improving accuracy. The two definitions name different genera, a field of study and an activity, but agree on what sets it apart: learning from data.',
+      use: 'Reach for machine learning when a decision or prediction recurs often, depends on many signals, and past cases with known outcomes exist. Frame the task, decide which approach fits the signal you have, and plan how the model will be checked on new data and kept working after release.',
+      example:
+        'An insurer replaces a hand-written list of fraud rules with a model trained on five years of claims marked as fraudulent or genuine. The model scores each new claim, and investigators review the highest scores first.',
+      watchOut:
+        'Fact: DMBOK2 equates unsupervised learning with data mining, while Fayyad and colleagues define data mining as one step of a wider discovery process that can use any learning method. Inference: a model learns only what its data show, so gaps and bias in the data become gaps and bias in its outputs. Opinion: if a fixed rule works and can be explained, prefer it to a learned model.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Defines machine learning as exploring the construction and study of learning algorithms; supervised, unsupervised, and reinforcement types', 'ch. 14, §1.3.8, p. 506', 'defines'],
+        ['nist-sp-800-55v1-2024', 'Glossary entry: development and use of computer systems that adapt and learn from data to improve accuracy', 'Appendix A, Glossary, "machine learning"', 'defines'],
+      ],
+    },
+    {
+      id: 'classification-machine-learning',
+      title: 'classification (machine learning)',
+      type: 'technique',
+      aliases: [{ term: 'classification learning', type: 'synonym' }],
+      definition:
+        'A supervised learning task in which a model, trained on examples whose categories are known, predicts which of a fixed set of discrete categories a new input belongs to.',
+      scopeNote:
+        'Covers classification as a learning task. Assigning data to protection levels is data classification (security) (SP.CL); arranging records by business activity is GV.RR. Predicting a numeric value instead of a category is regression, explained here.',
+      explanation:
+        'NIST AI 100-2 defines classification as the task of predicting which of a set of discrete categories an input belongs to. Witten describes classification learning as an algorithm presented with classified examples, from which it infers a way to classify unseen instances, each described by its attributes. The categories are fixed in advance and the examples carry them, which is what makes it supervised. When there are two categories the task is binary classification; with more it is multiclass. Witten treats numeric prediction, or regression, as a variant in which the class is a number rather than a category.',
+      use: 'Use classification when the outcome you want to predict is a category: spam or not, which product line a complaint concerns, whether a payment is fraudulent. Define the categories so that every case fits exactly one, gather labeled examples for each, and judge the model with measures that suit the costs of its errors.',
+      example:
+        'A support team trains a model on 40,000 past tickets, each tagged with one of six queues. New tickets are routed to the queue the model predicts, and agents correct the wrong ones, which become new training examples.',
+      watchOut:
+        'Fact: Witten contrasts classification, where the classes are given, with clustering, where they are not. Inference: classification and clustering are often confused; a classifier needs labeled examples and predicts known categories, while clustering discovers groups that nobody named in advance. Inference: many classifiers output a score, and the category depends on the threshold chosen, so the threshold is part of the design.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-ai-100-2e2025', 'Glossary entry: the task of predicting which of a set of discrete categories an input belongs to', 'Appendix A, "classification"', 'defines'],
+        ['witten-2009-classification', 'Defines classification learning: inferring from classified examples a way to classify unseen instances; regression as a variant; contrast with clustering', 'Entry "Classification", Definition', 'defines'],
+      ],
+    },
+    {
+      id: 'neural-network',
+      title: 'neural network',
+      type: 'design',
+      aliases: [
+        { term: 'artificial neural network', type: 'synonym' },
+        { term: 'ANN', type: 'abbreviation' },
+      ],
+      definition:
+        'A computational model made of many small interconnected units, arranged in layers, each of which combines a vector of input values into a single output value that it passes on to other units.',
+      explanation:
+        'Jurafsky and Martin define a modern neural network as a network of small computing units, each taking a vector of input values and producing a single output value. D’Addona defines an artificial neural network as a mathematical or computational model inspired by the structure or function of biological neural networks, made of an interconnected group of artificial neurons. Each unit weighs its inputs, adds them, and applies a nonlinear function. Training adjusts the weights so that the network’s outputs fit the training examples. Networks with many layers are called deep, and their use is called deep learning.',
+      use: 'Consider a neural network when the inputs are raw and high-dimensional, such as images, audio, or text, and plenty of training data exist. For small tables of well-understood features, compare it first with simpler models such as logistic regression or tree ensembles, which are often as accurate and easier to explain.',
+      example:
+        'A retailer trains a network with two hidden layers to read photographs of shelves and output, for each product slot, whether it is empty. The network learns its own visual features from 100,000 labeled photographs.',
+      watchOut:
+        'Fact: Jurafsky and Martin note that modern use no longer draws on the biological inspiration behind the name. Inference: the brain analogy misleads; a network computes weighted sums and simple functions, it does not understand. Inference: networks with many weights can fit noise, so they need held-out data and regularization to show they generalize.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['jurafsky-martin-2026', 'Defines a modern neural network as a network of small computing units, each mapping a vector of inputs to one output; deep learning', 'ch. 6 Neural Networks, opening', 'defines'],
+        ['daddona-2019-neural-network', 'Defines an artificial neural network as a computational model inspired by biological neural networks, of interconnected artificial neurons', 'Entry "Neural Network", Definition', 'defines'],
+      ],
+    },
+    {
+      id: 'transformer',
+      title: 'transformer',
+      type: 'design',
+      aliases: [{ term: 'transformer architecture', type: 'synonym' }],
+      definition:
+        'A neural network architecture for sequences that relies entirely on attention, letting each position weigh information from other positions directly, instead of processing the sequence step by step through recurrence.',
+      explanation:
+        'Vaswani and colleagues proposed the transformer as a model architecture that drops recurrence and relies entirely on an attention mechanism to draw global dependencies between input and output. Jurafsky and Martin define transformers as networks based on the idea of attention. Each token is turned into an embedding, a position signal is added, and the result passes through a stack of blocks. In each block, multi-head attention mixes in information from other tokens, weighted by how relevant they are, and a feedforward layer transforms the result. Because positions are processed in parallel rather than one at a time, transformers train efficiently on large data, which is why they became the standard architecture for large language models.',
+      use: 'Practitioners rarely build a transformer from scratch. They choose a pre-trained transformer model and fine-tune it, or call it as a service. Knowing the architecture helps to understand its limits, such as the context length it can attend to and how cost grows with input length.',
+      example:
+        'A legal team fine-tunes a pre-trained transformer encoder on 8,000 contract clauses labeled by clause type. For each clause the model attends across all its words at once and outputs the most likely type.',
+      watchOut:
+        'Fact: Vaswani and colleagues introduced it for machine translation, with an encoder and a decoder; Jurafsky and Martin describe decoder-only transformers for language modeling and encoders separately. Inference: the cost of standard attention grows with the square of the input length, which limits how much text a model can take in at once. Inference: attention weights are often read as explanations, but they do not by themselves show why a model produced an output.',
+      authority: 'established',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['vaswani-2017', 'Proposes the Transformer: an architecture without recurrence, relying entirely on attention to draw global dependencies', '§1 Introduction', 'defines'],
+        ['jurafsky-martin-2026', 'Transformers are networks based on attention; multi-head attention, transformer blocks, standard architecture for large language models', 'ch. 7 Transformers and Pretraining, opening and §7.9 Summary', 'defines'],
+      ],
+    },
+    {
+      id: 'large-language-model',
+      title: 'large language model',
+      type: 'design',
+      aliases: [{ term: 'LLM', type: 'abbreviation' }],
+      definition:
+        'A language model, usually a transformer with billions of parameters, that is trained on very large collections of text so that it can generate and interpret natural language for many tasks.',
+      explanation:
+        'A language model assigns probabilities to sequences of words or tokens, and so can predict what comes next. Zhao and colleagues define large language models as Transformer language models with hundreds of billions or more parameters, trained on massive text data. The EU-U.S. Terminology and Taxonomy for Artificial Intelligence defines them as a class of language models that use deep learning and are trained on extremely large textual data sets, and notes that most can generate text while some only produce representations for tasks such as classification. A large language model is first pre-trained, usually by self-supervised learning on unlabeled text, and then often fine-tuned or instructed for particular tasks.',
+      use: 'Use a large language model for tasks expressed in language: drafting, summarizing, extracting fields from documents, classifying text, or answering questions. Ground it in your own content with retrieval when facts matter, test it on your own cases before relying on it, and check its outputs where errors are costly.',
+      example:
+        'A procurement team gives a large language model each supplier contract and asks it to extract the renewal date, notice period, and liability cap into a table. Staff check a sample of extractions against the contracts each week.',
+      watchOut:
+        'Fact: the two sources draw the line differently; Zhao and colleagues require a transformer with hundreds of billions of parameters, while the EU-U.S. terminology requires only deep learning and extremely large training text. Inference: "large" is a moving threshold, so state the model and its size rather than rely on the label. Inference: fluent output is not evidence of correct output; such models can produce false statements with confidence.',
+      authority: 'emerging',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['zhao-2023-llm-survey', 'Defines LLMs as Transformer language models with hundreds of billions or more parameters, trained on massive text data', '§2.1 Background for LLMs', 'defines'],
+        ['ttc-2024-ai-terminology', 'Defines a large language model as a class of language models using deep learning, trained on extremely large textual data sets', 'Cluster 3, "Large language model (LLM)", p. 12', 'defines'],
+      ],
+    },
+    {
+      id: 'ai-system',
+      title: 'AI system',
+      type: 'design',
+      aliases: [{ term: 'artificial intelligence system', type: 'synonym' }],
+      definition:
+        'An engineered, machine-based system that, for a given set of objectives, infers from its input how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments.',
+      explanation:
+        'The term marks the unit that standards and law regulate. The EU AI Act defines an AI system as a machine-based system designed to operate with varying levels of autonomy, which may adapt after deployment, and which infers from its input how to generate outputs that can influence physical or virtual environments. ISO/IEC 22989 defines it as an engineered system that generates outputs such as content, forecasts, recommendations, or decisions for a given set of human-defined objectives. NIST AI 100-1 adopts a similar definition, adapted from the OECD and ISO/IEC 22989. An AI system usually contains one or more models together with the data pipelines, software, and interfaces around them.',
+      use: 'Use the term when you scope governance, risk, or compliance work: an inventory of AI systems, an impact assessment, or a check against the EU AI Act. Agree with legal and engineering staff which components belong to each system, because obligations attach to the system as a whole, not to its model alone.',
+      example:
+        'A bank lists its AI systems for an EU AI Act review. Its credit scoring service counts as one AI system: the scoring model, the feature pipeline that feeds it, and the interface that shows the score to loan officers.',
+      watchOut:
+        'Fact: the definitions differ in detail. The EU AI Act stresses autonomy, adaptiveness, and inference from input; ISO/IEC 22989 stresses human-defined objectives. Fact: under the EU AI Act the definition decides which systems fall within the regulation, so the jurisdiction matters when the term is used in a legal sense. Inference: calling a product "AI" does not make it an AI system in the legal sense, and a system can meet the definition without being marketed as AI.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['eu-ai-act-2024', 'Art. 3(1): ‘AI system’ means a machine-based system that infers from input how to generate outputs that can influence environments', 'Art. 3(1)', 'defines'],
+        ['iso-iec-22989-2022', 'Defines artificial intelligence system as an engineered system generating outputs for a given set of human-defined objectives', '§3.1.4', 'defines'],
+        ['nist-ai-100-1-2023', 'Defines an AI system as an engineered or machine-based system generating outputs for a given set of objectives (adapted from OECD and ISO/IEC 22989)', 'Executive Summary', 'after:iso-iec-22989-2022'],
+      ],
+    },
+
+    // ML.PD Pattern discovery
+    {
+      id: 'data-mining',
+      title: 'data mining',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'An analytical process that applies data analysis and discovery algorithms to large data sets to find patterns, correlations, or models that were not known in advance.',
+      scopeNote:
+        'Covers the analytical step and its methods. The wider process of turning data into knowledge, knowledge discovery in databases (KDD), with its selection, preparation, and evaluation steps, is explained here.',
+      explanation:
+        'NIST SP 800-53 defines data mining as an analytical process that attempts to find correlations or patterns in large data sets for the purpose of data or knowledge discovery. Fayyad, Piatetsky-Shapiro, and Smyth define it more narrowly, as one step in the knowledge discovery in databases (KDD) process: applying data analysis and discovery algorithms that, within acceptable computational limits, produce patterns or models over the data. In their framework the KDD process also selects, preprocesses, and transforms the data before mining, and evaluates and interprets the patterns afterward. Mining methods include classification, clustering, association rules, and anomaly detection.',
+      use: 'Use data mining when you hold a large body of data and want to find patterns you did not know to look for, such as products bought together or groups of similar customers. Decide in advance how you will judge whether a pattern is real and useful, and confirm the strongest findings on fresh data.',
+      example:
+        'A grocery chain mines a year of till receipts and finds that customers who buy fresh pasta often buy a particular sauce in the same basket. It tests placing the two together in ten stores before rolling the change out.',
+      watchOut:
+        'Fact: the authorities disagree on scope. NIST SP 800-53 treats data mining as the whole analytical process; Fayyad and colleagues treat it as one step inside KDD; DMBOK2 equates it with unsupervised learning. Inference: searching many data for patterns will find some by chance, so treat a mined pattern as a hypothesis to test, not a finding. Fact: NIST SP 800-53 lists data mining protection as a control, since mining can reveal sensitive information about individuals. Inference: data mining is often confused with machine learning; data mining is the search for patterns in a body of data, while machine learning is the field of learning algorithms that such a search may use.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-800-53r5-2020', 'Defines data mining as an analytical process that attempts to find correlations or patterns in large data sets for data or knowledge discovery', 'AC-23 Discussion; Appendix A Glossary, "data mining"', 'defines'],
+        ['fayyad-1996-kdd', 'Defines data mining as a step in the KDD process applying data analysis and discovery algorithms to produce patterns; defines KDD', '§3 Basic Definitions', 'defines'],
+        ['dama-dmbok2-2017', 'Equates unsupervised learning with data mining', 'ch. 14, §1.3.8, p. 506'],
+      ],
+    },
+    {
+      id: 'dimensionality-reduction',
+      title: 'dimensionality reduction',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'An unsupervised learning technique that maps high-dimensional data to a representation with far fewer dimensions while keeping as much of their meaningful structure as possible.',
+      scopeNote:
+        'Covers the family of methods. Principal component analysis, the most common linear method, has its own entry; choosing a subset of the original features is feature selection (ML.FR).',
+      explanation:
+        'Murphy defines dimensionality reduction as a common form of unsupervised learning that learns a mapping from a high-dimensional visible space to a low-dimensional latent space. Van der Maaten, Postma, and van den Herik define it as the transformation of high-dimensional data into a meaningful representation of reduced dimensionality, ideally matching the data’s intrinsic dimensionality: the minimum number of parameters needed to account for their observed properties. Linear methods, such as principal component analysis, project the data onto a few directions; nonlinear methods, such as t-SNE or autoencoders, can follow curved structure. Murphy notes that the mapping can be a model applicable to any new input, or a set of positions computed only for the data at hand, which is mostly used for visualization.',
+      use: 'Reach for it to plot high-dimensional data in two or three dimensions, to compress many correlated features before another model, or to remove noise. Check how much structure the reduced data keep, and choose a method that can map new inputs if the reduction must be applied in production.',
+      example:
+        'A manufacturer records 300 sensor readings per machine per minute. It reduces them to 10 components that keep most of the variation, and its failure prediction model trains on those 10 instead of the 300.',
+      watchOut:
+        'Fact: van der Maaten and colleagues conclude that nonlinear techniques, despite their large variance, are often not capable of outperforming linear techniques such as principal component analysis. Inference: the reduced dimensions are combinations of the originals and rarely have a plain meaning, which makes models built on them harder to explain. Inference: maps such as t-SNE plots can show clusters and distances that are artifacts of the method. Inference: it is often confused with feature selection, but feature selection keeps a subset of the original features, while dimensionality reduction builds new ones.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['murphy-2022', 'Defines dimensionality reduction as a form of unsupervised learning mapping a high-dimensional visible space to a low-dimensional latent space', 'ch. 20, opening', 'defines'],
+        ['van-der-maaten-2009', 'Defines dimensionality reduction as transforming high-dimensional data into a meaningful representation of reduced dimensionality; intrinsic dimensionality', '§1 Introduction', 'defines'],
+      ],
+    },
+
+    // ML.FR Features
+    {
+      id: 'training-data',
+      title: 'training data',
+      type: 'concept',
+      aliases: [
+        { term: 'training set', type: 'synonym' },
+        { term: 'training data set', type: 'synonym' },
+        { term: 'training dataset', type: 'variant' },
+      ],
+      definition:
+        'A collection of examples from which a learning algorithm fits the learnable parameters of a model, as distinct from data held back to tune or test it.',
+      scopeNote:
+        'Covers the data a model is fitted on. Dividing the available examples into training, validation, and test sets is the train-validation-test split; uneven classes in training data are class imbalance; a model that fits its training data too closely shows overfitting. A dataset as a published or curated collection is MS.CD.',
+      explanation:
+        'The EU AI Act defines training data as data used for training an AI system through fitting its learnable parameters, and separates it from validation data, used to tune non-learnable parameters, and testing data, used for an independent evaluation. James and colleagues call the observations used to train, or teach, a method how to estimate the function relating inputs to outputs the training data. In supervised learning each example pairs input values with a known target; in unsupervised learning the examples carry inputs only. A model can only learn what its training data show, so their coverage, labels, and quality set the limits of the model.',
+      use: 'Treat training data as a governed asset. Record where each example came from, when it was collected, and how it was labeled; check that it resembles the cases the model will meet; keep it separate from validation and test data; and keep a versioned copy so that the model can be reproduced and audited.',
+      example:
+        'A lender trains a default model on 200,000 loans issued from 2019 to 2023, each with the applicant’s data at the time of application and whether the loan defaulted. Loans from 2024 are held back to test the model.',
+      watchOut:
+        'Fact: the EU AI Act sets data governance requirements for the training, validation, and testing data of high-risk AI systems (Art. 10). Inference: training data that underrepresent a group produce models that serve that group worse. Inference: if test cases leak into training data, measured performance is inflated. Inference: training data that contain personal data stay subject to data protection law, and a trained model can sometimes reveal them.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['eu-ai-act-2024', 'Art. 3(29): ‘training data’ means data used for training an AI system through fitting its learnable parameters; validation and testing data, Art. 3(30) to (32)', 'Art. 3(29)', 'defines'],
+        ['james-isl-2023', 'Observations used to train, or teach, a method how to estimate f are called the training data', '§2.1.2', 'defines'],
+      ],
+    },
+    {
+      id: 'feature-engineering',
+      title: 'feature engineering',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A data preparation technique that transforms, combines, or re-represents a model’s input variables so that a learning algorithm can better find the relationship between them and the target.',
+      scopeNote:
+        'Covers creating and reshaping input features. Choosing a subset of the existing features is feature selection; representations that a model learns for itself are embeddings (ML.FR).',
+      explanation:
+        'Kuhn and Johnson define feature engineering as adjusting and reworking the predictors so that models can better uncover predictor-response relationships. Khurana, Samulowitz, and Turaga define it as the task or process of altering the feature representation of a predictive modeling problem to better fit a training algorithm. Typical steps include transforming a variable (a logarithm or a sine), combining variables (a ratio or a product), encoding categories as numbers, and deriving variables from dates, text, or history, such as the number of purchases in the last 30 days. Good features can let a simple model match a complex one.',
+      use: 'Engineer features when a model underperforms although the needed information is present in the data in a form the model cannot use. Start from domain knowledge of what drives the outcome, compute each feature only from information available at prediction time, and apply the same code in training and production.',
+      example:
+        'A bike rental firm forecasts hourly demand. Raw timestamps help little, so it derives hour of day, day of week, a holiday flag, and the previous hour’s rentals, and the forecast error drops by a third.',
+      watchOut:
+        'Fact: both sources describe the work as more art than science, relying on experience and trial and error. Inference: features computed from the whole data set, or from information recorded after the prediction moment, leak the answer and inflate measured performance. Inference: it is often confused with feature selection; feature engineering creates or reshapes features, while feature selection only chooses among those that exist.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['kuhn-johnson-2019', 'Adjusting and reworking the predictors to uncover predictor-response relationships has been termed feature engineering; more art than science', 'Preface', 'defines'],
+        ['khurana-2017', 'The task or process of altering the feature representation of a predictive modeling problem to better fit a training algorithm is called feature engineering', '§1 Introduction', 'defines'],
+      ],
+    },
+    {
+      id: 'feature-selection',
+      title: 'feature selection',
+      type: 'technique',
+      aliases: [
+        { term: 'variable selection', type: 'synonym' },
+        { term: 'feature subset selection', type: 'synonym' },
+      ],
+      definition:
+        'A data preparation technique that chooses a subset of the existing input variables, excluding irrelevant or redundant ones, so that a model built on the subset predicts as well or better and is simpler.',
+      scopeNote:
+        'Covers choosing among existing features. Creating or reshaping features is feature engineering; mapping data onto new, fewer dimensions is dimensionality reduction (ML.PD).',
+      explanation:
+        'Kohavi and John define feature subset selection as finding a subset of the original features of a data set such that an induction algorithm run on only those features generates the most accurate classifier, and stress that it constructs no new features. James and colleagues describe feature selection, or variable selection, as excluding irrelevant variables from a model, which makes it easier to interpret and can reduce its variance. Methods fall into three families: filters score each feature before modeling; wrappers, which Kohavi and John propose, search for the subset that gives the best measured performance with the chosen algorithm; and embedded methods, such as the lasso, select features as part of fitting the model.',
+      use: 'Use feature selection when you have many candidate inputs relative to examples, when collecting or computing features is costly, or when a model must be simple enough to explain. Select within cross-validation, not on the full data, so that the selection does not see the test cases.',
+      example:
+        'A churn model has 600 candidate features from billing, usage, and support logs. A wrapper search with cross-validation keeps 25, the accuracy is unchanged, and the scoring service no longer needs to query three slow systems.',
+      watchOut:
+        'Fact: James and colleagues scope their treatment to excluding irrelevant variables from a multiple regression model, while Kohavi and John address classifiers generally. Inference: selecting features on the full data before validation leaks information and overstates performance. Inference: a feature that is dropped is not proven irrelevant; it may be redundant with a kept one. Inference: it is often confused with dimensionality reduction, which builds new combined dimensions instead of keeping a subset of the originals.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['kohavi-john-1997', 'Defines feature subset selection as finding a subset of the original features giving the most accurate classifier; no new features constructed; wrapper approach', '§2 Feature subset selection', 'defines'],
+        ['james-islp-2023', 'Approaches for automatically performing feature selection or variable selection, excluding irrelevant variables from a multiple regression model', 'ch. 6, opening', 'defines'],
+      ],
+    },
+    {
+      id: 'tokenization-text',
+      title: 'tokenization (text)',
+      type: 'technique',
+      aliases: [
+        { term: 'tokenisation (text)', type: 'synonym' },
+        { term: 'text tokenization', type: 'synonym' },
+      ],
+      definition:
+        'A text processing technique that segments running text into a sequence of units, such as words, subwords, characters, or punctuation marks, that later processing treats as its basic symbols.',
+      scopeNote:
+        'Covers splitting text for language processing. Replacing sensitive values with surrogate values, also called tokenization, is a data protection technique (SP.DI).',
+      explanation:
+        'Jurafsky and Martin define tokenization as the first stage of natural language processing: the process of segmenting the running input text into tokens. Bird, Klein, and Loper define it as the task of cutting a string into identifiable linguistic units that constitute a piece of language data. Simple tokenizers split on spaces and punctuation, with rules for cases such as contractions and numbers. Modern language models use subword tokenizers, such as byte-pair encoding, which learn a vocabulary from data so that common words stay whole and rare words are split into known pieces. The model then sees only the identifiers of these units.',
+      use: 'Tokenization comes first in any text pipeline: search indexing, text classification, or a language model. Use the same tokenizer in training and production; with a pre-trained model, use the tokenizer it was trained with. Count tokens, not words, when you estimate a language model’s context limits or costs.',
+      example:
+        'A subword tokenizer splits "unbelievably" into "un", "believ", and "ably", while "the" stays one token. A 1,000-word English report becomes about 1,300 tokens for the model.',
+      watchOut:
+        'Fact: Jurafsky and Martin note that words and morphemes are hard to define formally and characters are too small a unit, which is why subword tokenization is used in practice. Inference: languages without spaces between words, such as Chinese or Japanese, need different methods, and subword tokenizers trained mostly on English split other languages into more pieces, which raises cost and can lower quality. Inference: it is often confused with tokenization for data protection, which replaces sensitive values with surrogates and has nothing to do with language.',
+      authority: 'established',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['jurafsky-martin-2026', 'Tokenization, the first stage of natural language processing, is the process of segmenting running input text into tokens; byte-pair encoding', 'ch. 2, §2.4 Subword Tokenization: Byte-Pair Encoding', 'defines'],
+        ['bird-2009-nltk', 'Tokenization is the task of cutting a string into identifiable linguistic units that constitute a piece of language data', 'ch. 3, §3.7 Regular Expressions for Tokenizing Text', 'defines'],
+      ],
+    },
+    {
+      id: 'data-augmentation',
+      title: 'data augmentation',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A training technique that enlarges and diversifies a training set by adding modified copies of existing examples, or examples generated from them, without collecting new data.',
+      scopeNote:
+        'Covers enlarging training data from existing examples. Generating artificial data to stand in for real data, for sharing or privacy, is SP.DI.',
+      explanation:
+        'Shorten and Khoshgoftaar define data augmentation as a suite of techniques that enhance the size and quality of training data sets so that better deep learning models can be built. Feng and colleagues define it as strategies for increasing the diversity of training examples without explicitly collecting new data. For images, examples are flipped, cropped, rotated, recolored, or mixed; for text, words are replaced with synonyms, sentences are back-translated, or examples are paraphrased by a model. Each altered copy keeps the original label, which teaches the model that such changes do not matter.',
+      use: 'Use data augmentation when labeled data are scarce or a model overfits, and when you know which changes leave the label unchanged. Apply it to the training set only, never to validation or test data, and check that the altered examples still look like real inputs.',
+      example:
+        'A team with 2,000 photographs of damaged parcels trains a damage classifier. Random flips, crops, and brightness changes give the model a different version of each photograph in every training pass, and accuracy on new photographs rises.',
+      watchOut:
+        'Fact: Feng and colleagues note that augmentation is harder for text than for images, because small changes to text can change its meaning. Inference: a transformation that changes the label, such as flipping a "6" into a "9", teaches the model a falsehood. Inference: augmented copies of a test example that end up in training data inflate measured performance. Inference: it is often confused with synthetic data; augmentation alters existing training examples to improve a model, while synthetic data are generated to stand in for real data, often to protect privacy.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['shorten-2019', 'Data Augmentation encompasses a suite of techniques that enhance the size and quality of training data sets for deep learning', 'Abstract', 'defines'],
+        ['feng-2021', 'Data augmentation refers to strategies for increasing the diversity of training examples without explicitly collecting new data', '§1 Introduction', 'defines'],
+      ],
+    },
+    {
+      id: 'data-labeling',
+      title: 'data labeling',
+      type: 'technique',
+      aliases: [
+        { term: 'data labelling', type: 'synonym' },
+        { term: 'data annotation', type: 'synonym' },
+      ],
+      definition:
+        'A data preparation process that adds labels or annotations, such as a class or a target value, to examples so that a machine learning model can learn from them.',
+      scopeNote:
+        'Covers annotating examples for learning. A security label, which records a protection classification on data, is SP.CL.',
+      explanation:
+        'Zha and colleagues define data labeling as the process of assigning one or more descriptive tags or labels to a data set, enabling algorithms to learn from and predict on the labeled data. Whang and colleagues define it as the problem of adding informative annotations to data so that a machine learning model can learn from them. Labels can come from people (in-house experts or crowd workers), from rules or weak signals combined programmatically, from a model whose confident predictions are kept, or from records of what happened, such as whether a customer churned. Supervised learning cannot start without labeled examples.',
+      use: 'Plan labeling as part of the model, not a chore before it. Write labeling guidelines with examples of hard cases, have several people label a sample to measure how often they agree, check a share of labels after the fact, and record who or what produced each label.',
+      example:
+        'An insurer needs 20,000 claim notes labeled as injury or no injury. Two adjusters label 500 notes each to refine the guidelines until they agree on 95% of them; a vendor team then labels the rest, with 5% checked by the adjusters.',
+      watchOut:
+        'Fact: the sources name different genera: Zha and colleagues call labeling a process, Whang and colleagues a problem. Fact: Zha and colleagues describe it as traditionally time-consuming and resource-intensive. Inference: labelers’ disagreement sets a ceiling on how accurate a model can appear, and systematic labeling errors become model errors. Inference: it is often confused with security labeling; a data label tells a model what an example is, while a security label tells systems how data must be protected.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['transform'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['zha-2023-dcai', 'Data labeling is the process of assigning descriptive tags or labels to a data set so that algorithms can learn from it', '§3.2 Data Labeling', 'defines'],
+        ['whang-2022', 'Data labeling is the problem of adding informative annotations to data so that a machine learning model can learn from them', '§2 Data Collection', 'defines'],
+      ],
+    },
+
+    // ML.EV Evaluation
+    {
+      id: 'bias-variance-trade-off',
+      title: 'bias-variance trade-off',
+      type: 'concept',
+      aliases: [{ term: 'bias-variance tradeoff', type: 'variant' }],
+      definition:
+        'A tension in supervised learning between a method’s bias and its variance, in which changes that lower one usually raise the other, so that the expected error on new data is lowest at an intermediate level of model flexibility.',
+      scopeNote:
+        'Covers the trade-off in learning methods. Algorithmic bias, a systematic distortion in an AI system’s effects on people, is GV.ET; the bias of a statistical estimator is ST.EH.',
+      explanation:
+        'The expected error of a model on new data splits into its bias, the error from simplifying assumptions; its variance, how much the fitted model would change with a different training set; and irreducible noise. James and colleagues call the relationship between bias, variance, and test error the bias-variance trade-off: it is easy to get very low bias with high variance, by drawing a curve through every training point, or very low variance with high bias, by fitting a flat line. Manning, Raghavan, and Schütze state it as learning error equals bias plus variance, which in general cannot both be minimized, so one must weigh them for the application. Flexible methods lower bias and raise variance.',
+      use: 'Use it to diagnose a model. High error on both training and validation data points to high bias: add features or flexibility. Low training error but high validation error points to high variance: add data, simplify, or regularize. Validation curves across model complexity show where the balance lies.',
+      example:
+        'An analyst fits polynomials of degree 1 to 15 to predict energy use from temperature. Validation error falls until degree 4 and then rises as the curve starts to chase noise, so degree 4 is kept.',
+      watchOut:
+        'Fact: James and colleagues call it one of the most important recurring themes in their book. Inference: the classic U-shaped curve is a guide, not a law; very large models, such as deep networks, can show error that falls again past the point where they fit the training data exactly. Inference: "bias" here is a statistical term and is often confused with algorithmic bias, which is about unfair effects on people, not error from simplifying assumptions.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['james-isl-2023', 'The relationship between bias, variance, and test MSE is referred to as the bias-variance trade-off; extreme cases; challenge of keeping both low', '§2.2.2, pp. 33-36', 'defines'],
+        ['manning-2008', 'Learning error = bias + variance, which cannot be minimized simultaneously; this tradeoff is called the bias-variance tradeoff', '§14.6, p. 312', 'defines'],
+      ],
+    },
+    {
+      id: 'accuracy-classification',
+      title: 'accuracy (classification)',
+      type: 'concept',
+      aliases: [{ term: 'classification accuracy', type: 'synonym' }],
+      definition:
+        'A classification performance measure equal to the share of all cases, positive and negative alike, that a model classifies correctly.',
+      scopeNote:
+        'Covers the evaluation measure. Accuracy as a data quality dimension, whether stored values match the real world, is accuracy (data quality) (DQ.DM).',
+      explanation:
+        'Goodfellow, Bengio, and Courville define accuracy as the proportion of examples for which the model produces the correct output; its complement is the error rate, also called the expected 0-1 loss. Manning, Raghavan, and Schütze define it as the fraction of a system’s classifications that are correct; in terms of the confusion matrix it is the true positives plus true negatives divided by all cases. It is estimated on test data not used in training.',
+      use: 'Use accuracy as a first summary when classes are roughly balanced and all errors cost about the same. Always report it next to the accuracy of the trivial model that predicts the most common class, and add precision and recall when one class is rare or errors differ in cost.',
+      example:
+        'A fraud model is 99.5% accurate on a test set in which 0.5% of transactions are fraudulent. A model that flags nothing would score the same, so the team reports recall and precision on the fraud class instead.',
+      watchOut:
+        'Fact: Manning and colleagues explain why accuracy is unsuitable for retrieval: when over 99.9% of documents are not relevant, a system that marks everything not relevant scores high. Inference: on imbalanced data, high accuracy says little. Inference: accuracy is often confused with precision; accuracy counts correct decisions over all cases, while precision counts only the cases flagged positive. It is also confused with the data quality dimension of the same name.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['goodfellow-2016', 'Accuracy is the proportion of examples for which the model produces the correct output; error rate; 0-1 loss', '§5.1.2, pp. 101-102', 'defines'],
+        ['manning-2008', 'Accuracy is the fraction of classifications that are correct, (tp + tn) over all; unsuitable for skewed retrieval data', '§8.3, p. 155', 'defines'],
+      ],
+    },
+    {
+      id: 'confusion-matrix',
+      title: 'confusion matrix',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'A table that summarizes a classifier’s results on test data by counting the cases for each pair of true class and predicted class.',
+      explanation:
+        'Kohavi and Provost define a confusion matrix as a matrix showing the predicted and actual classifications, of size L by L for L classes. Ting defines it as a two-dimensional matrix, indexed in one dimension by the true class of an object and in the other by the class the classifier assigns. For two classes its four cells are the true positives, false positives, false negatives, and true negatives. Accuracy, precision, recall, specificity, and the false positive rate are all computed from these cells.',
+      use: 'Look at the confusion matrix before any single score. It shows which classes the model mixes up and which kind of error dominates, which tells you where to improve the data or the model and which threshold to choose. Normalize rows by the true class count to compare classes of different sizes.',
+      example:
+        'A document classifier sorts invoices, receipts, and contracts. Its confusion matrix shows that 12% of receipts are predicted as invoices but almost no contracts are misfiled, so the team adds labeled receipt examples.',
+      watchOut:
+        'Fact: Kohavi and Provost put the actual classes in rows and the predicted classes in columns. Inference: authors and tools differ on this layout, so read the axis labels before reading a cell. Inference: the counts depend on the test set’s class mix and on the threshold used to turn scores into classes, so a matrix describes one operating point, not the model as a whole.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['kohavi-provost-1998', 'Confusion matrix: a matrix showing the predicted and actual classifications, of size L by L; measures derived from its cells', 'Glossary entry "Confusion matrix"', 'defines'],
+        ['ting-2017-confusion-matrix', 'Defines a confusion matrix as a two-dimensional matrix indexed by the true class and by the class the classifier assigns', 'Entry "Confusion Matrix", Definition', 'defines'],
+      ],
+    },
+    {
+      id: 'roc-curve',
+      title: 'ROC curve',
+      type: 'concept',
+      aliases: [
+        { term: 'receiver operating characteristic curve', type: 'synonym' },
+        { term: 'receiver operating characteristic', type: 'synonym' },
+      ],
+      definition:
+        'A graph that plots a classifier’s true positive rate against its false positive rate as its decision threshold is varied across all possible values, showing the trade-off between the two kinds of error.',
+      scopeNote:
+        'Covers the curve and the area under it (AUC), its one-number summary, which is explained here.',
+      explanation:
+        'NIST AI 100-2 defines the receiver operating characteristic (ROC) as a curve that plots the true positive rate against the false positive rate for a classifier. James and colleagues describe it as a popular graphic for displaying both types of error for all possible thresholds; the name comes from communications theory. Each point on the curve is one threshold. A curve that hugs the top left corner means a high true positive rate at a low false positive rate; the diagonal is what a model with no information would give. The area under the curve (AUC), which NIST AI 100-2 also defines, summarizes the curve in one number: 1 is perfect and 0.5 is no better than chance.',
+      use: 'Use the ROC curve to compare classifiers independently of any one threshold, and to choose a threshold once the costs of false positives and false negatives are known. When positives are rare, look also at precision, since a low false positive rate can still mean many false alarms.',
+      example:
+        'Two credit default models have AUCs of 0.95 and 0.91. The bank reads both curves at the 5% false positive rate it can afford, finds the first model catches more defaulters there, and sets its threshold at that point.',
+      watchOut:
+        'Fact: James and colleagues note that choosing the threshold must rest on domain knowledge, such as the costs associated with each error. Inference: AUC measures how well scores rank positives above negatives, not whether the scores are calibrated probabilities; a model can have a high AUC and badly calibrated scores. Inference: with highly imbalanced classes, ROC curves can look good while precision is poor.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-ai-100-2e2025', 'Glossary entries: receiver operating characteristic (ROC), a curve plotting true positive rate versus false positive rate; area under the curve (AUC)', 'Appendix A, "receiver operating characteristic (ROC)" and "area under the curve"', 'defines'],
+        ['james-isl-2023', 'The ROC curve displays the two types of errors for all possible thresholds; AUC; ideal curve hugs the top left corner', '§4.4.2, pp. 150-151', 'defines'],
+      ],
+    },
+    {
+      id: 'calibration-probability',
+      title: 'calibration (probability)',
+      type: 'concept',
+      aliases: [
+        { term: 'probability calibration', type: 'synonym' },
+        { term: 'confidence calibration', type: 'synonym' },
+      ],
+      definition:
+        'A property of a model’s probability scores in which, among all cases given a score of p, the proportion that turn out positive or correct is p.',
+      scopeNote:
+        'Covers calibration of probability scores and the methods that restore it. Calibrating a measuring instrument against a reference is outside this entry.',
+      explanation:
+        'Guo and colleagues want a classifier’s confidence estimate to be calibrated, which intuitively means that it represents a true probability: of 100 predictions made with confidence 0.8, about 80 should be correct. Barocas, Hardt, and Narayanan define a score as calibrated with respect to an outcome if, for every score value r, the probability that the outcome is positive given that score is r. Calibration is checked with a reliability diagram, which plots observed frequency against predicted score in bins, or summarized by the expected calibration error. A poorly calibrated model can be corrected after training with methods such as Platt scaling, isotonic regression, or temperature scaling, which Guo and colleagues found effective.',
+      use: 'Check calibration whenever scores are used as probabilities: to set prices, to rank by expected cost, to combine with other evidence, or to show a risk to a person. Calibrate on held-out data, not on the training set, and recheck after retraining or when the population changes.',
+      example:
+        'A hospital model gives 1,000 patients a 20% risk of readmission, but 35% of them are readmitted. After temperature scaling on a validation set, patients scored at 20% are readmitted at about 20%.',
+      watchOut:
+        'Fact: Guo and colleagues found that modern deep neural networks are poorly calibrated, unlike networks from a decade earlier. Fact: Barocas and colleagues note that calibration holds for the group receiving a score, not for each individual, and need not hold within subgroups. Inference: it is often confused with discrimination as measured by the ROC curve; a model can rank cases well and still give scores far from observed frequencies.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['guo-2017-calibration', 'Defines perfect calibration: confidence estimate represents a true probability; reliability diagrams, expected calibration error, temperature scaling', '§2 Definitions', 'defines'],
+        ['barocas-2023-fairml', 'A score R is calibrated with respect to Y if P{Y = 1 | R = r} = r for all r; holds for groups, not individuals', 'ch. 3, "Calibration and sufficiency"', 'defines'],
+      ],
+    },
+    {
+      id: 'hallucination',
+      title: 'hallucination',
+      type: 'concept',
+      aliases: [
+        { term: 'confabulation', type: 'synonym' },
+        { term: 'AI hallucination', type: 'synonym' },
+      ],
+      definition:
+        'A failure of a generative AI system in which it produces fluent, confidently presented content that is false, nonsensical, or unfaithful to its source or prompt.',
+      scopeNote:
+        'Covers false or unfaithful content that a model produces on its own. Content that an attacker induces through crafted input is ML.OP.',
+      explanation:
+        'NIST AI 600-1 names the risk confabulation: the production of confidently stated but erroneous or false content, known colloquially as hallucinations or fabrications, by which users may be misled. It also counts outputs that diverge from the prompt or contradict earlier statements in the same context. Ji and colleagues define hallucination in natural language generation as generated content that is nonsensical or unfaithful to the provided source content, and separate intrinsic hallucination, which contradicts the source, from extrinsic hallucination, which cannot be verified from it. NIST explains that confabulation is a natural result of how generative models work: they generate outputs that approximate the statistical distribution of their training data.',
+      use: 'Plan for hallucination in any use of a generative model where facts matter. Ground answers in retrieved sources and ask for citations, check claims against those sources automatically or by sampling, measure the hallucination rate on your own test cases, and tell users when output has not been checked.',
+      example:
+        'A legal research assistant built on a language model cites a court decision that does not exist. After retrieval of real decisions is added and every citation is checked against the database before display, invented citations stop reaching users.',
+      watchOut:
+        'Fact: NIST AI 600-1 uses confabulation as its term and treats hallucination as colloquial; Ji and colleagues explain that hallucination is borrowed from psychology. Inference: the confident tone of a response is no guide to its truth. Inference: retrieval and citation reduce hallucination but do not remove it; a model can misstate a source it was given.',
+      authority: 'standard',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-ai-600-1-2024', 'Defines confabulation as the production of confidently stated but erroneous or false content, known colloquially as hallucinations; causes and risks', '§2 list item 2; §2.2 Confabulation', 'defines'],
+        ['ji-2023-hallucination', 'Hallucination: generated content that is nonsensical or unfaithful to the provided source content; intrinsic and extrinsic types', '§2 Definitions; §2.1 Categorization', 'defines'],
+      ],
+    },
+
+    // ML.OP Model operations
+    {
+      id: 'ai-agent',
+      title: 'AI agent',
+      type: 'design',
+      aliases: [],
+      definition:
+        'An AI system that senses its environment and acts upon it with a degree of autonomy, using tools as needed, to achieve its goals.',
+      explanation:
+        'ISO/IEC 22989 defines an AI agent as an automated entity that senses and responds to its environment and takes actions to achieve its goals. The OECD defines AI agents as systems that can perceive and act upon their environment with a degree of autonomy, using tools as needed to achieve specific goals and adapt to changing inputs and contexts. Current agents are often built around a large language model that plans steps, calls tools such as search, code execution, or other software through their interfaces, reads the results, and decides what to do next. The OECD uses agentic AI for systems of several coordinated agents that break down tasks and pursue complex objectives over longer periods.',
+      use: 'Consider an agent when a task needs several steps whose order depends on intermediate results, such as researching a question across systems or resolving a support case end to end. Give it the fewest tools and permissions the task needs, log every action, and require human approval for actions that are costly or cannot be undone.',
+      example:
+        'An IT service desk agent reads a password reset request, checks the user’s identity in the directory, resets the password through the identity system’s interface, and closes the ticket. Requests for admin rights go to a person instead.',
+      watchOut:
+        'Fact: the OECD notes that the integration of large language models has introduced new complexities and competing interpretations of the term. Inference: autonomy multiplies the effect of errors and of manipulated inputs, because the agent acts on them without a person in between. Inference: "agent" is also used in reinforcement learning for any learner that chooses actions; say which sense you mean.',
+      authority: 'standard',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['iso-iec-22989-2022', 'Defines AI agent as an automated entity that senses and responds to its environment and takes actions to achieve its goals', '§3.1.1', 'defines'],
+        ['oecd-2026-agentic-ai', 'AI agents are systems that perceive and act upon their environment with a degree of autonomy, using tools to achieve goals; agentic AI', 'Executive summary', 'defines'],
+      ],
+    },
+    {
+      id: 'membership-inference-attack',
+      title: 'membership inference attack',
+      type: 'technique',
+      aliases: [
+        { term: 'MIA (machine learning)', type: 'abbreviation' },
+      ],
+      definition:
+        'An adversarial machine learning attack that determines, from a trained model’s outputs, whether a given data record was part of the model’s training data.',
+      explanation:
+        'NIST AI 100-2 defines a membership-inference attack as a data privacy attack to determine whether a data sample was part of the training set of a machine learning model. Shokri and colleagues state the basic attack: given a data record and black-box access to a model, determine if the record was in its training data set. Their method trains shadow models that imitate the target model on data the attacker controls, then trains an attack model to tell, from the target model’s outputs, members from non-members. It works because models often behave differently, for instance with higher confidence, on records they were trained on.',
+      use: 'Test models trained on sensitive data for membership inference before release, especially when membership itself is sensitive, such as inclusion in a patient registry. Reduce the risk by limiting overfitting, returning labels rather than full scores, and training with differential privacy where the stakes warrant it.',
+      example:
+        'A model trained on records of patients with a rare disease is offered as a public prediction service. An attacker who knows a neighbor’s details queries the service and infers, from its unusually confident output, that the neighbor is in the training set and so has the disease.',
+      watchOut:
+        'Fact: Shokri and colleagues found that overfitting is an important factor in the leakage, though not the only one. Inference: knowing that a person’s record was used can itself reveal sensitive facts. Inference: privacy reviews that look only at the stored data miss this risk, which comes from the released model.',
+      authority: 'standard',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-ai-100-2e2025', 'Glossary entry: a data privacy attack to determine whether a data sample was part of the training set of a machine learning model', 'Appendix A, "membership-inference attack"', 'defines'],
+        ['shokri-2017', 'The basic membership inference attack: given a record and black-box access to a model, determine if the record was in its training data; shadow models', 'Abstract and §1 Introduction', 'defines'],
+      ],
+    },
+    {
+      id: 'model-registry',
+      title: 'model registry',
+      type: 'design',
+      aliases: [],
+      definition:
+        'A central repository that stores trained machine learning models together with their versions and metadata, so that models can be tracked, compared, and promoted to production in a controlled way.',
+      scopeNote:
+        'Covers the store of trained models. A registry of data element metadata is a metadata registry (MS.MF).',
+      explanation:
+        'Khattak and colleagues define the model registry as a centralized repository that stores trained machine learning models, their metadata, and their versions. Pal, Bau, and Miller distinguish it from a plain model repository, a storage system for models, because a registry adds version control and typically enforces naming conventions and structured, standardized metadata. A registry entry usually records the model files, the training data and code versions, the evaluation results, and a stage such as staging, production, or archived. Deployment pipelines take the approved version from the registry.',
+      use: 'Put a model registry in place once more than one model or version is in production. Register every model that could be deployed, record what produced it, require an approval step before promotion, and deploy only from the registry, so that what runs can be traced back to how it was built.',
+      example:
+        'A bank’s fraud model version 14 is registered with its training data snapshot, code commit, and validation results. A reviewer approves it, the pipeline deploys it, and version 13 stays in the registry for rollback.',
+      watchOut:
+        'Fact: both defining sources are preprints. Inference: a registry is only as useful as the metadata recorded in it; a registry of model files without lineage to their data and code cannot support an audit. Inference: it is often confused with a metadata registry; a model registry stores trained models and their versions, while a metadata registry administers descriptions of data elements and their meaning.',
+      authority: 'emerging',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['store'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['khattak-2023-mlhops', 'The model registry is a centralized repository that stores trained machine learning models, their metadata, and their versions', '§2.3 MLOps components, "Model registry"', 'defines'],
+        ['pal-2025-model-lakes', 'A model registry goes beyond a model repository by offering version control; enforces naming conventions and structured metadata', '§4 State-of-the-art in model management', 'defines'],
+      ],
+    },
+
+    // ML.RS Retrieval
+    {
+      id: 'nearest-neighbor-search',
+      title: 'nearest-neighbor search',
+      type: 'technique',
+      aliases: [
+        { term: 'nearest-neighbour search', type: 'synonym' },
+        { term: 'closest-point problem', type: 'synonym' },
+      ],
+      definition:
+        'A search problem in which, given a set of points and a query point, the points closest to the query under a distance measure are to be found, usually after preprocessing the set so that queries are fast.',
+      scopeNote:
+        'Covers the search problem in its exact and approximate forms. Index structures that speed it up are AS.SE; the k-nearest neighbors classifier, which predicts from the closest training examples, is outside this entry.',
+      explanation:
+        'Arya and colleagues define nearest neighbor searching as the problem of preprocessing a set of points in a metric space so that, given any query point, the data point nearest to it can be reported quickly. Andoni and Indyk define the nearest neighbor problem as an optimization problem: find the point that minimizes the distance to the query. In many dimensions exact search is little faster than comparing the query with every point, so practical systems solve approximate nearest-neighbor search, which returns points within a factor of the true nearest distance, using methods such as locality-sensitive hashing, trees, or proximity graphs. It underlies dense retrieval, recommendation, deduplication, and classification by similar cases.',
+      use: 'Use nearest-neighbor search when items are represented as vectors and you need the most similar ones to a query, as in semantic search or retrieval for a language model. Choose an approximate index, measure its recall against exact search on a sample, and tune it for the balance of speed, memory, and recall you need.',
+      example:
+        'A help center stores 2 million article passages as embeddings. For each question, an approximate nearest-neighbor index returns the 20 closest passages in 15 milliseconds, and spot checks show it finds 95% of the true top 20.',
+      watchOut:
+        'Fact: Arya and colleagues note that it is also called the closest-point problem and the post office problem. Inference: approximate search trades recall for speed silently; without measurement, a tuning change can drop relevant results unnoticed. Inference: the answer depends on the distance measure and the representation, so a poor embedding gives fast but unhelpful neighbors.',
+      authority: 'established',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['arya-1998', 'Defines nearest neighbor searching as preprocessing points so that, for any query point, the nearest data point can be reported quickly; closest-point problem', '§1 Introduction', 'defines'],
+        ['andoni-indyk-2008', 'The nearest neighbor problem as an optimization problem minimizing distance to the query; approximate variants; locality-sensitive hashing', '§2.2 Problem Definition', 'defines'],
+      ],
+    },
+    {
+      id: 'recommender-system',
+      title: 'recommender system',
+      type: 'design',
+      aliases: [{ term: 'recommendation system', type: 'synonym' }],
+      definition:
+        'An information filtering system that predicts how much a user would value items, such as products, films, or articles, and suggests those most likely to interest that user.',
+      explanation:
+        'Croft, Metzler, and Strohman describe recommender systems as similar to document filtering systems, except that the goal is to predict how a user would rate an item rather than to retrieve relevant documents; predictions are often estimated from the ratings of similar users. Ricci, Rokach, and Shapira define recommender systems as software tools and techniques that provide suggestions for items likely to interest a particular user. Collaborative filtering predicts from the behavior of similar users, content-based methods from the features of items a user liked, and hybrid systems combine both.',
+      use: 'Use a recommender system when users face more items than they can browse and past interactions are recorded, as in retail, media, or learning platforms. Decide what success means, such as purchases or long-term satisfaction, and test recommendations in controlled experiments rather than offline scores alone.',
+      example:
+        'A library app recommends books by finding readers whose borrowing history resembles a member’s and suggesting titles those readers borrowed that the member has not.',
+      watchOut:
+        'Fact: Croft and colleagues class recommender systems as social search, because predictions rest on ratings given by similar users. Inference: new users and new items have no history, so the system cannot recommend well for them at first. Inference: recommendations shape what users see and so shape the data the system learns from next, which can narrow what it shows.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'core' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      history: 'held: source unread: ricci-2015. The repository page that carries the chapter abstract refused automated access on 2026-12-10, so the second defining source was not read in this authoring pass.',
+      status: 'draft',
+      sources: [
+        ['croft-2015', 'Recommender systems are like document filtering systems but predict how a user would rate an item; social search based on similar users', '§10.1, p. 375', 'defines'],
+        ['ricci-2015', 'Recommender systems are software tools and techniques that provide suggestions for items likely to interest a user (not read in this pass)', 'ch. 1, abstract', 'defines'],
+      ],
+    },
+    {
+      id: 'tf-idf',
+      title: 'tf-idf',
+      type: 'concept',
+      aliases: [
+        { term: 'term frequency-inverse document frequency', type: 'synonym' },
+      ],
+      definition:
+        'A term weighting scheme that gives a term in a document a weight equal to how often the term occurs in that document multiplied by the inverse of how many documents in the collection contain it.',
+      scopeNote:
+        'Covers the weighting scheme. BM25, a refinement of it, is a section.',
+      explanation:
+        'Manning, Raghavan, and Schütze define the tf-idf weighting scheme as assigning a term a weight in a document equal to its term frequency times its inverse document frequency. Jurafsky and Martin define tf-idf as the product of two terms, the term frequency and the inverse document frequency, and name it one of the two common term weighting schemes with BM25. The weight is highest for a term that occurs often in few documents, lower for one that is rare in the document or common in the collection, and lowest for a term that occurs in nearly all documents. Documents and queries become vectors of these weights and are compared, usually by cosine similarity.',
+      use: 'Use tf-idf as a simple, explainable baseline for keyword search, document similarity, or text features for a classifier. Apply the same vocabulary and document frequencies to new text as to the training collection, and compare against BM25 and dense retrieval before choosing.',
+      example:
+        'In a collection of 10,000 maintenance reports, "hydraulic" appears in 50 and "the" in all of them. In a report that mentions "hydraulic" five times, it gets a high weight, while "the" gets a weight near zero however often it appears.',
+      watchOut:
+        'Fact: Jurafsky and Martin note that the term frequency is usually log-scaled, and Manning and colleagues present several variants of both factors. Inference: "tf-idf" names a family of formulas, so state the variant used. Inference: tf-idf matches exact words only, so it misses synonyms and paraphrases unless combined with stemming or dense methods.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['manning-2008', 'The tf-idf weighting scheme assigns to term t a weight in document d equal to tf times idf; behavior of the weight', '§6.2.2, eq. 6.8, pp. 118-119', 'defines'],
+        ['jurafsky-martin-2026', 'Tf-idf is the product of term frequency and inverse document frequency; one of two common term weighting schemes with BM25', 'ch. 11, §11.1.2 Term weighting: tf-idf and BM25', 'defines'],
+      ],
+    },
+    // ML.LP Learning methods
+    {
+      id: 'natural-language-processing',
+      title: 'natural language processing',
+      type: 'concept',
+      aliases: [{ term: 'NLP', type: 'abbreviation' }],
+      definition:
+        'A field of artificial intelligence and linguistics that develops computational methods for making human language accessible to computers, so that they can analyze, understand, and generate it.',
+      scopeNote:
+        'Covers the field as a whole. Its individual tasks and methods, such as splitting text into tokens or extracting named entities, are entries of their own where admitted.',
+      explanation:
+        'Eisenstein defines natural language processing as the set of methods for making human language accessible to computers, and lists its goals: extracting information from texts, translating between languages, answering questions, holding a conversation, and taking instructions. Khurana and colleagues describe it as a branch of artificial intelligence and linguistics devoted to making computers understand human language, and divide it into natural language understanding and natural language generation. Eisenstein separates it from computational linguistics by focus: there, language is the object of study; in NLP, success is measured by how well the computational task gets done. He also notes that contemporary NLP relies heavily on machine learning.',
+      use: 'Reach for NLP methods when the data are text or speech: to classify support tickets, extract names and amounts from contracts, search documents by meaning, or summarize feedback. Start from the task and a labeled sample, choose the simplest method that meets the quality bar, and measure it on held-out text.',
+      example:
+        'An insurer routes incoming claim emails automatically. A text classifier assigns each email a claim type, an extraction step pulls out the policy number and the date of loss, and a person reviews only the emails the model is unsure about.',
+      watchOut:
+        'Fact: the two sources name different genera (S2): Eisenstein calls NLP a set of methods, Khurana and colleagues a branch of artificial intelligence and linguistics. Fact: Eisenstein notes that NLP and computational linguistics may be thought of as essentially synonymous, with a difference of focus. Inference: since these sources were written, most practice has moved to large pretrained language models, so methods and results in older texts may be out of date. Inference: models learn the gaps and biases of their training text, and quality drops on languages, dialects, and domains that are poorly represented in it.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['eisenstein-2018', 'NLP as the set of methods for making human language accessible to computers; its goals; relation to computational linguistics and machine learning', 'ch. 1 Introduction, pp. 1-2', 'defines'],
+        ['khurana-koli-2017', 'NLP as a branch of artificial intelligence and linguistics devoted to making computers understand human language; understanding and generation', '1. Introduction', 'defines'],
+      ],
+    },
+    // ML.LP Learning methods
+    {
+      id: 'deep-learning',
+      title: 'deep learning',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A machine learning approach that trains neural networks with many layers, so that the model learns a hierarchy of representations in which more abstract concepts are computed from simpler ones.',
+      explanation:
+        'Goodfellow, Bengio, and Courville define deep learning as a particular kind of machine learning that represents the world as a nested hierarchy of concepts, each defined in relation to simpler ones; drawn as a graph, these concepts build on each other in many layers, which is why the approach is called deep. Murphy defines it as a branch of machine learning based on deep neural networks, nonlinear functions with many layers of processing. Each layer transforms the output of the one before, so the model learns its own features from raw input such as pixels or text instead of relying on features designed by hand. Murphy dates the wide uptake to 2012, when a deep network won the ImageNet image classification challenge by a large margin, enabled by graphics processors, large labeled data sets, and new algorithmic ideas.',
+      use: 'Reach for deep learning when the input is unstructured, such as images, audio, or text, and there is enough data and compute to train or fine-tune a network. For tabular business data, compare it against simpler models, such as tree ensembles or regression, before committing.',
+      example:
+        'A manufacturer photographs every circuit board on the line. A convolutional network trained on 50,000 labeled photos flags boards with solder defects, learning edge and shape detectors in its early layers and defect patterns in later ones, without anyone specifying those features.',
+      watchOut:
+        'Fact: Goodfellow and colleagues note two views of depth: as a hierarchy of representations, and as a multistep program in which later layers build on the results of earlier ones. Inference: deep models need large amounts of data and compute, and their learned features are hard to inspect, which complicates explanation and audit. Inference: high accuracy on a benchmark does not show that a network has learned the intended concept rather than a shortcut present in its training data.',
+      authority: 'established',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['goodfellow-2016', 'Deep learning as a kind of machine learning that represents the world as a nested hierarchy of concepts; the depth of the concept graph; two perspectives on depth', 'ch. 1 Introduction, opening section and its summary', 'defines'],
+        ['murphy-2022', 'Deep learning as a branch of machine learning based on deep neural networks with many layers of processing; 2012 ImageNet result; enabling advances', 'Preface', 'defines'],
+      ],
+    },
+    {
+      id: 'generative-ai',
+      title: 'generative AI',
+      type: 'concept',
+      aliases: [
+        { term: 'generative artificial intelligence', type: 'synonym' },
+        { term: 'GenAI', type: 'abbreviation' },
+        { term: 'GAI', type: 'abbreviation' },
+      ],
+      definition:
+        'A branch of artificial intelligence that develops models which generate new content, such as text, images, audio, or code, with properties similar to those of the data they were trained on.',
+      explanation:
+        'NIST AI 100-2 defines generative AI as a branch of AI that develops models that can generate content, such as images, text, and other media, with properties similar to their training data. It names several model families with distinct origins, including generative adversarial networks, generative pre-trained transformers, and diffusion models, and notes that some systems now generate or understand several kinds of content at once. NIST AI 600-1 quotes the definition in US Executive Order 14110: the class of AI models that emulate the structure and characteristics of input data to generate derived synthetic content. NIST AI 100-2 distinguishes generative AI from predictive AI and gives each its own taxonomy of attacks.',
+      use: 'Use generative AI when the output is new content: drafting text, summarizing, writing code, producing images, or answering questions in natural language. Ground it in trusted data where facts matter, check its output before use, and assess the risks of the specific use, such as confabulated facts, leaked data, and harmful content.',
+      example:
+        'An insurer uses a large language model to draft first replies to customer emails. Retrieval supplies the relevant policy text to the model, and an agent reviews and edits each draft before it is sent.',
+      watchOut:
+        'Fact: the sources name different genera (S2): NIST AI 100-2 calls generative AI a branch of AI, the executive order quoted by NIST AI 600-1 a class of AI models. Fact: NIST AI 600-1 notes that, for its purposes, the term generally refers to generative foundation models, although not all generative AI derives from them. Inference: fluent output is not evidence of correct output; generated content can be confidently false. Inference: what a model can generate depends on its training data, which raises questions of consent, copyright, and privacy.',
+      authority: 'standard',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-ai-100-2e2025', 'Generative AI as a branch of AI that develops models generating content with properties similar to their training data; model families; predictive and generative AI taxonomies', '§3 Generative AI Taxonomy, p. 34; §1 Introduction', 'defines'],
+        ['nist-ai-600-1-2024', 'Quotes EO 14110: the class of AI models that emulate the structure and characteristics of input data to generate derived synthetic content; scope limited to generative foundation models', '§1 Introduction, footnote 1, p. 1', 'after:eo-14110-2023'],
+      ],
+    },
+    {
+      id: 'gradient-descent',
+      title: 'gradient descent',
+      type: 'technique',
+      aliases: [{ term: 'steepest descent', type: 'synonym' }],
+      definition:
+        'An iterative optimization method that minimizes a function, such as a model’s loss, by repeatedly moving its parameters a small step in the direction opposite to the function’s gradient.',
+      explanation:
+        'Goodfellow, Bengio, and Courville explain that a function can be decreased by moving in the direction of the negative gradient, and call this the method of steepest descent, or gradient descent; each step moves the parameters by the gradient times the learning rate, a positive scalar that sets the step size. Jurafsky and Martin define it as a method that finds a minimum of a function by working out in which direction the function rises most steeply and moving the other way. In machine learning the function is the loss averaged over the training examples, and the parameters are the model’s weights. Stochastic gradient descent estimates the gradient from one example or a small batch at a time, which makes each step cheap enough for large data sets.',
+      use: 'Gradient descent, usually in a stochastic or adaptive form, is how most models with many parameters are trained, including neural networks and logistic regression. In practice, tune the learning rate first: too large and the loss diverges or oscillates, too small and training crawls. Watch the training and validation loss as training runs.',
+      example:
+        'A logistic regression model for spam detection starts with all weights at zero. On each pass, it computes the gradient of the cross-entropy loss over a mini-batch of 256 emails and subtracts 0.01 times that gradient from the weights. After a few thousand steps the loss stops falling and training ends.',
+      watchOut:
+        'Fact: Jurafsky and Martin note that the logistic regression loss is convex, so gradient descent from any start finds the minimum, whereas the loss of multi-layer neural networks is not convex, and gradient descent may stop in a local minimum. Fact: Goodfellow and colleagues show that with a poorly chosen step size it can overshoot and zigzag across narrow valleys of the loss surface. Inference: it needs the gradient, so it applies only to functions that are differentiable, or approximately so, in their parameters.',
+      authority: 'established',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['goodfellow-2016', 'Moving in the direction of the negative gradient is the method of steepest descent, or gradient descent; learning rate; convergence; zigzagging when the step is too large', 'ch. 4, §4.3 Gradient-Based Optimization, p. 83', 'defines'],
+        ['jurafsky-martin-2026', 'Gradient descent as a method that finds a minimum by moving opposite to the steepest rise; learning rate; convex versus non-convex loss; stochastic gradient descent', 'ch. 4 Logistic Regression and Text Classification, §4.6 Gradient Descent', 'defines'],
+      ],
+    },
+    {
+      id: 'decision-tree',
+      title: 'decision tree',
+      type: 'design',
+      aliases: [
+        { term: 'classification and regression tree', type: 'synonym' },
+        { term: 'CART', type: 'abbreviation' },
+      ],
+      definition:
+        'A predictive model that recursively partitions the space of its inputs by tests on input attributes, arranged as a tree whose leaves each assign a prediction, such as a class or a value, to the region they cover.',
+      explanation:
+        'Rokach and Maimon define a decision tree as a classifier expressed as a recursive partition of the instance space. Each internal node tests one or more input attributes and splits the instances among its branches; each leaf assigns a class, or a probability for each class. A new case is classified by following the tests from the root down to a leaf. Murphy defines classification and regression trees, also called decision trees, by recursive partitioning of the input space with a local model in each region, so the same structure predicts numbers as well as classes. Trees are usually grown greedily, choosing at each node the split that best separates the target, then pruned back to avoid fitting noise.',
+      use: 'Use a single decision tree when a model must be explained or applied by hand, such as an eligibility rule or a triage guide, or as a quick first look at which inputs matter. For accuracy, use ensembles of trees, such as random forests or gradient boosting, which average many trees.',
+      example:
+        'A bank’s credit-limit model first splits applicants on debt-to-income ratio above 40 percent, then on missed payments in the past year, then on account age. Each of the eight leaves gives an approval rate, and a loan officer can follow the path that produced any decision.',
+      watchOut:
+        'Fact: the sources differ in scope (S2): Rokach and Maimon define the tree as a classifier, Murphy covers regression trees too. Fact: Murphy notes that trees predict less accurately than many other models, partly because they are grown greedily, and that they are unstable: removing one training point can change the tree substantially. Fact: Rokach and Maimon note that a fully grown tree overfits its training set, which pruning addresses. Inference: a tree’s readability is lost as it grows deep, and an ensemble of trees is no longer readable at all.',
+      authority: 'established',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['rokach-maimon-2005', 'A decision tree is a classifier expressed as a recursive partition of the instance space; nodes, tests, leaves; greedy top-down induction; pruning against overfitting', 'ch. 9, §1 Decision Trees, pp. 165-166; §2 Algorithmic Framework for Decision Trees; §6 Pruning Methods', 'defines'],
+        ['murphy-2022', 'Classification and regression trees, also called decision trees, defined by recursively partitioning the input space with a local model in each region; pros and cons; instability', '§18.1 Classification and regression trees (CART), §18.1.5 Pros and cons', 'defines'],
+      ],
+    },
+    // ML.FR Features
+    {
+      id: 'feature-store',
+      title: 'feature store',
+      type: 'design',
+      aliases: [],
+      definition:
+        'A data system that centrally stores, versions, and serves the features used by machine learning models, so that the same feature values are available for training and for predictions in production.',
+      explanation:
+        'Kreuzberger, Kühl, and Hirschl define the feature store system as the component of an MLOps architecture that ensures central storage of commonly used features. It usually has two databases: an offline store that serves features with normal latency for experimentation and training, and an online store that serves them with low latency for predictions in production. Orr and colleagues describe it as a system designed to standardize and manage model features and workflows, and date the first industrial feature store to 2017. Reis and Housley add that feature stores reduce the operational burden on ML engineers by keeping feature history and versions, letting teams share features, and supporting tasks such as backfilling.',
+      use: 'Introduce a feature store when several models or teams reuse the same features, or when features computed differently in training and in production cause errors. Register each feature with its definition and owner, compute it once, and have both training jobs and serving code read it from the store.',
+      example:
+        'A payments company computes “number of transactions by this card in the past hour” once. Fraud models train on its historical values from the offline store and score live transactions with its current value from the online store, so the model sees the feature computed the same way in both places.',
+      watchOut:
+        'Fact: both defining sources are preprints, and Orr and colleagues include builders of an industrial feature store, so the evidence leans on practitioner experience. Fact: Orr and colleagues note that models increasingly use pretrained embeddings as features, which earlier feature stores built for tabular data were not designed to manage. Inference: a feature store adds infrastructure to run and govern; for one model with a few features it can cost more than it saves.',
+      authority: 'emerging',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['store', 'use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['kreuzberger-2022', 'A feature store system ensures central storage of commonly used features; offline and online databases; feature ingestion and serving in the MLOps workflow', '§4.2 Technical Components, C4 Feature Store System; §5 Architecture and Workflow', 'defines'],
+        ['orr-2021', 'Feature store as a system designed to standardize and manage model features and workflows; first industrial feature store in 2017; shift to embeddings', '§1 Introduction; abstract', 'defines'],
+        ['reis-housley-2022', 'Feature stores maintain feature history and versions, support sharing among teams, and provide backfilling; data engineers support them', 'ch. 2, The Data Engineering Lifecycle, p. 46'],
+      ],
+    },
+    // ML.OP Model operations
+    {
+      id: 'model-monitoring',
+      title: 'model monitoring',
+      type: 'technique',
+      aliases: [
+        { term: 'ML monitoring', type: 'synonym' },
+        { term: 'machine learning monitoring', type: 'synonym' },
+      ],
+      definition:
+        'A process that continuously observes a deployed machine learning model, its input data, its predictions, and its serving infrastructure, to detect failures, diagnose their causes, and prompt corrective action such as retraining.',
+      explanation:
+        'Leest and colleagues define model monitoring as the interpretation of collected metrics to detect model failures, diagnose their causes, assess their impact, and prescribe corrective actions. It runs continuously during deployment, on live data and under production constraints, which separates it from evaluation and testing, done at discrete points before deployment. Kreuzberger, Kühl, and Hirschl define the monitoring component of MLOps as taking care of continuous monitoring of model serving performance, such as prediction accuracy, along with the ML infrastructure, CI/CD, and orchestration. When a threshold is crossed, for example low accuracy or detected drift, a feedback loop sends the information upstream, to the data scientists, the data engineers, or a scheduler that triggers retraining.',
+      use: 'Set it up before a model goes live. Track input distributions against the training data, prediction distributions, and, once true outcomes arrive, accuracy; add latency and error rates for the service. Set thresholds with the model owner, and decide in advance whether an alert means investigate, roll back, or retrain.',
+      example:
+        'A demand forecasting model is monitored daily. When a new product line enters the data, the share of inputs outside the training range jumps and forecast error for those items doubles within a week; the alert leads the team to retrain the model with the new products included.',
+      watchOut:
+        'Fact: Leest and colleagues argue that models in production fail when the wider system, from data pipelines to deployment environment, departs from training assumptions, not only because of the model itself, so monitoring needs context beyond the model’s inputs and outputs. Inference: true outcomes often arrive weeks after a prediction, so accuracy cannot be monitored in real time and input drift serves as an early but imperfect proxy. Inference: drift in the inputs does not always harm accuracy, so alerting on every drift creates noise.',
+      authority: 'emerging',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['leest-2025', 'Model monitoring as interpreting collected metrics to detect failures, diagnose causes, assess impact, and prescribe corrective actions; continuous versus pre-deployment evaluation; context beyond the model', '§II Background; abstract', 'defines'],
+        ['kreuzberger-2022', 'Monitoring component: continuous monitoring of model serving performance and infrastructure; thresholds; feedback loop to retraining; drift detection', '§4.2 Technical Components, C9 Monitoring Component; §4.1 Principles P8, P9; §5 Architecture and Workflow', 'defines'],
+      ],
+    },
+    // ML.RS Retrieval
+    {
+      id: 'semantic-search',
+      title: 'semantic search',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A form of information retrieval that matches a query to content by the meaning and context of the query and of the data, rather than only by matching the query’s keywords.',
+      explanation:
+        'DMBOK defines semantic searching as search that focuses on meaning and context rather than predetermined keywords; a semantic search engine can use artificial intelligence to match queries by words and their context, and can analyze location, intent, word variations, synonyms, and concepts. Bast, Buchhold, and Haussmann describe semantic search, in a nutshell, as search with meaning, where the meaning can lie in understanding the query, understanding the data, or representing knowledge so that it can be retrieved meaningfully. They classify approaches by the data searched (text, knowledge bases, or both) and the kind of query (keywords, structured queries, or natural language). Current systems often realize it with embeddings, ranking documents by vector similarity to the query, or with knowledge graphs.',
+      use: 'Use semantic search when users describe what they want in their own words and keyword matching misses relevant items, for example across support articles, contracts, or a data catalog. Combine it with keyword search where exact terms, codes, or names matter, and evaluate it on real queries with judged results.',
+      example:
+        'An employee searches an internal help center for “can’t get into my laptop after holiday.” Keyword search returns nothing, because no article uses those words; semantic search returns the article “Resetting an expired password,” which matches the meaning of the query.',
+      watchOut:
+        'Fact: Bast and colleagues state that there is no exact definition of semantic search and that it means different things in different research communities. Inference: the phrase covers knowledge-base approaches as well as embedding-based ones, so a claim about semantic search should say which is meant. Inference: matching by meaning can return results that are related but wrong, for example a similar product code; exact identifiers still need keyword or structured search. Inference: quality depends on how well the embeddings or knowledge base cover the domain.',
+      authority: 'standard',
+      roles: [
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'information-records-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Semantic searching focuses on meaning and context rather than predetermined keywords; engines analyze intent, word variations, synonyms, and concepts; BI users’ needs', 'ch. 9, §1.3.9 Semantic Search, pp. 321-322', 'defines'],
+        ['bast-2016', 'Semantic search as search with meaning (query, data, knowledge representation); classification by data type and search kind; no exact definition exists', 'Abstract; §1 Introduction', 'defines'],
       ],
     },
   ],
@@ -1047,17 +2049,81 @@ export const content: DomainContent = {
     ],
     // ML.RS
     ['information-retrieval', 'requires', 'relevance-information-retrieval', 'Retrieval is judged by relevance, so that concept underlies every retrieval method and measure.'],
-    [
-      'bm25',
-      'contrasts_with',
-      'dense-retrieval',
-      'Alternative ways to rank documents: BM25 matches query words, dense retrieval compares learned embeddings; many systems combine them.',
-    ],
     ['retrieval-augmented-generation', 'requires', 'information-retrieval', 'A retrieval-augmented system depends on a separate retrieval step to find what the model is given.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['class-imbalance', 'related_to', 'data-quality-dimension', 'ISO/IEC 5259-2 lists balance among the data quality characteristics for analytics and machine learning; class imbalance is that property of target labels.'],
     ['recall', 'related_to', 'statistical-power', 'James and colleagues list power as a synonym of the true positive rate, but power belongs to a hypothesis test, not a classifier.'],
     ['regularisation', 'related_to', 'regression-analysis', 'Ridge and lasso are regularised forms of regression; the regression models themselves are ST.MR.'],
     ['data-poisoning', 'related_to', 'provenance', 'Recording the provenance of training sources is a first defence against poisoned data.'],
+  // ML.LP
+  ['classification-machine-learning', 'kind_of', 'supervised-learning', 'Classification is supervised learning whose targets are discrete categories, so it inherits the need for labeled examples.'],
+  ['classification-machine-learning', 'confused_with', 'clustering-machine-learning', 'Classification predicts categories fixed in advance from labeled examples; clustering finds groups in unlabeled data that nobody named beforehand.'],
+  ['transformer', 'kind_of', 'neural-network', 'A transformer is a neural network whose layers mix information across positions by attention.'],
+  ['large-language-model', 'requires', 'transformer', 'Large language models are built on the transformer architecture, which explains their context limits and how they process text.'],
+  ['large-language-model', 'requires', 'self-supervised-learning', 'Large language models are pre-trained by predicting parts of unlabeled text, which is self-supervised learning.'],
+  ['large-language-model', 'requires', 'tokenization-text', 'A large language model reads and writes tokens, so its context limits and costs are counted in tokens, not words.'],
+  // ML.PD
+  ['data-mining', 'confused_with', 'machine-learning', 'Data mining is the search for patterns in a body of data; machine learning is the field of learning algorithms that such a search may use, and also serves prediction without any search for patterns.'],
+  ['dimensionality-reduction', 'kind_of', 'unsupervised-learning', 'Dimensionality reduction learns a mapping from the inputs alone, with no target labels.'],
+  // ML.FR
+  ['feature-engineering', 'confused_with', 'feature-selection', 'Feature engineering creates or reshapes input features; feature selection only chooses a subset of the features that already exist.'],
+  ['feature-engineering', 'contrasts_with', 'embedding-machine-learning', 'Two answers to how inputs are represented: features crafted by people from domain knowledge, or representations a model learns for itself.'],
+  ['feature-selection', 'confused_with', 'dimensionality-reduction', 'Feature selection keeps a subset of the original features; dimensionality reduction builds new, fewer dimensions from combinations of them.'],
+  ['data-augmentation', 'requires', 'training-data', 'Augmentation works by altering the examples of an existing training set.'],
+  ['data-augmentation', 'contrasts_with', 'data-labeling', 'Two ways to get more training examples: label more real data, or create altered copies of the examples already labeled.'],
+  ['data-labeling', 'requires', 'supervised-learning', 'Labels are the targets that supervised learning learns to predict, which is why labeling is needed and what it must capture.'],
+  // ML.EV
+  ['bias-variance-trade-off', 'requires', 'generalisation-machine-learning', 'The trade-off decomposes the error a model makes on new data, so it presumes the idea of generalization.'],
+  ['accuracy-classification', 'confused_with', 'precision-classification', 'Accuracy is the share of all cases classified correctly; precision is the share of cases flagged positive that are truly positive.'],
+  ['accuracy-classification', 'requires', 'confusion-matrix', 'Accuracy is computed from the cells of the confusion matrix: correct cases on its diagonal over all cases.'],
+  ['confusion-matrix', 'requires', 'classification-machine-learning', 'A confusion matrix counts a classifier’s predicted classes against the true classes.'],
+  ['roc-curve', 'requires', 'recall', 'The vertical axis of the ROC curve is the true positive rate, which is recall.'],
+  ['roc-curve', 'contrasts_with', 'accuracy-classification', 'Two ways to judge a classifier: accuracy at one threshold, or the ROC curve across all thresholds.'],
+  ['calibration-probability', 'confused_with', 'roc-curve', 'The ROC curve and its AUC measure how well scores rank positives above negatives; calibration measures whether scores match observed frequencies. A model can rank well and be poorly calibrated.'],
+  ['hallucination', 'requires', 'large-language-model', 'Hallucination is explained by how generative language models produce statistically likely text rather than checked facts.'],
+  // ML.OP
+  ['ai-agent', 'kind_of', 'ai-system', 'An AI agent is an AI system that also acts on its environment toward goals.'],
+  ['ai-agent', 'related_to', 'large-language-model', 'Most current AI agents use a large language model to plan steps and choose tools.'],
+  ['membership-inference-attack', 'kind_of', 'adversarial-machine-learning', 'Membership inference is a privacy attack in NIST’s taxonomy of adversarial machine learning.'],
+  ['membership-inference-attack', 'requires', 'training-data', 'The attack asks whether a record was in a model’s training data, so it presumes that notion.'],
+  ['model-registry', 'part_of', 'mlops', 'The model registry is a component of the MLOps architecture, from which approved models are deployed.'],
+  // ML.RS
+  ['dense-retrieval', 'requires', 'nearest-neighbor-search', 'Ranking by vector similarity is answered by nearest-neighbor search over the document embeddings.'],
+  ['principal-component-analysis', 'kind_of', 'dimensionality-reduction', 'PCA is the most common linear dimensionality reduction method.'],
+  ['recommender-system', 'contrasts_with', 'information-retrieval', 'Two ways to bring items to a person: retrieval answers an explicit query, a recommender predicts what the person will value without one.'],
+  ['tf-idf', 'contrasts_with', 'dense-retrieval', 'Two ways to score documents for a query: weights on exact words, or similarity of learned vectors.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['accuracy-classification', 'confused_with', 'accuracy-data-quality', 'Accuracy (classification) is the share of a model’s predictions that are correct; accuracy (data quality) is how well stored values represent the real world.'],
+    ['bias-variance-trade-off', 'confused_with', 'algorithmic-bias', 'Bias in the trade-off is error from a method’s simplifying assumptions; algorithmic bias is a systematic distortion that produces unfair effects on people.'],
+    ['calibration-probability', 'related_to', 'fairness-ai', 'Barocas and colleagues treat calibration within each group as one formal fairness criterion for risk scores.'],
+    ['classification-machine-learning', 'confused_with', 'data-classification-security', 'Classification in machine learning predicts a category from examples; data classification (security) assigns data to protection levels.'],
+    ['data-labeling', 'confused_with', 'security-label', 'A data label tells a model what an example is; a security label records how data must be protected.'],
+    ['ai-system', 'related_to', 'trustworthy-ai', 'Trustworthiness characteristics are qualities that an AI system is assessed against.'],
+    ['model-registry', 'confused_with', 'metadata-registry', 'A model registry stores trained models and their versions; a metadata registry administers descriptions of data elements and their meaning.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['bias-variance-trade-off', 'requires', 'variance', 'The trade-off uses variance in its statistical sense: how much a fitted model would change with another training set.'],
+    ['tokenization-text', 'confused_with', 'tokenization-data-protection', 'Text tokenization splits language into units for processing; tokenization in data protection replaces sensitive values with surrogate tokens.'],
+    ['data-augmentation', 'confused_with', 'synthetic-data', 'Augmentation alters existing training examples to improve a model; synthetic data are generated to stand in for real data, often for privacy.'],
+  // ML.LP
+  ['natural-language-processing', 'requires', 'tokenization-text', 'Almost every language-processing method first splits running text into the units it treats as basic symbols.'],
+  ['large-language-model', 'implements', 'natural-language-processing', 'A large language model is one way of doing language processing: a single model trained on text and then applied to many language tasks.'],
+  // ML.LP
+  ['deep-learning', 'kind_of', 'machine-learning', 'Both defining sources call deep learning a kind, or branch, of machine learning.'],
+  ['deep-learning', 'requires', 'neural-network', 'Deep learning trains neural networks with many layers, so it cannot be understood without them.'],
+  ['deep-learning', 'requires', 'gradient-descent', 'Deep networks are trained by gradient descent in its stochastic forms, which explains learning rates, batches, and training instability.'],
+  ['generative-ai', 'requires', 'deep-learning', 'The model families NIST names for generative AI, such as generative adversarial networks, transformers, and diffusion models, are deep neural networks.'],
+  ['generative-ai', 'related_to', 'large-language-model', 'Large language models are the predominant family of generative models for text.'],
+  ['decision-tree', 'related_to', 'supervised-learning', 'Decision trees are fitted by supervised learning from labeled examples and are one of its most common model families.'],
+  ['decision-tree', 'related_to', 'overfitting', 'A tree grown until its leaves are pure fits the noise in its training data, which is why trees are pruned or combined in ensembles.'],
+  // ML.FR
+  ['feature-store', 'requires', 'feature-engineering', 'A feature store holds the outputs of feature engineering, so its contents and versions only make sense with the feature definitions behind them.'],
+  // ML.OP
+  ['model-monitoring', 'part_of', 'mlops', 'Continuous monitoring with a feedback loop is one of the principles and components of the MLOps architecture.'],
+  // ML.RS
+  ['semantic-search', 'kind_of', 'information-retrieval', 'Semantic search is information retrieval that matches by meaning rather than by keywords alone.'],
+  ['dense-retrieval', 'implements', 'semantic-search', 'Dense retrieval is one way of realizing semantic search: it compares embeddings of query and documents instead of their words. Side A is the existing entry because implements is stored on the implementing side.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['model-monitoring', 'confused_with', 'data-quality-monitoring', 'Data quality monitoring checks the data against quality measures; model monitoring checks a deployed model\'s inputs, predictions, and accuracy, and a drop in either can occur without the other.'],
+    ['semantic-search', 'related_to', 'knowledge-graph', 'One family of semantic search answers queries over knowledge bases, whose entities and relations carry the meaning the search matches.'],
   ],
 };

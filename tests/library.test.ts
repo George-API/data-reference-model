@@ -101,6 +101,11 @@ describe('starter library', () => {
     expect(offenders).toBeNull();
   });
 
+  it('carries no leftover editing instructions in starter content', () => {
+    const offenders = JSON.stringify(starterBundle()).match(/.{0,30}(?:\bReplace '|\bReplace the last sentence|\bAdd(?: \(new field\))?: '|\bwith: ).{0,30}/g);
+    expect(offenders).toBeNull();
+  });
+
   it('has no mis-decoded characters in starter content (UTF-8 read as Latin-1, such as a garbled section sign)', () => {
     const offenders = JSON.stringify(starterBundle()).match(/.{0,30}(?:\u00c2[\u00a0-\u00bf]|\u00c3[\u0080-\u00bf]|\u00e2\u20ac).{0,30}/g);
     expect(offenders).toBeNull();

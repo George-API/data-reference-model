@@ -15,14 +15,14 @@ export const content: DomainContent = {
       definition:
         'A procedure at the start of an analysis that states what the decision-maker wants to achieve and restates it as an analytical question, with its objectives, assumptions, constraints, and criteria for success.',
       scopeNote:
-        'Covers deciding what question an analysis must answer and what would count as success. Designing an experiment to test a causal claim is ST.EC; checking the assumptions once listed is a key assumptions check.',
+        'Covers deciding what question an analysis must answer and what would count as success. Designing an experiment to test a causal claim is ST.EC; checking the assumptions once listed is a key assumptions check. The question the procedure produces is a research question.',
       explanation:
         'CRISP-DM makes framing its first phase, business understanding. The analyst first works out, from a business perspective, what the client really wants to accomplish, then assesses the situation (resources, requirements, assumptions, constraints, risks, and terminology), and then translates the business goal into an analytical goal stated in technical terms. It separates business success criteria, judged from the business point of view, from technical success criteria, such as a level of predictive accuracy. The INFORMS analytics framework treats the same work as two steps: business problem framing (state the problem, identify stakeholders, decide whether analytics can address it, and agree the statement) and analytics problem framing (reformulate it as an analytics problem, state drivers and assumptions, define measures of success, and record the baseline).',
       use: 'Frame before touching the data. Write down the decision the analysis serves, who owns it, and the business objective in their words. Restate it as a question the data could answer, list the assumptions and constraints, and agree in advance what result would count as success, both in business terms and in technical terms. Get the sponsor to confirm the framing before analysis starts.',
       example:
         'A retailer asks for a model of customer churn. Framing shows that the real objective is to keep high-value customers, so the analytical question becomes which of them are likely to leave in the next quarter. The business success criterion is a fall in their churn rate; the technical one is the share of actual leavers the model flags.',
       watchOut:
-        'Fact: CRISP-DM warns that neglecting this step can mean producing the right answers to the wrong questions. Fact: CRISP-DM notes that the technical success criteria differ from the business ones, and that where a criterion is subjective, the person who judges it should be named. Fact: the INFORMS framework asks, before any analysis, whether the problem is amenable to an analytics solution at all. Inference: a technical target that does not trace back to a business objective can be met while the decision it was meant to support still fails. Opinion: reframing the problem is often worth more than refining the model; CRISP-DM itself suggests that redefining the problem may be wise.',
+        'Fact: CRISP-DM warns that neglecting this step can mean producing the right answers to the wrong questions. Fact: CRISP-DM notes that the technical success criteria differ from the business ones, and that where a criterion is subjective, the person who judges it should be named. Fact: the INFORMS framework asks, before any analysis, whether the problem is amenable to an analytics solution at all. Inference: a technical target that does not trace back to a business objective can be met while the decision it was meant to support still fails. Opinion: reframing the problem is often worth more than refining the model; CRISP-DM itself suggests that redefining the problem may be wise. Problem framing is the procedure; the research question is the statement it produces.',
       authority: 'emerging',
       status: 'draft',
       history: 'held: source unread: a second independent definer (level pass 5 found one)',
@@ -39,68 +39,6 @@ export const content: DomainContent = {
       sources: [
         ['crisp-dm-2000', 'Business understanding: determine business objectives, assess situation, determine data mining goals; business and technical success criteria; right answers to the wrong questions', 'Part II 1.1-1.3'],
         ['informs-cap-blueprint', 'Business problem framing and analytics problem framing as two domains, with their tasks', 'Domain I tasks 1.1 to 1.6; Domain II tasks 2.1 to 2.7'],
-      ],
-    },
-    {
-      id: 'key-assumptions-check',
-      title: 'key assumptions check',
-      type: 'technique',
-      aliases: [{ term: 'assumptions check', type: 'synonym' }],
-      definition:
-        'A structured analytic technique that lists the working assumptions on which an analysis’s judgements rest and tests how valid each one is and what would follow if it were wrong.',
-      scopeNote: 'Covers the analyst’s own working assumptions. The statistical assumptions of a model or test, such as normality, are checked within ST.',
-      explanation:
-        'Every analysis rests on premises that are taken as true and seldom examined. The US Tradecraft Primer defines a key assumption as any hypothesis that analysts have accepted to be true and which forms the basis of the assessment, and the technique as listing and reviewing the key working assumptions on which fundamental judgements rest. The UK Ministry of Defence Red Teaming Handbook gives the steps: write out the situation or plan, mark the explicit assumptions, mark the implicit ones (phrases such as typically, generally, and experience has shown give them away), and ask of each how valid it is and what the impact would be if it were invalid. CRISP-DM asks for the same list at the start of a data mining project, separating assumptions about the data that can be checked from assumptions about the business that cannot.',
-      use: 'Run it at the start of an analysis, and again before finalising conclusions. Write the argument out, list every assumption it needs, and for each one record the evidence for it, how confident you are, and what development would make you drop it. Pay most attention to assumptions that cannot be checked from the data but on which the conclusion depends.',
-      example:
-        'A forecast of next year’s sales assumes that prices stay flat, that the main competitor does not cut prices, and that last year’s data are complete. The check shows the second assumption carries the most weight and has no evidence behind it, so the team adds a scenario in which the competitor cuts prices by 10%.',
-      watchOut:
-        'Fact: the Tradecraft Primer says the goal is not to abandon key assumptions but to make them explicit and identify what would demand rethinking them. Fact: it notes that hidden assumptions are among the hardest things for an analyst to identify, because they are held unconsciously. Fact: CRISP-DM says non-checkable assumptions matter most when they form conditions on the validity of the results. Inference: a list written by the person who made the assumptions will miss some; ask someone outside the analysis to review it.',
-      authority: 'emerging',
-      roles: [
-        { role: 'data-analyst', level: 'core' },
-        { role: 'information-analyst', level: 'core' },
-        { role: 'data-scientist', level: 'core' },
-        { role: 'data-product-manager', level: 'adjacent' },
-      ],
-      lifecycle: ['plan'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['tradecraft-2009', 'Definition of a key assumption and of the technique; when to use it; value added', 'Diagnostic techniques: Key Assumptions Check (pp. 7 to 8)', 'defines'],
-        ['mod-red-teaming-2021', 'Assumptions check: steps for finding explicit and implicit assumptions and testing their validity and impact', 'ch. 5, paras 5.23 to 5.24', 'defines'],
-        ['crisp-dm-2000', 'List checkable assumptions about the data and non-checkable assumptions about the business', 'Part III 1.2'],
-      ],
-    },
-    {
-      id: 'analysis-of-competing-hypotheses',
-      title: 'analysis of competing hypotheses',
-      type: 'technique',
-      aliases: [{ term: 'ACH', type: 'abbreviation' }],
-      definition:
-        'A structured analytic technique that weighs several alternative explanations against the same evidence in a matrix and favours the one with the least evidence against it, instead of seeking support for a favoured explanation.',
-      scopeNote:
-        'Covers the weighing of alternative explanations by an analyst. Testing a statistical hypothesis against data with a probability model is a hypothesis test (ST.EH).',
-      explanation:
-        'Heuer developed ACH to counter the habit of picking the most likely answer first and then reading the evidence in its favour. His eight steps are: identify the possible hypotheses; list the significant evidence and arguments; build a matrix with hypotheses across the top and evidence down the side, and judge the diagnosticity of each item (how far it helps tell the hypotheses apart); refine the matrix and drop evidence with no diagnostic value; draw tentative conclusions by trying to disprove hypotheses rather than prove them; test how sensitive the conclusion is to a few critical items; report the relative likelihood of all hypotheses; and name milestones that would show events taking a different course. The UK Red Teaming Handbook describes the same process for problems with several possible explanations.',
-      use: 'Use it when several explanations fit the evidence and the stakes justify a documented judgement. Build the matrix with a small group that holds different views, mark each item as consistent or inconsistent with each hypothesis, and concentrate on the items that discriminate. Keep the matrix as an audit trail of what was considered.',
-      example:
-        'Sales in one region fell 15% in a month. Three explanations compete: a competitor’s promotion, a stock shortage, and a reporting error. A complaint log full of out-of-stock messages is consistent with the shortage and inconsistent with the other two, so it is the most diagnostic item, while a general fall in footfall fits all three and is dropped.',
-      watchOut:
-        'Fact: in an experiment with 50 analysts, Dhami, Belton, and Mandel found that analysts trained in ACH did not follow all of its steps, that the evidence for reduced confirmation bias was mixed, and that ACH may increase inconsistency and error. Fact: they note that ACH gives no guidance on prior beliefs, so it may neglect base rates and diverge from Bayes’ theorem when priors are far from equal. Fact: Heuer says the full procedure may be unnecessary except on highly controversial issues, once its concepts are practised. Inference: where base rates are known, combine the matrix with a probabilistic estimate rather than counting inconsistent items alone.',
-      authority: 'emerging',
-      roles: [
-        { role: 'information-analyst', level: 'core' },
-        { role: 'data-analyst', level: 'core' },
-        { role: 'data-scientist', level: 'adjacent' },
-        { role: 'data-product-manager', level: 'adjacent' },
-      ],
-      lifecycle: ['use'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['heuer-1999', 'Definition as a tool to aid judgement among alternative explanations; the eight-step procedure; when the full procedure is needed', 'ch. 8', 'defines'],
-        ['mod-red-teaming-2021', 'Analysis of competing hypotheses: process of testing each hypothesis against consistent and inconsistent information', 'ch. 9, paras 9.5 to 9.7', 'defines'],
-        ['tradecraft-2009', 'ACH as a matrix of hypotheses against evidence, most effective with a small team', 'Diagnostic techniques: Analysis of Competing Hypotheses', 'defines'],
-        ['dhami-2019', 'Features ACH requires; experimental evidence on its use and effects; base-rate neglect', '§1; §5; §6'],
       ],
     },
     {
@@ -146,7 +84,7 @@ export const content: DomainContent = {
       definition:
         'An approach to data analysis that uses mainly graphical techniques to reveal the structure of a data set, its important variables, outliers, and departures from assumptions, before any model is imposed on the data.',
       scopeNote:
-        'Covers exploring the content of data to answer a question. Describing a data set’s structure and quality for its own sake is data profiling (DQ.PA); testing whether a pattern found is real is ST. Exploratory visualisation is its graphical part.',
+        'Covers exploring the content of data to answer a question. Describing a data set’s structure and quality for its own sake is data profiling (DQ.PA); testing whether a pattern found is real is ST. Exploratory visualisation is its graphical part. The wider methodology of drawing knowledge or predictive models from data is data science.',
       explanation:
         'The NIST/SEMATECH e-Handbook calls EDA an approach or philosophy for data analysis that employs a variety of techniques, mostly graphical, to maximise insight into a data set, uncover underlying structure, extract important variables, detect outliers and anomalies, test underlying assumptions, develop parsimonious models, and determine optimal factor settings. What sets it apart is the order of work. Classical analysis runs problem, data, model, analysis, conclusions: a model is imposed first and its parameters studied. EDA runs problem, data, analysis, model, conclusions: the data are examined first and suggest which model fits. Its usual tools are plots such as histograms and box plots, supported by summary statistics.',
       use: 'Explore before modelling or reporting any new data set. Plot each variable on its own, then in pairs, look for shape, gaps, outliers, and unexpected groups, and check the assumptions the later analysis will rely on, such as a stable distribution or independence. Record what you looked at, so that patterns found later can be tested on fresh data.',
@@ -423,37 +361,6 @@ export const content: DomainContent = {
         ['gray-1997', 'Distributive, algebraic, and holistic aggregate functions', '§5 Computing cubes and roll-ups'],
       ],
     },
-    {
-      id: 'summarisability',
-      title: 'summarisability',
-      type: 'concept',
-      aliases: [{ term: 'summarizability', type: 'variant' }],
-      definition:
-        'A property of a measure, its aggregation function, and the dimension hierarchies it is grouped by that allows totals at a coarser level to be computed correctly from precomputed totals at a finer level.',
-      scopeNote:
-        'Covers whether aggregates can be reused to compute higher-level aggregates. The design of dimension hierarchies is DM.AM; precomputed results inside a database, such as materialised views, are AS.QP.',
-      explanation:
-        'Analytical systems speed up queries by reusing totals already computed, for example country totals from city totals. Hurtado and Mendelzon define a category as summarisable from a set of other categories if, for every fact table and every distributive aggregate function, its totals can be computed from theirs. They show this holds when every base member that rolls up to the coarser level passes through exactly one of the finer categories. Pedersen and Jensen state the conditions informally: the aggregate function must be distributive, and the hierarchy must be strict (no value has two parents), onto (balanced), and covering (no level is skipped). When the conditions fail, totals must be computed from the base data.',
-      use: 'Before building or reusing pre-aggregated totals, check the hierarchy: does every member belong to exactly one parent, and does every path pass through every level? Check the measure: is it additive, and is the aggregation distributive? Where a check fails, compute from base data, and test reused totals against base-data totals.',
-      example:
-        'Sales are stored per store and rolled up to city, then country. In one country some stores sit outside any city and are linked straight to a region. Country totals built from city totals silently miss those stores, while totals from the store level are right.',
-      watchOut:
-        'Fact: Hurtado and Mendelzon show that summarisability often cannot be inferred from the hierarchy schema alone when a dimension is heterogeneous, and propose constraints to express it. Fact: Pedersen and Jensen note that queries on lower-level results give wrong results when data are not summarisable, and that computing from base data raises costs. Inference: the failure produces a plausible total, not an error, so it is found only by reconciliation. Lenz and Shoshani’s original conditions were not read for this entry.',
-      authority: 'established',
-      roles: [
-        { role: 'analytics-engineer', level: 'core' },
-        { role: 'data-architect', level: 'core' },
-        { role: 'data-engineer', level: 'core' },
-        { role: 'data-analyst', level: 'adjacent' },
-        { role: 'database-administrator', level: 'adjacent' },
-      ],
-      lifecycle: ['transform', 'use'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['hurtado-mendelzon-2002', 'Summarisability as whether an aggregate view can be correctly derived from precomputed views; formal definition and characterisation', '§3.3', 'defines'],
-        ['pedersen-jensen-2001', 'Non-summarisable data give wrong results from lower-level aggregates; distributive functions and strict, onto, covering hierarchies', 'Complex multidimensional data', 'defines'],
-      ],
-    },
 
     // AB.RB Reporting and BI
     {
@@ -463,7 +370,7 @@ export const content: DomainContent = {
       aliases: [{ term: 'BI dashboard', type: 'synonym' }],
       definition:
         'A data visualisation that consolidates the most important information needed to achieve one or more objectives on a single screen, so that it can be monitored at a glance.',
-      scopeNote: 'Covers the display as a way of delivering information for monitoring. How each chart on it encodes data is AB.VC.',
+      scopeNote: 'Covers the display as a way of delivering information for monitoring. How each chart on it encodes data is AB.VC. A chosen set of strategy measures across four perspectives, which a dashboard may display, is a balanced scorecard.',
       explanation:
         'Few defines a dashboard by how it displays information and for what purpose, not by the kind of information or technology: it is a visual display of the most important information needed to achieve one or more objectives, consolidated on a single screen so it can be monitored at a glance. He adds supporting attributes: high-level summaries, including exceptions, that say what is happening but not why; concise and clear display mechanisms; and tailoring to a person, group, or function. Drill-down into detail is common but not required. Kitchin, Lauriault, and McArdle describe dashboards as collecting and displaying a number of indicators through a common graphic interface, traditionally with fixed graphics but now often interactive.',
       use: 'Build a dashboard when people need to monitor a known set of measures regularly and act on exceptions. Start from the objectives and the decisions it must support, choose the few measures that show whether they are on track, and give each a comparison, such as a target or last period. Send diagnosis to linked analysis, not to more panels.',
@@ -520,10 +427,12 @@ export const content: DomainContent = {
       ],
       lifecycle: ['use'],
       reviewed: '2026-11-25',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (verify 2026-12-10)',
       sources: [
-        ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4', 'defines'],
+        ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4'],
         ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'Introduction; sidebar: Multidimensional Database History; Complex Multidimensional Data'],
-        ['codd-1993', 'Defines the OLAP category as dynamic multidimensional enterprise analysis; evaluates a commercial product', 'Introduction', 'defines'],
+        ['codd-1993', 'Defines the OLAP category as dynamic multidimensional enterprise analysis; evaluates a commercial product', 'Introduction'],
         ['vassiliadis-sellis-1999', 'OLAP tools give multidimensional analysis over cubes; typical operations are aggregating and de-aggregating along a dimension, selecting parts of a cube and re-orienting the view', '§2.1 Terminology', 'defines'],
       ],
     },
@@ -538,7 +447,7 @@ export const content: DomainContent = {
       definition:
         'A multidimensional structure that holds a numeric measure aggregated for every combination of values of a chosen set of dimensions, including the subtotals and grand total over each dimension.',
       scopeNote:
-        'Covers the pre-aggregated structure used for interactive analysis. The star schema it is often built from is DM.AM; a materialised view inside a database is AS.QP.',
+        'Covers the pre-aggregated structure used for interactive analysis. The star schema it is often built from is DM.AM; a materialised view inside a database is AS.QP. A two-dimensional table of aggregates over two variables is a cross-tabulation; the cube generalizes it to many dimensions with all subtotals.',
       explanation:
         'Gray and colleagues defined the data cube as the N-dimensional generalisation of the SQL group-by: it treats each of N grouping attributes as a dimension, computes the aggregate for every point in that space, and adds super-aggregates over each dimension, marked with an ALL value, which together generalise the histogram, cross-tabulation, roll-up, drill-down, and subtotal of report writers. Pedersen and Jensen describe cubes as generalising spreadsheets to any number of dimensions, with hierarchies in the dimensions; each non-empty cell is a fact holding one or more measures. Although the name suggests three dimensions, real cubes usually have four to twelve, and are viewed two or three at a time.',
       use: 'Build a cube when the same measures are explored interactively along a fixed set of dimensions and answers must come fast. Choose the dimensions and levels with the users, and precompute only the combinations that are queried often.',
@@ -665,7 +574,7 @@ export const content: DomainContent = {
       definition:
         'An operation in online analytical processing that re-orients a multidimensional view by choosing which dimensions form the rows and columns of the displayed grid, so that their values become headers and each cell shows the aggregated measure for that combination.',
       scopeNote:
-        'Covers re-orienting a view during analysis. Reshaping a table between long and wide form in a data pipeline, pivot and unpivot, is a transformation (IP.TR).',
+        'Covers re-orienting a view during analysis. Reshaping a table between long and wide form in a data pipeline, pivot and unpivot, is a transformation (IP.TR). The table of aggregates it re-orients is a cross-tabulation.',
       explanation:
         'Chaudhuri and Dayal describe pivoting as re-orienting the multidimensional view of data: it selects two dimensions and aggregates a measure by them in a grid, so what were values in the data become row and column headers. Gray and colleagues describe the pivot operator as transposing a spreadsheet, creating columns from values in the data rather than from column names. Pedersen and Jensen call it rotating a cube, which lets users see the data grouped by other dimensions. Spreadsheet pivot tables are a familiar implementation.',
       use: 'Pivot to compare along a different dimension without changing the data: swap regions and months between rows and columns, or nest product under region. Choose dimensions with few values for the columns.',
@@ -730,6 +639,8 @@ export const content: DomainContent = {
       aliases: [{ term: 'aesthetic mapping', type: 'synonym' }],
       definition:
         'A mapping from variables in the data to visual properties of marks, such as position, length, area, shape, or colour, so that a viewer can read the values back from the graphic.',
+      scopeNote:
+        'Covers the mapping of variables to visual properties. The grammar of graphics is the wider system in which this mapping is one component, with scales, geometric objects, statistics, coordinates, and facets.',
       explanation:
         'Cleveland and McGill describe a graph as information encoded by its maker and decoded by the viewer’s visual system, and call the decoding graphical perception. Their experiments rank the basic judgements by accuracy: position along a common scale and position on identical but non-aligned scales first, then length, then angle and slope, then area. Heer and Bostock replicated these results with crowdsourced subjects and note that visual variables interact: separable ones, such as position and shape, are decoded largely independently, while integral ones, such as hue and saturation, are not. In Wickham’s layered grammar of graphics, which builds on Wilkinson, aesthetics are the things we can perceive on a graphic, and a scale controls the mapping from data to each aesthetic, together with layers, geometric objects, statistical transformations, coordinate systems, and facets.',
       use: 'Map the comparison that matters most to position on a common scale, and use length, angle, area, and colour for less important or less precise comparisons. Use one scale per aesthetic across all panels, and add a redundant encoding, such as shape as well as colour, when the chart must work without colour.',
@@ -858,7 +769,7 @@ export const content: DomainContent = {
       definition:
         'A metric that is computed by a function from the values of two or more base measures, each of which quantifies a single attribute by a stated method.',
       scopeNote:
-        'Covers quantities computed from other measured quantities, such as ratios, rates, and averages. ISO/IEC/IEEE 15939 defines the term for systems and software measurement; the definition is the same in analytics.',
+        'Covers quantities computed from other measured quantities, such as ratios, rates, and averages. ISO/IEC/IEEE 15939 defines the term for systems and software measurement; the definition is the same in analytics. A measure that stands in for an outcome that cannot be measured directly is a proxy metric.',
       explanation:
         'ISO/IEC/IEEE 15939 separates two kinds of measure. A base measure is defined by an attribute and the method for quantifying it, and is functionally independent of other measures: a count of orders, or a sum of revenue. A derived measure is defined as a function of two or more values of base measures, such as revenue per order; the algorithm that combines them is the measurement function. Both definitions are adapted from the base and derived quantities of the International Vocabulary of Metrology. The standard then builds on them: a model combines base or derived measures with decision criteria, and an indicator is a measure derived from such a model to evaluate attributes against an information need. In analytics, most headline numbers, such as conversion rate, average order value, and margin, are derived measures, and they do not aggregate the way their base measures do.',
       use: 'Define a derived measure by naming its base measures and its function, and keep the base measures available, not only the result. To report it at another level of detail, aggregate the base measures first and apply the function last. The Kimball Group gives the same advice for ratios: store the additive components, sum them, and calculate the ratio at the end, often in the BI layer.',
@@ -919,42 +830,538 @@ export const content: DomainContent = {
       ],
     },
     // AB.AF
+    // AB.AF Problem framing
     {
-      id: 'structured-analytic-technique',
-      title: 'structured analytic technique',
-      type: 'technique',
-      aliases: [{ term: 'SAT', type: 'abbreviation' }],
+      id: 'unit-of-analysis',
+      title: 'unit of analysis',
+      type: 'concept',
+      aliases: [],
       definition:
-        'A judgement-support method that an analyst applies in set steps to make assumptions, reasoning, and alternative explanations explicit, so that mind-sets and cognitive biases can be exposed and challenged.',
+        'A class of things, such as individuals, households, firms, or web pages, that a study targets and at whose level its data are tabulated and analyzed.',
       scopeNote:
-        'Covers the family of methods for structuring an analyst’s own reasoning. Drawing conclusions from data with a probability model is ST, and designing an experiment is ST.EC.',
+        'Covers the level at which results are tabulated and conclusions drawn. The unit from which data are collected (the reporting or observation unit) and the unit selected in sampling are separate ideas that may differ from it. A whole population of such units is ST.SD.',
       explanation:
-        'The US Tradecraft Primer presents structured analytic techniques as ways to challenge judgements, identify mind-sets, stimulate creativity, and manage uncertainty, by making mental models explicit and exposing their key assumptions. It groups them by purpose. Diagnostic techniques make arguments, assumptions, or intelligence gaps more transparent: the key assumptions check, the quality of information check, indicators of change, and analysis of competing hypotheses. Contrarian techniques challenge current thinking: devil’s advocacy, team A and team B, high-impact and low-probability analysis, and what-if analysis. Imaginative thinking techniques develop new insights and alternative outcomes: brainstorming, outside-in thinking, red team analysis, and alternative futures. Mandel and Tetlock describe the techniques as simple judgement-support methods, first improvised by Heuer and others, that analysts apply themselves to remove bias from their judgements.',
-      use: 'Pick the technique by the job: at the start of an analysis, brainstorm and check key assumptions; when several explanations fit the evidence, weigh them in a matrix; before finalising, challenge the favoured conclusion with a contrarian technique. Write the output down, so that a reviewer can see what was considered and why.',
+        'Every analysis is about something: people, groups, organizations, products, or events. The UN guidelines on household surveys define the unit of analysis as the unit used at the stage of tabulation and analysis, and note that it may be an elementary unit or a group of them. The Groningen Research Skills Reader calls it the person, collective, or object that is the target of the investigation, and shows how the choice follows from the question: shopping behavior is studied at the level of the individual, profitability at the level of the firm, and knowledge transfer between firms at the level of the dyad. The choice decides what one row of the analysis data set must represent and how counts and averages are read.',
+      use: 'State the unit of analysis when you frame the question, before collecting or joining data. Check that each row of the final analysis table is one unit, and aggregate or disaggregate the source data to that level. When data come from a different unit, such as one respondent reporting for a whole household, record both units.',
       example:
-        'A product team must explain why weekly active users fell. The analysts first check their key assumptions about tracking and seasonality, then brainstorm explanations, and then weigh a tracking change, a competitor’s launch, and a public holiday against the same evidence in a competing-hypotheses matrix. The written matrix shows the reviewer which explanations were considered and why one was preferred.',
+        'A retailer asks whether stores with longer opening hours sell more. The unit of analysis is the store, not the transaction: sales are summed per store before stores are compared, so a few very busy stores cannot dominate the result through their sheer number of rows.',
       watchOut:
-        'Fact: the Tradecraft Primer says that applying the techniques alone is no guarantee of analytic precision or accurate judgements. Fact: Mandel and Tetlock argue that the techniques spread through endorsement rather than evidence that they work, and that their loosely defined multistep processes leave many decisions to the analyst, which adds inconsistency. Fact: Dhami, Belton, and Mandel found that analysts trained in one technique, analysis of competing hypotheses, were less consistent than untrained analysts. Inference: treat a technique as a way to make reasoning reviewable, not as proof that the conclusion is right.',
+        'Fact: the UN guidelines note that the unit of analysis and the reporting unit need not be the same. Fact: the Research Skills Reader notes that a firm can be the unit even when individuals make the decisions, if they are taken to act for the firm. Inference: drawing conclusions about individuals from data analyzed at a group level, or the reverse, is a common source of wrong conclusions, because a pattern that holds at one level need not hold at the other.',
       authority: 'emerging',
       roles: [
-        { role: 'information-analyst', level: 'core' },
         { role: 'data-analyst', level: 'core' },
-        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['un-f98-2008', 'Unit of analysis as the unit used at the stage of tabulation and analysis; may differ from the reporting unit', 'Annex I, A.2 Survey units and concepts, para 6', 'defines'],
+        ['hars-2025-research-skills', 'Unit of analysis as the person, collective, or object that is the target of the investigation; examples by level', 'Thinking Like a Researcher, 6 Unit of analysis', 'defines'],
+      ],
+    },
+    {
+      id: 'data-science',
+      title: 'data science',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A methodology that synthesizes useful knowledge directly from data through a process of discovery or of formulating and testing hypotheses.',
+      scopeNote:
+        'Covers the methodology as a whole. Its component methods have their own entries: exploratory data analysis (AB.ED), statistical inference (ST), and machine learning (ML). Routine delivery of information from business data for decisions is business intelligence. The data scientist is a role, not an entry.',
+      explanation:
+        'NIST’s Big Data Interoperability Framework defines data science as the methodology for synthesizing useful knowledge directly from data, through discovery or through hypothesis formulation and testing, and treats it as covering the end-to-end data life cycle, not only analytics. DAMA-DMBOK2 describes it from the practice side: it merges data mining, statistical analysis, and machine learning with data integration and data modeling capabilities, to build predictive models. DMBOK2 stresses the scientific method: a hypothesis about behavior in the data is checked against historical data before a model is trusted.',
+      use: 'Use the term for work that starts from data and ends in new knowledge or a predictive model, not for routine reporting. When planning such work, name which mode applies, open discovery or the test of a stated hypothesis, because the two need different safeguards.',
+      example:
+        'A bus operator explores two years of ticket and weather data, notices that ridership on some routes falls sharply on rainy days, states that as a hypothesis, tests it on a held-back year, and builds a model that forecasts daily ridership from the weather forecast.',
+      watchOut:
+        'Fact: the authorities differ on the genus. NIST calls data science a methodology for producing knowledge; DMBOK2 describes it as a combination of capabilities aimed at predictive models. Fact: NIST ties it closely to big data but says it is not solely concerned with analytics. Inference: the term is used loosely for anything from reporting to machine learning; ask which methods and outputs are meant. Opinion: discovery without a later, separate test of what was discovered invites false findings.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-1500-1r2-2019', 'Data science as the methodology for the synthesis of useful knowledge directly from data; end-to-end life cycle', '2 Terms and Definitions, p. 6; §3', 'defines'],
+        ['dama-dmbok2-2017', 'Data science as merging data mining, statistical analysis, and machine learning with integration and modeling to build predictive models', 'ch. 14, §1.3.1 Data Science, p. 500', 'defines'],
+      ],
+    },
+    {
+      id: 'operationalization',
+      title: 'operationalization',
+      type: 'technique',
+      aliases: [{ term: 'operationalisation', type: 'synonym' }],
+      definition:
+        'A procedure that specifies the indicators and measurement steps by which an abstract concept will be observed and measured.',
+      scopeNote:
+        'Covers turning a concept into measurable indicators. Its product is an operational definition. Choosing the business metrics an organization tracks is AB.MS; defining what a business term means is MS.VO.',
+      explanation:
+        'Many things an analysis cares about cannot be observed directly: customer satisfaction, engagement, socioeconomic status. Bhattacherjee defines operationalization as the process of developing indicators or items for measuring such constructs, and notes that most social constructs are measured with several indicators so that their agreement can be checked. DeCarlo defines it as the process by which researchers spell out precisely how a concept will be measured, and identifies the research procedures used to gather data about it. The result fixes what a variable in the data actually means.',
+      use: 'Before analyzing a concept, write down its indicators, the question or data field behind each one, and how they are combined into a value. Prefer several indicators to one for concepts that are hard to observe, and check that they move together.',
+      example:
+        'A product team wants to study engagement. It operationalizes it as three indicators per user and week: days active, sessions longer than one minute, and features used, each standardized and averaged into an engagement score.',
+      watchOut:
+        'Fact: DeCarlo restricts operationalization to quantitative research. Fact: Bhattacherjee notes that indicators work at the empirical level, while constructs are defined at the theoretical level. Inference: a poor operationalization makes every later result precise but about the wrong thing; when the measure is also used as a target, Goodhart’s law applies.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['bhattacherjee-2019-usq', 'Operationalization as developing indicators or items for measuring constructs; multiple indicators', 'ch. 6 Measurement of constructs, Operationalisation', 'defines'],
+        ['decarlo-2018', 'Operationalization as spelling out precisely how a concept will be measured; indicators; quantitative research only', '9.3 Operationalization', 'defines'],
+      ],
+    },
+    {
+      id: 'research-question',
+      title: 'research question',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'A statement of the problem a study sets out to answer, worded so that methods for gathering and analyzing evidence can be applied to it.',
+      scopeNote:
+        'Covers the question itself. The procedure of turning a decision-maker’s goal into such a question is problem framing; a statistical hypothesis derived from it is ST.EH.',
+      explanation:
+        'The SAGE Encyclopedia of Survey Research Methods calls the research question an operationalization of the purposes of a survey project, stated so that appropriate methods can be applied, and says it guides the whole design: which population is sampled, how, at what size, by what mode, with which measures and analyses. The Pathways to College Success text defines it as a clear and concise statement that identifies the focus of a research project and gives the research process its direction. In data work the same holds: the question decides which data, which unit of analysis, and which method are needed.',
+      use: 'Write the question down before choosing data or methods, in one sentence that names the population, the outcome, and the comparison or relationship of interest. Test it: could some result of the planned analysis answer it, and would that answer change a decision?',
+      example:
+        'Instead of “analyze churn”, a team writes: “Among customers who joined in 2025, did those offered onboarding calls cancel less often in their first six months than those who were not?” The question fixes the population, the outcome, the period, and the comparison.',
+      watchOut:
+        'Fact: the SAGE definition is written for surveys; the Pathways definition is general. Fact: Pathways asks that a question be specific, answerable from available evidence, and feasible. Inference: a question that cannot be answered by any result of the planned analysis cannot be settled by more data. Opinion: one sharp question is worth more than several vague ones.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'information-analyst', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['lavrakas-2008-esrm', 'Research question as an operationalization of the purposes of a survey project; guides the whole survey design', 'Entry: Research Question, opening', 'defines'],
+        ['cwi-2023-pathways', 'Research question as a clear and concise statement that identifies the focus of a research project and gives it direction', 'ch. 30 What Is a Research Question?', 'defines'],
+      ],
+    },
+    // AB.ED Exploration
+    {
+      id: 'cohort-analysis',
+      title: 'cohort analysis',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A quantitative analysis that groups individuals by the period in which they experienced a defining event, such as birth or a first purchase, and follows each group’s later occurrences against the time elapsed since that event.',
+      scopeNote:
+        'Covers comparing groups that entered at the same time. Following individual records over time is longitudinal analysis; modeling the time until an event for each individual is survival analysis (ST.MR).',
+      explanation:
+        'Ryder defines a cohort as an aggregate of individuals who experienced a significant event in the same interval, and cohort analysis as the quantitative description of dated occurrences from the time a cohort is exposed to the risk of them. Arranging results by cohort and by time since entry separates change within a cohort (intracohort) from change between cohorts (intercohort). The SAGE Encyclopedia of Social Science Research Methods gives a broader definition: any quantitative research that uses a measure of cohort and relates it to other variables, a general strategy for examining data rather than a single statistical technique. In product and customer analytics the defining event is usually sign-up or first purchase.',
+      use: 'Reach for it when a total over time mixes groups at different stages: retention, repeat purchase, or default rates. Assign each individual to a cohort by entry period, tabulate the outcome by cohort and by time since entry, and compare cohorts at the same age rather than in the same calendar month.',
+      example:
+        'A subscription service builds a table with one row per sign-up month and one column per month since sign-up, each cell holding the share still subscribed. The rows show that customers who joined after a price change cancel faster in their first three months than earlier cohorts did.',
+      watchOut:
+        'Fact: Ryder notes that cohort analysis concerns the changing characteristics of an aggregate, not the behavior of individuals. Fact: the SAGE entry says cohort analysis presents an unusually intriguing methodological challenge. Inference: since age, period, and cohort are linked (period equals cohort plus age), a cohort table alone cannot separate their effects without further assumptions. Inference: young cohorts have incomplete histories, so their totals are not yet comparable with older ones.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
         { role: 'data-product-manager', level: 'adjacent' },
       ],
       lifecycle: ['use'],
-      reviewed: '2026-11-25',
+      reviewed: '2026-12-10',
       sources: [
-        ['tradecraft-2009', 'Purposes of structured analytic techniques; diagnostic, contrarian, and imaginative thinking groups and their techniques; no guarantee of accuracy', 'Front matter; Introduction; How to use these techniques; Contents', 'defines'],
-        ['mandel-tetlock-2018', 'The techniques as judgement-support methods analysts self-apply to debias judgements; spread by endorsement; loosely defined steps and inconsistency', 'Introduction, p. 1 to 2', 'defines'],
-        ['dhami-2019', 'The techniques help analysts think critically and avoid cognitive bias; ACH-trained analysts less consistent than untrained ones', '§1; refers to the term without defining it'],
+        ['ryder-1968-cohort', 'Cohort and cohort analysis defined; intracohort and intercohort variation; aggregate, not individual, focus', 'entry, opening paragraph; Relation to other approaches', 'defines'],
+        ['lewis-beck-2004-sage', 'Cohort analysis as any quantitative research that relates a measure of cohort to other variables; a general strategy', 'entry Cohort Analysis, opening paragraph', 'defines'],
+      ],
+    },
+    {
+      id: 'correlation-coefficient',
+      title: 'correlation coefficient',
+      type: 'concept',
+      aliases: [
+        { term: 'Pearson correlation coefficient', type: 'synonym' },
+        { term: 'Pearson’s r', type: 'synonym' },
+      ],
+      definition:
+        'A summary statistic that measures the strength and direction of the linear relationship between two quantitative variables.',
+      scopeNote:
+        'Covers Pearson’s linear coefficient, the sense both defining sources give. Rank correlation coefficients, which measure monotonic association, are related measures. Whether one variable causes the other is ST.EC.',
+      explanation:
+        'The correlation coefficient, written r, condenses a scatterplot into one number between −1 and +1. OpenStax’s Introductory Statistics defines it as a numerical measure of the strength and direction of the linear association between x and y, developed by Karl Pearson; the Open Learning Initiative’s Concepts in Statistics defines it as a numeric measure of the strength and direction of a linear relationship between two quantitative variables. The sign gives the direction, and values near −1 or +1 indicate a strong linear relationship. A value near 0 means no linear relationship, not no relationship.',
+      use: 'Use it to summarize how closely two numeric variables move together in a straight line, after looking at the scatterplot. Report it with the scatterplot and the number of observations, and do not use it for categorical data or clearly curved patterns.',
+      example:
+        'Across 40 stores, weekly advertising spend and weekly sales have r = 0.78: stores that spend more tend to sell more, in a roughly linear way. The scatterplot shows one large store far from the others, so the analyst also reports r without it.',
+      watchOut:
+        'Fact: OpenStax stresses viewing the scatterplot, because data with a curved pattern can have r near 0. Fact: Concepts in Statistics defines r for linear relationships only and asks readers to recognize its limits as a measure of the relationship between two variables. Inference: one outlier can raise or lower r sharply. Fact: correlation does not establish causation; a third variable can drive both.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['illowsky-dean-2023', 'Correlation coefficient r as a measure of strength and direction of linear association; range; view the scatterplot', '12.3 The Regression Equation', 'defines'],
+        ['oli-concepts-statistics', 'Correlation coefficient as a numeric measure of the strength and direction of a linear relationship between two quantitative variables', 'Linear Relationships (2 of 4), Definition', 'defines'],
+      ],
+    },
+    {
+      id: 'cross-tabulation',
+      title: 'cross-tabulation',
+      type: 'design',
+      aliases: [
+        { term: 'cross tab', type: 'synonym' },
+        { term: 'contingency table', type: 'synonym' },
+        { term: 'crosstabulation', type: 'variant' },
+        { term: 'crosstab', type: 'variant' },
+      ],
+      definition:
+        'A table that shows the relationship between two or more categorical variables by giving, for each combination of their values, a count or other aggregate in a cell.',
+      scopeNote:
+        'Covers the table of aggregates over combinations of values. Re-orienting which dimensions form its rows and columns is pivot (OLAP); a structure holding aggregates for every combination of many dimensions, with all subtotals, is a data cube.',
+      explanation:
+        'A cross-tabulation puts the values of one variable in the rows, the values of another in the columns, and an aggregate, usually a count, in each cell. The SAGE Encyclopedia of Social Science Research Methods defines it as a table that displays the relationship between two variables and notes it is also called a contingency table; the simplest is a 2 × 2 table. Gray and colleagues, in the paper that introduced the data cube operator, call the result of symmetric aggregation over two attributes a crosstabulation, or cross tab, and show that a cross tab with totals generalizes to N dimensions as the cube. Row or column percentages turn counts into comparisons.',
+      use: 'Use it to see how two categorical variables relate, for example a segment against an outcome. Add totals, choose whether percentages run along rows or columns according to which variable is the explanatory one, and test the association statistically before treating it as real.',
+      example:
+        'A survey team tabulates region (rows) against whether respondents renewed (columns). The row percentages show 72 percent renewal in the north and 58 percent in the south, which prompts a closer look at southern service levels.',
+      watchOut:
+        'Fact: the SAGE entry places the presumed independent variable in the columns and the dependent variable in the rows, by convention. Inference: percentages computed in the wrong direction answer a different question. Inference: a relationship in a two-way table can vanish or reverse once a third variable is added (Simpson’s paradox). Fact: Gray and colleagues note that cross tabs are routinely displayed in a compact non-relational format, while the relational form needs an ALL value for totals.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['gray-1997', 'Symmetric aggregation result as a table called a crosstabulation, or cross tab; generalization to the N-dimensional cube', '§2 Problems with GROUP BY; §3', 'defines'],
+        ['lewis-beck-2004-sage', 'Cross-tabulation as a table that displays the relationship between two variables; also cross-tab or contingency table', 'entry Cross-Tabulation, opening', 'defines'],
+      ],
+    },
+    // AB.MS Metrics
+    {
+      id: 'goodharts-law',
+      title: 'Goodhart’s law',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'An observation that a statistical regularity or measure tends to stop being a reliable guide once pressure is put on it for control, because people change their behavior in response.',
+      scopeNote:
+        'Covers the loss of a measure’s meaning when it is targeted. Choosing a stand-in measure in the first place is a proxy metric; a measure that is spurious from the start is a different problem.',
+      explanation:
+        'The law is named for the economist Charles Goodhart. Steele’s teaching note gives it as the proposition that any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes, and stresses that it concerns genuine regularities that depend on the conditions under which the data were collected. The FORRT glossary of open scholarship gives the broader modern reading: measuring something inherently changes behavior, and quotes Strathern’s restatement, when a measure becomes a target, it ceases to be a good measure. For metrics, it means that a number which tracked performance well may stop doing so once people are rewarded on it.',
+      use: 'Apply it whenever a metric is about to become a target, bonus criterion, or ranking. Ask how people could raise the number without improving the outcome, pair the target with counter-metrics that would reveal such gaming, and review whether the metric still tracks the outcome after the target is set.',
+      example:
+        'A support team is rewarded on tickets closed per day. Closures rise, but agents close tickets early and customers reopen them. Adding the reopen rate and customer satisfaction as counter-metrics exposes the change.',
+      watchOut:
+        'Fact: Steele separates the law from spurious correlation: the regularity can be real and still collapse. Fact: FORRT notes Campbell’s law, which makes a similar point about social indicators. Inference: any single metric used as a target invites optimization of the metric rather than the outcome. Opinion: the law argues for a small set of balanced measures and for judgment alongside them, not for abandoning measurement.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-product-manager', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['steele-1999-goodhart', 'Goodhart’s law as the proposition that an observed statistical regularity tends to collapse under control pressure; not about spurious correlation', 'p. 1, Q: What is Goodhart’s Law?', 'defines'],
+        ['forrt-glossary-goodhart', 'Goodhart’s law as the observation that measuring something changes behavior; Strathern’s restatement; Campbell’s law', 'Glossary entry Goodhart’s Law, Definition', 'defines'],
+      ],
+    },
+    {
+      id: 'proxy-metric',
+      title: 'proxy metric',
+      type: 'concept',
+      aliases: [{ term: 'proxy measure', type: 'synonym' }],
+      definition:
+        'A metric used in place of an outcome that has not been or cannot be measured directly, chosen because it is strongly correlated with that outcome.',
+      scopeNote:
+        'Covers a stand-in for an outcome that cannot be measured directly. A metric computed from other measures is a derived measure; the distortion that follows when a proxy becomes a target is Goodhart’s law.',
+      explanation:
+        'Many outcomes that matter, such as lives saved or long-term customer value, cannot be measured directly or in time. The Encyclopedia of Evaluation defines a proxy measure as one used in an evaluation in place of something that has not been or cannot be measured directly, with the example of car-seat use standing in for child deaths from road injuries. The GovEx guide on setting performance targets defines a proxy as an indirect measure of the desired outcome that is itself strongly correlated to it, and recommends one when direct measures are unobservable or unavailable. A proxy is only as good as the link between it and the outcome.',
+      use: 'Use a proxy when the outcome is unobservable, too slow, or too costly to measure. Write down the outcome it stands for and the evidence that the two move together, and recheck that link periodically, especially after the proxy becomes a target.',
+      example:
+        'A streaming service cannot wait a year to see whether new subscribers stay. It uses hours watched in the first two weeks as a proxy, after showing on past cohorts that early viewing strongly predicts twelve-month retention.',
+      watchOut:
+        'Fact: both defining sources use the term proxy measure; proxy metric is the same idea in product analytics usage. Fact: GovEx advises a proxy only where the outcome has an existing and commonly accepted proxy. Inference: optimizing a proxy can break its link to the outcome. Inference: a correlation established in one population or period may not hold in another.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-product-manager', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['mathison-2005-evaluation', 'Proxy measure as a measure used in place of something not or not directly measurable; car-seat example', 'entry Proxy Measure, pp. 342-343', 'defines'],
+        ['govex-performance-targets', 'Proxy as an indirect measure strongly correlated to the desired outcome; when to use one', 'page Proxy Measures', 'defines'],
+      ],
+    },
+    // AB.RB Reporting
+    {
+      id: 'business-intelligence',
+      title: 'business intelligence',
+      type: 'design',
+      aliases: [{ term: 'BI', type: 'abbreviation' }],
+      definition:
+        'A set of tools, techniques, and processes that turns an organization’s business data into timely and accurate information for the people who make its decisions.',
+      scopeNote:
+        'Covers the tools and techniques for delivering information from business data to decision-makers. Discovering new knowledge or building predictive models from data is data science.',
+      explanation:
+        'Rizzi’s entry in the Encyclopedia of Database Systems defines business intelligence as a set of tools and techniques that enable a company to transform its business data into timely and accurate information for the decisional process, made available to the right people in the most suitable form. Soldic-Aleksic and Stankic, in the International Encyclopedia of Statistical Science, note there is no single agreed definition: in general it refers to in-depth analysis of company data for better decisions, and more specifically it is an umbrella term combining architectures, tools, databases, applications, and methods for gathering, storing, analyzing, and giving access to data. A typical stack extracts data into a warehouse and serves reports, dashboards, and interactive analysis from it.',
+      use: 'Use the term for the whole chain that delivers routine and interactive information to decision-makers. When planning it, start from the decisions and the measures they need, then choose the stores, models, and reports that deliver those measures.',
+      example:
+        'A retail chain loads daily sales, stock, and staffing data into a warehouse, defines shared measures such as like-for-like sales, and gives store managers a morning dashboard and regional analysts an interactive tool to drill into the figures.',
+      watchOut:
+        'Fact: the defining sources differ on the genus. Rizzi calls it a set of tools and techniques; Soldic-Aleksic and Stankic say it refers in general to an in-depth analysis of company data, and in particular to an umbrella of architectures, tools, and methods. Fact: Rizzi traces the term to Luhn in 1958. Inference: because the label is broad, ask whether a speaker means the software, the discipline, or the reports. Opinion: BI that is not tied to named decisions produces reports nobody reads.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['rizzi-2018-bi', 'Business intelligence as a set of tools and techniques that transform business data into timely and accurate information for decisions; term from Luhn 1958', 'Definition; Historical Background (preview)', 'defines'],
+        ['soldic-aleksic-2025-bi', 'No unique definition; in general an in-depth analysis of company data for decisions; umbrella of architectures, tools, and methods', 'Opening paragraph (preview)', 'defines'],
+      ],
+    },
+    // AB.VC Visualization
+    {
+      id: 'grammar-of-graphics',
+      title: 'grammar of graphics',
+      type: 'concept',
+      aliases: [{ term: 'GOG', type: 'abbreviation' }],
+      definition:
+        'A formal system that describes any statistical graphic as a combination of independent components, such as data, mappings to aesthetics, scales, geometric objects, statistics, coordinate systems, and facets.',
+      scopeNote:
+        'Covers the system of components for describing graphics. The mapping of variables to visual properties, one of its components, is visual encoding; a particular software implementation is not an entry.',
+      explanation:
+        'Wilkinson’s grammar of graphics treats a chart not as a named type, such as a bar chart or a scatterplot, but as a combination of components. In the Handbook of Computational Statistics, he describes it as a system with seven orthogonal components, in which every combination of their aspects is meaningful. Wickham defines a grammar of graphics as a tool that enables us to concisely describe the components of a graphic, and his layered version builds a plot from layers (data, aesthetic mappings, a statistical transformation, a geometric object, and a position adjustment), plus scales, a coordinate system, and facets. Several plotting libraries are built on it.',
+      use: 'Use it to specify and reason about a chart component by component: which variables map to which aesthetics, through which scales, drawn as which geometric objects, in which coordinates, split into which facets. Changing one component, such as the coordinate system, turns one chart into another without starting again.',
+      example:
+        'A stacked bar chart of market share becomes a pie chart by changing only the coordinate system from Cartesian to polar, keeping the same data, mapping, and geometric object.',
+      watchOut:
+        'Fact: the authorities differ on the genus and the parts. Wilkinson calls the grammar a system with seven orthogonal components; Wickham calls a grammar of graphics a tool and organizes it in layers. Fact: Wickham notes that the grammar tells us what words make up graphical sentences but offers no advice on how to write well. Inference: a chart can be valid in the grammar and still mislead.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['wickham-2010', 'A grammar of graphics as a tool to describe the components of a graphic; the layered grammar and its components', 'Abstract; §3 Components of the layered grammar; §7', 'defines'],
+        ['wilkinson-2012-gog', 'The Grammar of Graphics as a system with seven orthogonal components; every combination meaningful', 'Chapter abstract', 'defines'],
+      ],
+    },
+    {
+      id: 'small-multiples',
+      title: 'small multiples',
+      type: 'design',
+      aliases: [
+        { term: 'trellis plot', type: 'synonym' },
+        { term: 'small multiple', type: 'variant' },
+      ],
+      definition:
+        'A series of graphics of the same design, arranged in a regular grid, in which each panel shows the same combination of variables for a different subset or value of another variable.',
+      scopeNote:
+        'Covers repeated panels of one chart design within one figure. Separate views of different forms, usually coordinated by interaction, are multiple views; a figure of unrelated panels is a compound figure.',
+      explanation:
+        'Tufte describes small multiples as resembling the frames of a movie: a series of graphics showing the same combination of variables, indexed by changes in another variable. Because the design stays constant across the frames, attention goes to the changes in the data. Wilke defines them as plots of multiple panels arranged in a regular grid, each showing a different subset of the data with the same type of visualization, and notes that Cleveland and colleagues popularized the same idea as trellis plots. In the grammar of graphics the panels come from faceting.',
+      use: 'Use them when one chart would be cluttered by too many groups, or to compare a pattern across groups or time. Keep scales identical across panels unless the point is the shape within each, order the panels meaningfully, and label each panel clearly.',
+      example:
+        'Instead of one line chart with twelve overlapping lines, a team draws twelve small line charts, one per region, on the same axes in a 3 × 4 grid. The region whose sales fell in the summer stands out at once.',
+      watchOut:
+        'Fact: Wilke warns that panels need appropriate axis scaling, alignment, and consistency. Inference: panels with different axis ranges invite false comparisons between panels. Fact: Wilke separates small multiples, which use one visualization type, from compound figures, which combine different ones.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['tufte-2001-vdqi', 'Small multiples as a series of graphics showing the same combination of variables, indexed by another variable; constant design', 'ch. 8 Data Density and Small Multiples, p. 170', 'defines'],
+        ['wilke-2019-dataviz', 'Small multiples as multi-panel plots in a regular grid, each panel a different subset with the same visualization type; trellis plot', 'ch. 21 Multi-panel figures; §21.1', 'defines'],
+      ],
+    },
+    // AB.MS Metrics
+    {
+      id: 'semantic-layer',
+      title: 'semantic layer',
+      type: 'design',
+      aliases: [],
+      definition:
+        'A layer of business metadata, placed between stored data and the tools that query it, that defines business terms, metrics, and their calculation logic once so that every query, report, and model uses the same definitions.',
+      scopeNote:
+        'Covers the layer that encodes definitions as logic that tools execute. Written definitions of business terms for people belong to the business glossary.',
+      explanation:
+        'Reis and Housley describe the idea: with a semantic layer, business definitions and logic are consolidated in a reusable form, written once and used anywhere, an object-oriented approach to metrics, calculations, and logic. Users and tools ask for a metric or a business entity by name; the layer translates the request into queries against the underlying tables. The same authors treat the metrics layer, a tool for maintaining and computing business logic, as extremely similar conceptually, and name headless BI as a closely related term. The layer can live inside a BI tool or in software that builds transformation queries. It matters because, without it, every report re-implements the same metric logic, and the copies drift apart.',
+      use: 'Reach for a semantic layer when several tools or teams compute the same metrics and the numbers disagree. Define each metric once, with its aggregation rule, filters, and the dimensions it may be grouped by, and point dashboards, notebooks, and extracts at those definitions instead of at raw tables.',
+      example:
+        'A retailer defines net revenue once in its semantic layer: gross sales minus returns and discounts, summed by day, groupable by store and product category. The finance dashboard, the weekly sales report, and an analyst’s notebook all request net revenue by name, so they show the same figure for the same week.',
+      watchOut:
+        'Fact: no non-vendor source read for this entry gives an explicit definition; the term is used mostly in vendor documentation, and Reis and Housley describe it rather than define it. Fact: Reis and Housley call the semantic layer and the metrics layer extremely similar conceptually, so where one ends and the other begins is not settled. Inference: a semantic layer moves inconsistency rather than removing it if teams keep querying raw tables alongside it. Inference: the definitions it holds need an owner and a change process, or the layer becomes one more copy of drifting logic.',
+      authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: two independent definers (only vendor definitions found; Reis and Housley 2022 describe the semantic layer but define only the metrics layer)',
+      roles: [
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['reis-housley-2022', 'Semantic layer consolidates business definitions and logic for reuse (write once, use anywhere); metrics layer as a tool for maintaining and computing business logic, semantic layer extremely similar conceptually', 'ch. 9, Ways to Serve Data for Analytics and ML, p. 354; Semantic and Metrics Layers, pp. 355-356'],
+      ],
+    },
+    // AB.RB Reporting
+    {
+      id: 'self-service-analytics',
+      title: 'self-service analytics',
+      type: 'practice',
+      aliases: [
+        { term: 'self-service business intelligence', type: 'synonym' },
+        { term: 'self-service BI', type: 'synonym' },
+        { term: 'SSBI', type: 'abbreviation' },
+      ],
+      definition:
+        'A form of business intelligence in which business users who are not analytics specialists access data and create their own reports and analyses, without waiting for IT staff or specialist analysts to do it for them.',
+      explanation:
+        'Passlick and colleagues adopt Alpar and Schulz’s definition: the empowerment of casual users to perform custom analytics and derive actionable information from large amounts of multifaceted data. Lennerholt and colleagues state it as enabling users to be more self-reliant and giving them direct access to data as desired. Passlick and colleagues report that Alpar and Schulz distinguish levels of self-service by two dimensions, the user’s self-reliance and the system’s support, and that other work separates levels by whether business users only interpret results, also analyze and visualize, or also gather and prepare the data. DMBOK describes self-service as a delivery channel of the BI portfolio, usually a governed portal where, depending on the user’s privileges, functions range from viewing scheduled reports to ad hoc reporting and dashboards.',
+      use: 'Use self-service when demand for routine questions outruns the analytics team. Decide which level of self-service each user group gets, give them curated, documented data sets with agreed metric definitions, and keep complex or high-stakes analyses with specialists.',
+      example:
+        'A hospital publishes a curated bed-occupancy data set with defined metrics. Ward managers filter and chart it themselves to plan staffing, instead of filing a request with the analytics team and waiting a week for a report.',
+      watchOut:
+        'Fact: Lennerholt and colleagues report that many organizations fail to implement it, and group the challenges into access to and use of data (six) and self-reliant users (four), including choosing the right data and data quality. Fact: Passlick and colleagues note that, before their taxonomy, no clear approach to telling self-service application scenarios apart had been developed. Inference: without curated data and shared definitions, self-service multiplies inconsistent numbers rather than insight. Opinion: the aim is fewer routine requests to specialists, not the removal of specialists.',
+      authority: 'established',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'analytics-engineer', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['passlick-2023', 'Adopts Alpar and Schulz’s definition of self-service BI and analytics as empowering casual users to perform custom analytics; self-service levels by self-reliance and system support', '§1 Introduction, p. 160; §2 Knowledge regarding SSBIA dimensions, pp. 161-162', 'after:alpar-schulz-2016'],
+        ['lennerholt-2018', 'Definition of SSBI as enabling users to be more self-reliant with direct access to data; ten implementation challenges in two categories', '§1 Introduction; §4.1 Main categories of SSBI implementation, p. 5058', 'defines'],
+        ['dama-dmbok2-2017', 'Self-service as a delivery channel of the BI portfolio: a governed portal with functions set by user privileges', 'ch. 11, §4.2 Self-Service BI, p. 408'],
+      ],
+    },
+    // AB.AF Problem framing
+    {
+      id: 'predictive-analytics',
+      title: 'predictive analytics',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A data analysis approach that builds models from historical data to predict future or unseen outcomes, usually as probability estimates, and assesses how well those models predict new observations.',
+      explanation:
+        'DMBOK defines predictive analytics as the sub-field of supervised learning in which users model data elements and predict future outcomes through probability estimates, and as the development of probability models from variables, including historical data, about possible events. Shmueli and Koppius define it as the building and assessment of a model aimed at making empirical predictions, with two parts: predictive models, statistical or algorithmic, and methods for evaluating predictive power, the ability to predict new observations accurately. DMBOK notes that the simplest predictive model is the forecast, and that a deployed model often reacts to a trigger, such as an event in a data stream, within seconds.',
+      use: 'Use predictive analytics when a decision depends on an outcome not yet known, such as churn, demand, default, or failure. Define the outcome and the moment the prediction is needed, train only on information available at that moment, and judge the model by its accuracy on data it was not built from, not by its fit.',
+      example:
+        'A subscription service scores every customer each week with the probability of canceling in the next 30 days. The model was trained on two years of past customers and tested on the most recent quarter, which it did not see during training. The retention team calls the 500 highest-risk customers.',
+      watchOut:
+        'Fact: Shmueli and Koppius stress that explanatory power does not imply predictive power: a model that tests a causal theory well may predict poorly, and the reverse. Fact: the two sources name different genera (S2): DMBOK places it within supervised learning, Shmueli and Koppius treat it as model building plus assessment of any kind. Inference: a prediction says what is likely, not why, or what to do about it; acting on it is prescriptive analytics. Inference: models trained on past data reproduce past patterns, including biased ones.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Predictive analytics as the sub-field of supervised learning predicting outcomes through probability estimates; probability models from historical data; triggers; forecast as simplest form', 'ch. 14, §1.3.11 Predictive Analytics, pp. 508-509', 'defines'],
+        ['shmueli-koppius-2011', 'Predictive analytics as the building and assessment of a model aimed at making empirical predictions; predictive power; explanatory power does not imply predictive power', 'Definitions: Empirical Models for Prediction, pp. 554-555; abstract', 'defines'],
+      ],
+    },
+    {
+      id: 'prescriptive-analytics',
+      title: 'prescriptive analytics',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A data analysis approach that goes beyond predicting outcomes to find and recommend the decisions or actions most likely to achieve a stated objective in a given situation.',
+      explanation:
+        'DMBOK defines prescriptive analytics as taking predictive analytics a step further to define actions that will affect outcomes, rather than only predicting outcomes from actions already taken; because it shows the implications of different decisions, it can suggest how to take an opportunity or avoid a risk, and it can keep taking in new data to re-predict and re-prescribe. Moesmann and Pedersen define it as an area of business analytics dedicated to finding and suggesting the best decision options for a given situation. They trace the term to IBM around 2010, and describe its archetypal method as combining data-driven prediction, such as machine learning, with automatic prescription, such as mathematical optimization.',
+      use: 'Use it when the decision itself, not only the forecast, is hard: many options, constraints, and trade-offs. State the objective and constraints explicitly, feed predictions into an optimization or simulation that compares options, and keep a person able to review or override the recommendation.',
+      example:
+        'A delivery company predicts each order’s travel time and failure risk, then an optimizer assigns orders to vans and orders the stops to minimize fuel use while meeting delivery windows. Dispatchers receive the plan each morning and can adjust it.',
+      watchOut:
+        'Fact: Moesmann and Pedersen found that more than half of the applications they surveyed do not combine machine learning with optimization, so that archetype does not cover the field. Fact: they note that its scalability is limited by solving methods such as integer programming as the number of decision variables grows. Inference: a recommendation is only as good as the stated objective; an objective that omits a cost the business cares about yields confidently wrong advice. Inference: it inherits every error of the predictions it consumes.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Prescriptive analytics takes predictive analytics further to define actions that affect outcomes; shows implications of decisions; re-predicts and re-prescribes', 'ch. 14, §1.3.12 Prescriptive Analytics, p. 509', 'defines'],
+        ['moesmann-pedersen-2025', 'Definition 2: an area of business analytics dedicated to finding and suggesting the best decision options for a given situation; origin of the term; prediction combined with optimization; survey findings', '§3 Background on PSA, Definition 2; §4 PSA definitions and survey scope; §8 Method patterns', 'after:siksnys-pedersen-2018'],
+      ],
+    },
+    // AB.VC Visualization
+    {
+      id: 'data-storytelling',
+      title: 'data storytelling',
+      type: 'technique',
+      aliases: [
+        { term: 'data-driven storytelling', type: 'synonym' },
+      ],
+      definition:
+        'A communication technique that combines data visualizations with narrative elements, arranged in a deliberate sequence, so that a particular audience grasps the key messages in a set of data.',
+      scopeNote:
+        'Covers the communication of findings already made, not the analysis that finds them or the design of a single chart.',
+      explanation:
+        'Shao and colleagues describe data storytelling as an approach that integrates data, visuals, and narratives into data stories that help a particular audience understand the key messages in the data more efficiently and effectively. Typical elements are titles that state the finding, annotations that explain a trend or outlier, emphasis on the relevant data points, and de-emphasis of the rest. Yang and colleagues, surveying publications from 2010 to 2025, find that the field uses data story, data-driven storytelling, and narrative visualization for overlapping ideas, and trace it as a standalone form to Segel and Heer’s 2010 work on narrative visualization.',
+      use: 'Use it when an analysis is finished and a decision maker must understand one or two findings quickly. Lead with the message, choose the chart that shows it most directly, annotate the point that matters, remove what distracts, and order the charts so each step prepares the next.',
+      example:
+        'Instead of handing a board a dashboard of twelve charts, an analyst presents three: revenue flat for the year, then the same revenue split by region with one region highlighted as falling, then that region’s customer losses annotated with the month a competitor opened. Each chart title states its point.',
+      watchOut:
+        'Fact: Yang and colleagues report that research on data storytelling has no agreed definition and deliberately do not propose one. Fact: in Shao and colleagues’ study of 103 participants, data stories made single-insight comprehension tasks faster and more accurate than conventional charts, but the benefit was not tied to the viewer’s visualization literacy. Inference: a story selects and emphasizes, so it can mislead as easily as inform; the selection should be defensible from the full data. Opinion: tell the story only after the analysis is done, not instead of it.',
+      authority: 'emerging',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (Dykes 2015, the definition Shao and colleagues quote, unread; Lee et al. 2015 behind a bot wall)',
+      roles: [
+        { role: 'data-analyst', level: 'core' },
+        { role: 'data-scientist', level: 'adjacent' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['shao-2024', 'Data storytelling as an approach integrating data, visuals, and narratives so an audience comprehends key messages; storytelling elements; study of 103 participants', 'Abstract; §1 Introduction; §2 Background and related work; §5 Discussion', 'defines'],
+        ['yang-2026-storytelling', 'Survey of conceptualizations 2010-2025; overlapping terms; no universal definition proposed; Segel and Heer 2010 as starting point', '§1 Introduction; §3 Methods overview; §4 How researchers have conceptualized data storytelling; §7 Discussion'],
       ],
     },
   ],
   relations: [
     // AB.AF
-    ['key-assumptions-check', 'requires', 'problem-framing', 'The check tests the working assumptions of an analysis, so the question and its framing must be stated first.'],
-    ['analysis-of-competing-hypotheses', 'requires', 'cognitive-bias-analysis', 'ACH exists to counter confirmation bias, so its steps make sense only once that bias is understood.'],
     // AB.ED
     ['measure-of-location', 'kind_of', 'summary-statistic', 'A measure of location is the summary statistic that describes the centre of the data.'],
     ['measure-of-scale', 'kind_of', 'summary-statistic', 'A measure of scale is the summary statistic that describes the spread of the data.'],
@@ -970,7 +1377,6 @@ export const content: DomainContent = {
     ],
     // AB.MS
     ['measure-additivity', 'requires', 'metric-analytics', 'Additivity is a property of a metric, stating along which dimensions its values may be summed.'],
-    ['summarisability', 'requires', 'measure-additivity', 'Reusing subtotals is correct only for measures and functions that can be combined, which additivity describes.'],
     // AB.RB
     ['dashboard', 'kind_of', 'data-visualisation', 'A dashboard is the data visualisation that consolidates key information on one screen for monitoring.'],
     ['online-analytical-processing', 'requires', 'data-cube', 'OLAP operations act on data viewed as a cube of measures and dimensions.'],
@@ -978,7 +1384,6 @@ export const content: DomainContent = {
     ['roll-up', 'part_of', 'online-analytical-processing', 'Roll-up is one of the core operations of online analytical processing.'],
     ['slice-and-dice', 'part_of', 'online-analytical-processing', 'Slice and dice is one of the core operations of online analytical processing.'],
     ['pivot-olap', 'part_of', 'online-analytical-processing', 'Pivot is one of the core operations of online analytical processing.'],
-    ['roll-up', 'requires', 'summarisability', 'A roll-up from precomputed subtotals is correct only when the data are summarisable.'],
     // AB.VC
     ['visual-encoding', 'part_of', 'data-visualisation', 'Every data visualisation works by encoding data as visual properties that a viewer decodes.'],
     ['exploratory-visualisation', 'kind_of', 'data-visualisation', 'Exploratory visualisation is the kind of data visualisation used to browse data and find patterns.'],
@@ -993,15 +1398,12 @@ export const content: DomainContent = {
     ['measure-of-location', 'confused_with', 'expected-value', 'The mean of observed values is a sample summary; the expected value is a property of a probability distribution, which the mean estimates.'],
     ['measure-of-scale', 'confused_with', 'standard-error', 'The standard deviation describes the spread of the data; the standard error describes the spread of an estimate across samples.'],
     ['histogram', 'confused_with', 'probability-distribution', 'A histogram summarises observed values; a probability distribution is a model of how values arise, which a histogram can only estimate.'],
-    ['analysis-of-competing-hypotheses', 'confused_with', 'statistical-hypothesis-test', 'ACH is an analyst\'s structured weighing of alternative explanations; a statistical hypothesis test assesses a claim with a probability model.'],
     ['cognitive-bias-analysis', 'confused_with', 'algorithmic-bias', 'Cognitive bias is an error in a person\'s judgement; algorithmic bias is unfairness in the outcomes of data or models for groups of people.'],
     ['metric-analytics', 'confused_with', 'data-quality-measure', 'A metric quantifies business performance for decisions; a data quality measure quantifies how well data meet one quality dimension.'],
     ['metric-analytics', 'confused_with', 'fact-table', 'A fact table stores the numeric facts of a process; a metric is the defined quantity, with its aggregation rule, computed from them.'],
     ['metric-analytics', 'related_to', 'business-glossary', 'A glossary gives the business meaning of a term; the metric gives its computed definition, per MS.VO\'s boundary.'],
     ['metric-analytics', 'related_to', 'a-b-test', 'An A/B test compares metrics whose definition and computation belong to AB.MS, per ST.EC\'s boundary.'],
     ['measure-additivity', 'related_to', 'fact-table', 'Additivity classes describe how the facts stored in a fact table may be summed.'],
-    ['summarisability', 'related_to', 'dimension-table', 'Summarisability depends on the hierarchies held in dimension tables being strict and complete.'],
-    ['summarisability', 'related_to', 'materialised-view', 'Reusing precomputed aggregates, as materialised views do, is correct only when the data are summarisable.'],
     ['data-cube', 'contrasts_with', 'star-schema', 'Both instantiate a dimensional model for analysis: a star schema as relational tables, a cube as a pre-aggregated multidimensional structure.'],
     ['online-analytical-processing', 'related_to', 'data-warehouse', 'Chaudhuri and Dayal describe the warehouse as the store that supports OLAP, kept separate from operational databases.'],
     ['problem-framing', 'related_to', 'design-of-experiments', 'Framing states the question and success criteria; designing an experiment to test a causal claim is ST.EC.'],
@@ -1013,8 +1415,50 @@ export const content: DomainContent = {
     ['derived-measure', 'kind_of', 'metric-analytics', 'A derived measure is a metric computed by a function from other measured quantities, such as a ratio of two sums.'],
     ['derived-measure', 'requires', 'measure-additivity', 'Reporting a derived measure at another level means aggregating its base measures first, which needs their additivity.'],
     ['colour-map', 'kind_of', 'visual-encoding', 'A colour map is the visual encoding that uses colour as the visual property onto which data values are mapped.'],
-    ['key-assumptions-check', 'kind_of', 'structured-analytic-technique', 'The key assumptions check is one of the diagnostic structured analytic techniques.'],
-    ['analysis-of-competing-hypotheses', 'kind_of', 'structured-analytic-technique', 'Analysis of competing hypotheses is one of the diagnostic structured analytic techniques.'],
-    ['structured-analytic-technique', 'requires', 'cognitive-bias-analysis', 'The techniques exist to expose and counter mind-sets and cognitive biases, so their purpose is clear only once those biases are understood.'],
+  // AB.AF
+  ['unit-of-analysis', 'requires', 'research-question', 'The unit of analysis follows from what the research question asks about.'],
+  [
+    'research-question',
+    'confused_with',
+    'problem-framing',
+    'Problem framing is the procedure that turns a decision-maker’s goal into an analytical question; a research question is the statement that results and then guides the design.',
+  ],
+  ['operationalization', 'requires', 'research-question', 'A concept is operationalized because a research question needs it measured.'],
+  [
+    'data-science',
+    'confused_with',
+    'business-intelligence',
+    'Business intelligence delivers information from business data for routine and interactive decisions; data science discovers new knowledge or builds predictive models from data.',
+  ],
+  // AB.ED
+  ['cohort-analysis', 'requires', 'unit-of-analysis', 'Cohort analysis takes an aggregate of individuals, the cohort, as its unit and describes the aggregate rather than its members.'],
+  ['correlation-coefficient', 'kind_of', 'summary-statistic', 'A correlation coefficient is a summary statistic of the linear relationship between two variables.'],
+  [
+    'cross-tabulation',
+    'confused_with',
+    'pivot-olap',
+    'A cross-tabulation is the table of aggregates over combinations of values; pivoting is the operation that chooses which dimensions form its rows and columns.',
+  ],
+  // AB.MS
+  ['goodharts-law', 'requires', 'metric-analytics', 'The law describes what happens to a metric once it is used as a target.'],
+  ['proxy-metric', 'kind_of', 'metric-analytics', 'A proxy metric is a metric that stands in for an outcome that cannot be measured directly.'],
+  // AB.VC
+  ['grammar-of-graphics', 'requires', 'visual-encoding', 'The grammar’s aesthetic mappings are visual encodings, so it cannot be applied without them.'],
+  ['small-multiples', 'requires', 'visual-encoding', 'Small multiples work only when every panel uses the same visual encoding and scales.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-science', 'related_to', 'machine-learning', 'Data science draws on machine learning methods to build predictive models.'],
+    ['correlation-coefficient', 'confused_with', 'causal-effect', 'A correlation coefficient measures linear association in observed data; a causal effect is the change an intervention would cause, which association alone does not establish.'],
+    ['unit-of-analysis', 'related_to', 'population-statistics', 'A population is the whole set of units of analysis about which a study draws conclusions.'],
+    ['cross-tabulation', 'related_to', 'simpsons-paradox', 'An association in a two-way table can reverse once a third variable is added.'],
+    ['business-intelligence', 'related_to', 'data-warehouse', 'Most business intelligence stacks serve reports and analysis from a data warehouse.'],
+    ['cognitive-bias-analysis', 'related_to', 'problem-framing', 'How a question is framed is a common entry point for bias, so checking the framing is part of guarding judgement against it.'],
+  // AB
+  ['semantic-layer', 'requires', 'metric-analytics', 'A semantic layer exists to hold metric definitions, so it cannot be understood without the notion of a metric with an aggregation rule and dimensions.'],
+  ['self-service-analytics', 'kind_of', 'business-intelligence', 'Self-service analytics is business intelligence in which the business users themselves, not specialists, build the reports and analyses.'],
+  ['prescriptive-analytics', 'requires', 'predictive-analytics', 'Prescriptive analytics compares actions by their predicted outcomes, so it builds on predictive models and inherits their errors.'],
+  ['data-storytelling', 'implements', 'explanatory-visualisation', 'Data storytelling is a way of realizing explanatory visualization: it sequences and annotates charts so an audience understands a finding.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['semantic-layer', 'related_to', 'business-glossary', 'A business glossary defines terms in words for people; a semantic layer encodes metric and term definitions as logic that query tools execute, and the two should agree.'],
+    ['predictive-analytics', 'requires', 'supervised-learning', 'Most predictive models are fitted by supervised learning from past cases whose outcomes are known; DMBOK places predictive analytics within supervised learning.'],
   ],
 };

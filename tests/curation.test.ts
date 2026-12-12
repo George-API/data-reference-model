@@ -11,7 +11,7 @@ const F = vi.hoisted(() => ({
   CONCEPT_REF: 'DQ.DM-01',
   TECHNIQUE: 'data-quality-assessment', // second in DQ.PA
   TECHNIQUE_REF: 'DQ.PA-02',
-  MOVED_REF: 'DQ.DM-10', // a fixture retirement: an entry that moved from DQ.DM to DQ.PA (DQ.DM holds 9)
+  MOVED_REF: 'DQ.DM-99', // a fixture retirement: an entry that moved from DQ.DM to DQ.PA (a code past any live DQ.DM entry)
 }));
 
 vi.mock('../shared/framework.ts', async (importOriginal) => {

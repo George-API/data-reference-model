@@ -14,7 +14,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 // any other title, the entry Help uses as its example (FRAMEWORK.exampleEntry), and the seed path.
 // Entry references (DQ.DM-01) are not minted yet: they are issued after independent review, so rows, cards, and
 // citations still show the record code or slug. Those checks stay loosened until minting (marked below).
-const C = { id: 'data-profiling', title: 'data profiling', domain: 'Data quality' };
+const C = { id: 'data-profiling', title: 'data profiling', domain: 'Data quality', ref: 'DQ.PA-01' };
 const T = { id: 'data-cleansing', title: 'data cleansing' }; // requires C
 const EXAMPLE = { title: 'data quality' };
 const P = { id: 'data-steward', title: 'Data steward', steps: 12, first: 'data governance', firstWhy: 'Start here', second: 'metadata' }; // a role path (MODEL.md §7)
@@ -331,8 +331,7 @@ try {
     const chipOf = `.rf-chip[aria-label$=" ${C.title}"]`;
     await page.hover(chipOf);
     await waitText('.fw-detail h2', C.title);
-    // LOOSENED until minting: entry references are issued after independent review, so cards show the record code.
-    await waitText('.rf-card', 'ENT-');
+    await waitText('.rf-card', C.ref);
     await waitText('.rf-card b', C.title);
     assert((await page.$$eval('.rf-chip.lit', (n) => n.length)) > 0, 'expected connected entries lit');
     await shot('37d-reference');
@@ -363,8 +362,7 @@ try {
     await page.mouse.move(2, 2);
     await page.waitForFunction(() => !document.querySelector('.rf-card'));
     await waitText('.fw-detail h2', C.title);
-    // LOOSENED until minting: the citation names the slug where it will name the entry reference.
-    await waitText('.rf-cite', `Data Reference Model v1.0, ${C.id}: ${C.title}.`);
+    await waitText('.rf-cite', `Data Reference Model v1.0, ${C.ref}: ${C.title}.`);
     await page.click('.rf-links button');
     await page.waitForFunction((id) => new URL(location.href).searchParams.get('node') !== `e:${id}`, {}, C.id);
   });
@@ -417,9 +415,8 @@ try {
   await check('codes identify records and lead straight to them', async () => {
     await page.goto(`${BASE}/library?q=ENT-001`, { waitUntil: 'networkidle0' });
     const rows = await page.$$eval('[data-row] .chip-id', (n) => n.map((x) => x.textContent));
-    // LOOSENED until minting: entry references are issued after independent review, so a row shows its record code.
-    // Minting restores the check that ENT-001 finds the entry and its row shows its reference (DQ.DM-01 style).
-    assert(rows.length === 1 && rows[0] === 'ENT-001', `expected one row showing its code, got ${rows}`);
+    // A record code finds its entry, and the row shows the entry's permanent reference.
+    assert(rows.length === 1 && /^[A-Z]{2}\.[A-Z]{2}-\d{2}$/.test(rows[0]), `expected one row showing its reference, got ${rows}`);
     await page.goto(`${BASE}/library?domain=governance`, { waitUntil: 'networkidle0' });
     await waitText('.dt-note', 'Who decides about data');
     await shot('22-environment');
@@ -453,9 +450,9 @@ try {
   await check('domain filter narrows results; the library has no view presets, type filters, or new-entry button', async () => {
     await page.goto(`${BASE}/library?domain=governance`, { waitUntil: 'networkidle0' });
     await page.waitForSelector('[data-row]');
-    // LOOSENED until minting: rows show record codes where they will show entry references.
     const refs = await page.$$eval('[data-row] .chip-id', (n) => n.slice(0, 20).map((x) => x.textContent));
-    assert(refs.length > 0 && refs.every((x) => x.startsWith('ENT-')), `expected the domain's entries, got ${refs.slice(0, 3)}`);
+    // Minted entries show their reference; held drafts are not minted and show their record code.
+    assert(refs.some((x) => x.startsWith('GV.')) && refs.every((x) => x.startsWith('GV.') || x.startsWith('ENT-')), `expected the domain's entries, got ${refs.slice(0, 3)}`);
     assert(!(await page.$('.dt-presets')), 'no Saved or Recent views');
     assert(!(await page.$('.page-head .fbar')), 'no filter chips');
     assert(!(await page.$('.results a[href^="/new"]')), 'no new-entry button');

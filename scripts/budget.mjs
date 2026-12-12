@@ -12,7 +12,7 @@ const DIST = path.resolve('dist');
 const KB = 1024;
 const BUDGETS = {
   /** Script the first page needs: the entry and everything the HTML preloads. Lazy views are excluded. */
-  firstLoadJs: 170 * KB,
+  firstLoadJs: 175 * KB, // 170 until Release 1.0: one static icon per entry cost about 1 KB more at 500 entries (ARCHITECTURE.md)
   css: 25 * KB,
   /** Largest single lazy file (a view or the layout worker). */
   lazyChunk: 40 * KB,

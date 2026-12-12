@@ -13,18 +13,17 @@ export const content: DomainContent = {
       type: 'practice',
       aliases: [
         { term: 'governance of data', type: 'synonym' },
-        { term: 'DG', type: 'abbreviation' },
       ],
-      definition: 'A domain of organisational governance in which the governing body evaluates, directs, and monitors how an organisation uses its data.',
+      definition: 'A domain of IT governance in which the governing body evaluates, directs, and monitors how an organisation uses its data.',
       scopeNote:
-        'Covers who holds authority over data and how it is exercised. Executing that direction, through the mechanics of storing, retrieving, and managing data, is data management, which this model does not yet hold as an entry. The governance of AI systems is AI governance. Who answers for particular data is data ownership and data stewardship (GV.OA).',
+        'Covers who holds authority over data and how it is exercised. Executing that direction, through the mechanics of storing, retrieving, and managing data, is data management (GV.SM). The governance of AI systems is AI governance. Who answers for particular data is data ownership and data stewardship (GV.OA). Coordinating data governance with records management, privacy, security, and e-discovery over all of an organization’s recorded information is information governance, of which Sedona treats data governance as one part.',
       explanation:
         'ISO/IEC 38505-1 applies the governance model of ISO/IEC 38500 to data. It defines the governance of data as a subset or domain of the governance of IT, which is itself a domain of organisational, or corporate, governance. It is addressed to the governing body: owners, directors, partners, or executive managers who are accountable for the organisation. ISO/IEC 37301 defines a governing body as the person or group with ultimate responsibility and authority for an organisation’s activities, governance, and policies, to which top management reports. The governing body evaluates the use of data, directs it through strategies and policies, and monitors the result; managers carry the direction out. ISO/IEC 38505-1 groups its guidance as six principles (responsibility, strategy, acquisition, performance, conformance, human behaviour), a model (evaluate, direct, monitor), and data-specific aspects: value, risk, and constraints such as regulation and organisational policy.',
       use: 'Use it to settle who may decide about data before deciding how data is handled. Name the governing body and what it delegates, state the policies through which it directs, and agree how it will monitor the outcome. Keep the decision rights explicit, so managers, owners, and stewards know which choices are theirs.',
       example:
         'A hospital board approves a policy that patient data may be reused for research only with ethics approval, and asks for a quarterly report on every reuse. Managers set up the approval process and the register; the board reviews the report and tightens the policy after one study links data it should not have.',
       watchOut:
-        'Fact: authorities disagree on where governance sits (S2). ISO/IEC 38505-1 says governance is distinct from management and concerns evaluating, directing, and monitoring the use of data, not the mechanics of managing it. CNSSI 4009-2022, as given in the NIST CSRC glossary, defines data governance as a set of processes that ensures data assets are formally managed throughout the enterprise, which is closer to management. Inference: when people disagree about what data governance includes, they often hold these two senses. Opinion: name the governing body and its decisions first; the processes follow from them.',
+        'Fact: authorities disagree on where governance sits (S2). ISO/IEC 38505-1 says governance is distinct from management and concerns evaluating, directing, and monitoring the use of data, not the mechanics of managing it. CNSSI 4009-2022, as given in the NIST CSRC glossary, defines data governance as a set of processes that ensures data assets are formally managed throughout the enterprise, which is closer to management. Inference: when people disagree about what data governance includes, they often hold these two senses. Opinion: name the governing body and its decisions first; the processes follow from them. data management is often confused with it; governance decides and monitors who holds authority over data, management carries out the plans and practices.',
       authority: 'standard',
       roles: [],
       foundation: true,
@@ -78,14 +77,14 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A statement of the intentions and direction of an organisation as formally expressed by its top management.',
       scopeNote:
-        'Covers internal policy, including data policy, records policy, and AI policy, which are policies whose subject is data, records, or AI. A procedure, the specified way to carry out an activity, is not a policy. External law and regulation are compliance obligations (GV.RC). An access control policy (SP.AC) is a different concept.',
+        'Covers internal policy, including data policy, records policy, and AI policy, which are policies whose subject is data, records, or AI. A procedure, the specified way to carry out an activity, is not a policy. External law and regulation are compliance obligations (GV.RC). A policy that a system enforces in its access decisions belongs to access control (SP.AC) and is a different concept. rules that put a policy into effect for data are a data standard; policies coded for machine enforcement are policy as code.',
       explanation:
         'ISO management system standards share one definition of policy: the intentions and direction of an organisation as formally expressed by its top management. A policy says what the organisation intends and which way it is heading; procedures, the specified ways of carrying out an activity, say how. In ISO/IEC 38505-1 and 38507, the governing body directs through policies, and management implements them. A management system is built to establish policies and objectives, and processes to achieve them. Typical data policies state who may use which data for what, how data quality is assured, how long records are kept, and how AI may be used.',
       use: 'Write a policy when a decision about data should apply consistently and outlive the people who made it. Keep it short: the intention, the scope, who is accountable, and how compliance is monitored. Put the steps in procedures and standards that the policy points to, so the policy changes rarely.',
       example:
         'A retailer’s data policy states that customer data may be used for marketing only with recorded consent, that each data set has a named owner, and that breaches are reported to the data governance board within one day. A separate procedure explains how to record consent.',
       watchOut:
-        'Fact: the ISO definition requires the policy to be formally expressed by top management; a team’s guideline is not a policy in this sense. Inference: policies that mix intention with step-by-step instructions go out of date quickly and are ignored. Opinion: every policy should name how it is monitored, or nobody will know whether it is followed.',
+        'Fact: the ISO definition says the policy is formally expressed by top management, and ISO 37301 adds in a note that the governing body can also express it; a team’s guideline is not a policy in this sense. Inference: policies that mix intention with step-by-step instructions go out of date quickly and are ignored. Opinion: every policy should name how it is monitored, or nobody will know whether it is followed.',
       authority: 'standard',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
@@ -123,7 +122,7 @@ export const content: DomainContent = {
       example:
         'The head of payroll is the owner of salary data. She approves requests from finance analysts, decides that salary data is kept for seven years, and accepts the risk when a supplier processes it. The payroll data steward maintains the field definitions; IT operates the database.',
       watchOut:
-        'Fact: FIPS 200 ties ownership to an official with statutory or operational authority for the information. Inference: assigning ownership to the IT team that runs a system leaves no one with the business authority to decide. Inference: an owner who is never asked to decide is a name, not an owner. Ownership is often confused with stewardship: the owner holds authority and sets controls, the steward maintains definitions and quality day to day.',
+        'Fact: FIPS 200 ties ownership to an official with statutory or operational authority for the information. Inference: assigning ownership to the IT team that runs a system leaves no one with the business authority to decide. Inference: an owner who is never asked to decide is a name, not an owner. Ownership is often confused with stewardship: the owner holds authority and sets controls, the steward maintains definitions and quality day to day. Inference: data ownership is often confused with data sovereignty. Ownership names who in an organization answers for particular data; sovereignty is the control an individual, organization, or state claims over data, including which law applies to them.',
       authority: 'standard',
       status: 'draft',
       history: 'held: source unread: DAMA-DMBOK2 (FIPS 200 relays CNSSI 4009, guidance)',
@@ -258,14 +257,14 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A decentralised approach to analytical data in which business domains own and serve their data as products on a shared self-serve platform under federated governance.',
       scopeNote:
-        'Covers decentralised ownership of analytical data. The self-serve platform as an arrangement of systems is AS.AA. Ownership in general is data ownership.',
+        'Covers decentralised ownership of analytical data. The self-serve platform as an arrangement of systems is AS.AA. Ownership in general is data ownership. the owned, managed unit a mesh is built from is a data product, which can also exist outside a mesh.',
       explanation:
         'Dehghani sets out four principles: domain-oriented decentralised data ownership and architecture, data as a product, self-serve data infrastructure as a platform, and federated computational governance. Ownership of analytical data moves to the domain teams closest to it. Each domain publishes data products, which Dehghani defines as the node on the mesh that encapsulates code, data and metadata, and infrastructure; a data product owner is accountable for measures such as quality, lead time, and user satisfaction. Federated computational governance is a decision model led by domain and platform product owners: domains keep local autonomy while global rules, aimed at interoperability, are automated by the platform. Goedegebuure and colleagues summarise the gray literature as describing a domain-oriented decentralised architecture for managing analytical data at scale.',
       use: 'Consider it when a central data team has become a bottleneck and business domains have the skills to own their data. Start with a few domains, define what a data product must provide, build the shared platform, and agree the few global rules all products follow.',
       example:
         'A retailer’s marketing, supply, and finance teams each publish their own data products, such as daily stock positions, through a shared platform. A federated group of product owners agrees one customer identifier and one way to classify sensitive data, which the platform enforces.',
       watchOut:
-        'Fact: Goedegebuure and colleagues report that Dehghani first defined the term, and note a lack of academic attempts to define it; that is why the authority is emerging. Fact: they report that some sources treat a curated data set alone as a data product, while Dehghani’s definition also includes code and infrastructure. Inference: decentralising ownership without the platform and the global rules multiplies silos. Opinion: data mesh suits large organisations with mature domains; small ones gain little.',
+        'Fact: Goedegebuure and colleagues report that Dehghani first defined the term, and note a lack of academic attempts to define it; that is why the authority is emerging. Fact: they report that some sources treat a curated data set alone as a data product, while Dehghani’s definition also includes code and infrastructure. Inference: decentralising ownership without the platform and the global rules multiplies silos. Opinion: data mesh suits large organisations with mature domains; small ones gain little. Inference: data mesh is often confused with data fabric. The mesh is an organizational approach to ownership; the fabric is a technical, metadata-driven integration design, and the two can be combined.',
       authority: 'emerging',
       roles: [
         { role: 'data-architect', level: 'core' },
@@ -364,7 +363,7 @@ export const content: DomainContent = {
       example:
         'A health system predicts which patients need extra care from their past medical costs. Groups with less access to care have lower past costs, so the model under-predicts their needs, although no attribute such as race is used directly.',
       watchOut:
-        'Fact: NIST states that each category can occur without prejudice, partiality, or discriminatory intent, and that zero risk of bias is not achievable. Fact: SP 1270 notes that removing protected attributes does not remove bias, because proxies such as postcode can stand in for them. Inference: a model can be statistically unbiased and still reproduce systemic bias in its data. Algorithmic bias is often confused with unfairness: bias is a systematic distortion, while fairness asks whether the effects on people are equitable, and mitigating bias does not by itself make a system fair.',
+        'Fact: NIST states that each category can occur without prejudice, partiality, or discriminatory intent, and that zero risk of bias is not achievable. Fact: SP 1270 notes that removing protected attributes does not remove bias, because proxies such as postcode can stand in for them. Inference: a model can be statistically unbiased and still reproduce systemic bias in its data. Algorithmic bias is often confused with unfairness: bias is a systematic distortion, while fairness asks whether the effects on people are equitable, and mitigating bias does not by itself make a system fair. Inference: it is often confused with bias in the bias-variance trade-off, which is a statistical error from a method’s simplifying assumptions, not an unfair effect on people.',
       authority: 'standard',
       status: 'draft',
       history: 'held: reword pending: ISO/IEC TR 24027 3.2.2 defines bias with another genus',
@@ -397,7 +396,7 @@ export const content: DomainContent = {
       example:
         'A job site tells applicants that an AI system ranks their applications, which information it uses, that a recruiter reviews every rejection, and how to ask for a human review.',
       watchOut:
-        'Fact: NIST states that a transparent system is not necessarily accurate, privacy-enhanced, secure, or fair, but that an opaque one is hard to judge on any of these. Fact: NIST notes that transparency measures should weigh the cost to the provider and the need to protect proprietary information. Inference: publishing model details that affected people cannot use is disclosure, not transparency. Transparency is often confused with explainability: transparency is about what information is available, explainability about representing how the system works.',
+        'Fact: NIST states that a transparent system is not necessarily accurate, privacy-enhanced, secure, or fair, but that an opaque one is hard to judge on any of these. Fact: NIST notes that transparency measures should weigh the cost to the provider and the need to protect proprietary information. Inference: publishing model details that affected people cannot use is disclosure, not transparency. Transparency is often confused with explainability: transparency is about what information is available, explainability about representing how the system works. explainability is often confused with it; NIST says transparency answers what happened in a system, explainability how a decision was made.',
       authority: 'standard',
       roles: [
         { role: 'ml-engineer', level: 'core' },
@@ -418,9 +417,9 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A formal, documented process by which an organisation that develops, provides, or uses AI identifies, evaluates, and addresses the impacts of an AI system on individuals, groups of individuals, and societies.',
       scopeNote:
-        'Covers impacts on people and society. Risks to the organisation’s objectives are handled by AI risk management (GV.RC). An assessment whose subject is the processing of personal data is a privacy impact assessment (SP.PR).',
+        'Covers impacts on people and society. Risks to the organisation’s objectives are handled by AI risk management (GV.RC). An assessment whose subject is the processing of personal data is a privacy impact assessment (SP.PR). the general process of identifying, analyzing, and evaluating risks to an organization is risk assessment.',
       explanation:
-        'ISO/IEC 42001 defines an AI system impact assessment as a formal, documented process by which the impacts on individuals, groups of individuals, or both, and societies are identified, evaluated, and addressed by an organisation developing, providing, or using products or services that use AI. It requires one in planning (6.1.4) and in operation (8.4), alongside, not inside, AI risk assessment. The NIST AI Risk Management Framework notes that impact assessment approaches help AI actors understand potential impacts or harms within specific contexts. The assessment looks outward: at who could be affected and how, including people who never use the system.',
+        'ISO/IEC 42001 defines an AI system impact assessment as a formal, documented process by which the impacts on individuals, groups of individuals, or both, and societies are identified, evaluated, and addressed by an organisation developing, providing, or using products or services that use AI. It has clauses on it in planning (6.1.4) and in operation (8.4), alongside, not inside, AI risk assessment. The NIST AI Risk Management Framework notes that impact assessment approaches help AI actors understand potential impacts or harms within specific contexts. The assessment looks outward: at who could be affected and how, including people who never use the system.',
       use: 'Run one before deploying a system that affects people, and again when its use, data, or population changes. Identify who is affected, how they could be helped or harmed, and how severe and reversible the harms are. Record the actions you take and who accepted the remaining impacts.',
       example:
         'Before a school district uses a model to flag students at risk of dropping out, it assesses the effects on flagged and unflagged students, on families, and on teachers’ workload. It finds that a false flag could lower expectations, so it limits use to offering support, never to placement decisions.',
@@ -511,7 +510,7 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A set of interrelated or interacting elements of an organisation that establishes policies and objectives, and the processes to achieve those objectives.',
       scopeNote:
-        'Covers the generic structure that ISO management system standards share. The AI management system (ISO/IEC 42001), the compliance management system (ISO 37301), the management system for records (ISO 30300), and the information security management system (SP) are kinds of it, explained here.',
+        'Covers the generic structure that ISO management system standards share. The AI management system (ISO/IEC 42001), the compliance management system (ISO 37301), the management system for records (ISO 30300), and the information security management system (ISMS) are kinds of it. The first three are explained here. The ISMS is also placed here, in GV.RC; the protection it runs is information security (SP).',
       explanation:
         'ISO 37301 and ISO/IEC 42001 share one definition: a set of interrelated or interacting elements of an organisation to establish policies and objectives, as well as processes to achieve those objectives. Its elements include the organisation’s structure, roles and responsibilities, planning, and operation, and it can address one discipline or several. Management system standards follow a harmonised structure with identical clause numbers, titles, core text, and definitions, which eases implementing several together, for example for AI, security, privacy, and compliance. ISO 15489-1 points to the management system for records of the ISO 30300 series, which links records management to accountability through policy, objectives, and directives.',
       use: 'Use one when an area such as AI, compliance, or records needs to be run consistently and shown to others, for example to auditors or for certification. Reuse the shared structure across standards rather than building parallel systems.',
@@ -541,14 +540,14 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A requirement that an organisation mandatorily has to comply with, or one that it voluntarily chooses to comply with.',
       scopeNote:
-        'Covers obligations from laws, regulations, contracts, codes, and voluntary commitments, except that personal-data law is SP.PR. Internal policies that an organisation sets for itself are GV.DR.',
+        'Covers obligations from laws, regulations, contracts, codes, and voluntary commitments, including personal-data law: its requirements are compliance obligations, and that law itself is treated in SP.PR. Internal policies that an organisation sets for itself are GV.DR.',
       explanation:
-        'ISO 37301 defines compliance obligations as requirements that an organisation mandatorily has to comply with, as well as those it voluntarily chooses to comply with. Compliance is meeting all of them; noncompliance is failing to; compliance risk is the likelihood and consequences of noncompliance. The standard describes compliance as an ongoing process and the outcome of an organisation meeting its obligations, sustained by embedding it in the culture and behaviour of the organisation. Sector regulation, data sovereignty and localisation rules, AI law, and contracts all enter data work as compliance obligations.',
+        'ISO 37301 defines compliance obligations as requirements that an organisation mandatorily has to comply with, as well as those it voluntarily chooses to comply with. Compliance is meeting all of them; noncompliance is failing to; compliance risk is the likelihood and consequences of noncompliance. The standard describes compliance as an ongoing process and the outcome of an organisation meeting its obligations, sustained by embedding it in the culture and behaviour of the organisation.',
       use: 'Keep a register of obligations that apply to your data and AI: the source, what it requires, which data and systems it affects, and who owns it. Assess the compliance risk of each, assign controls, and check the register when laws, contracts, or systems change.',
       example:
         'A payments firm’s register lists a regulator’s rule to keep transaction records for five years, a contract that forbids moving a client’s data outside the EU, and a voluntary commitment to publish an annual AI transparency report. Each has an owner and a control.',
       watchOut:
-        'Fact: ISO 37301 notes that a nonconformity is not necessarily a noncompliance: failing an internal requirement is not the same as breaking an obligation. Fact: voluntary commitments are obligations once adopted. Inference: obligations that live only with the legal team are not met in pipelines and systems; data teams need to see them.',
+        'Fact: ISO 37301 notes that a nonconformity is not necessarily a noncompliance: failing an internal requirement is not the same as breaking an obligation. Fact: voluntary commitments are obligations once adopted. Inference: obligations that live only with the legal team are not met in pipelines and systems; data teams need to see them. Inference: sector regulation, data sovereignty and localisation rules, AI law, and contracts all enter data work as compliance obligations.',
       authority: 'standard',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
@@ -600,7 +599,7 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'Information created, received, and maintained as evidence and as an asset by an organisation or person, in pursuit of legal obligations or in the transaction of business.',
       scopeNote:
-        'Covers records as evidence of business. A record as a row or tuple in a table is a different concept (DM.RD). Metadata for records is MS.MF. Any information, in any form, can be managed as a record.',
+        'Covers records as evidence of business. A record as a row or tuple in a table is a different concept (DM.RD). Metadata for records is MS.MF. Any information, in any form, can be managed as a record. A document as an item of content in general is document (content), MS.CM.',
       explanation:
         'ISO 15489-1 defines records as information created, received, and maintained as evidence and as an asset by an organisation or person, in pursuit of legal obligations or in the transaction of business. Records are distinguished from other information assets by their role as evidence and by their reliance on metadata, which describes their context, content, and structure. Any set of information, regardless of structure or form, can be managed as a record: a document, a collection of data, or other digital or analogue information. To be authoritative evidence, a record should have four characteristics: authenticity (it is what it purports to be, created by whom and when it claims), reliability (its contents can be trusted as a full and accurate representation), integrity, and useability.',
       use: 'Decide which information your organisation must keep as evidence, for legal obligations, accountability, or business continuity, and manage it as records: capture it with its metadata, protect its authenticity and integrity, and apply a retention schedule.',
@@ -619,7 +618,7 @@ export const content: DomainContent = {
       lifecycle: ['acquire', 'retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines record(s) and evidence; records as evidence and information assets; any information can be a record; characteristics of authoritative records', '3.14', 'defines'],
+        ['iso-15489-1-2016', 'Defines record(s) and evidence; records as evidence and information assets; any information can be a record; characteristics of authoritative records', 'Introduction; 3.14; 5.1; 5.2.2', 'defines'],
         ['iso-14721-2025', 'Authenticity as the degree to which an object is regarded as what it is purported to be, judged on evidence', '§1.6.2'],
       ],
     },
@@ -633,9 +632,9 @@ export const content: DomainContent = {
       ],
       definition: 'The field of management responsible for the efficient and systematic control of the creation, receipt, maintenance, use, and disposition of records, including capturing and maintaining evidence of business activities.',
       scopeNote:
-        'Covers the management of records as evidence. Long-term preservation in an archive is digital preservation. The management of content and documents in general is MS.CM.',
+        'Covers the management of records as evidence. Long-term preservation in an archive is digital preservation. The management of content and documents in general is content management (MS.CM); a document as an item of content is document (content). Reconciling records management with privacy, security, e-discovery, and data governance in one approach is information governance (GV.DR).',
       explanation:
-        'ISO 15489-1 defines records management as the field of management responsible for the efficient and systematic control of the creation, receipt, maintenance, use, and disposition of records, including processes for capturing and maintaining evidence of and information about business activities and transactions in the form of records. Its principles include: creating and managing records is part of doing business; records are authoritative when authentic, reliable, intact, and useable; records consist of content and metadata; decisions about records rest on analysis and risk assessment of business activities; and records systems, supported by policy, responsibilities, monitoring, and training, apply the controls. Among the tools it defines are the business classification scheme and the disposition authority, more often called a retention schedule.',
+        'ISO 15489-1 defines records management as the field of management responsible for the efficient and systematic control of the creation, receipt, maintenance, use, and disposition of records, including processes for capturing and maintaining evidence of and information about business activities and transactions in the form of records. Its principles include: creating and managing records is part of doing business; records are authoritative when authentic, reliable, intact, and useable; records consist of content and metadata; decisions about records rest on analysis and risk assessment of business activities; and records systems, supported by policy, responsibilities, monitoring, and training, apply the controls. Among the tools it defines are the business classification scheme and the disposition authority. ISO 15489-1 does not use the term retention schedule; this model treats the disposition authority as the instrument more often called a retention schedule (inference from the matching definitions).',
       use: 'Use it wherever the organisation must be able to prove what it did: regulated work, public administration, contracts, and decisions about people. Identify the records each business activity must produce, capture them in systems that protect them, and apply retention and disposition.',
       example:
         'A council maps its planning service: each application, consultation response, and decision must be kept as a record. It classifies them by activity, keeps decisions for 15 years and correspondence for 6, and destroys what is due each quarter, keeping a log of what was destroyed.',
@@ -651,7 +650,7 @@ export const content: DomainContent = {
       lifecycle: ['store', 'retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines records management and records system; principles for managing records', '3.15', 'defines'],
+        ['iso-15489-1-2016', 'Defines records management and records system; principles for managing records', '3.15; 3.16; cl. 4', 'defines'],
       ],
     },
     {
@@ -667,7 +666,7 @@ export const content: DomainContent = {
       scopeNote:
         'Covers retention of records for business, legal, or archival value. The privacy principle that personal data be kept no longer than necessary is storage limitation (SP.PR). Each entry in a schedule sets a retention period, explained here.',
       explanation:
-        'ISO 15489-1 calls it a disposition authority: an instrument that defines the disposition actions that are authorised for specified records. The SAA Dictionary of Archives Terminology defines a retention schedule as a document that identifies and describes an organisation’s records, usually at the series level, and provides instructions for their disposition throughout their life cycle; it treats records schedule, records retention schedule, and disposal schedule as synonyms. Each entry sets a retention period: the length of time records should be kept in a location or form for administrative, legal, fiscal, historical, or other purposes. The SAA notes that periods are set by balancing the value of the information against the cost of keeping it, and that specific records may need keeping longer, for example because of litigation.',
+        'ISO 15489-1 does not use the term retention schedule. It defines a disposition authority as an instrument that defines the disposition actions that are authorised for specified records, which this model takes as the same concept (inference from the matching definitions). The SAA Dictionary of Archives Terminology defines a retention schedule as a document that identifies and describes an organisation’s records, usually at the series level, and provides instructions for their disposition throughout their life cycle; it treats records schedule, records retention schedule, and disposal schedule as synonyms. Each entry sets a retention period: the length of time records should be kept in a location or form for administrative, legal, fiscal, historical, or other purposes. The SAA notes that periods are set by balancing the value of the information against the cost of keeping it, and that specific records may need keeping longer, for example because of litigation.',
       use: 'Build the schedule from the records each business activity produces, and set each period from the legal, regulatory, and business requirements that apply. Apply it in systems, not only on paper: tag data with its schedule entry so disposition can run automatically, and suspend it for records under a legal hold.',
       example:
         'A schedule entry reads: “Payroll records: keep 7 years after the end of the tax year, then destroy.” The payroll system tags each record with that entry, and a quarterly job lists records due for destruction for the owner to approve.',
@@ -696,7 +695,7 @@ export const content: DomainContent = {
       aliases: [],
       definition: 'A range of processes that implements decisions to retain, destroy, or transfer records, as documented in a retention schedule or another instrument.',
       scopeNote:
-        'Covers carrying out retention decisions. Destruction by deleting cryptographic keys is cryptographic erase (SP.CR). Deletion as a right of a person is SP.PR. Preserving transferred records over the long term is digital preservation.',
+        'Covers carrying out retention decisions. Destruction by deleting cryptographic keys is cryptographic erase (SP.CR). Deletion as a right of a person is SP.PR. Preserving transferred records over the long term is digital preservation. making data on storage media unrecoverable is media sanitization.',
       explanation:
         'ISO 15489-1 defines disposition as the range of processes associated with implementing records retention, destruction, or transfer decisions which are documented in disposition authorities or other instruments. There are three outcomes. Retention keeps records for a further period. Destruction is the process of eliminating or deleting a record beyond any possible reconstruction. Transfer moves records elsewhere, for example to an archive, where they may be preserved over the long term. Disposition is planned: the decision is made in advance in the schedule, and the process carries it out when the period ends.',
       use: 'Run disposition on a regular cycle. List the records whose period has ended, check for holds, get the owner’s approval, carry out the action, and keep a record of what was destroyed or transferred, when, and on whose authority.',
@@ -714,35 +713,7 @@ export const content: DomainContent = {
       lifecycle: ['retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-15489-1-2016', 'Defines disposition and destruction', '3.8', 'defines'],
-      ],
-    },
-    {
-      id: 'business-classification-scheme',
-      title: 'business classification scheme',
-      type: 'design',
-      aliases: [],
-      definition: 'A tool for linking records to the context of their creation by arranging business functions, activities, and records into categories.',
-      scopeNote:
-        'Covers the classification of records by the business activity that created them. Classification by sensitivity is SP.CL; classification schemes for describing subjects are MS.VO.',
-      explanation:
-        'ISO 15489-1 defines a business classification scheme as a tool for linking records to the context of their creation, and classification as the systematic identification or arrangement of business activities or records into categories according to logically structured conventions, methods, and procedural rules. A scheme is usually built from an analysis of what the organisation does: functions, the groups of activities that fulfil its major responsibilities; activities, the major tasks within a function; and transactions, the smallest units of work. Because records are classified by the activity that created them, the class can carry the retention and access rules for every record in it.',
-      use: 'Build the scheme from an analysis of functions and activities, not from the current departments, which change more often. Attach retention and access rules to each class, and classify records when they are captured, ideally automatically from the system or process that creates them.',
-      example:
-        'A hospital’s scheme has a function “Patient care”, an activity “Admissions”, and a class “Admission records”. Every admission form, whichever system creates it, falls in that class and inherits its 8-year retention rule.',
-      watchOut:
-        'Fact: ISO 15489-1 defines function, activity, and transaction as distinct levels of business activity. Inference: a scheme based on the organisation chart breaks at every reorganisation. Inference: the word classification has several senses in data work; a security classification label is a different scheme with a different purpose.',
-      authority: 'standard',
-      roles: [
-        { role: 'information-records-manager', level: 'core' },
-        { role: 'data-steward', level: 'adjacent' },
-        { role: 'information-analyst', level: 'adjacent' },
-        { role: 'data-architect', level: 'adjacent' },
-      ],
-      lifecycle: ['plan', 'acquire'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['iso-15489-1-2016', 'Defines business classification scheme, classification, function, activity, and transaction', '3.4', 'defines'],
+        ['iso-15489-1-2016', 'Defines disposition and destruction', '3.7; 3.8', 'defines'],
       ],
     },
     {
@@ -752,7 +723,7 @@ export const content: DomainContent = {
       aliases: [{ term: 'long-term preservation', type: 'synonym' }],
       definition: 'The act of maintaining digital information, with evidence supporting its authenticity, so that a designated community can understand it without special resources over a period long enough for technologies and users to change.',
       scopeNote:
-        'Covers keeping information usable and authentic over the long term. Copies kept to restore operations are backups (AS.OP). Deciding what to keep and when to destroy it is the retention schedule and disposition.',
+        'Covers keeping information usable and authentic over the long term. Copies kept to restore operations are backups (AS.OP). Deciding what to keep and when to destroy it is the retention schedule and disposition. Moving data out of active systems into long-term storage is archiving; preservation is what keeps the archived information usable and authentic.',
       explanation:
         'The OAIS reference model defines long term preservation as the act of maintaining information, independently understandable by a designated community, and with evidence supporting its authenticity, over the long term. The long term is a period long enough for concern about changing technologies, new media and formats, and a changing designated community, extending into the indefinite future. A designated community is the group of potential consumers who should be able to understand the information; independently understandable means they can understand it without special resources not widely available, including named individuals. An archive, in OAIS, is an organisation that intends to preserve information for access and use by such a community. Preservation uses digital migration, transfers that intend to preserve the information, and fixity information, which documents that content has not been altered in an undocumented way.',
       use: 'Use it for information that must outlive the systems that created it: archives, research data, and records with long or permanent retention. Define who must be able to use the information, store it with the documentation they will need, check fixity regularly, and plan format migrations before formats become obsolete.',
@@ -790,7 +761,7 @@ export const content: DomainContent = {
       example:
         'A regional health authority adopts a three-year data strategy. For each of four objectives, such as shorter waiting lists through better use of referral data, it sets actions, an owner, and an indicator: a shared patient identifier in year one, a steward in every directorate, and data literacy training for 2,000 staff. A yearly maturity assessment reports progress to the board.',
       watchOut:
-        'Fact: the UN primer is written for governments, and its definition draws on public-sector sources; the UK post is a short practitioner piece. No standard or peer-reviewed definition was read for this entry, so it is emerging. Fact: the UK post notes that alignment with the wider business strategy is often overlooked by those who write data strategies. Fact: the UN primer says a data strategy is successful only if partners and stakeholders buy in. A data strategy is often confused with a data management plan: the strategy sets the direction for an organisation’s data as a whole, the plan covers one project’s data. Inference: a strategy without an implementation plan, owners, and indicators is a statement of intent, not a course of action. Opinion: keep the strategy short and put the detail in the implementation plan, so it can change without reopening the strategy.',
+        'Fact: the UN primer is written for governments, and its definition draws on public-sector sources; the UK post is a short practitioner piece. No standard or peer-reviewed definition was read for this entry, so it is emerging. Fact: the UK post notes that alignment with the wider business strategy is often overlooked by those who write data strategies. Fact: the UN primer says a data strategy is successful only if partners and stakeholders buy in. Inference: a strategy without an implementation plan, owners, and indicators is a statement of intent, not a course of action. Opinion: keep the strategy short and put the detail in the implementation plan, so it can change without reopening the strategy.',
       authority: 'emerging',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
@@ -801,37 +772,8 @@ export const content: DomainContent = {
       lifecycle: ['plan'],
       reviewed: '2026-11-25',
       sources: [
-        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', '§II.A para 6', 'defines'],
-        ['uk-gda-data-strategies-2020', 'A data strategy should describe how an organisation wants to manage its data; components; alignment with the business strategy often overlooked', 'What is a data strategy?', 'defines'],
-      ],
-    },
-    {
-      id: 'data-management-plan',
-      title: 'data management plan',
-      type: 'design',
-      aliases: [{ term: 'DMP', type: 'abbreviation' }],
-      definition: 'A document that describes how the data of a research project will be handled during the project and what will happen to them after it ends.',
-      scopeNote:
-        'Covers the plan for one project’s data, usually written for a research funder. The direction for all of an organisation’s data is a data strategy.',
-      explanation:
-        'Michener defines a data management plan as a document that describes how a project will treat its data during the project and what happens to the data after it ends, and notes that most research funders now require one with a proposal. A plan typically covers all or part of the data life cycle. His ten rules give its usual content: the sponsor’s requirements, the data to be collected, how they will be organised and documented, how quality will be assured, the storage and preservation strategy, the project’s data policies, how the data will be disseminated, roles and responsibilities, and a realistic budget. Miksa and colleagues describe plans as documents that accompany research proposals and project outputs, describing the data used and produced, where they will be archived, which licences apply, and how credit is given. They propose machine-actionable plans, parts of which can be generated and shared automatically by exchanging information between research tools and systems.',
-      use: 'Write the plan while preparing a research proposal, following the funder’s template, and update it as the project changes. Name who is responsible for each part, cost the storage, curation, and deposit, and choose the repository and licence before data collection starts.',
-      example:
-        'A team applying for a three-year soil study writes a two-page plan: sensor readings in CSV with a data dictionary, nightly backup to the university store, a named data manager, quality checks on each upload, deposit in a public repository under an open licence within a year of the project’s end, and a budget line for curation.',
-      watchOut:
-        'Fact: Miksa and colleagues report that plans are often seen as an administrative exercise rather than part of research practice, and that free-text answers can be overly generic. Fact: Michener advises treating the plan as a living document and revisiting it often, for example quarterly. Fact: Michener’s first rule is to determine the research sponsor’s requirements, since the plan must meet them. A data management plan is often confused with a data strategy: the plan covers one project’s data, the strategy sets the direction for an organisation’s data as a whole. Inference: a plan written only to pass funding review rarely matches what the project does.',
-      authority: 'established',
-      roles: [
-        { role: 'information-records-manager', level: 'core' },
-        { role: 'data-steward', level: 'core' },
-        { role: 'data-scientist', level: 'adjacent' },
-        { role: 'data-governance-lead', level: 'adjacent' },
-      ],
-      lifecycle: ['plan'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['michener-2015', 'Defines a data management plan as a document describing how data are treated during a project and after it ends; funder requirements; ten rules on content; living document', 'Introduction; Rules 1 to 10', 'defines'],
-        ['miksa-2019', 'Plans as documents accompanying research proposals and outputs that describe the data used and produced, archiving, licences, and credit; seen as an administrative exercise; machine-actionable plans', 'Abstract; Introduction', 'defines'],
+        ['un-data-strategy-primer-2025', 'Defines a data strategy as a formalised course of action for organising, governing, analysing, and leveraging data assets; purposes; components; implementation plan; monitoring and maturity assessments; buy-in', '§II.A paras 6 to 7', 'defines'],
+        ['uk-gda-data-strategies-2020', 'A data strategy should describe how an organisation wants to manage its data; components; alignment with the business strategy often overlooked', 'Lead paragraph; What is a data strategy?; What does a data strategy need to include?', 'defines'],
       ],
     },
     {
@@ -894,7 +836,7 @@ export const content: DomainContent = {
       lifecycle: ['use'],
       reviewed: '2026-11-25',
       sources: [
-        ['wolff-2016', 'Proposed definition of data literacy: asking and answering real-world questions from data through an inquiry process, with ethical use; core skills; scenario-bound definitions; distinct from statistical literacy', 'p. 23 (A definition of data literacy)', 'defines'],
+        ['wolff-2016', 'Proposed definition of data literacy: asking and answering real-world questions from data through an inquiry process, with ethical use; core skills; scenario-bound definitions; distinct from statistical literacy', 'Abstract; Definitions of Data Literacy and Statistical Literacy; Disambiguating Statistical Literacy; p. 23', 'defines'],
         ['calzada-prado-marzal-2013', 'Defines data literacy as the component of information literacy enabling individuals to access, interpret, critically assess, manage, handle, and ethically use data; statistical literacy a component; some equate the two', 'pp. 125 to 126 (Data Literacy)', 'defines'],
       ],
     },
@@ -953,7 +895,540 @@ export const content: DomainContent = {
       reviewed: '2026-11-25',
       sources: [
         ['faroukhi-2020', 'Data monetisation as using an organisation’s data to generate profit, directly by selling or indirectly; explicit and implicit monetisation; little academic research; strategy for data to be monetised', 'Abstract; Introduction (p. 3); Towards Big Data monetization (pp. 15 to 18); Conclusion', 'defines'],
-        ['ofulue-benyoucef-2022', 'Defines data monetisation as the commercialisation of data and information assets; goes beyond selling; internal and external monetisation; models; security and privacy as obstacles', 'Introduction', 'defines'],
+        ['ofulue-benyoucef-2022', 'Defines data monetisation as the commercialisation of data and information assets; goes beyond selling; internal and external monetisation; models; security and privacy as obstacles', 'Introduction; Conceptual background; Data monetization strategy; Data monetization challenges: Security and privacy', 'defines'],
+      ],
+    },
+    // GV.SM Strategy
+    {
+      id: 'data-management',
+      title: 'data management',
+      type: 'practice',
+      aliases: [],
+      definition:
+        'An organizational discipline that develops, carries out, and supervises the plans, policies, programs, and practices that deliver, control, protect, and enhance the value of data and information assets throughout their lifecycles.',
+      scopeNote:
+        'Covers the discipline as a whole. Deciding who holds authority over data, and monitoring how it is used, is data governance (GV.DR). The function of a database management system that stores and retrieves data is a different, narrower sense.',
+      explanation:
+        'DAMA International, using the wording of the DAMA-DMBOK, defines data management as the development, execution, and supervision of plans, policies, programs, and practices that deliver, control, protect, and enhance the value of data and information assets throughout their lifecycles. DAMA adds that it encompasses a range of disciplines and processes that together let organizations derive insight, make informed decisions, and stay compliant with regulation. In the governance model of ISO/IEC 38505-1, governance decides and monitors; management carries the decisions out.',
+      use: 'Use the term to scope a program or an organization unit: name which of its disciplines are in place, who runs each, and how they connect. Keep it apart from governance, so that the people who decide about data and the people who carry out the decisions know their parts.',
+      example:
+        'A retailer sets up a data management office. It runs the data catalog, the quality monitoring, the master data process, and the retention schedule, and reports each quarter to the data governance council, which sets the priorities.',
+      watchOut:
+        'Fact: ISO/IEC 38505-1, as summarized in data governance, treats governance as distinct from management. Inference: the term is also used narrowly, in database texts, for the storage and retrieval functions of a database system. Inference: when people disagree about what a data management program covers, they often hold different senses.',
+      authority: 'emerging',
+      roles: [],
+      foundation: true,
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      status: 'draft',
+      history: 'held: source unread: ieee-sevocab. DMBOK2 defines it (p. 17); a second independent defining source (IEEE SEVOCAB timed out on 2026-12-10) is still to be read.',
+      sources: [
+        ['dama-dmbok2-2017', 'Data management as the development, execution, and supervision of plans, policies, programs, and practices that deliver, control, protect, and enhance the value of data and information assets throughout their lifecycles', 'ch. 1 §1, p. 17', 'defines'],
+        ['dama-what-is-data-management', 'The same definition, restated on DAMA\'s website', 'What is Data Management?, page body', 'after:dama-dmbok2-2017'],
+      ],
+    },
+    // GV.DR Decision rights
+    {
+      id: 'policy-as-code',
+      title: 'policy as code',
+      type: 'practice',
+      aliases: [{ term: 'PaC', type: 'abbreviation' }],
+      definition:
+        'A set of runtime policies that systems must enforce, expressed as declarative, machine-readable code that is kept under version control and evaluated automatically when the systems run.',
+      scopeNote:
+        'Covers technical policies that a machine can evaluate, such as access, deployment, and data handling rules. Defining the infrastructure itself in code is infrastructure as code (IP.DO). The statement of intent by top management is policy (organizational).',
+      explanation:
+        'NIST SP 800-204C lists policy as code among the code types of a cloud-native application: runtime policies, such as zero trust policies, expressed as declarative code, each with its own CI/CD pipeline. The CNCF Cloud Native Glossary defines it as the practice of storing the definition of policies as one or more files in machine-readable and processable form, and notes that the code can then be managed with a version control system. A policy engine evaluates each request or change against the rules and allows, denies, or reports it. Because the rules are code, they can be reviewed, tested, and rolled back like any other change.',
+      use: 'Use it where a written rule must be enforced the same way in many places: who may read a table, which data may leave a region, or which deployments need approval. Write each rule once, test it against examples, and run it in the pipeline and at run time.',
+      example:
+        'A data platform team writes a rule that tables tagged as personal data may be queried only from the analytics project in the home region. The rule is reviewed in a pull request, tested against sample requests, and then enforced by the policy engine on every query.',
+      watchOut:
+        'Fact: NIST names the policies themselves; CNCF names the practice of storing them as code (S2). Inference: only rules precise enough for a machine can be coded; judgments such as whether a use is fair stay with people. Opinion: a coded rule that nobody outside engineering can read loses the link to the policy it serves, so keep that link visible.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-architect', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['plan', 'use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-800-204c-2022', 'Policy as code as runtime policies expressed as declarative code, with its own CI/CD pipeline', 'Executive Summary, item 4', 'defines'],
+        ['cncf-glossary-policy-as-code', 'Policy as code as the practice of storing policies as machine-readable files; version control', 'Policy as Code (PaC)', 'defines'],
+      ],
+    },
+    {
+      id: 'data-standard',
+      title: 'data standard',
+      type: 'practice',
+      aliases: [],
+      definition:
+        'A documented agreement on how data are represented, formatted, defined, structured, exchanged, and used, so that the parties who adopt it can share and process data consistently.',
+      scopeNote:
+        'Covers agreed rules for data, inside an organization or across a community. Converting existing values into one format is data standardization (DQ.CR). A published standard cited as a source is not an entry.',
+      explanation:
+        'The US Environmental Protection Agency defines data standards as documented agreements on representation, format, definition, structuring, tagging, transmission, manipulation, use, and management of data, and presents them as a means of efficient sharing between agencies and partners. The NIH NCATS rare disease registry glossary defines a data standard as an agreed set of rules that allow information to be shared and processed in a uniform and consistent manner, including representations, formats, and definitions. Data standards range from a company’s naming conventions and code lists to industry exchange formats.',
+      use: 'Write a data standard when several teams or partners create or exchange the same kind of data: state the definitions, formats, and permitted values, name who maintains it, and check new data against it. Adopt an existing external standard before writing your own.',
+      example:
+        'A group of hospitals agrees that dates of birth are exchanged as ISO 8601 dates, that sex is coded from one shared code list, and that each patient carries the national health number. Each hospital maps its own systems to the standard, so the registry can merge their files without manual fixes.',
+      watchOut:
+        'Fact: the EPA wording covers the use and management of data as well as format; the NCATS wording focuses on rules for sharing and processing. Inference: a data standard that is written but never checked drifts away from the data; pair it with validation. Opinion: too many local standards for the same data defeat the purpose.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-architect', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['epa-data-standards-2021', 'Data standards as documented agreements on representation, format, definition, structuring, tagging, transmission, use, and management of data', 'What are data standards?', 'defines'],
+        ['ncats-rdr-glossary-data-standard', 'Data standard as an agreed set of rules for sharing and processing information uniformly, including representations, formats, and definitions', 'glossary entry, data standard', 'defines'],
+      ],
+    },
+    // GV.OA Ownership
+    {
+      id: 'data-product',
+      title: 'data product',
+      type: 'design',
+      aliases: [],
+      definition:
+        'A managed data artifact, owned by a team and packaged with the code, metadata, and infrastructure that serve it, that meets recurring information needs of its consumers in a consumable form.',
+      scopeNote:
+        'Covers the packaged, owned unit of data. A product that uses data, such as an application, is not a data product in this sense. The organization-wide approach built on data products is data mesh.',
+      explanation:
+        'Dehghani defines a data product as the node on the mesh that encapsulates three structural components required for its function, providing access to a domain’s analytical data as a product: code for its pipelines, APIs, and policies; the data and its metadata; and the infrastructure that builds, deploys, and runs it. Blohm and colleagues, following Hasan and Legner, define it as a managed artifact that satisfies recurring information needs and creates value by transforming and packaging relevant data elements into consumable form. A data product has a named owner, documented terms of use, and quality and service commitments, so consumers can rely on it without asking its producers.',
+      use: 'Treat a widely used data set as a data product when many teams depend on it: give it an owner, a documented interface, quality checks, and a support route. Measure it by how well it serves its consumers, not by how much data it holds.',
+      example:
+        'The payments team publishes a daily settled transactions product. It has an owner, a schema and data contract, freshness and completeness checks, a catalog entry, and an access request process. Finance and fraud teams build on it instead of copying raw payment tables.',
+      watchOut:
+        'Fact: Dehghani defines it within data mesh as a node of the mesh; Blohm and colleagues define it independently of mesh, as a managed artifact (S2). Inference: renaming tables as products without owners, interfaces, or commitments changes nothing. Opinion: the term is used loosely in marketing; ask what is managed and who answers for it.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-product-manager', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dehghani-2020', 'Data product as the node on the mesh encapsulating code, data and metadata, and infrastructure', 'Logical architecture: data product the architectural quantum', 'defines'],
+        ['blohm-2024', 'Data product as a managed artifact satisfying recurring information needs by packaging data into consumable form (after Hasan and Legner 2023)', '§2, Table 1 Definitions', 'after:hasan-legner-2023'],
+      ],
+    },
+    // GV.ET Ethics
+    {
+      id: 'explainability',
+      title: 'explainability',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'A characteristic of a trustworthy AI system that it can give a representation of the mechanisms behind its operation, at a level of detail its audience can understand.',
+      explanation:
+        'The NIST AI Risk Management Framework defines explainability as a representation of the mechanisms underlying AI systems’ operation, and interpretability as the meaning of their output in the context of their designed purpose. It separates three characteristics: transparency answers what happened, explainability answers how a decision was made, and interpretability answers why. Barredo Arrieta and colleagues define explainability, for a given audience, as the details and reasons a model gives to make its functioning clear or easy to understand. Both stress that an explanation must suit the person receiving it.',
+      use: 'Decide who needs explanations of an AI system and why: an engineer debugging it, a reviewer auditing it, or a person affected by a decision. Choose models and explanation methods that serve that audience, and test that the explanations are understood and faithful to the model.',
+      example:
+        'A lender’s credit model gives each declined applicant the three factors that weighed most against them, such as a high ratio of debt to income. Its validation team uses a fuller explanation of the model’s structure to check it before release.',
+      watchOut:
+        'Fact: NIST frames explainability as a representation of the system’s mechanisms; Barredo Arrieta and colleagues frame it as what the model gives a particular audience (S2). Fact: NIST notes that explainable systems are easier to debug, monitor, document, and audit. Inference: a plausible explanation produced after the fact may not reflect how the model actually decided.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-ai-100-1-2023', 'Explainability as a representation of the mechanisms underlying AI systems’ operation; distinct from transparency and interpretability', '§3.5 Explainable and Interpretable', 'defines'],
+        ['arrieta-2019', 'Explainability as the details and reasons a model gives, for an audience, to make its functioning clear', '§2.2 What?', 'defines'],
+      ],
+    },
+    {
+      id: 'human-oversight',
+      title: 'human oversight',
+      type: 'practice',
+      aliases: [],
+      definition:
+        'An arrangement in which at least one person supervises an automated system and has the capacity and authority to monitor, interpret, and intervene in its operation or effects.',
+      explanation:
+        'Sterz and colleagues define human oversight as the supervision of a system by at least one natural person, typically with the authority to influence its operations or effects, for example by intervening during execution, reversing faulty decisions, or adjusting parameters. Xie and Cullen define it as the capacity to monitor, interpret, and intervene when required in the operation of complex systems, and note the usual configurations: human in the loop, on the loop, and in command. Laws such as the EU AI Act require it for high-risk AI systems. Its value depends on whether the overseer can notice failures and has the time and authority to act.',
+      use: 'For an automated decision system, name who oversees it, what they can see, and what they may change or stop. Give them the information, training, time, and authority to act, and test whether they catch failures in practice.',
+      example:
+        'A benefits agency uses a model to flag claims for fraud review. A caseworker reviews every flagged claim before any payment is stopped, sees why the claim was flagged, and can overrule the flag. A monthly sample checks how often caseworkers overrule it.',
+      watchOut:
+        'Fact: Sterz and colleagues frame it as supervision, an activity; Xie and Cullen frame it as a capacity (S2). Fact: Sterz and colleagues discuss automation bias, the tendency to over-rely on automated outputs, as an obstacle to effective oversight. Opinion: oversight that only signs off on outputs gives an appearance of control without its substance.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'data-scientist', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['sterz-2024', 'Human oversight as supervision of a system by at least one natural person with authority to influence its operations or effects', '§3 What is effective human oversight?', 'defines'],
+        ['xie-cullen-2025', 'Human oversight as the capacity to monitor, interpret, and intervene in the operation of complex systems; loop configurations', '§2 Redefining Human Oversight', 'defines'],
+      ],
+    },
+    {
+      id: 'disparate-impact',
+      title: 'disparate impact',
+      type: 'concept',
+      aliases: [
+        { term: 'adverse impact', type: 'synonym' },
+        { term: 'disparate-impact discrimination', type: 'synonym' },
+      ],
+      definition:
+        'A form of discrimination, in US law, in which a policy or practice that appears neutral causes a disproportionate and unjustified harm to a protected group, whatever the intent behind it.',
+      explanation:
+        'The Congressional Research Service describes two theories of discrimination: disparate treatment, which involves intentional harm based on a proscribed motive, and disparate impact, which occurs when a seemingly neutral policy or action causes a disproportionate and unjustified negative harm to a group, regardless of intent. The Legal Information Institute’s Wex defines disparate impact, also called adverse impact, as commonly referring to unintentional discriminatory practice, and a disparate impact rule as one that seems neutral but has a negative impact on a protected class. For data and AI, it matters because a model can produce it without using any protected attribute, through features correlated with them.',
+      use: 'When a model or rule decides about people in areas such as hiring, lending, or housing, compare its outcomes across protected groups. If one group fares markedly worse, find the cause, ask whether it is justified by a legitimate need, and look for a less harmful alternative.',
+      example:
+        'A hiring screen ranks applicants by distance from the office. The rule names no protected group, but in a segregated city it rejects applicants of one ethnic group far more often. The employer cannot show the rule is needed for the job and drops it.',
+      watchOut:
+        'Fact: Wex describes it as unintentional; the CRS says it applies regardless of intent (S2). Fact: it is a US legal doctrine; EU law addresses a similar idea as indirect discrimination, with its own tests. Inference: a statistical gap alone does not establish the legal claim, which also weighs justification and alternatives.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['crs-if13057-2026', 'Disparate-impact discrimination as a seemingly neutral policy causing disproportionate, unjustified harm regardless of intent; contrast with disparate treatment', 'opening paragraphs', 'defines'],
+        ['lii-wex-disparate-impact', 'Disparate impact, also adverse impact, as unintentional discriminatory practice; a neutral-seeming rule harming a protected class', 'Wex entry, disparate impact', 'defines'],
+      ],
+    },
+    // GV.RC Risk and compliance
+    {
+      id: 'risk-assessment',
+      title: 'risk assessment',
+      type: 'technique',
+      aliases: [],
+      definition:
+        'A process that identifies risks, analyzes their likelihood and impact, and evaluates them against criteria, so that they can be prioritized for treatment.',
+      scopeNote:
+        'Covers the general process. Assessing the impacts of an AI system on people and society is AI system impact assessment; assessing how a system handles personal data is privacy impact assessment (SP.PR).',
+      explanation:
+        'NIST SP 800-30 Rev. 1, following NIST SP 800-39, defines risk assessment as the process of identifying, estimating, and prioritizing risks to organizational operations, assets, individuals, other organizations, and the Nation, and says it needs careful analysis of threat and vulnerability information. NIST SP 800-160 Vol. 1 Rev. 1, taking ISO Guide 73, defines it as the overall process of risk identification, risk analysis, and risk evaluation. Its output, a ranked list of risks with their likelihood and impact, is the input to choosing controls.',
+      use: 'Assess risk before choosing controls for a data platform, a new use of data, or a supplier. State the scope and criteria, list threats and vulnerabilities, rate likelihood and impact, and record the ranking and the reasoning so it can be repeated.',
+      example:
+        'Before moving its customer data to a cloud warehouse, a company lists risks such as misconfigured access, provider outage, and loss of keys. It rates each for likelihood and impact, ranks misconfigured access highest, and requires automated configuration checks before the move.',
+      watchOut:
+        'Fact: NIST frames it as identifying, estimating, and prioritizing; ISO Guide 73 as identification, analysis, and evaluation (S2). Inference: ratings of likelihood are often guesses; recording the evidence behind each rating makes the result open to challenge. Opinion: a risk register that is never revisited is a record of past worries, not an assessment.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-800-30r1-2012', 'Risk assessment as identifying, estimating, and prioritizing risks [NIST SP 800-39]; needs threat and vulnerability analysis', 'App. B Glossary, Risk Assessment; §1', 'after:nist-sp-800-39-2011'],
+        ['nist-sp-800-160v1r1-2022', 'Risk assessment as the overall process of risk identification, analysis, and evaluation [ISO Guide 73]', 'Glossary, risk assessment', 'after:iso-guide-73-2009'],
+      ],
+    },
+    {
+      id: 'supply-chain-risk',
+      title: 'supply chain risk',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'A risk of harm or compromise to an organization that arises from its suppliers, their own supply chains, and the products and services they provide.',
+      explanation:
+        'NIST SP 800-53 Rev. 5 defines supply chain risk as the potential for harm or compromise that arises as a result of security risks from suppliers, their supply chains, and their products or services, including exposures, threats, and vulnerabilities associated with them. US law (10 U.S.C. 3252) defines it, for covered defense systems, as the risk that an adversary may sabotage, maliciously introduce unwanted function, or otherwise subvert the design, integrity, manufacturing, production, distribution, installation, operation, or maintenance of a system. In data work, suppliers include cloud platforms, software libraries, data providers, and pre-trained models.',
+      use: 'List the suppliers each data system depends on, including open-source packages and external data sets. Assess what each could compromise, require security terms in contracts, and monitor suppliers for incidents and changes of ownership.',
+      example:
+        'A data team’s pipeline imports a popular open-source library. A compromised release adds code that copies credentials. Because the team pins versions and scans dependencies, the new release is blocked before it reaches production.',
+      watchOut:
+        'Fact: the NIST definition covers any security risk from suppliers; the US statute is narrower: adversarial action against covered defense systems (S2). Inference: the supply chain extends beyond direct suppliers to their suppliers, which are often unknown. Inference: data sets and models bought or downloaded are supplies too, and can carry poisoned or mislabeled data.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'data-engineer', level: 'adjacent' },
+      ],
+      lifecycle: ['acquire'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-800-53r5-2020', 'Supply chain risk as the potential for harm or compromise from suppliers, their supply chains, and their products or services', 'App. A Glossary, supply chain risk', 'defines'],
+        ['usc-10-3252', 'Supply chain risk as the risk that an adversary may sabotage or subvert a covered system', '§3252(d)(4)', 'defines'],
+      ],
+    },
+    {
+      id: 'compliance-audit',
+      title: 'compliance audit',
+      type: 'practice',
+      aliases: [{ term: 'compliance auditing', type: 'synonym' }],
+      definition:
+        'An independent assessment of whether an organization’s activities, information, or systems comply with the laws, regulations, policies, or other authorities that apply to them, taken as criteria.',
+      explanation:
+        'ISSAI 400 (INTOSAI) defines compliance auditing as the independent assessment of whether a given subject matter is in compliance with applicable authorities identified as criteria, carried out by assessing whether activities, financial transactions, and information comply in all material respects. NIST SP 800-57 Part 2 Rev. 1 defines a compliance audit as a comprehensive review of an organization’s adherence to governing documents, with the example of checking whether a certification practice statement satisfies a certificate policy. The auditor gathers evidence, compares it with the criteria, and reports findings that the organization must address.',
+      use: 'Prepare for a compliance audit by mapping each obligation to the controls that meet it and the evidence that shows it, such as access reviews, retention logs, and training records. Use internal audits to find gaps before an external auditor does.',
+      example:
+        'An auditor checks a bank’s compliance with its data retention policy. She samples closed accounts, checks that their records were deleted on schedule, and finds that one archive was missed. The bank adds the archive to its disposal process.',
+      watchOut:
+        'Fact: ISSAI 400 stresses independence and criteria; the NIST definition speaks of adherence to governing documents (S2). Fact: ISSAI 400 is written for public-sector audit institutions. Inference: passing a compliance audit shows conformance with the criteria tested, not that data are safe or well managed.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'information-records-manager', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-800-57p2r1-2019', 'Compliance audit as a comprehensive review of an organization’s adherence to governing documents', '§1.5.1 Glossary, Compliance audit', 'defines'],
+        ['intosai-issai-400-2019', 'Compliance auditing as the independent assessment of a subject matter against applicable authorities as criteria', 'para. 12, Objective of compliance auditing', 'defines'],
+      ],
+    },
+    // GV.RR Records
+    {
+      id: 'appraisal-records',
+      title: 'appraisal (records)',
+      type: 'technique',
+      aliases: [{ term: 'archival appraisal', type: 'synonym' }],
+      definition:
+        'A process that assesses the value of records to decide whether they should be kept, for how long, and under what conditions, including whether they merit permanent preservation in an archive.',
+      explanation:
+        'The SAA Dictionary of Archives Terminology defines appraisal as the process of identifying materials offered to an archives that have sufficient value to be accessioned, and explains that in an archival context it determines whether records have permanent value. It may be done at the level of collection, creator, series, file, or item, and weighs factors such as provenance, content, authenticity, reliability, and condition. The InterPARES 2 glossary defines it as the process of assessing the value of records for the purpose of determining the length and conditions of their preservation. Appraisal decisions are recorded in retention schedules.',
+      use: 'Appraise a records series before setting its retention: ask what business, legal, and historical value it has, for whom, and for how long. Record the reasons, so the decision can be reviewed when the records or the law change.',
+      example:
+        'A university archivist appraises the records of its admissions office. Individual application files are kept for six years and then destroyed; annual admissions statistics and policy papers are marked for permanent transfer to the archive.',
+      watchOut:
+        'Fact: the SAA sense centers on accessioning into an archive; the InterPARES sense covers setting retention for all records (S2). Fact: appraisal in finance or human resources means something else. Inference: records not appraised tend to be kept by default, which raises storage, legal, and privacy exposure.',
+      authority: 'emerging',
+      roles: [
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['retire'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['saa-dictionary', 'Appraisal as identifying materials with sufficient value to be accessioned; determining permanent value; levels and factors', 'entry: appraisal, sense 1', 'defines'],
+        ['interpares2-terminology', 'Appraisal as assessing the value of records to determine the length and conditions of their preservation', 'Terminology Database, appraisal n.', 'defines'],
+      ],
+    },
+    {
+      id: 'electronic-discovery',
+      title: 'electronic discovery',
+      type: 'practice',
+      aliases: [
+        { term: 'e-discovery', type: 'synonym' },
+        { term: 'eDiscovery', type: 'variant' },
+      ],
+      definition:
+        'A legal process that identifies, preserves, collects, reviews, and produces electronically stored information relevant to pending or anticipated litigation, investigations, or government inquiries.',
+      explanation:
+        'The Sedona Conference defines eDiscovery as the process of identifying, preserving, collecting, preparing, analyzing, reviewing, and producing electronically stored information (ESI) relevant to pending or anticipated litigation or investigation, or requested in government inquiries, after applying any privileges or protections. DAMA-DMBOK2 defines it as the process of finding electronic records that might serve as evidence in a legal action, and notes that an organization’s ability to respond depends on how well it has managed email, chats, documents, application data, and metadata. Once litigation is reasonably anticipated, relevant data must be preserved, which suspends their normal disposal.',
+      use: 'Prepare before a request arrives: know where each kind of data lives, who owns it, and how to place it on hold. When litigation is anticipated, suspend disposal for the relevant data, collect them with their metadata, and keep a record of every step.',
+      example:
+        'A company receives notice of a contract dispute. Its legal team places a hold on the email, chat, and project files of six employees, collects them with their metadata, and filters them by date and keyword before lawyers review what to produce.',
+      watchOut:
+        'Fact: Sedona lists the whole process up to production; DMBOK2 defines it as finding records that might serve as evidence (S2). Inference: data kept beyond their retention period remain discoverable, so good disposal reduces discovery cost and risk. Fact: DMBOK2 notes that the volume of electronically stored information has grown very fast.',
+      authority: 'standard',
+      roles: [
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['retire'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'E-discovery as the process of finding electronic records that might serve as evidence in a legal action', 'ch. 9, §1.1 Business Drivers, p. 305', 'defines'],
+        ['sedona-ig-2019', 'eDiscovery as identifying, preserving, collecting, preparing, analyzing, reviewing, and producing ESI for litigation or inquiries', '§I, footnote 4', 'defines'],
+      ],
+    },
+    {
+      id: 'media-sanitization',
+      title: 'media sanitization',
+      type: 'technique',
+      aliases: [
+        { term: 'media sanitisation', type: 'synonym' },
+        { term: 'storage media sanitization', type: 'synonym' },
+      ],
+      definition:
+        'A process that treats storage media so that recovering the data they held becomes infeasible for a given level of effort, by clearing, purging, or destroying them.',
+      scopeNote:
+        'Covers sanitizing storage media before reuse, release, or disposal. Making data unrecoverable by destroying the keys that encrypt them is cryptographic erase (SP.CR), one way to sanitize. Deciding when records are destroyed is disposition.',
+      explanation:
+        'NIST SP 800-88 Rev. 2 says sanitization refers to a process that renders access to target data on the media infeasible for a given level of effort, and its glossary defines media sanitization as the actions taken to render data written on media unrecoverable by both logical and state-of-the-art laboratory techniques. It distinguishes three methods: clear, which overwrites user-addressable storage against simple recovery; purge, which defeats laboratory recovery; and destroy, which also makes the media unusable. The UK NCSC defines sanitisation as treating data held on storage media to reduce the likelihood of retrieval and reconstruction, and notes that pressing delete is not enough.',
+      use: 'Sanitize every storage device before it is reused, returned, sold, or disposed of, choosing the method by the sensitivity of the data and where the device is going. Verify the result and keep a certificate of sanitization.',
+      example:
+        'A company retires a rack of database servers. Drives that held only public data are cleared and resold; drives that held customer data are purged with the drive’s own sanitize command, verified, and then shredded, and a certificate is filed for each.',
+      watchOut:
+        'Fact: NIST SP 800-88 Rev. 2 itself gives two wordings: infeasible for a given level of effort, and unrecoverable by laboratory techniques (S2). Fact: the NCSC notes that devices of all kinds, even printers, can hold data. Inference: data held by cloud providers cannot be sanitized by the customer directly, which is why encryption and cryptographic erase matter there.',
+      authority: 'standard',
+      roles: [
+        { role: 'database-administrator', level: 'core' },
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['retire'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['nist-sp-800-88r2-2025', 'Sanitization as rendering access to target data infeasible for a given level of effort; clear, purge, destroy', '§1 Introduction; Glossary, media sanitization, clear, purge, destroy', 'defines'],
+        ['ncsc-sanitisation-2016', 'Sanitisation as treating data on storage media to reduce the likelihood of retrieval and reconstruction', 'What is sanitisation?', 'defines'],
+      ],
+    },
+    // GV.SM Strategy
+    {
+      id: 'data-lifecycle',
+      title: 'data lifecycle',
+      type: 'concept',
+      aliases: [
+        { term: 'life cycle of data', type: 'synonym' },
+        { term: 'data life cycle', type: 'variant' },
+      ],
+      definition:
+        'A sequence of stages through which data pass in their use, from the first idea of collecting them to their discontinuation.',
+      scopeNote:
+        'Covers the stages of data in general, as a frame for planning how they are managed. The development life cycle of software, or of a machine learning model, is a different sequence, although the two meet when data are prepared for training.',
+      explanation:
+        'ISO/IEC 5259-1:2024 defines the data life cycle as the stages in the process of data usage from idea conception to its discontinuation, and builds a data life cycle model for analytics and machine learning on it. NIST SP 1500-1 (2015) defines it as the set of processes in an application that transform raw data into actionable knowledge, in four stages: collection, preparation, analysis, and action. Models differ in the names and number of stages, but each orders the same idea: data are planned, acquired, kept, prepared, used, and finally archived or destroyed. Thinking in stages lets an organization assign owners, controls, and costs to each stage rather than to data in general. This model’s own lifecycle facet uses six stages: plan, acquire, store, prepare, use, and retire.',
+      use: 'Use a lifecycle model to plan the management of a data set or a whole data estate. For each stage, name who is responsible, which controls apply (quality checks, access rules, retention), and what happens next. Pick one model and use its stage names the same way in policies, catalogs, and plans.',
+      example:
+        'A hospital maps its patient-monitoring data to a lifecycle. Bedside devices collect readings, a pipeline cleans and stores them, clinicians and researchers use them, and when the retention period ends the records are archived and later destroyed. Each stage has an owner, quality checks, and access rules.',
+      watchOut:
+        'Fact: the two defining sources differ in scope (S2). ISO/IEC 5259-1 runs to discontinuation; NIST SP 1500-1 (2015) ends when knowledge is turned into action, and leaves out retention and disposal. Inference: a model that stops at analysis hides the cost and the legal duties of keeping and destroying data. Opinion: the stages are a planning aid, not a strict sequence; data loop back, for example when archived data are restored for a new analysis.',
+      authority: 'standard',
+      roles: [],
+      foundation: true,
+      lifecycle: ['plan'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['iso-iec-5259-1-2024', 'Data life cycle as the stages in the process of data usage from idea conception to its discontinuation', '3.1 data life cycle', 'defines'],
+        ['nist-sp-1500-1-2015', 'Data life cycle as the set of processes that transform raw data into actionable knowledge; four stages from collection to action', '2.2 Data Science Definitions, p. 8; 3.4', 'defines'],
+      ],
+    },
+    // GV.RR Records
+    {
+      id: 'archiving',
+      title: 'archiving',
+      type: 'technique',
+      aliases: [{ term: 'data archiving', type: 'synonym' }],
+      definition:
+        'A process that moves data no longer needed for active use from immediately accessible storage to long-term storage with lower cost and slower retrieval, from which they can be restored when needed.',
+      scopeNote:
+        'Covers moving data into long-term storage. Copies kept so that operations can be restored after a loss are backups (AS.OP). Keeping archived information usable and authentic over decades is digital preservation.',
+      explanation:
+        'DAMA-DMBOK2 defines archiving as moving data off immediately accessible storage media onto media with lower retrieval performance, and lists it among the processes that every database shares. NIST SP 800-57 Part 1 gives the general sense: to place information into long-term storage. Archived data leave the production system, which keeps it smaller and faster, but stay retrievable: DMBOK notes that an archive can be restored to the originating system for short-term use. Archiving is usually triggered by age or inactivity, follows the retention schedule, and ends in disposition when the retention period runs out.',
+      use: 'Archive data that must be kept but are rarely read, such as closed accounts, old transactions, or finished projects. Define the trigger, the target storage, the file format, how long the archive is kept, and how it is restored, and test restoration on a schedule.',
+      example:
+        'An online shop moves orders older than three years from its transactional database to compressed files in low-cost object storage. Customer service can ask for an order back within a day, and the files are deleted when the seven-year retention period ends.',
+      watchOut:
+        'Fact: DMBOK warns that archives that cannot be read with current technology are useless; it advises re-evaluating an archive when the production system’s technology or structure changes, and testing restoration regularly. Fact: the sources stress different things (S2): DMBOK the move to slower media, NIST the long-term keeping. Inference: archiving is often mistaken for backup; a backup copies data that stay in place, while archiving moves data out of the active system. Opinion: archiving without a retention period only moves the cost of keeping everything to cheaper storage.',
+      authority: 'standard',
+      roles: [
+        { role: 'database-administrator', level: 'core' },
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-engineer', level: 'adjacent' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['retire'],
+      reviewed: '2026-12-10',
+      sources: [
+        ['dama-dmbok2-2017', 'Archiving as moving data off immediately accessible storage onto media with lower retrieval performance; restoration; unreadable archives', 'ch. 6, 1.3.10.1 Archiving, pp. 189-190', 'defines'],
+        ['nist-sp-800-57p1r5-2020', 'Archive (verb) as placing information into long-term storage', '2.1 Glossary, Archive (sense 1)', 'defines'],
+      ],
+    },
+    // GV.DR Decision rights
+    {
+      id: 'information-governance',
+      title: 'information governance',
+      type: 'practice',
+      aliases: [{ term: 'IG', type: 'abbreviation' }],
+      definition:
+        'An organization-wide, interdisciplinary approach that meets the compliance requirements on an organization’s information and manages its information risks while making the most of the information’s value.',
+      scopeNote:
+        'Covers all recorded information, structured or not, and reconciles the disciplines that each govern part of it, such as records management, privacy and security, e-discovery, and data governance. Governing data assets as such, through decision rights over their definition, quality, and use, is data governance.',
+      explanation:
+        'The Sedona Conference defines information governance as an organization’s coordinated, inter-disciplinary approach to satisfying information compliance requirements and managing information risks while optimizing information value. The point is coordination. Records managers, privacy officers, security teams, litigation counsel, and data governance teams each built their own rules and vocabulary, and the same email or file can fall under all of them at once. Information governance sets one set of decisions over that information: what is kept, for how long, who may see it, and when it is destroyed. Sedona treats data governance, which focuses on the reliability and efficiency of data, as a subset of information governance.',
+      use: 'Reach for it when several functions make conflicting rules about the same information, for example a retention schedule that requires deletion while a litigation team needs a hold, or a privacy rule that limits what an analytics team wants to keep. Set up a cross-functional body with executive sponsorship, agree one policy framework, and assign each information type an owner and a retention rule.',
+      example:
+        'An insurer finds that claims files sit in email, a document system, and a data warehouse, each with different retention and access rules. An information governance council of records, legal, privacy, security, and data leaders agrees one classification, one retention schedule, and one legal-hold process that apply in all three places.',
+      watchOut:
+        'Fact: Sedona notes that various definitions of the term have been advanced, and calls its own definition the one used in its commentary. Fact: Sedona places data governance inside information governance; other sources treat the two as overlapping peers. Inference: the term is often used as a new name for records management, which loses its point of reconciling several disciplines. Opinion: an information governance program without authority to settle conflicts between functions adds a committee and changes nothing.',
+      authority: 'emerging',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'information-records-manager', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-11',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (ISO 24143:2022 preview blocked; Kooper et al. 2011 full text not open)',
+      sources: [
+        ['sedona-ig-2019', 'Information governance as an organization’s coordinated, inter-disciplinary approach to compliance, information risk, and information value; data governance as a subset', 'I. Introduction, p. 104; fn. 10, p. 109', 'defines'],
+      ],
+    },
+    // GV.ET Ethics
+    {
+      id: 'data-ethics',
+      title: 'data ethics',
+      type: 'concept',
+      aliases: [{ term: 'data handling ethics', type: 'synonym' }],
+      definition:
+        'A branch of applied ethics concerned with whether the ways data are procured, stored, managed, analyzed, applied, and disposed of accord with ethical principles, including responsibility to the community.',
+      scopeNote:
+        'Covers the ethics of handling data in general. The properties that make an AI system trustworthy, such as fairness and transparency, are their own entries in GV.ET; what the law requires is GV.RC or SP.PR.',
+      explanation:
+        'DAMA-DMBOK2 defines data handling ethics as being concerned with how to procure, store, manage, interpret, analyze or apply, and dispose of data in ways aligned with ethical principles, including community responsibility. It asks a question the law often does not settle: whether a use of data is right, not only whether it is permitted. DMBOK grounds it in principles drawn from research ethics, such as respect for persons, beneficence, and justice, and in the risks of unethical practice, such as misleading visualizations, unclear definitions or invalid comparisons, and bias. An organization acts on it through a stated set of principles, review of new uses of data, and training.',
+      use: 'Use it when a proposed use of data is legal but may still harm people or trust, such as combining data sets in a way their subjects did not expect, or targeting vulnerable groups. Ask who benefits, who could be harmed, whether the people in the data would find the use reasonable, and record the decision.',
+      example:
+        'A retailer could infer pregnancy from purchase patterns and send baby-product offers. The data were collected lawfully, but an ethics review decides the inference is too sensitive to act on without the customer opting in.',
+      watchOut:
+        'Fact: DMBOK names the field data handling ethics; data ethics is the more common label for the same concern. Inference: ethics is often reduced to legal compliance, but a use can be lawful and still unfair or harmful. Opinion: principles that are never applied to a real decision give cover rather than guidance.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-scientist', level: 'core' },
+        { role: 'data-steward', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+      ],
+      lifecycle: ['plan', 'use'],
+      reviewed: '2026-12-11',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (Floridi and Taddeo 2016 blocked at publisher, PMC, and PhilArchive)',
+      sources: [
+        ['dama-dmbok2-2017', 'Data handling ethics: how to procure, store, manage, interpret, analyze or apply, and dispose of data in line with ethical principles, including community responsibility', 'ch. 2, Data Handling Ethics, context diagram, p. 49; §3.1 Ethical Principles for Data; §3.4 risks of unethical practice', 'defines'],
+      ],
+    },
+    // GV.RC Risk and compliance
+    {
+      id: 'data-sovereignty',
+      title: 'data sovereignty',
+      type: 'concept',
+      aliases: [],
+      definition:
+        'A form of control that an individual, an organization, or a state holds over how data under its authority are accessed, used, stored, and shared.',
+      scopeNote:
+        'Covers who holds control over data, including a state’s claim that its law applies to data within its jurisdiction. Where data are physically stored is data residency, one means by which that control is exercised. Who inside an organization answers for particular data is data ownership (GV.OA).',
+      explanation:
+        'Ryan, Gürtler, and Bogucki (2024), after reviewing 64 articles on data spaces, characterize data sovereignty as a specific control over how one’s data are shared, stored, accessed, and used, held by an individual, an organization, or a state. The term has two common uses. In law and cloud contracts it is jurisdictional: data are subject to the laws of the country where they are collected or held, so moving them abroad can change which courts and authorities can reach them. In data spaces it means self-determination: a data holder decides, and can technically enforce, the terms on which others use its data. Both concern who controls data, and they collide when an individual, a company, and a state each claim it.',
+      use: 'Consider it when choosing where to store or process data, especially in a cloud region or with a foreign provider, and when joining a data-sharing arrangement. Map which jurisdictions can reach the data, what access rights foreign authorities have, and which usage terms you can enforce after the data leave your systems.',
+      example:
+        'A European hospital group chooses a cloud provider. It requires that patient data stay in data centers inside the EU, that the provider cannot be compelled by a foreign law to disclose them without notice, and that encryption keys stay under the hospital’s control.',
+      watchOut:
+        'Fact: Ryan et al. report that data sovereignty is a popular political concept that rarely appears in legislation and lacks a legal definition. Fact: the data space literature defines it in many different ways. Inference: keeping data in one country does not by itself secure control, since a provider subject to another state’s law may still be compelled to disclose them. Opinion: state the agent and the kind of control whenever the term is used.',
+      authority: 'established',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-architect', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['plan', 'store'],
+      reviewed: '2026-12-11',
+      status: 'draft',
+      history: 'held: source unread: second independent definer (Hummel et al. 2021 and the CACM data space article blocked at publisher)',
+      sources: [
+        ['ryan-gurtler-bogucki-2024', 'Data sovereignty as a specific control over how one’s data is shared, stored, accessed, and used, by an individual, organization, or state; lacks a legal definition', 'Introduction, p. 3', 'defines'],
+        ['ruparelia-2023', 'Jurisdiction over cloud data stored in one country and used in others; questions of data sovereignty and ownership', 'ch. 8, Data Jurisdiction and Sovereignty, pp. 152-154'],
       ],
     },
   ],
@@ -970,6 +1445,7 @@ export const content: DomainContent = {
       'The owner holds authority over the data and sets its controls; the steward maintains its definitions and quality day to day on the owner’s behalf.',
     ],
     ['data-mesh', 'requires', 'data-ownership', 'Data mesh is built on moving data ownership to business domains, so it cannot be understood without ownership.'],
+    ['data-mesh', 'requires', 'data-governance', 'Federated computational governance is one of the four principles of data mesh, so it cannot be applied without decisions about who governs data and how.'],
     [
       'data-contract',
       'confused_with',
@@ -1000,16 +1476,10 @@ export const content: DomainContent = {
     ['records-management', 'requires', 'record-records-management', 'Records management controls records, so the concept of a record comes first.'],
     ['disposition', 'requires', 'retention-schedule', 'Disposition carries out decisions documented in a retention schedule or similar instrument.'],
     ['retention-schedule', 'requires', 'record-records-management', 'A retention schedule identifies records, usually by series, before it sets their disposition.'],
-    ['business-classification-scheme', 'requires', 'record-records-management', 'The scheme links records to the business context that created them.'],
+    ['retention-schedule', 'implements', 'data-minimisation', 'For personal data, the retention periods in a schedule realise the principle of keeping data no longer than necessary, alongside business and legal retention needs.'],
+    ['record-records-management', 'requires', 'metadata', 'ISO 15489-1 says records consist of content and metadata and rely on metadata to serve as evidence, so the concept of metadata comes first.'],
     ['digital-preservation', 'related_to', 'disposition', 'Transfer to an archive is one outcome of disposition, after which long-term preservation begins.'],
     // GV.SM
-    [
-      'data-management-plan',
-      'confused_with',
-      'data-strategy',
-      'A data management plan describes how one project’s data will be handled during and after the project; a data strategy sets the direction for all of an organisation’s data.',
-    ],
-    ['data-management-plan', 'related_to', 'digital-preservation', 'A plan sets the storage and preservation strategy for a project’s data (Michener, Rule 6), which preservation carries out once the project ends.'],
     ['maturity-model', 'related_to', 'data-strategy', 'Data maturity assessments are one way to measure whether a data strategy’s planned actions achieved their outcomes.'],
     ['data-literacy', 'related_to', 'data-strategy', 'People and culture, including data literacy, is one of the usual components of a data strategy.'],
     [
@@ -1019,12 +1489,63 @@ export const content: DomainContent = {
       'AI literacy in the EU AI Act is the competence to deploy AI systems in an informed way and know their risks; data literacy is the wider competence to find, interpret, and use data.',
     ],
     ['data-monetisation', 'related_to', 'data-strategy', 'How an organisation will draw economic value from its data is one of the choices its data strategy makes.'],
+    ['data-strategy', 'requires', 'data-governance', 'The governing body directs the use of data through strategies and policies (ISO/IEC 38505-1), so a data strategy cannot be applied without the decision rights that data governance sets.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['data-sharing-agreement', 'related_to', 'data-sharing', 'The agreement sets the terms; data sharing is the mechanics of providing the data (C-IP14).'],
     ['data-stewardship', 'related_to', 'data-quality', 'Stewards maintain the quality of data in their subject area.'],
     ['ai-system-impact-assessment', 'confused_with', 'privacy-impact-assessment', 'An AI system impact assessment covers effects of an AI system on individuals and societies; a privacy impact assessment covers the processing of personal data (C-GV6).'],
     ['disposition', 'related_to', 'cryptographic-erase', 'Destroying data by deleting its keys is one way to carry out destruction (C-GV11).'],
-    ['business-classification-scheme', 'confused_with', 'data-classification-security', 'A business classification scheme groups records by the activity that created them; a security classification labels data by sensitivity (C-GV12).'],
     ['digital-preservation', 'confused_with', 'backup', 'A backup keeps copies to restore operations; preservation keeps information understandable and authentic for a future community (C-GV24).'],
+  // GV.SM
+  ['data-management', 'confused_with', 'data-governance', 'Data governance decides who holds authority over data and monitors its use; data management carries out the plans and practices that deliver and protect the data.'],
+  // GV.DR
+  ['policy-as-code', 'implements', 'policy-organisational', 'Coding a policy as machine-checked rules is one way to carry out the direction a policy sets.'],
+  ['data-standard', 'implements', 'policy-organisational', 'A data standard states the detailed rules that data must follow, which is how a data policy is put into effect.'],
+  // GV.OA
+  ['data-product', 'requires', 'data-ownership', 'A data product is defined by being owned and managed, so the concept of ownership comes first.'],
+  ['data-product', 'related_to', 'data-mesh', 'Data mesh is built from data products, but data products also exist outside a mesh.'],
+  ['data-product', 'related_to', 'data-contract', 'A data contract often states a data product’s structure, quality, and terms of use for its consumers.'],
+  // GV.ET
+  ['explainability', 'part_of', 'trustworthy-ai', 'Explainable and interpretable is one of the characteristics of trustworthy AI in the NIST AI RMF.'],
+  ['explainability', 'confused_with', 'transparency-ai', 'NIST separates them: transparency answers what happened in a system; explainability answers how a decision was made.'],
+  ['human-oversight', 'related_to', 'ai-governance', 'Assigning people to oversee AI systems, with the authority to intervene, is one of the decisions AI governance makes.'],
+  ['disparate-impact', 'related_to', 'fairness-ai', 'Disparate impact is a legal test of one kind of unfair outcome that fairness work tries to prevent.'],
+  ['disparate-impact', 'related_to', 'algorithmic-bias', 'Algorithmic bias is one route by which a neutral-looking automated rule produces a disparate impact.'],
+  // GV.RC
+  ['risk-assessment', 'related_to', 'ai-risk-management', 'AI risk management applies risk assessment to the risks of developing and using AI systems.'],
+  ['risk-assessment', 'requires', 'control-risk', 'A risk assessment rates risks after considering the controls in place, and its result is used to choose controls.'],
+  ['supply-chain-risk', 'related_to', 'risk-assessment', 'NIST SP 800-53 names supply chain risk assessment as the systematic examination of these risks.'],
+  ['compliance-audit', 'requires', 'compliance-obligation', 'An audit tests compliance against authorities taken as criteria, so the obligations must be known first.'],
+  // GV.RR
+  ['appraisal-records', 'related_to', 'retention-schedule', 'Appraisal decides the value and retention of records; the retention schedule records those decisions.'],
+  ['electronic-discovery', 'related_to', 'records-management', 'DMBOK2 notes that how well an organization can respond to discovery depends on how it has managed its records.'],
+  ['media-sanitization', 'implements', 'disposition', 'Sanitizing media is a way of carrying out a disposition decision to destroy data.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-standard', 'confused_with', 'data-standardisation', 'A data standard is the agreed rule for how data are represented; data standardization is the cleansing step that converts existing values to one format.'],
+    ['data-product', 'confused_with', 'dataset', 'A dataset is a collection of data; a data product packages data with an owner, an interface, metadata, and service commitments.'],
+    ['policy-as-code', 'related_to', 'infrastructure-as-code', 'Both put operational definitions into versioned, declarative code; NIST SP 800-204C lists them as sibling code types.'],
+    ['human-oversight', 'related_to', 'ai-system', 'Oversight is exercised over an AI system by people with authority to intervene.'],
+    ['risk-assessment', 'requires', 'threat', 'NIST SP 800-30 says assessing risk requires careful analysis of threat information.'],
+    ['risk-assessment', 'requires', 'vulnerability', 'NIST SP 800-30 says assessing risk requires careful analysis of vulnerability information.'],
+    ['compliance-audit', 'related_to', 'audit-trail', 'Audit trails supply much of the evidence an auditor examines.'],
+  // GV.SM
+  ['data-management', 'requires', 'data-lifecycle', 'Data management delivers and protects data throughout their lifecycles, as its DAMA definition says, so the stages frame the discipline.'],
+  // GV.RR
+  ['archiving', 'implements', 'retention-schedule', 'Moving data to long-term storage for the period a retention schedule sets is one way its keeping decisions are carried out.'],
+  ['archiving', 'confused_with', 'digital-preservation', 'Archiving moves data into long-term storage; digital preservation keeps information usable and authentic over time, which storing it in an archive does not ensure by itself.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['archiving', 'confused_with', 'backup', 'A backup copies data so that they can be restored after a loss while the originals stay in use; archiving moves inactive data out of the active system for long-term keeping.'],
+    ['data-standard', 'implements', 'data-interoperability', 'Agreed formats, definitions, and code lists are how parties reach interoperability.'],
+  // GV.DR
+  ['information-governance', 'confused_with', 'data-governance', 'Information governance reconciles the rules of several disciplines over all recorded information; data governance holds decision rights over data assets and, for Sedona, is one part of it.'],
+  ['information-governance', 'contrasts_with', 'records-management', 'Records management controls records through their life; information governance coordinates it with privacy, security, e-discovery, and data governance into one approach.'],
+  // GV.ET
+  ['data-ethics', 'related_to', 'algorithmic-bias', 'Biased models are one of the harms that ethical review of data use is meant to catch before deployment.'],
+  // GV.RC
+  ['data-sovereignty', 'confused_with', 'data-ownership', 'Data ownership names who in an organization answers for particular data; data sovereignty is the control an individual, organization, or state claims over data, including which law applies to them.'],
+  ['data-sovereignty', 'related_to', 'compliance-obligation', 'A state’s claim over data reaches an organization as compliance obligations, such as localization or disclosure rules.'],
+    // Cross-domain links (scripts/link-batch.ts)
+    ['data-ethics', 'confused_with', 'data-privacy', 'Data privacy is the condition in which people keep control over information about them; data ethics asks whether any use of data, personal or not, is right, including uses that respect privacy law and still do harm.'],
+    ['data-sovereignty', 'related_to', 'cloud-computing', 'Storing and processing data with a cloud provider in another country is where questions of which jurisdiction controls the data most often arise.'],
   ],
 };
