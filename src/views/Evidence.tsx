@@ -27,8 +27,10 @@ const METHOD: ReadonlyArray<[step: string, how: string]> = [
   ['Study first', 'The field’s bodies of knowledge, standards, terminology rules, and skills frameworks were read from their primary sources before anything was designed.'],
   ['Map, do not copy', 'Every domain and sub-domain records how it corresponds to each framework category, typed with SKOS mapping properties.'],
   ['Place blind', 'Fresh readers place unseen terms using only the questions and boundaries. The gate is 90% agreement on domains.'],
-  ['Source every definition', 'Each entry cites at least one source at its authority level, with edition, year, and section.'],
-  ['Verify independently', 'Every batch of entries passes the standard’s gates and a verifier who never sees the author’s reasoning.'],
+  ['Admit by value', 'A concept becomes an entry only if it earns it: scored 1 to 3 on breadth, consequence, frequency, authority, and distinctness by two independent scorers, and admitted at 10 or more. Gaps are left open rather than filled.'],
+  ['Source every definition', 'Each published entry is backed by the defining sources its authority level needs, each cited with edition, year, and section. An entry still waiting on one is held as a draft.'],
+  ['Verify independently', 'Every batch of entries passes the standard’s gates and a verifier who never sees the author’s reasoning, who opens each cited section.'],
+  ['Identify for good', 'Each published entry is given a permanent identifier and a reference, recorded in a ledger row that cites the findings behind it. Identifiers are never reused, and a retired entry points to its successor.'],
   ['Say where authorities disagree', 'Contested points are stated in the entry, never smoothed over.'],
 ];
 
@@ -75,6 +77,12 @@ export function Evidence() {
         </p>
         <dl className="ab-meta">
           <div>
+            <dt>Entries</dt>
+            <dd>
+              {published.length} published · {held.length} held
+            </dd>
+          </div>
+          <div>
             <dt>Frameworks mapped</dt>
             <dd>{FRAMEWORKS.length}</dd>
           </div>
@@ -84,15 +92,15 @@ export function Evidence() {
           </div>
           <div>
             <dt>Sources</dt>
-            <dd>{c.sources.toLocaleString('en-GB')}</dd>
+            <dd>{c.sources.toLocaleString('en-US')}</dd>
           </div>
           <div>
             <dt>Citations</dt>
-            <dd>{c.citations.toLocaleString('en-GB')}</dd>
+            <dd>{c.citations.toLocaleString('en-US')}</dd>
           </div>
           <div>
             <dt>Blind placement</dt>
-            <dd>96.7% domains</dd>
+            <dd>96.7% domains (round 5)</dd>
           </div>
           <div>
             <dt>Independently verified</dt>
