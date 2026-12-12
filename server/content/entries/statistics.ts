@@ -265,8 +265,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the UN handbook glossary treats sampling error and standard error as one entry, defining it also as the square root of the sampling variance; here they are separated, since one is an error and the other its measure. Inference: enlarging a sample shrinks sampling error but not non-sampling error, so a huge biased sample can be precisely wrong. Inference: a margin of error reported with a survey covers sampling error only.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: withdrawal proposed, maintainer decision',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -297,8 +296,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the NIST method needs the standard deviation in advance, and the handbook suggests the best estimate from a previous experiment. Fact: the UN handbook increases the size by the expected nonresponse rate and counts the clustering effect, which raises the size a clustered design needs. Inference: a size computed for an overall estimate is usually too small for estimates about subgroups. Inference: halving the difference to detect roughly quadruples the size needed, since size scales with the inverse square of the difference in these formulas.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: withdrawal proposed, maintainer decision',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -554,8 +552,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan', 'use'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (verify 2026-12-10)',
       sources: [
         ['illowsky-dean-2023', 'β and the power of the test, 1 − β; larger samples increase power', '§9.2', 'defines'],
         ['nist-osac-lexicon', 'Statistical power as the probability that a test leads to rejection of the null hypothesis (quoting ASB Standard 216)', 'term “statistical power”', 'after:asb-216'],
@@ -585,13 +582,12 @@ export const content: DomainContent = {
       ],
       lifecycle: ['use'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: defining source to read (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: defining source to read (verify 2026-12-10)',
       sources: [
         ['nist-ehandbook', 'Repeated pairwise comparisons change the overall significance and confidence levels; Tukey, Scheffé, Bonferroni', '§7.4.7 How can we make multiple comparisons?'],
         ['johari-2015', 'Continuous monitoring of A/B tests makes standard p-values and intervals unreliable', 'abstract'],
         ['abdi-2007-bonferroni', 'The more tests performed on a set of data, the more likely a Type I error; this problem is called the inflation of the alpha level', '§1 Overview', 'defines'],
-        ['rosenblatt-2013-mt', 'Naively performing many hypothesis tests will probably yield many false findings; error rates such as FWER and FDR', '§2 Introduction', 'defines'],
+        ['rosenblatt-2013-mt', 'Naively performing many hypothesis tests will probably yield many false findings; error rates such as FWER and FDR', '§2 Introduction'],
       ],
     },
     {
@@ -621,10 +617,9 @@ export const content: DomainContent = {
       ],
       lifecycle: ['use'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: defining source to read (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: defining source to read (verify 2026-12-10)',
       sources: [
-        ['nist-ehandbook', 'Parameters as random; prior from old information or judgement; posterior via Bayes formula; credibility intervals; advantages and disadvantages', '§8.1.10 How can Bayesian methodology be used for reliability evaluation?', 'defines'],
+        ['nist-ehandbook', 'Parameters as random; prior from old information or judgement; posterior via Bayes formula; credibility intervals; advantages and disadvantages', '§8.1.10 How can Bayesian methodology be used for reliability evaluation?'],
       ],
     },
 
@@ -838,11 +833,10 @@ export const content: DomainContent = {
       ],
       lifecycle: ['acquire', 'use'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: defining source to read (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: defining source to read (verify 2026-12-10)',
       sources: [
         ['fabijan-2019', 'Online controlled experiments, aka A/B tests; random assignment to control and treatment; sample ratio mismatch', '§2.1', 'defines'],
-        ['kohavi-2009', 'Controlled experiments also called randomized experiments, A/B tests, split tests; best design for causality; randomisation and hashing', '§1 and §3: simplest controlled experiment, often called an A/B test', 'defines'],
+        ['kohavi-2009', 'Controlled experiments also called randomized experiments, A/B tests, split tests; best design for causality; randomisation and hashing', 'abstract'],
         ['johari-2015', 'A/B tests analysed with p-values and confidence intervals; unreliable under continuous monitoring', 'abstract'],
       ],
     },

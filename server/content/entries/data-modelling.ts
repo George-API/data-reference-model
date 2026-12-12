@@ -592,8 +592,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the Kimball Group says a dimension’s primary key cannot be the operational system’s natural key when changes are tracked, and exempts the date dimension. Inference: dimension is a homonym; a data quality dimension is an aspect of quality, not a table. Inference: a dimension with only codes pushes the work of decoding onto every report.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: Golfarelli and Rizzi, Data Warehouse Design (a definer independent of Kimball)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Golfarelli and Rizzi, Data Warehouse Design (a definer independent of Kimball)',
       roles: [
         { role: 'analytics-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -623,8 +622,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the Kimball Group warns that type 1 changes require aggregate tables and cubes affected by them to be recomputed, and that type 2 needs a primary key beyond the natural key, because one member has several rows. Inference: a slowly changing dimension records when a change was loaded, not necessarily when it happened in reality, unless the load also carries the real date; a bitemporal table keeps both. Opinion: tracking history on every attribute by default makes dimensions large and slow for little benefit. The only defining source read is the Kimball Group’s, so the authority is emerging.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: Golfarelli and Rizzi, Data Warehouse Design (a definer independent of Kimball)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Golfarelli and Rizzi, Data Warehouse Design (a definer independent of Kimball)',
       roles: [
         { role: 'analytics-engineer', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -692,8 +690,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: ISO/IEC 39075 notes that SQL/PGQ (ISO/IEC 9075-16) gives the same graph pattern syntax over a relational database, so a property graph view does not require a graph database. Fact: Angles and colleagues define a single-valued variant and note that a multi-valued variant, with sets of labels and values, is also used, and that engines set their own policies. Inference: where data must be merged across organisations under shared identifiers, the RDF model’s global IRIs may fit better.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: source unread: ISO/IEC 39075 clause 3, or Angles and colleagues 2017 (ACM Computing Surveys)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: ISO/IEC 39075 clause 3, or Angles and colleagues 2017 (ACM Computing Surveys)',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -985,6 +982,37 @@ export const content: DomainContent = {
       ],
     },
     {
+      id: 'serialization',
+      title: 'serialization',
+      type: 'technique',
+      aliases: [{ term: 'marshalling', type: 'synonym' }, { term: 'serialisation', type: 'variant' }],
+      definition:
+        'The translation of data from their in-memory representation into a self-contained sequence of bytes in a defined format, so that they can be stored or sent and decoded again by another reader.',
+      scopeNote:
+        'Covers encoding data structures into bytes and the reverse, deserialization. How text characters map to bytes is character encoding (DM.SE). The transaction property called serializability is unrelated.',
+      explanation:
+        'Programs hold data in memory as objects, structs, lists, hash tables, and trees, laid out for fast access by the processor and full of pointers that mean nothing outside the running process. Kleppmann describes the translation from that in-memory form to a byte sequence as encoding, also known as serialization or marshalling, and the reverse as decoding or deserialization. Reis and Housley define serialization as flattening and packing data into a standard format that a reader will be able to decode, and note that serialization formats provide a standard of data exchange, from row-based text formats such as CSV, JSON, and XML to columnar files. Kleppmann describes schema-based binary formats, such as Thrift, Protocol Buffers, and Avro, which are more compact and support schema evolution. A serialization algorithm handles types, imposes rules on structure, and lets data pass between programming languages and machines. The format chosen at a boundary decides who can read the data, how compact and fast they are, and which schema changes old and new readers can tolerate.',
+      use: 'Choose a format for each boundary on purpose. Use a standard, language-neutral format wherever data cross a team, language, or storage boundary; a columnar file format for analytical files; and a schema-based binary format with a stated compatibility rule for high-volume messages. Avoid formats built into one programming language for anything stored or shared.',
+      example:
+        'An order service writes each order event as an Avro record whose schema is registered. A Python consumer decodes the same bytes without the Java classes that produced them, and a nightly job rewrites the day’s events as Parquet files for analysis.',
+      watchOut:
+        'Fact: Kleppmann notes that the word serialization is also used for transaction isolation with a completely different meaning, and uses encoding in his book to avoid the clash. Fact: he warns that encodings built into a programming language tie the data to that language, and that decoding which can instantiate arbitrary classes is a frequent source of security problems. Fact: Reis and Housley note that serialization decisions affect query performance across a network, CPU overhead, and latency. Inference: a format picked for one program’s convenience often outlives the program as a storage format, so the choice is an architectural one. Opinion: record which format and which compatibility rule each interface uses.',
+      authority: 'established',
+      roles: [
+        { role: 'data-engineer', level: 'core' },
+        { role: 'data-architect', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'database-administrator', level: 'adjacent' },
+      ],
+      lifecycle: ['store', 'acquire'],
+      reviewed: '2026-12-12',
+      sources: [
+        ['reis-housley-2022', 'Serialization as flattening and packing data into a standard format that a reader will be able to decode; formats as a standard of data exchange; effect on network query performance, CPU overhead, and latency', 'ch. 6, Raw Ingredients of Data Storage > Serialization, pp. 195-196', 'defines'],
+        ['kleppmann-2017', 'Translation from the in-memory representation to a byte sequence called encoding, also known as serialization or marshalling, and the reverse decoding; the clash with transaction serializability; risks of language-specific formats', 'ch. 4, Formats for Encoding Data, pp. 112-113; Thrift and Protocol Buffers and Avro, pp. 117-127', 'defines'],
+      ],
+    },
+    {
       id: 'schema-evolution',
       title: 'schema evolution',
       type: 'technique',
@@ -1001,8 +1029,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Curino, Moon, and Zaniolo report that Wikipedia’s database went through more than 170 schema versions in four and a half years, and call schema evolution error-prone and time-consuming. Fact: the glossary notes some confusion over the term’s exact definition. Inference: a change that is safe for the database can still break a downstream reader that was not told. The only defining source read is the glossary, so the authority is emerging.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: source unread: Hartung, Terwilliger and Rahm 2011, or another definer independent of Roddick',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Hartung, Terwilliger and Rahm 2011, or another definer independent of Roddick',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -1128,8 +1155,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the GIS&T Body of Knowledge takes its definition from Simsion and Witt (2005), which was not read here. Inference: “logical” is used loosely; some teams call any detailed diagram logical even when it already depends on one product’s features. Opinion: keep the logical model even after the physical design exists, since it records decisions independent of any product.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: source unread: ieee-sevocab (data model, Note); the SEVOCAB site returned 504 on 2026-12-10',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: ieee-sevocab (data model, Note); the SEVOCAB site returned 504 on 2026-12-10',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'information-analyst', level: 'core' },
@@ -1530,8 +1556,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['store', 'transform'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (DMBOK p. 142 follows Linstedt)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (DMBOK p. 142 follows Linstedt)',
       sources: [
         ['linstedt-2002', 'Data Vault as a detail-oriented, historical tracking, uniquely linked set of normalized tables; hubs, links, satellites', '§2.0 Defining a Data Vault; §3.0', 'defines'],
         ['dama-dmbok2-2017', 'Data Vault as a detail-oriented, time-based, uniquely linked set of normalized tables; hybrid of 3NF and star schema; hubs, links, satellites (citing Linstedt)', 'ch. 5, 1.3.4.5.1 Data Vault, p. 142', 'after:linstedt-2002'],
@@ -1540,6 +1565,8 @@ export const content: DomainContent = {
     },
   ],
   relations: [
+    ['serialization', 'contrasts_with', 'character-encoding', 'Character encoding maps text characters to bytes; serialization encodes whole data structures, whose text fields are themselves written under some character encoding.'],
+    ['schema-evolution', 'requires', 'serialization', 'Which schema changes old and new readers can tolerate is set by how records are serialized, so compatible evolution depends on the format.'],
     // DM.CL
     ['entity', 'part_of', 'data-model', 'A data model identifies the entities a subject needs data about.'],
     ['attribute', 'part_of', 'data-model', 'A data model identifies the attributes of its entities.'],

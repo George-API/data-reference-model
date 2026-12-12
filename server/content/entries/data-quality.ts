@@ -710,8 +710,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Elmagarmid and colleagues note that the Fellegi-Sunter approach dominated the field for more than two decades before supervised and other learning methods spread. Fact: they also describe the common assumption that field agreements are conditionally independent, and Winkler’s use of the EM algorithm when it does not hold. Fact: the model decides each pair on its own; Sadinle and Fienberg generalise it to link several files at once while keeping the links consistent across them. Inference: correlated fields, such as town and postcode, count twice under the independence assumption and inflate weights. Opinion: review a sample of automatic matches, not only the possible matches. Fact: Doidge and Harron argue that deterministic and probabilistic linkage are fundamentally equivalent, since every decision rule corresponds to a match-weight threshold; they differ in how rules are chosen.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: Fellegi and Sunter 1969 (registered)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Fellegi and Sunter 1969 (registered)',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -1009,8 +1008,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Pratt notes that observability supports data quality but cannot guarantee it: fixing and preventing defects is separate work. Fact: Pratt contrasts it with standard data quality monitoring tools, which recognize only specific predefined issues. Fact: the term was popularized largely by vendors; no peer-reviewed definition was found for this entry. Inference: the signals show that something changed, not whether the change is wrong; thresholds and owners are still needed, or alerts are ignored.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (Petrella 2023 and Moses et al. 2022 books not accessible; Reis and Housley 2022 describe but do not define)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (Petrella 2023 and Moses et al. 2022 books not accessible; Reis and Housley 2022 describe but do not define)',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -1024,6 +1022,36 @@ export const content: DomainContent = {
       ],
     },
     // DQ.VM Validation
+    {
+      id: 'statistical-process-control',
+      title: 'statistical process control',
+      type: 'technique',
+      aliases: [{ term: 'SPC', type: 'abbreviation' }],
+      definition:
+        'A method of managing a process by measuring the variation in its inputs, outputs, or steps over time, so that variation inherent in the process can be told apart from variation with a special cause.',
+      scopeNote:
+        'Covers SPC applied to the processes that create and move data, and its main tool, the control chart. Tracking quality measures over time in general is data quality monitoring (DQ.VM); finding why a special cause occurred is root cause analysis.',
+      explanation:
+        'DAMA-DMBOK2 defines statistical process control as a method to manage processes by analyzing measurements of variation in process inputs, outputs, or steps. Developed in manufacturing in the 1920s and used in Six Sigma, it rests on the assumption that a process with consistent inputs, executed consistently, produces consistent outputs. Measures of central tendency, such as the mean, and of variability, such as the standard deviation, set the tolerances for normal variation. The main tool is the control chart: a time series of a measurement with a central line at the average and calculated upper and lower control limits. Variation has two kinds of cause. Common causes are inherent in the process; special causes are unpredictable or intermittent. When only common causes are present, the process is in statistical control, which gives a baseline against which change can be detected. Applied to data, the working assumption is that data are the product of a process, so a measure such as the share of defaulted values per load can be charted, and a point outside the limits flags a special cause to investigate.',
+      use: 'Pick a quality measure that a process produces on every run, such as the share of rows failing a rule per load. Chart it, remove the special causes found in the first runs, and compute control limits from the stable history. Then alert when a new point falls outside the limits, and investigate before the data are used.',
+      example:
+        'A claims feed is charted on the percentage of records with a defaulted diagnosis code per daily load. The average is 0.19% and the upper control limit is 0.21%. One morning the load shows 0.6%; the team traces it to a changed code list at one hospital before the claims reach the actuarial models.',
+      watchOut:
+        'Fact: DMBOK2 says SPC is used for control, detection, and improvement: first to remove special causes and establish the control state, then to detect unexpected variation early, then to reduce the effects of common causes. Fact: it notes that if the inputs or the execution of a process change, so will its outputs. Inference: control limits computed from a process’s own history describe what the process does, not what users require, so a process can be in control and still miss its quality target. Opinion: recompute the limits only after a deliberate change to the process, never to silence alerts.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-engineer', level: 'core' },
+        { role: 'analytics-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'data-governance-lead', level: 'adjacent' },
+      ],
+      lifecycle: ['transform', 'use'],
+      reviewed: '2026-12-12',
+      sources: [
+        ['dama-dmbok2-2017', 'SPC as a method to manage processes by analyzing measurements of variation in process inputs, outputs, or steps; control chart with central line and control limits; common and special causes; statistical control; SPC applied to data quality for control, detection, and improvement', 'ch. 13, §4.5 Statistical Process Control, pp. 488-490', 'defines'],
+      ],
+    },
     {
       id: 'data-reconciliation',
       title: 'data reconciliation',
@@ -1049,8 +1077,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['transform'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: two independent definers (read sources describe reconciling source and target data, or define balancing tests, but do not define the term; only vendor definitions found)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: two independent definers (read sources describe reconciling source and target data, or define balancing tests, but do not define the term; only vendor definitions found)',
       sources: [
         ['jos-bragadishwaran-2010', 'Automated reconciliation of source data with data in the warehouse after each ETL load; sum and row-count test cases; updates harder to check than inserts', 'Abstract; §III Proposed work; §IV.A General Checks, pp. 35-39'],
         ['homayouni-2018', 'Balancing tests ensure that data from source databases are not lost or incorrectly modified by ETL; source and target compared and differences reported; aggregate properties necessary but not sufficient', '§2.4.1 Functional Testing of ETL Process, Balancing Tests, p. 34; §4.4 Completeness of the Properties, p. 56'],
@@ -1059,6 +1086,7 @@ export const content: DomainContent = {
     },
   ],
   relations: [
+    ['statistical-process-control', 'implements', 'data-quality-monitoring', 'SPC is one way to monitor quality: it tracks a measure over time and flags points outside control limits as special causes.'],
     // DQ.DM
     ['data-quality-dimension', 'part_of', 'data-quality', 'Each dimension is one aspect of data quality, which is judged dimension by dimension.'],
     ['accuracy-data-quality', 'kind_of', 'data-quality-dimension', 'Accuracy is the dimension that compares data with the reality they describe.'],

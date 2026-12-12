@@ -2,6 +2,10 @@
 // (tests/icons.test.ts holds this); anything else gets one neutral fallback.
 // Static named imports keep the bundle to just these icons.
 import {
+  TextQuoteIcon,
+  ChartNoAxesCombinedIcon,
+  FolderTreeIcon,
+  ArrowRightLeftIcon,
   ActivityIcon,
   ActivitySquareIcon,
   AlarmClockIcon,
@@ -295,7 +299,6 @@ import {
   MergeIcon,
   MessageCircleWarningIcon,
   MessageSquareDotIcon,
-  MessageSquareQuoteIcon,
   MessageSquareWarningIcon,
   MicroscopeIcon,
   MonitorCheckIcon,
@@ -404,7 +407,6 @@ import {
   SkipForwardIcon,
   SkullIcon,
   SliceIcon,
-  SlidersHorizontalIcon,
   SmartphoneIcon,
   SparkleIcon,
   SparklesIcon,
@@ -414,7 +416,6 @@ import {
   SplitIcon,
   SplitSquareHorizontalIcon,
   SplitSquareVerticalIcon,
-  SpoolIcon,
   SpotlightIcon,
   SproutIcon,
   SquareArrowDownEnterIcon,
@@ -468,7 +469,6 @@ import {
   TruckIcon,
   TypeIcon,
   UmbrellaIcon,
-  Undo2Icon,
   UnfoldHorizontalIcon,
   UnfoldVerticalIcon,
   UngroupIcon,
@@ -507,6 +507,10 @@ import {
 } from 'lucide-react';
 
 export const ENTRY_ICONS: Record<string, LucideIcon> = {
+  'text-mining': TextQuoteIcon,
+  'statistical-process-control': ChartNoAxesCombinedIcon,
+  'data-management-operating-model': FolderTreeIcon,
+  'serialization': ArrowRightLeftIcon,
   // DQ.DM Quality dimensions and measurement
   'data-quality': BadgeCheckIcon,
   'data-quality-dimension': LayersIcon,
@@ -573,7 +577,6 @@ export const ENTRY_ICONS: Record<string, LucideIcon> = {
   'privacy-impact-assessment': ClipboardCheckIcon,
   // metadata-semantics
   metadata: TagsIcon,
-  'application-profile': SlidersHorizontalIcon,
   'metadata-registry': ClipboardClockIcon,
   'persistent-identifier': FingerprintIcon,
   'controlled-vocabulary': ListCheckIcon,
@@ -1018,7 +1021,6 @@ export const ENTRY_ICONS: Record<string, LucideIcon> = {
   'enterprise-architecture': BuildingIcon,
   'operational-data-store': TowerControlIcon,
   'data-virtualization': GlassesIcon,
-  'data-fabric': SpoolIcon,
   'vector-database': ArrowUpRightIcon,
   'time-series-database': Clock3Icon,
   'object-storage': PaintBucketIcon,
@@ -1027,14 +1029,12 @@ export const ENTRY_ICONS: Record<string, LucideIcon> = {
   // integration-processing-4-w2
   'data-migration': MoveRightIcon,
   'application-programming-interface': Plug2Icon,
-  'reverse-etl': Undo2Icon,
   'data-versioning': FileDiffIcon,
   // analytics-bi-4-w2
   'semantic-layer': LayersPlusIcon,
   'self-service-analytics': MousePointerClickIcon,
   'predictive-analytics': TrendingUpDownIcon,
   'prescriptive-analytics': SignpostBigIcon,
-  'data-storytelling': MessageSquareQuoteIcon,
   // data-quality-4-w2
   'data-observability': HeartPulseIcon,
   // statistics-4-w2

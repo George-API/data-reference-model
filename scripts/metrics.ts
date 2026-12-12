@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import {
+  A1_RULING,
   DOMAINS,
   DOMAIN_REFS,
   ENTRY_REFS,
@@ -311,9 +312,14 @@ export function measure(content?: Content, today = new Date()) {
   // A1: the authority level rests on sources that define the concept, of the kinds and independence the level needs.
   // A2 reports entries whose citations would pass a higher level than the one they carry (assign the highest that passes).
   // A1 is a minting gate: a draft is held from release (status draft, reason in its history note) and not offered
-  // for minting, so it cannot fail it; A3 reports every draft instead (ruling, F-191).
-  const held = entries.filter((e) => e.status === 'draft');
-  const a1 = entries.filter((e) => e.status !== 'draft' && !backs(e.authority, e.sources, registry));
+  // for minting, so it cannot fail it; A3 reports every draft instead (ruling, F-191). The closed list A1_RULING
+  // (F-516) was published short of A1 on the maintainer's ruling: A1 skips it, A3 reports each until it passes.
+  const short = (e: Entry) => !backs(e.authority, e.sources, registry);
+  const held = [
+    ...entries.filter((e) => e.status === 'draft').map((e) => `${e.id} (${e.history?.match(/held:[^;]*/)?.[0] ?? 'no reason recorded'})`),
+    ...entries.filter((e) => e.status !== 'draft' && A1_RULING.has(e.id)).map((e) => `${e.id} (${short(e) ? 'published on ruling F-516, short of A1' : 'passes A1 now: remove from A1_RULING'})`),
+  ];
+  const a1 = entries.filter((e) => e.status !== 'draft' && !A1_RULING.has(e.id) && short(e));
   // A4: a withdrawn standard (its edition says so) still defines its terms, but an entry it helps define states the
   // withdrawal in its watch out or explanation (MODEL.md §3.4, ruling 1.2).
   const withdrawn = new Set(sources.filter((s) => /\bwithdrawn\b/i.test(s.edition ?? '')).map((s) => s.id));
@@ -382,7 +388,7 @@ export function measure(content?: Content, today = new Date()) {
     { id: 'S3', name: 'Citations without a section, or sources without an edition and year', value: String(s3.length), threshold: '0', pass: !s3.length, gate: true, ...items(s3) },
     { id: 'A1', name: 'Entries whose authority level its defining sources do not back', value: String(a1.length), threshold: '0', pass: !a1.length, gate: true, ...items(a1.map((e) => `${e.id} (${e.authority})`)) },
     { id: 'A4', name: 'Entries defined by a withdrawn standard that do not state the withdrawal', value: String(a4.length), threshold: '0', pass: !a4.length, gate: true, ...items(a4) },
-    { id: 'A3', name: 'Draft entries held from release', value: String(held.length), threshold: '0', pass: !held.length, gate: false, ...items(held.map((e) => `${e.id} (${e.history?.match(/held:[^;]*/)?.[0] ?? 'no reason recorded'})`)) },
+    { id: 'A3', name: 'Entries held from release or published on ruling short of A1', value: String(held.length), threshold: '0', pass: !held.length, gate: false, ...items(held) },
     { id: 'E16', name: 'Definitions whose genus is only the kind', value: String(e16.length), threshold: '0', pass: !e16.length, gate: true, ...items(e16) },
     { id: 'R8', name: 'Pairs carrying more than one link', value: String(r8.length), threshold: '0', pass: !r8.length, gate: true, ...items(r8) },
     { id: 'M4c', name: 'Written sub-domains outside 3 to 15 entries', value: String(offSize.length), threshold: '0', pass: !offSize.length, gate: true, ...items(offSize.map((s) => `${s.ref} ${s.n}`)) },

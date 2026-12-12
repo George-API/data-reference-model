@@ -813,8 +813,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Manning and colleagues distinguish the information need, the topic the user wants to know more about, from the query, what the user conveys to the computer; a system sees only the query. Fact: Croft and colleagues stress that evaluation of search is user-centred. Inference: unlike a database query, which returns exactly the records that meet a condition, retrieval returns a ranked best guess, so errors at the margin are normal and must be measured.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: withdrawal proposed (or reword as a field), maintainer decision',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: withdrawal proposed (or reword as a field), maintainer decision',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -1102,6 +1101,36 @@ export const content: DomainContent = {
     },
 
     // ML.PD Pattern discovery
+    {
+      id: 'text-mining',
+      title: 'text mining',
+      type: 'technique',
+      aliases: [{ term: 'text data mining', type: 'synonym' }],
+      definition:
+        'A form of data mining that analyzes collections of documents with text analysis and data mining techniques, for example to classify content automatically, without first restructuring the text.',
+      scopeNote:
+        'Covers finding classes and patterns in collections of text. The wider field of computing with human language is natural language processing (ML.LP); finding the documents that meet an information need is information retrieval (ML.RS).',
+      explanation:
+        'DAMA-DMBOK2 defines text mining as analyzing documents with text analysis and data mining techniques to classify content automatically into ontologies, guided by workflows and subject matter experts, so that electronic text can be analyzed without restructuring or reformatting. It treats data mining and text mining together, with shared techniques: profiling, data reduction, association, clustering, and self-organizing maps. Text first has to be turned into something those techniques can use, such as terms, entities, or numeric vectors, which is where natural language processing comes in. The results, such as a class for each document or a set of recurring themes, can then be linked into search, reporting, or downstream models.',
+      use: 'Use text mining when the evidence sits in free text that nobody can read at volume: complaints, contracts, clinical notes, or support tickets. Define the classes or themes the business needs, label a sample to check the results, and keep the link from each derived label back to the source document.',
+      example:
+        'An insurer mines 200,000 claim descriptions a month. Each is classified into a damage type and checked for phrases linked to past fraud cases, and the flagged claims go to an investigator with the matching sentences highlighted.',
+      watchOut:
+        'Fact: DMBOK2 frames text mining around classifying content into ontologies, while the same section lists general data mining techniques, such as association and clustering, as applying to text too. Inference: text mining inherits every bias in the documents it reads; a class derived from complaint text reflects who complains and how. Opinion: text mining, text analytics, and natural language processing are often used interchangeably; say which task is meant, such as classification or theme extraction.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-scientist', level: 'core' },
+        { role: 'ml-engineer', level: 'adjacent' },
+        { role: 'data-analyst', level: 'adjacent' },
+        { role: 'information-analyst', level: 'adjacent' },
+        { role: 'information-records-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['use'],
+      reviewed: '2026-12-12',
+      sources: [
+        ['dama-dmbok2-2017', 'Text mining as analyzing documents with text analysis and data mining techniques to classify content automatically into workflow-guided and SME-directed ontologies, without restructuring; techniques shared with data mining', 'ch. 14, §1.3.10 Data and Text Mining, p. 508', 'defines'],
+      ],
+    },
     {
       id: 'data-mining',
       title: 'data mining',
@@ -1684,8 +1713,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['use'],
       reviewed: '2026-12-10',
-      history: 'held: source unread: ricci-2015. The repository page that carries the chapter abstract refused automated access on 2026-12-10, so the second defining source was not read in this authoring pass.',
-      status: 'draft',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: ricci-2015. The repository page that carries the chapter abstract refused automated access on 2026-12-10, so the second defining source was not read in this authoring pass.',
       sources: [
         ['croft-2015', 'Recommender systems are like document filtering systems but predict how a user would rate an item; social search based on similar users', '§10.1, p. 375', 'defines'],
         ['ricci-2015', 'Recommender systems are software tools and techniques that provide suggestions for items likely to interest a user (not read in this pass)', 'ch. 1, abstract', 'defines'],
@@ -1960,6 +1988,8 @@ export const content: DomainContent = {
     },
   ],
   relations: [
+    ['text-mining', 'kind_of', 'data-mining', 'Text mining is data mining applied to collections of documents once text analysis has turned them into usable features.'],
+    ['text-mining', 'requires', 'natural-language-processing', 'Turning raw text into terms, entities, or vectors that mining techniques can use relies on natural language processing.'],
     // ML.LP
     [
       'unsupervised-learning',

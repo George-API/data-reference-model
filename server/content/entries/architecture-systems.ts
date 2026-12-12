@@ -276,8 +276,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Chaudhuri and Dayal note that running complex analytical queries against operational databases gives unacceptable performance, and that operational databases hold only current data, not the history analysis needs. Fact: Hellerstein, Stonebraker, and Hamilton note that warehouses were put on separate hardware so that long business intelligence queries would not spoil transaction response times. Inference: the category describes a workload, not a product; the same software can serve either workload, tuned differently. Inference: a transactional database is often confused with an operational data store. The transactional database runs one application and records its transactions; the operational data store holds integrated copies from several applications.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: source unread: Silberschatz, Korth and Sudarshan, Database System Concepts, glossary',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Silberschatz, Korth and Sudarshan, Database System Concepts, glossary',
       roles: [
         { role: 'database-administrator', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -308,8 +307,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Stonebraker and colleagues note that row stores with B-tree indexes suit write-optimised work but do not perform well in a read-optimised world; their design pairs a read-optimised store with a small writeable store to absorb updates. Inference: an analytical database is often confused with a data warehouse: the database is the kind of system, the warehouse is the arrangement of integrated, historical data that it may hold. Inference: frequent single-row updates are slow in many analytical systems, so a design that mixes both workloads needs care.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: source unread: Silberschatz, Korth and Sudarshan, Database System Concepts, glossary',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Silberschatz, Korth and Sudarshan, Database System Concepts, glossary',
       roles: [
         { role: 'data-architect', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -385,8 +383,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['store'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (verify 2026-12-10)',
       sources: [
         ['nist-sp-1500-1r2-2019', 'Key-value structure: a key and data in the value, retrieved through the key; the document store as a variant', '§4.2.2 (record of a key and a value, retrieved through the key)'],
         ['cattell-2010', 'Key-value stores store values and an index to find them by a programmer-defined key', '§1', 'defines'],
@@ -796,8 +793,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Gray, Helland, O’Neil, and Shasha show that update-anywhere transactional replication is unstable as it scales: ten times the nodes and traffic gives about a thousand times the deadlocks or reconciliations. Fact: lazy schemes can commit conflicting updates that a person or program must later reconcile. Fact: Hellerstein, Stonebraker, and Hamilton note that log-based replication across vendors is hard. Inference: a replica is not a backup: deletions and corruption reach every replica within the lag.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: source unread: Wiesmann and colleagues 2000 or Kemme and Alonso 2000 (publisher PDFs blocked)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Wiesmann and colleagues 2000 or Kemme and Alonso 2000 (publisher PDFs blocked)',
       roles: [
         { role: 'database-administrator', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -2169,8 +2165,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['store'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (Inmon, Building the Operational Data Store, not read)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (Inmon, Building the Operational Data Store, not read)',
       sources: [
         ['dama-dmbok2-2017', 'Operational data store as an integrated database of operational data; current or near-term, volatile; low latency; feeds or audits the warehouse; merged into warehouses over time', 'ch. 11, 1.3.5 Corporate Information Factory (Inmon), p. 387; p. 392', 'defines'],
       ],
@@ -2200,34 +2195,6 @@ export const content: DomainContent = {
       sources: [
         ['dama-dmbok2-2017', 'Data virtualization enables distributed and heterogeneous data stores to be accessed and viewed as a single database; an alternative to physical integration', 'ch. 8, 1.3.7.7 Data Federation and Virtualization, p. 285', 'defines'],
         ['reis-housley-2022', 'Data virtualization as a query system that does not store data internally; external tables; query pushdown; not a protection for production sources', 'ch. 8, Federated Queries > Data virtualization, pp. 325-326', 'defines'],
-      ],
-    },
-    {
-      id: 'data-fabric',
-      title: 'data fabric',
-      type: 'design',
-      aliases: [],
-      definition:
-        'An architecture for data integration that provides reusable integration services, pipelines, and shared semantics over data left in many heterogeneous systems, driven by metadata that is collected and managed automatically, often as a knowledge graph.',
-      explanation:
-        'Hoseini, Quix, and Decker trace the term to a 2016 white paper and to Gartner, which in 2019 defined it as a design concept for reusable and augmented data integration services, data pipelines, and semantics for flexible, integrated data delivery. They adopt the definition of Blohm and colleagues, which builds the concept on the analysis, creation, and use of metadata, modeled as a knowledge graph. The data stay in their existing stores (lakes, warehouses, file systems, cloud storage); the fabric centralizes only metadata, turns passive metadata such as schemas and logs into active metadata that reflects actual use, and uses it to automate discovery, integration, and governance and to offer self-service pipelines.',
-      use: 'Consider a data fabric when data are spread across many platforms that will not be consolidated and the main cost is finding, understanding, and connecting them. Start with the metadata: catalog the sources, capture usage, and build shared definitions, then automate integration on that basis.',
-      example:
-        'A manufacturer has plant data in local databases, finance in a cloud warehouse, and sensor files in a lake. It builds a knowledge graph of their schemas, owners, and usage; analysts search it, and standard pipelines generated from it deliver joined data on request without moving the sources into one platform.',
-      watchOut:
-        'Fact: Hoseini and colleagues report that no reference architecture exists and that authors disagree on whether virtualization and knowledge graphs are essential and whether storage is in scope. Fact: the term was propagated mainly by an analyst firm and vendors. Inference: it is often confused with data mesh; a fabric is a technical, metadata-driven integration design, while a mesh is an organizational approach in which domains own and serve their data as products; the two can be combined. Inference: it is also confused with data virtualization, which is one mechanism a fabric may use, not the whole design.',
-      authority: 'emerging',
-      roles: [
-        { role: 'data-architect', level: 'core' },
-        { role: 'data-engineer', level: 'adjacent' },
-        { role: 'data-governance-lead', level: 'adjacent' },
-      ],
-      lifecycle: ['use'],
-      reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: blohm-2024 (Blohm et al. 2024, Business & Information Systems Engineering; publisher site blocked)',
-      sources: [
-        ['hoseini-quix-decker-2026', 'Data fabric history (2016 white paper; Gartner 2019 and 2021); definition adopted from Blohm et al.; metadata as knowledge graph; active metadata; no reference architecture; disputed components', '§3.5 Data Fabric (Definition 5); §3.5.1; §3.5.2; §3.6'],
       ],
     },
     // AS.DT System types
@@ -2578,8 +2545,6 @@ export const content: DomainContent = {
   ['operational-data-store', 'confused_with', 'data-warehouse', 'Both integrate data from several sources, but the store holds current, volatile data for operations and the warehouse holds stable history for analysis.'],
   ['operational-data-store', 'confused_with', 'transactional-database', 'A transactional database runs one application and records its transactions; the operational data store holds integrated copies from several.'],
   ['data-virtualization', 'confused_with', 'data-federation', 'Federation maps autonomous databases into one logical database through a meta-database system; virtualization is the wider approach of presenting any mix of sources as one queryable view.'],
-  ['data-fabric', 'confused_with', 'data-virtualization', 'Virtualization is one mechanism a fabric may use; the fabric is a whole metadata-driven integration design.'],
-  ['data-fabric', 'contrasts_with', 'data-lake', 'Both answer how to bring scattered data together: the lake consolidates copies into one store, the fabric leaves data in place and connects it through metadata.'],
   // AS.DT
   ['vector-database', 'kind_of', 'database-management-system', 'A vector database is a database management system specialized for high-dimensional vectors and similarity search.'],
   ['time-series-database', 'kind_of', 'database-management-system', 'A time-series database is a database management system specialized for timestamped series and time-range queries.'],
@@ -2593,8 +2558,6 @@ export const content: DomainContent = {
   ['high-availability', 'confused_with', 'fault-tolerance', 'High availability recovers after a brief disruption; fault tolerance keeps operating through the fault without one.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['data-virtualization', 'kind_of', 'data-integration', 'DMBOK lists data virtualization among the techniques data integration covers (ch. 11, 1.3.7.2, p. 390).'],
-    ['data-fabric', 'confused_with', 'data-mesh', 'A data fabric is a technical, metadata-driven integration design; a data mesh is an organizational approach in which domains own and serve their data as products; the two can be combined.'],
-    ['data-fabric', 'requires', 'metadata', 'The fabric is built on collecting, managing, and using metadata, often as a knowledge graph.'],
     ['vector-database', 'requires', 'embedding-machine-learning', 'The vectors it stores and searches are embeddings produced by a model.'],
     ['time-series-database', 'requires', 'time-series', 'The system is built around data organized as series of timestamped values.'],
   ],

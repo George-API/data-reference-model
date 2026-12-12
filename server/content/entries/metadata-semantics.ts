@@ -37,40 +37,6 @@ export const content: DomainContent = {
       ],
     },
     {
-      id: 'application-profile',
-      title: 'application profile',
-      type: 'design',
-      aliases: [{ term: 'metadata application profile', type: 'synonym' }],
-      definition: 'A specification that selects metadata elements from one or more schemas and adds constraints and guidance on their use for a particular application or community.',
-      scopeNote:
-        'A profile constrains existing schemas; a metadata schema defines elements. W3C DCAT calls such a specification a DCAT profile, which the Dublin Core community would call an application profile.',
-      explanation:
-        'Few applications need a whole schema, and many need terms from several. W3C DCAT defines a DCAT profile as a specification for a data catalogue that adds constraints to DCAT: minimum required fields, sub-classes and sub-properties, extra fields, controlled vocabularies as allowed values, and access mechanisms. A catalogue that conforms to the profile also conforms to DCAT. The Dublin Core guidelines describe an application profile as a document, or set of documents, that specifies and describes the metadata used in a particular application. The Getty glossary adds that its elements may come from several element sets, including locally defined ones.',
-      use: 'Write a profile when a community must exchange metadata reliably: state which elements are required, which vocabularies supply their values, and how each element is used. Publish it with examples and, where possible, with machine-readable validation rules.',
-      example:
-        'A group of national data portals agrees a profile of a catalogue vocabulary: every dataset must have a title, a description, a publisher, a licence from an agreed list, and a theme from an agreed taxonomy. Records that pass the profile can be harvested into a shared portal without manual clean-up.',
-      watchOut:
-        'Fact: DCAT states that the notion of profile it uses is what the Dublin Core community calls an application profile, so the same idea appears under both names. Fact: under DCAT, a profile only adds constraints; a catalogue that conforms to the profile must still conform to DCAT. Inference: a profile that redefines the meaning of borrowed elements breaks that rule and defeats exchange.',
-      authority: 'emerging',
-      status: 'draft',
-      history: 'held: withdrawal proposed, value 8 at emerging, below admission 10, maintainer decision',
-      roles: [
-        { role: 'information-records-manager', level: 'core' },
-        { role: 'data-steward', level: 'core' },
-        { role: 'data-architect', level: 'adjacent' },
-        { role: 'data-engineer', level: 'adjacent' },
-      ],
-      lifecycle: ['plan'],
-      reviewed: '2026-11-25',
-      sources: [
-        ['w3c-dcat-3-2024', 'A DCAT profile adds constraints to DCAT; the Dublin Core community calls these application profiles', '§4 (DCAT profile definition)'],
-        ['dcmi-dcap-2009', 'A DCAP specifies and describes the metadata used in a particular application', 'What is a Dublin Core Application Profile', 'defines'],
-        ['getty-intrometadata-2016', 'Elements, policies, and guidelines for an application, drawn from one or more element sets', 'Glossary: application profile', 'defines'],
-        ['heery-patel-2000', 'Defines application profiles as schemas of data elements drawn from one or more namespaces, combined by implementors, and optimised for a particular local application', 'Background; What is an application profile?', 'defines'],
-        ['dcmi-singapore-2008', 'An application profile describes the guidelines, description rules, and constraints used in creating a specific set of metadata records', '§1 The notion of a Dublin Core Application Profile', 'defines'],
-      ],
-    },
-    {
       id: 'metadata-registry',
       title: 'metadata registry',
       type: 'design',
@@ -274,8 +240,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the UK Government Data Architecture Community lists taxonomy, data dictionary, ontology, and data catalogue as concepts commonly confused with a business glossary. Inference: a glossary that is not linked to data and reports becomes a document nobody consults. This entry is emerging: one non-standard source defines the term.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: withdrawal proposed, maintainer decision',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -413,11 +378,10 @@ export const content: DomainContent = {
       ],
       lifecycle: ['transform'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: defining source to read (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: defining source to read (verify 2026-12-10)',
       sources: [
         ['w3c-skos-2009', 'Mapping properties link concepts in different concept schemes; closeMatch not transitive', '§10 Mapping Properties'],
-        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', 'Glossary: mapping; §10.1', 'defines'],
+        ['niso-z39-19-2005', 'Mapping as correspondences between controlled terms; the interoperability goal', 'Glossary: mapping; §10.1'],
         ['getty-intrometadata-2016', 'Mapping as correspondences between terms used to translate from one vocabulary to another', 'Glossary: mapping'],
       ],
     },
@@ -524,8 +488,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the authors state that the principles precede implementation and are not themselves a standard or a specification. Fact: the European Commission expert group report notes that making data FAIR needs changed practices and new infrastructure, not only a label. Inference: data can be FAIR and access-controlled at once; FAIR is not a synonym for open. This entry is emerging: one paper defines the principles.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: a definer independent of Wilkinson 2016 (Mons 2017 and Jacobsen 2020 share its authors)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: a definer independent of Wilkinson 2016 (Mons 2017 and Jacobsen 2020 share its authors)',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'information-records-manager', level: 'core' },
@@ -721,8 +684,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Smith and McKeen report that vendors have yet to agree on what master data management means, and call it one of the most overused IT buzzwords. Fact: Smith and McKeen discuss prerequisites to put in place before a programme starts, and Gualo and colleagues, citing others, say it needs processes, data governance, and technology together. Inference: a central hub without agreed definitions and owners only centralises the inconsistency. Inference: often confused with reference data management, which controls permitted value sets and their definitions and, per DMBOK, does not include entity resolution.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: source unread: Loshin, Master Data Management (2009), or Berson and Dubov, Master Data Management and Data Governance (2011)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Loshin, Master Data Management (2009), or Berson and Dubov, Master Data Management and Data Governance (2011)',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -755,8 +717,7 @@ export const content: DomainContent = {
       watchOut:
         'Inference: a golden record is agreed, not true: it is as good as the matching and the rules that built it, and the phrase "single version of the truth" can hide that. Fact: the sources describe it as integrating values from all sources for one entity, so a wrong match merges two entities into one record. Opinion: keep the source values and the rule that chose each attribute, so decisions can be reviewed. Inference: a golden record is often confused with a system of record (MS.MR). The system of record is where data are created and maintained; the golden record is the merged best version of one entity, assembled from several such systems.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: source unread: Loshin, Master Data Management (2009), and one definer independent of it',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Loshin, Master Data Management (2009), and one definer independent of it',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-engineer', level: 'core' },
@@ -1002,8 +963,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Chapman and colleagues report that available metadata may not hold what a user needs to judge whether a dataset is fit for a task, and that result filters designed for web content do not always transfer well to datasets. Fact: Bogatu and colleagues assume a data lake holds little metadata beyond attribute names. Inference: discovery is only as good as the descriptions and content it works from, so poorly described data stay invisible however good the search. The phrase data discovery is also used for finding sensitive data and for visual exploration; those senses are not this one.',
       authority: 'established',
-      status: 'draft',
-      history: 'held: withdrawal proposed, maintainer decision',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: withdrawal proposed, maintainer decision',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -1241,7 +1201,6 @@ export const content: DomainContent = {
       ],
       lifecycle: ['store', 'use'],
       reviewed: '2026-12-10',
-      status: 'draft',
       history:
         'held: definitions disagree on genus: hogan-2021 (a graph of data) and ehrlinger-woss-2016 (a system with a reasoner) are not consistent (MODEL.md §3.4); hogan-2021 is read as a preprint. Needs a second defining source that agrees with one of them.',
       sources: [
@@ -1308,8 +1267,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan', 'store'],
       reviewed: '2026-12-11',
-      status: 'draft',
-      history: 'held: source unread: second independent definer',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer',
       sources: [
         ['dama-dmbok2-2017', 'Metadata management as planning, implementation, and control activities to enable access to high quality, integrated metadata; goals and activities', 'ch. 12, Metadata Management, context diagram, p. 419', 'defines'],
       ],
@@ -1400,8 +1358,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan', 'store'],
       reviewed: '2026-12-11',
-      status: 'draft',
-      history: 'held: source unread: second independent definer',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer',
       sources: [
         ['dama-dmbok2-2017', 'Reference data management entails control over defined domain values and their definitions; ownership challenges; entity resolution not part of it', 'ch. 10, 1.3.1 Differences Between Master and Reference Data, p. 352', 'defines'],
       ],
@@ -1431,8 +1388,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan'],
       reviewed: '2026-12-11',
-      status: 'draft',
-      history: 'held: source unread: first and second independent definers (DMBOK describes critical data without defining the term; Jugulum 2014 not read)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: first and second independent definers (DMBOK describes critical data without defining the term; Jugulum 2014 not read)',
       sources: [
         ['dama-dmbok2-2017', 'Critical data and its drivers; data sets or individual data elements assessed for criticality by consuming processes, reports, and risk', 'ch. 13, 1.3.2 Critical Data, p. 455; 2.3 Identify Critical Data and Business Rules, p. 474'],
       ],
@@ -1561,7 +1517,6 @@ export const content: DomainContent = {
   ['system-of-record', 'confused_with', 'golden-record', 'A system of record is where data are created and maintained; a golden record is the merged best version of one entity, assembled from several such systems.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['information-extraction', 'part_of', 'natural-language-processing', 'Extracting information from texts is one of the goals Eisenstein lists for the field; its genus is a language-processing technique.'],
-    ['application-profile', 'related_to', 'metadata', 'An application profile selects and constrains metadata elements for one community or use.'],
   // MS.MF
   ['metadata-management', 'requires', 'metadata', 'Managing metadata presupposes knowing what metadata are and which kinds exist.'],
   ['business-metadata', 'kind_of', 'metadata', 'Business metadata are the metadata that describe data in business terms.'],

@@ -24,8 +24,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: CRISP-DM warns that neglecting this step can mean producing the right answers to the wrong questions. Fact: CRISP-DM notes that the technical success criteria differ from the business ones, and that where a criterion is subjective, the person who judges it should be named. Fact: the INFORMS framework asks, before any analysis, whether the problem is amenable to an analytics solution at all. Inference: a technical target that does not trace back to a business objective can be met while the decision it was meant to support still fails. Opinion: reframing the problem is often worth more than refining the model; CRISP-DM itself suggests that redefining the problem may be wise. Problem framing is the procedure; the research question is the statement it produces.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: a second independent definer (level pass 5 found one)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: a second independent definer (level pass 5 found one)',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -379,8 +378,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Few wrote that the term was used for diverse things and that marketing had created confusion around it. Fact: Kitchin and colleagues argue that dashboards are not neutral mirrors of the world: they frame what users can see and ask. Fact: Bach and colleagues argue against a strict definition and distinguish curated dashboards, which fit a screen and serve a set purpose, from data collections that span several pages. Inference: a dashboard shows what is happening, not why; treating it as analysis leads to decisions on correlations.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: a definer independent of Few 2004 (Kitchin and Bach quote Few)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: a definer independent of Few 2004 (Kitchin and Bach quote Few)',
       roles: [
         { role: 'data-analyst', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -427,8 +425,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['use'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (verify 2026-12-10)',
       sources: [
         ['chaudhuri-dayal-1997', 'OLAP set against OLTP; multidimensional model; operations rollup, drill-down, slice and dice, pivot; separate warehouses', '§1; §4'],
         ['pedersen-jensen-2001', 'Multidimensional databases for interactive analysis of large amounts of data; cubes; Codd coined OLAP in 1993; limits with irregular hierarchies', 'Introduction; sidebar: Multidimensional Database History; Complex Multidimensional Data'],
@@ -1220,8 +1217,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: no non-vendor source read for this entry gives an explicit definition; the term is used mostly in vendor documentation, and Reis and Housley describe it rather than define it. Fact: Reis and Housley call the semantic layer and the metrics layer extremely similar conceptually, so where one ends and the other begins is not settled. Inference: a semantic layer moves inconsistency rather than removing it if teams keep querying raw tables alongside it. Inference: the definitions it holds need an owner and a change process, or the layer becomes one more copy of drifting logic.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: two independent definers (only vendor definitions found; Reis and Housley 2022 describe the semantic layer but define only the metrics layer)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: two independent definers (only vendor definitions found; Reis and Housley 2022 describe the semantic layer but define only the metrics layer)',
       roles: [
         { role: 'analytics-engineer', level: 'core' },
         { role: 'data-analyst', level: 'core' },
@@ -1325,40 +1321,6 @@ export const content: DomainContent = {
       ],
     },
     // AB.VC Visualization
-    {
-      id: 'data-storytelling',
-      title: 'data storytelling',
-      type: 'technique',
-      aliases: [
-        { term: 'data-driven storytelling', type: 'synonym' },
-      ],
-      definition:
-        'A communication technique that combines data visualizations with narrative elements, arranged in a deliberate sequence, so that a particular audience grasps the key messages in a set of data.',
-      scopeNote:
-        'Covers the communication of findings already made, not the analysis that finds them or the design of a single chart.',
-      explanation:
-        'Shao and colleagues describe data storytelling as an approach that integrates data, visuals, and narratives into data stories that help a particular audience understand the key messages in the data more efficiently and effectively. Typical elements are titles that state the finding, annotations that explain a trend or outlier, emphasis on the relevant data points, and de-emphasis of the rest. Yang and colleagues, surveying publications from 2010 to 2025, find that the field uses data story, data-driven storytelling, and narrative visualization for overlapping ideas, and trace it as a standalone form to Segel and Heer’s 2010 work on narrative visualization.',
-      use: 'Use it when an analysis is finished and a decision maker must understand one or two findings quickly. Lead with the message, choose the chart that shows it most directly, annotate the point that matters, remove what distracts, and order the charts so each step prepares the next.',
-      example:
-        'Instead of handing a board a dashboard of twelve charts, an analyst presents three: revenue flat for the year, then the same revenue split by region with one region highlighted as falling, then that region’s customer losses annotated with the month a competitor opened. Each chart title states its point.',
-      watchOut:
-        'Fact: Yang and colleagues report that research on data storytelling has no agreed definition and deliberately do not propose one. Fact: in Shao and colleagues’ study of 103 participants, data stories made single-insight comprehension tasks faster and more accurate than conventional charts, but the benefit was not tied to the viewer’s visualization literacy. Inference: a story selects and emphasizes, so it can mislead as easily as inform; the selection should be defensible from the full data. Opinion: tell the story only after the analysis is done, not instead of it.',
-      authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (Dykes 2015, the definition Shao and colleagues quote, unread; Lee et al. 2015 behind a bot wall)',
-      roles: [
-        { role: 'data-analyst', level: 'core' },
-        { role: 'data-scientist', level: 'adjacent' },
-        { role: 'data-product-manager', level: 'adjacent' },
-        { role: 'information-analyst', level: 'adjacent' },
-      ],
-      lifecycle: ['use'],
-      reviewed: '2026-12-10',
-      sources: [
-        ['shao-2024', 'Data storytelling as an approach integrating data, visuals, and narratives so an audience comprehends key messages; storytelling elements; study of 103 participants', 'Abstract; §1 Introduction; §2 Background and related work; §5 Discussion', 'defines'],
-        ['yang-2026-storytelling', 'Survey of conceptualizations 2010-2025; overlapping terms; no universal definition proposed; Segel and Heer 2010 as starting point', '§1 Introduction; §3 Methods overview; §4 How researchers have conceptualized data storytelling; §7 Discussion'],
-      ],
-    },
   ],
   relations: [
     // AB.AF
@@ -1456,7 +1418,6 @@ export const content: DomainContent = {
   ['semantic-layer', 'requires', 'metric-analytics', 'A semantic layer exists to hold metric definitions, so it cannot be understood without the notion of a metric with an aggregation rule and dimensions.'],
   ['self-service-analytics', 'kind_of', 'business-intelligence', 'Self-service analytics is business intelligence in which the business users themselves, not specialists, build the reports and analyses.'],
   ['prescriptive-analytics', 'requires', 'predictive-analytics', 'Prescriptive analytics compares actions by their predicted outcomes, so it builds on predictive models and inherits their errors.'],
-  ['data-storytelling', 'implements', 'explanatory-visualisation', 'Data storytelling is a way of realizing explanatory visualization: it sequences and annotates charts so an audience understands a finding.'],
     // Cross-domain links (scripts/link-batch.ts)
     ['semantic-layer', 'related_to', 'business-glossary', 'A business glossary defines terms in words for people; a semantic layer encodes metric and term definitions as logic that query tools execute, and the two should agree.'],
     ['predictive-analytics', 'requires', 'supervised-learning', 'Most predictive models are fitted by supervised learning from past cases whose outcomes are known; DMBOK places predictive analytics within supervised learning.'],

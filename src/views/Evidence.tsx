@@ -1,6 +1,6 @@
 import { useQuery } from '../lib/api.ts';
 import { ErrorNotice, Link, PageHead, Skeleton } from '../components/ui.tsx';
-import { HIERARCHY, MAPPING_SOURCES, MATCH_TYPES, type MappingSource, type MatchType } from '../../shared/framework.ts';
+import { A1_RULING, HIERARCHY, MAPPING_SOURCES, MATCH_TYPES, type MappingSource, type MatchType } from '../../shared/framework.ts';
 import { AUTHORITY_HINT, AUTHORITY_LABEL, AUTHORITY_LEVELS, SOURCE_KINDS, SOURCE_KIND_LABEL, type ModelGraph, type Source } from '../../shared/vocab.ts';
 import { Bars } from './About.tsx';
 
@@ -63,6 +63,7 @@ export function Evidence() {
   const c = model.counts;
   const published = model.entries.filter((e) => e.status !== 'draft');
   const held = model.entries.filter((e) => e.status === 'draft');
+  const ruled = published.filter((e) => A1_RULING.has(e.id));
   const verified = published.filter((e) => e.reviewed).length;
   const cited = [...sources].filter((s) => s.usageCount > 0).sort((a, b) => b.usageCount - a.usageCount || a.title.localeCompare(b.title));
 
@@ -79,7 +80,7 @@ export function Evidence() {
           <div>
             <dt>Entries</dt>
             <dd>
-              {published.length} published · {held.length} held
+              {published.length} published{held.length ? ` · ${held.length} held` : ''}
             </dd>
           </div>
           <div>
@@ -258,6 +259,22 @@ export function Evidence() {
               </details>
             ) : null;
           })}
+          {ruled.length > 0 && (
+            <details className="ev-list">
+              <summary>Published on the maintainer’s ruling, short of a second source: {ruled.length}</summary>
+              <p className="ab-note">
+                Each has fewer defining sources read than its authority level needs. They were reviewed and published on the maintainer’s ruling (finding
+                F-516), and leave this list when a second defining source is read.
+              </p>
+              <ul>
+                {ruled.map((e) => (
+                  <li key={e.id}>
+                    <Link href={`/asset/${e.id}`}>{e.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           {held.length > 0 && (
             <details className="ev-list">
               <summary>Held from release: {held.length}</summary>

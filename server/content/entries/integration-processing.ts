@@ -58,8 +58,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: authorities differ in scope. Vassiliadis and Simitsis use the name for the extraction step whatever its method, snapshot comparison included; Andreakis and Papapanagiotou use it for capture from the transaction log. Fact: Vassiliadis and Simitsis note that triggers interfere with the source system and add runtime overhead. Fact: Andreakis and Papapanagiotou note that a transaction log rarely holds the full history, so the full state has to be captured as well. Inference: a method that reads only the rows still present, such as a query on a last-modified column, cannot see deletes.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: Kleppmann, Designing Data-Intensive Applications, chapter 11',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Kleppmann, Designing Data-Intensive Applications, chapter 11',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'database-administrator', level: 'adjacent' },
@@ -99,8 +98,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['acquire'],
       reviewed: '2026-11-25',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (verify 2026-12-10)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (verify 2026-12-10)',
       sources: [
         ['nist-sp-1500-6r2-2019', 'Point-to-point and store-and-forward models; multicast through a broker frequently referred to as pub/sub; multicast without guaranteed receipt', '§4.2.3.4.1'],
         ['eugster-2003', 'Subscribers register interest and are notified asynchronously; space, time, and synchronisation decoupling; topic- and content-based schemes; message queuing as one-of-n', '§1; §2; §3.5; §4.1, §4.2', 'defines'],
@@ -154,8 +152,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: Kleppmann and colleagues note that there is no ordering guarantee across partitions, and that each subscriber processes events at least once, so after a crash it may append duplicate events to other logs. Fact: the same authors note that old events may be discarded by retention or compaction, so a full replay is only possible within what is kept. Inference: consumers of a log need idempotent processing. Inference: ordering holds only per partition, so events that must stay in order need the same partition key.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: Kleppmann, Designing Data-Intensive Applications, chapter 11',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Kleppmann, Designing Data-Intensive Applications, chapter 11',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'data-architect', level: 'core' },
@@ -801,8 +798,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST notes that the interface to the consumer may be synchronous or asynchronous, pull or push, and that consumers’ latency needs range from nightly batches to immediate alerts. Fact: NIST makes keeping metadata available part of the access activity. Inference: one serving path rarely fits every consumer; a store built for fast lookups by key is poor for scans, and the reverse.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: source unread: Reis and Housley, Fundamentals of Data Engineering, chapter 2',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Reis and Housley, Fundamentals of Data Engineering, chapter 2',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -1097,7 +1093,7 @@ export const content: DomainContent = {
       type: 'technique',
       aliases: [],
       definition:
-        'A process that moves data from one storage type, format, or computer system to another, changing them as little as the target requires, usually once, as part of replacing, upgrading, or consolidating systems.',
+        'A process that moves data from one storage type, format, or computer system to another, changing them as little as the target requires.',
       explanation:
         'DAMA-DMBOK2 defines data migration as transferring data between storage types, formats, or computer systems with as little change as possible, and calls it a key consideration in any system implementation, upgrade, or consolidation. It is usually automated by rules, with people checking that the rules run correctly. Reasons include replacing storage equipment, consolidating websites, maintaining servers, and relocating data centers. For complex applications the phases of design, extraction, remediation, load, and verification are commonly repeated several times before the new system goes live, and remediation in flight removes redundant or obsolete data and fits the data to the new system’s requirements.',
       use: 'Plan a migration as a project of its own when a system is replaced or moved. Map every source structure to the target, profile and clean the data before the move, rehearse the full run more than once, reconcile record counts and totals after each run, and agree how and when the old system is switched off.',
@@ -1114,8 +1110,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['transform'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (NNLM glossary wording near-identical to DMBOK; independence unconfirmed)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (NNLM glossary wording near-identical to DMBOK; independence unconfirmed)',
       sources: [
         ['dama-dmbok2-2017', 'Data migration as transferring data between storage types, formats, or systems with as little change as possible; reasons; automated rules; repeated phases and remediation', 'ch. 6, 2.2.6 Manage Data Migration, pp. 208-209', 'defines'],
       ],
@@ -1154,34 +1149,6 @@ export const content: DomainContent = {
         ['dama-dmbok2-2017', 'Software modules interacting only through well-defined interface calls (APIs) in enterprise application integration', 'ch. 8, 1.3.7.3 Enterprise Application Integration (EAI), p. 283'],
       ],
     },
-    {
-      id: 'reverse-etl',
-      title: 'reverse ETL',
-      type: 'technique',
-      aliases: [],
-      definition:
-        'A data pipeline that loads processed data from an analytical store, such as a data warehouse, back into the operational source systems where people and applications act on them.',
-      explanation:
-        'Reis and Housley define reverse ETL as the process of sending data back to data sources, and describe it as serving data by loading it from an analytical (OLAP) database back into a source system. It takes processed data from the output side of the data engineering lifecycle and feeds it back into source systems, so that results such as scores, segments, and bids reach the tools where work is done instead of sitting in a dashboard. The authors note that the practice is older than the name, which grew popular in the late 2010s and early 2020s, and that it is now recognized as a data engineering responsibility. They half-jokingly suggest bidirectional load and transform as a more accurate name.',
-      use: 'Use reverse ETL when the users of a result work in an operational tool, such as a CRM, a marketing platform, or a support desk, and the result is computed in the warehouse. Sync only the fields they need, on a schedule that matches how fast they act, and monitor what the target system does with the data.',
-      example:
-        'A company trains a lead-scoring model on customer and order data in its warehouse. Each night, a reverse ETL job writes each lead’s score into a field in the CRM, so salespeople see it on the record they already work from.',
-      watchOut:
-        'Fact: Reis and Housley warn that reverse ETL creates feedback loops: an error in a model whose output is loaded back into a source can compound with each cycle, as when ad bids computed from ad data trend ever higher. Fact: they note the name does not describe the process well. Inference: it is often confused with ETL; ETL moves data from sources into an analytical store, reverse ETL moves processed results from that store back into operational systems.',
-      authority: 'emerging',
-      roles: [
-        { role: 'data-engineer', level: 'core' },
-        { role: 'analytics-engineer', level: 'core' },
-        { role: 'data-product-manager', level: 'adjacent' },
-      ],
-      lifecycle: ['use'],
-      reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (only vendor definitions found)',
-      sources: [
-        ['reis-housley-2022', 'Reverse ETL as sending data back to data sources; loading from an OLAP database back into a source system; history of the term; feedback loops', 'ch. 9, Ways to Serve Data, p. 338; Reverse ETL, pp. 358-360', 'defines'],
-      ],
-    },
     // IP.DO Pipeline operations
     {
       id: 'data-versioning',
@@ -1206,8 +1173,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['store'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: two independent definers (RDA report states definitions are missing; only vendor definitions found)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: two independent definers (RDA report states definitions are missing; only vendor definitions found)',
       sources: [
         ['klump-2020-rda', 'Principles for versioning research data: revision, release, collections, manifestation, provenance; definitions of versioning concepts still missing', '§1 Principles; §2 Related work in RDA and the W3C'],
         ['reis-housley-2022', 'Data versioning in object storage for error recovery and for tracing changes in model training data', 'ch. 6, Data versioning in object storage, p. 229'],
@@ -1238,8 +1204,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['transform'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: two independent definers (read sources define cron or describe schedulers, not the term; ISO/IEC/IEEE 24765 scheduler entry and ISO/IEC 2382 not reachable; rest vendor)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: two independent definers (read sources define cron or describe schedulers, not the term; ISO/IEC/IEEE 24765 scheduler entry and ISO/IEC 2382 not reachable; rest vendor)',
       sources: [
         ['dama-dmbok2-2017', 'Batch data integration coded into a scheduler that triggers the start at a time, periodicity, or event; enterprise scheduler managing order, frequency, and dependency', 'ch. 8, 2.2.4 Design Data Orchestration and 2.3.2 Develop Data Flows, p. 291'],
         ['beyer-2016', 'Cron as a Unix utility that periodically launches jobs at user-defined times or intervals; skipped versus double launches; idempotent jobs', 'ch. 24 Distributed Periodic Scheduling with Cron (Š. Davidovič), online edition'],
@@ -1317,8 +1282,6 @@ export const content: DomainContent = {
   ['data-migration', 'requires', 'schema-mapping', 'Every source structure must be mapped to the target before data can move.'],
   // IP.SS
   ['application-programming-interface', 'confused_with', 'data-service', 'The API is the interface contract; the data service is the set of operations and the capability behind it.'],
-  ['reverse-etl', 'kind_of', 'data-pipeline', 'Reverse ETL is a data pipeline whose target is an operational system.'],
-  ['reverse-etl', 'confused_with', 'extract-transform-load', 'ETL moves data from sources into an analytical store; reverse ETL moves processed results from that store back to operational systems.'],
   // IP.DO
   ['data-versioning', 'confused_with', 'version-control', 'Version control tracks files of code and text; data versioning tracks data sets, often too large or changeable for those systems.'],
   ['data-versioning', 'implements', 'reproducibility', 'Recording which version of the data produced a result is a way of making that result reproducible.'],

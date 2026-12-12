@@ -52,8 +52,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: ISO/IEC 38507 says AI is not inherently good or evil, fair or biased, although its use can be or can seem to be. Fact: the NIST framework states that using it alone will not create the accountability, culture, and incentives that effective risk management needs. Inference: an AI policy without named decision rights and monitoring is a statement, not governance. Opinion: govern AI within the existing governance of data and IT, rather than as a separate structure, so the same body answers for both.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: reword pending: definers read use another genus (level pass 5)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: reword pending: definers read use another genus (level pass 5)',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'ml-engineer', level: 'adjacent' },
@@ -124,8 +123,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: FIPS 200 ties ownership to an official with statutory or operational authority for the information. Inference: assigning ownership to the IT team that runs a system leaves no one with the business authority to decide. Inference: an owner who is never asked to decide is a name, not an owner. Ownership is often confused with stewardship: the owner holds authority and sets controls, the steward maintains definitions and quality day to day. Inference: data ownership is often confused with data sovereignty. Ownership names who in an organization answers for particular data; sovereignty is the control an individual, organization, or state claims over data, including which law applies to them.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: source unread: DAMA-DMBOK2 (FIPS 200 relays CNSSI 4009, guidance)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: DAMA-DMBOK2 (FIPS 200 relays CNSSI 4009, guidance)',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -160,8 +158,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: sources disagree on accountability (S2). CNSSI 4009-2022 calls data stewards legally accountable for the data in their subject area; in FIPS 200 that authority sits with the information owner. Fact: Peng and colleagues note that stewardship has largely been treated as a subset of data management. Inference: when the steward and owner roles are not separated, stewards are blamed for decisions they had no authority to make. Stewardship is often confused with ownership: the steward maintains definitions and quality day to day, the owner holds authority and sets controls.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: DAMA-DMBOK2 (CNSSI 4009 defines the role, not the practice)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: DAMA-DMBOK2 (CNSSI 4009 defines the role, not the practice)',
       roles: [
         { role: 'data-steward', level: 'core' },
         { role: 'data-governance-lead', level: 'core' },
@@ -200,8 +197,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST SP 800-188 presents the agreement as one way to release de-identified data, alongside public release, synthetic data, and enclaves. Inference: an agreement does not make shared data safe on its own; it adds legal remedies to technical protection. A data sharing agreement is often confused with a data contract: the agreement sets legal terms of use between parties, the contract specifies the structure, semantics, and quality of the data exchanged.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: retitle pending: NIST SP 800-188 App. C gives this wording for "data use agreement"',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: retitle pending: NIST SP 800-188 App. C gives this wording for "data use agreement"',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -232,8 +228,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: the Data Contract Specification is now deprecated in favour of the Open Data Contract Standard, which it calls its conceptual successor. Fact: both standards are recent and community-maintained, so the authority is emerging. Inference: a contract without automated checks is documentation that drifts. A data contract is often confused with a data sharing agreement: the contract specifies the structure, semantics, and quality of the data, the agreement sets legal terms of use between parties.',
       authority: 'emerging',
-      status: 'draft',
-      history: 'held: source unread: Jones, Driving Data Quality with Data Contracts (2023), chapter 2',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: Jones, Driving Data Quality with Data Contracts (2023), chapter 2',
       roles: [
         { role: 'data-engineer', level: 'core' },
         { role: 'analytics-engineer', level: 'core' },
@@ -300,8 +295,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST states that highly secure but unfair systems, accurate but opaque systems, and inaccurate but secure and transparent systems are all undesirable, and that addressing the characteristics one by one will not ensure trustworthiness. Fact: NIST says neglecting them increases the probability and magnitude of negative consequences. Inference: a single trust score hides which characteristic is failing. Opinion: decide the trade-offs explicitly and record who made them.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: reword pending: ISO/IEC TS 5723 3.1.1 defines trustworthiness with another genus',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: reword pending: ISO/IEC TS 5723 3.1.1 defines trustworthiness with another genus',
       roles: [
         { role: 'ml-engineer', level: 'core' },
         { role: 'data-scientist', level: 'core' },
@@ -333,8 +327,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST states that systems in which harmful biases are mitigated are not necessarily fair. Fact: NIST notes that perceptions of fairness differ among cultures. Inference: choosing one fairness metric is a value judgement, so it should be made and recorded by people accountable for the use, not by the modeller alone. Fairness is often confused with the absence of algorithmic bias: managing bias addresses systematic distortion, while fairness asks whether the effects on people are equitable.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: no definer: ISO/IEC TR 24027 5.3 declines to define fairness, Mehrabi differs in genus',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: no definer: ISO/IEC TR 24027 5.3 declines to define fairness, Mehrabi differs in genus',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -365,8 +358,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST states that each category can occur without prejudice, partiality, or discriminatory intent, and that zero risk of bias is not achievable. Fact: SP 1270 notes that removing protected attributes does not remove bias, because proxies such as postcode can stand in for them. Inference: a model can be statistically unbiased and still reproduce systemic bias in its data. Algorithmic bias is often confused with unfairness: bias is a systematic distortion, while fairness asks whether the effects on people are equitable, and mitigating bias does not by itself make a system fair. Inference: it is often confused with bias in the bias-variance trade-off, which is a statistical error from a method’s simplifying assumptions, not an unfair effect on people.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: reword pending: ISO/IEC TR 24027 3.2.2 defines bias with another genus',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: reword pending: ISO/IEC TR 24027 3.2.2 defines bias with another genus',
       roles: [
         { role: 'data-scientist', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -458,8 +450,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: NIST notes that risks measured early in the life cycle may differ from risks measured later, and that developers and deployers can see different risks. Fact: NIST states that the framework alone will not create the culture and incentives risk management needs. Inference: AI risks managed apart from other enterprise risks are easy to overlook. AI risk management is often confused with AI system impact assessment: risk management concerns the effect of uncertainty on objectives, the impact assessment the effects on individuals and societies.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: reword pending: definers read use another genus (level pass 5)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: reword pending: definers read use another genus (level pass 5)',
       roles: [
         { role: 'data-governance-lead', level: 'core' },
         { role: 'ml-engineer', level: 'core' },
@@ -732,8 +723,7 @@ export const content: DomainContent = {
       watchOut:
         'Fact: OAIS defines the long term by the risk of technological and community change, not by a number of years. Fact: OAIS judges authenticity on the basis of evidence. Inference: a backup keeps bits for restoring a system; it does not keep information understandable for a future community. Inference: preserving data without its documentation preserves files nobody can interpret.',
       authority: 'standard',
-      status: 'draft',
-      history: 'held: retitle pending: OAIS defines it as "long-term preservation"',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: retitle pending: OAIS defines it as "long-term preservation"',
       roles: [
         { role: 'information-records-manager', level: 'core' },
         { role: 'data-steward', level: 'core' },
@@ -743,7 +733,7 @@ export const content: DomainContent = {
       lifecycle: ['retire'],
       reviewed: '2026-11-25',
       sources: [
-        ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', '§1.6.2'],
+        ['iso-14721-2025', 'Defines long term preservation, long term, designated community, independently understandable, archive, digital migration, fixity information, and authenticity', '§1.6.2', 'defines'],
       ],
     },
     // GV.SM Strategy (added 2026-11-25; sidecar data/pipeline/batch/governance-sm.json)
@@ -920,8 +910,7 @@ export const content: DomainContent = {
       foundation: true,
       lifecycle: ['plan'],
       reviewed: '2026-12-10',
-      status: 'draft',
-      history: 'held: source unread: ieee-sevocab. DMBOK2 defines it (p. 17); a second independent defining source (IEEE SEVOCAB timed out on 2026-12-10) is still to be read.',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: ieee-sevocab. DMBOK2 defines it (p. 17); a second independent defining source (IEEE SEVOCAB timed out on 2026-12-10) is still to be read.',
       sources: [
         ['dama-dmbok2-2017', 'Data management as the development, execution, and supervision of plans, policies, programs, and practices that deliver, control, protect, and enhance the value of data and information assets throughout their lifecycles', 'ch. 1 §1, p. 17', 'defines'],
         ['dama-what-is-data-management', 'The same definition, restated on DAMA\'s website', 'What is Data Management?, page body', 'after:dama-dmbok2-2017'],
@@ -1338,6 +1327,36 @@ export const content: DomainContent = {
     },
     // GV.DR Decision rights
     {
+      id: 'data-management-operating-model',
+      title: 'data management operating model',
+      type: 'concept',
+      aliases: [{ term: 'data governance operating model', type: 'synonym' }],
+      definition:
+        'A framework that sets out the roles, responsibilities, and decision-making processes through which an organization’s people and functions collaborate to manage data.',
+      scopeNote:
+        'Covers how data management work and decisions are organized across the organization, such as centralized, decentralized, or federated. The authority being organized is data governance (GV.DR); the accountability of named people for particular data is data ownership and data stewardship (GV.OA).',
+      explanation:
+        'DAMA-DMBOK2 calls identifying the best-fit operating model a critical step in designing a data management organization, and defines the operating model as a framework articulating roles, responsibilities, and decision-making processes, which describes how people and functions will collaborate. A sound one creates accountability by making sure the right functions are represented, eases communication, and provides a process for resolving issues. It is the basis for the organizational structure but is not an organization chart: it describes the relationships between the pieces, not names in boxes. DMBOK2 compares five models. In a decentralized model, responsibilities are spread across lines of business and IT and decisions are made by committee, with no single owner. A network model formalizes those connections with a RACI matrix. A centralized model places everything in one data management organization under one leader. A hybrid model combines a central center of excellence with business-unit teams, and a federated model layers several hybrids by division or region.',
+      use: 'Choose the operating model before naming people to roles. Start from how decisions are already made in the business, pick the model that the culture can sustain, and write down which decisions sit centrally and which sit in business units, with a RACI for the roles in between. Revisit the choice as the program matures.',
+      example:
+        'A bank with strong regional businesses sets up a federated model: a central data office sets policy, standards, and the shared glossary, while each region runs its own data quality and stewardship team under that policy, and a steering committee settles disputes between regions.',
+      watchOut:
+        'Fact: DMBOK2 notes that decentralized models are less formal and harder to sustain over time, and that defining data ownership in them is often difficult. Fact: it notes that a centralized model usually needs significant organizational change and risks moving data management away from core business processes. Fact: it notes that in a hybrid model the priorities of the central and business-unit teams can conflict. Inference: no model is best in general; the fit depends on the organization’s culture and maturity. Opinion: the operating model is often confused with an org chart; draw the decision flows first and the boxes last.',
+      authority: 'standard',
+      roles: [
+        { role: 'data-governance-lead', level: 'core' },
+        { role: 'data-steward', level: 'core' },
+        { role: 'data-product-manager', level: 'adjacent' },
+        { role: 'data-architect', level: 'adjacent' },
+        { role: 'information-records-manager', level: 'adjacent' },
+      ],
+      lifecycle: ['plan'],
+      reviewed: '2026-12-12',
+      sources: [
+        ['dama-dmbok2-2017', 'The operating model as a framework articulating roles, responsibilities, and decision-making processes, describing how people and functions will collaborate; not an org chart; decentralized, network, centralized, hybrid, and federated models with their benefits and drawbacks', 'ch. 16, §3 Data Management Organizational Constructs, pp. 553-557', 'defines'],
+      ],
+    },
+    {
       id: 'information-governance',
       title: 'information governance',
       type: 'practice',
@@ -1361,8 +1380,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan'],
       reviewed: '2026-12-11',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (ISO 24143:2022 preview blocked; Kooper et al. 2011 full text not open)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (ISO 24143:2022 preview blocked; Kooper et al. 2011 full text not open)',
       sources: [
         ['sedona-ig-2019', 'Information governance as an organization’s coordinated, inter-disciplinary approach to compliance, information risk, and information value; data governance as a subset', 'I. Introduction, p. 104; fn. 10, p. 109', 'defines'],
       ],
@@ -1393,8 +1411,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan', 'use'],
       reviewed: '2026-12-11',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (Floridi and Taddeo 2016 blocked at publisher, PMC, and PhilArchive)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (Floridi and Taddeo 2016 blocked at publisher, PMC, and PhilArchive)',
       sources: [
         ['dama-dmbok2-2017', 'Data handling ethics: how to procure, store, manage, interpret, analyze or apply, and dispose of data in line with ethical principles, including community responsibility', 'ch. 2, Data Handling Ethics, context diagram, p. 49; §3.1 Ethical Principles for Data; §3.4 risks of unethical practice', 'defines'],
       ],
@@ -1424,8 +1441,7 @@ export const content: DomainContent = {
       ],
       lifecycle: ['plan', 'store'],
       reviewed: '2026-12-11',
-      status: 'draft',
-      history: 'held: source unread: second independent definer (Hummel et al. 2021 and the CACM data space article blocked at publisher)',
+      history: 'published on maintainer ruling F-516 (2026-12-12); open: source unread: second independent definer (Hummel et al. 2021 and the CACM data space article blocked at publisher)',
       sources: [
         ['ryan-gurtler-bogucki-2024', 'Data sovereignty as a specific control over how one’s data is shared, stored, accessed, and used, by an individual, organization, or state; lacks a legal definition', 'Introduction, p. 3', 'defines'],
         ['ruparelia-2023', 'Jurisdiction over cloud data stored in one country and used in others; questions of data sovereignty and ownership', 'ch. 8, Data Jurisdiction and Sovereignty, pp. 152-154'],
@@ -1433,6 +1449,7 @@ export const content: DomainContent = {
     },
   ],
   relations: [
+    ['data-management-operating-model', 'part_of', 'data-governance', 'The operating model is how the governance program organizes its roles and decisions across the organization.'],
     // GV.DR
     ['data-governance', 'requires', 'policy-organisational', 'The governing body directs the use of data through policies, so data governance cannot be applied without them.'],
     ['ai-governance', 'related_to', 'data-governance', 'Both apply the governing-body model of ISO/IEC 38500, one to data and one to AI; governing AI also governs the data it uses.'],
