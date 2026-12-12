@@ -5,7 +5,7 @@ import { expectedLedger, identifierMaps, measureIdentifiers, measureRecords, rec
 import { mint, move, subRef } from '../scripts/mint.ts';
 import { DOMAIN_CONTENT } from '../server/content/entries/index.ts';
 import { starterBundle } from '../server/content/index.ts';
-import { PLACEMENT } from '../shared/framework.ts';
+import { DOMAINS, PLACEMENT } from '../shared/framework.ts';
 import { identifierProblems, isPlaceholder, nextPid, nextRef, type IdentifierMaps } from '../shared/identifiers.ts';
 
 const STANDARD = '| E1 | gate |\n| R7 | rule |\n**S3.** sources';
@@ -30,6 +30,17 @@ describe('identifiers on the real maps', () => {
       expect(maps.pids[e.id]).toMatch(/^DRM-\d{4}$/);
       expect(maps.refs[e.id]?.startsWith(`${e.sub}-`)).toBe(true);
     }
+  });
+
+  it('lists each sub-domain in reference order: published entries 01 to N, then drafts, which take the next number when published', () => {
+    const maps = identifierMaps();
+    for (const d of DOMAINS)
+      for (const s of d.subdomains) {
+        const refs = s.entries.filter(([id]) => !isPlaceholder(id)).map(([id]) => maps.refs[id]);
+        const live = refs.filter(Boolean);
+        expect(refs.slice(live.length).every((r) => !r), `${d.code}.${s.code}: a draft sits before a published entry`).toBe(true);
+        expect(live, `${d.code}.${s.code}`).toEqual(live.map((_, i) => `${d.code}.${s.code}-${String(i + 1).padStart(2, '0')}`));
+      }
   });
 });
 
